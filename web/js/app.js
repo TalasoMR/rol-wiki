@@ -463,7 +463,7 @@ function vistaContradicciones() {
   const apuntes = items.filter(x => x.origen === 'apuntes'), muertes = items.filter(x => x.origen === 'muerte');
   const armas = items.filter(x => x.origen === 'arma'), drive = items.filter(x => !['apuntes', 'muerte', 'arma'].includes(x.origen));
   const campoRev = (c, f) => enlazar(c[f] || '') + (c.campos[f] ? ' ' + lap(Object.assign({}, c.campos[f], {e: c.m.e + ' › ' + f})) : '');
-  const listaRev = (titulo, l) => '<div class="perg"><h2>' + titulo + '</h2>' + (l.length ? '<ul>' + l.map(c => '<li><b>' + enlazar(c.dato) + '.</b> ' + campoRev(c, 'detalle') + ' <span class="estado-rev">' + lap(c.m) + '</span></li>').join('') + '</ul>' : '<p class="vacio">Ninguna.</p>') + '</div>';
+  const listaRev = (titulo, l) => '<div class="perg"><h2>' + titulo + '</h2>' + (l.length ? '<ul>' + l.map(c => '<li>' + (c.dato ? '<b>' + enlazar(c.dato) + '.</b> ' : '') + campoRev(c, 'detalle') + ' <span class="estado-rev">' + lap(c.m) + '</span></li>').join('') + '</ul>' : '<p class="vacio">Ninguna.</p>') + '</div>';
   let h = '<h1 class="titulo-pag">Contradicciones por revisar</h1>' +
     '<p class="sub">Cuando mis apuntes y los de mi amigo (o el Drive) no coinciden, no se elige: se anotan aquí.</p>';
   h += '<div class="perg"><h2>Entre apuntes</h2>' + (apuntes.length ? '<div class="tabla-scroll"><table class="contr"><thead><tr><th>#</th><th>Dato</th><th>Yo</th><th>Amigo</th></tr></thead><tbody>' +
@@ -472,7 +472,7 @@ function vistaContradicciones() {
   h += listaRev('Muertes dudosas', muertes) + listaRev('Armas legendarias', armas) + listaRev('Emparejamientos y clasificación (Drive frente a apuntes)', drive);
   if (D.avisos.length) h = h.replace('</p>', '</p><div class="perg aviso-corr"><h2>Los apuntes han cambiado algo que corregisteis</h2><p>Se muestra lo nuevo. Revisadlo y, si hace falta, volved a corregirlo.</p><ul>' +
     D.avisos.map(a => '<li><b>' + esc(a.etiqueta) + '</b>: ' + (a.op === 'ocultar' ? 'lo teníais oculto' : 'lo habíais corregido a «' + esc(a.nuevo) + '»') + (a.ahora ? '. Ahora dice: «' + esc(a.ahora) + '»' : '') + '.</li>').join('') + '</ul></div>');
-  if (D.resueltas.length) h += '<div class="perg"><details><summary><b>Resueltas (' + D.resueltas.length + ')</b></summary><ul>' + D.resueltas.map(c => '<li><b>' + esc(c.dato) + '</b>' + (c.nota ? ' — ' + esc(c.nota) : '') + '</li>').join('') + '</ul></details></div>';
+  if (D.resueltas.length) h += '<div class="perg"><details><summary><b>Resueltas (' + D.resueltas.length + ')</b></summary><ul>' + D.resueltas.map(c => '<li><b>' + esc(c.dato || '') + '</b>' + (c.nota ? ' — ' + esc(c.nota) : '') + '</li>').join('') + '</ul></details></div>';
   $app.innerHTML = h;
 }
 

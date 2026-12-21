@@ -511,3 +511,76 @@ ul.papelera span,ul.papelera small{display:block;font-size:.85rem}
 ul.papelera small{color:var(--tinta2)}
 .perg ul.papelera .btn{flex:none}
 @media(pointer:coarse){.lapiz{min-width:2.1rem;height:2.1rem}}
+
+/* barcos */
+.cab-barcos{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.cab-barcos h2{margin:0}
+.tiene-barco,.estado-barco{display:inline-block;border-radius:999px;padding:.15rem .7rem;font:700 .82rem var(--sans);border:1px solid #2a1d1040;background:#2a1d1018;vertical-align:middle}
+.tiene-barco.si,.estado-barco.bien{background:#3f7d5a;color:#fff}
+.tiene-barco.no,.estado-barco.mal{background:var(--rojo);color:#fff}
+.estado-barco.regular{background:var(--oro);color:#2a1d10}
+.lista-barcos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:.8rem;margin-top:.7rem}
+a.tarjeta-barco{display:flex;flex-direction:column;justify-content:flex-end;gap:.4rem;padding:.6rem;border:1px solid #b99a5a;border-radius:12px;background:linear-gradient(#bcdbe8,#e4eef0);color:var(--tinta)}
+a.tarjeta-barco:hover{border-color:var(--tinta)}
+.barco-mini{display:block;position:relative;width:100%;max-height:13rem;margin:0 auto}
+.barco-mini svg{display:block;width:100%;height:100%}
+.barco-mini .en-mastil{container-type:inline-size}
+.tb-pie{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.en-mastil{position:absolute;display:block}
+.bandera{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:96px;aspect-ratio:3/2;overflow:hidden;box-shadow:inset 0 0 0 2px #0004}
+.en-mastil .bandera{display:flex;width:100%}
+.bandera i{width:70%;height:76%;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+.bandera img{max-width:74%;max-height:82%;object-fit:contain}
+.bandera.f-cuadrada,.bandera.f-redonda{aspect-ratio:1;width:74px}
+.en-mastil .bandera.f-cuadrada,.en-mastil .bandera.f-redonda{width:70%}
+.bandera.f-redonda{border-radius:50%}
+.bandera.f-banderin{clip-path:polygon(0 0,100% 50%,0 100%)}
+.bandera.f-banderin i,.bandera.f-banderin img{width:42%;height:50%;margin-right:36%}
+.bandera.f-golondrina{clip-path:polygon(0 0,100% 0,74% 50%,100% 100%,0 100%)}
+.bandera.f-golondrina i,.bandera.f-golondrina img{width:56%;margin-right:20%}
+.bandera.f-estandarte{aspect-ratio:4/5;width:68px;clip-path:polygon(0 0,100% 0,100% 72%,50% 100%,0 72%)}
+.en-mastil .bandera.f-estandarte{width:62%}
+.bandera.f-estandarte i,.bandera.f-estandarte img{height:62%;margin-bottom:16%}
+.bandera.chica{width:36px}
+.bandera.chica.f-cuadrada,.bandera.chica.f-redonda,.bandera.chica.f-estandarte{width:28px}
+.perg.caja-barco{padding:.6rem}
+.escenario{overflow-x:auto;border-radius:10px;background:linear-gradient(#9fcbe0,#e8f1ee);-webkit-overflow-scrolling:touch}
+.barco{position:relative;margin:0 auto;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.barco>svg{display:block}
+.rejilla-barco{position:absolute}
+.sala,.hueco-sala{position:absolute;height:104px;padding:0;font-family:var(--sans);cursor:pointer}
+.sala{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 3px 6px;border:0;border-left:3px solid #0006;border-right:3px solid #0006;background:none;color:#fff;overflow:hidden;z-index:1;touch-action:manipulation}
+.sala::before{content:'';position:absolute;inset:5px 1px;border-radius:8px;background:linear-gradient(#ffffff2e,#0000002e),var(--s);z-index:-1}
+.sala .nom{font-size:.72rem;font-weight:700;line-height:1.1;text-align:center;text-shadow:0 1px 3px #000c;max-height:2.2em;overflow:hidden;overflow-wrap:anywhere}
+.ico.ico-sala{flex:none;width:34px;height:34px;background:none;border:0;box-shadow:none}
+.sala .dentro{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px;margin-top:auto;font-size:.68rem;font-weight:700}
+.sala .dentro .avatar{flex:none;width:22px;height:22px;font-size:.7rem;border-width:1px}
+.sala .dentro em{font-style:normal;background:#0008;border-radius:999px;padding:0 .3rem}
+.sala .tropa{display:inline-flex;align-items:center;gap:1px;background:#0009;border-radius:999px;padding:0 .35rem 0 .15rem}
+.sala .tropa .ico{width:17px;height:17px;background:none;border:0;box-shadow:none}
+.sala .ico i,.catalogo .ico i,.elegir-icono .ico.ico-sala i{background:#fff}
+.sala .ico.ico-sala i,.sala .tropa .ico i{background:#fff}
+.sala.levantada{opacity:.3}
+.sala.fantasma{position:fixed;z-index:100;pointer-events:none;opacity:.9;filter:drop-shadow(0 8px 10px #000a)}
+.hueco-sala{border:2px dashed #ffffff70;background:none;color:#ffffffb0;font-size:1.3rem;border-radius:8px;transform:scale(.88)}
+.hueco-sala:hover,.hueco-sala:focus-visible{background:#ffffff25;color:#fff}
+.destino{position:absolute;height:104px;border:3px solid #fff;border-radius:10px;background:#f0c96b55;z-index:2;pointer-events:none}
+.destino[hidden]{display:none}
+.quitar-cubierta{position:absolute;left:20px;width:34px;height:34px;border-radius:50%;border:1px solid #fff8;background:#0007;color:#fff;cursor:pointer}
+.mandos{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.6rem}
+.mandos .btn:disabled{opacity:.45}
+.desc{white-space:pre-wrap;overflow-wrap:anywhere}
+.datos-barco .pj-cab>div{min-width:0}
+.rejilla-aspecto{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.6rem;margin:.4rem 0}
+.rejilla-aspecto label{font-weight:700;font-size:.85rem}
+.rejilla-aspecto input,.rejilla-aspecto select{display:block;width:100%;height:2.6rem;margin-top:.2rem;border:1px solid #8a7442;border-radius:8px;background:#fff8e6;font-size:16px;cursor:pointer}
+.catalogo{display:grid;grid-template-columns:repeat(auto-fill,minmax(7rem,1fr));gap:.4rem}
+.catalogo button{display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:.5rem .3rem;border:1px solid #0005;border-radius:10px;background:var(--s);color:#fff;font:700 .78rem var(--sans);cursor:pointer;text-shadow:0 1px 3px #000c}
+.elegir-icono .ico.ico-sala{background:var(--s,#2f5d7c);border-radius:8px;width:56px;height:56px}
+dialog.form fieldset{border:1px solid #8a7442;border-radius:8px;margin:.6rem 0;padding:.3rem .6rem;max-height:12rem;overflow-y:auto;min-width:0}
+dialog.form legend{font-weight:700;font-size:.9rem}
+dialog.form label.asignar{display:flex;align-items:center;gap:.45rem;margin:.3rem 0;font-weight:600;flex:1;min-width:0}
+dialog.form label.asignar input{flex:none}
+.asignar-tropa{display:flex;align-items:center;gap:.4rem}
+.asignar-tropa .ico{flex:none;width:30px;height:30px}
+dialog.form .asignar-tropa input[type=number]{width:5.2rem;flex:none}

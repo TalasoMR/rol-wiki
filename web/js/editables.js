@@ -6,7 +6,7 @@ const VER = '13.5.1', CDN = 'https://www.gstatic.com/firebasejs/' + VER + '/';
 const INVENTARIOS = [['talaso', 'Talaso'], ['dasu', 'Dasu'], ['dago', 'Dago'], ['jassy', 'Jassy']];
 const TRIPULACIONES = [['talaso', 'Revolucionarios de las Sombras'], ['dasu', 'Reino de Cuernoburgo'],
   ['dago', 'Sonrisa Dorada'], ['jassy', 'Tripulación del Sol']];
-const COLECCIONES = ['inventarios', 'objetos', 'tripulaciones', 'personajes', 'tablero', 'fichas', 'correcciones'];
+const COLECCIONES = ['inventarios', 'objetos', 'tripulaciones', 'personajes', 'tablero', 'fichas', 'correcciones', 'barcos'];
 const BASICAS = ['inventarios', 'objetos', 'tripulaciones', 'personajes'];   // las que traen las copias antiguas
 const PLANTILLA = () => ({
   cols: [{id: 'c1', n: 'Valor'}, {id: 'c2', n: 'Bonus'}, {id: 'c3', n: 'Total'}],
@@ -61,7 +61,7 @@ function conectar() {
         try { await F.getDocFromServer(F.doc(db, 'permisos', 'yo')); S.editor = true; }
         catch (e) { if (e.code !== 'permission-denied') fallo(e); }
       }
-      if (S.editor) cargaInicial().then(repartoInicial).catch(fallo);
+      if (S.editor) cargaInicial().then(repartoInicial).then(barcosIniciales).catch(fallo);
       try { if (S.editor) localStorage.setItem('editor', '1'); else localStorage.removeItem('editor'); } catch (e) { /* sin almacenamiento */ }
       escucharRegistro();
       if (vista) vista.pintar(); else window.Wiki.refrescar();
@@ -134,6 +134,24 @@ async function repartoInicial() {
   if (hecho) aviso('Objetos repartidos entre los personajes según los apuntes.');
 }
 
+/* barcos que mencionan los apuntes: se crean una única vez; lo que se cambie o borre después no vuelve */
+async function barcosIniciales() {
+  const marca = ref('meta', 'barcos');
+  if ((await F.getDocFromServer(marca)).exists()) return;
+  const r = await fetch('data/barcos.json', {cache: 'no-cache'});
+  if (!r.ok) return;
+  const plan = Object.entries((await r.json()).barcos || {});
+  const hecho = await F.runTransaction(db, async t => {
+    if ((await t.get(marca)).exists()) return false;
+    const nuevos = [];
+    for (const [id, d] of plan) if (!(await t.get(ref('barcos', id))).exists()) nuevos.push([id, d]);
+    for (const [id, d] of nuevos) t.set(ref('barcos', id), d);
+    t.set(marca, {hecha: new Date().toISOString()});
+    return true;
+  });
+  if (hecho) aviso('Barcos creados a partir de los apuntes.');
+}
+
 /* ================= piezas comunes ================= */
 function barraSesion(sinCopia) {
   let h = '<div class="sesion">';
@@ -178,7 +196,7 @@ async function importar(archivo) {
     const incluidas = COLECCIONES.concat('apuestas', 'registro').filter(c => c in copia);
     if (copia.version !== 1 || !BASICAS.every(c => c in copia) || !incluidas.every(c => esObjeto(copia[c]) && Object.entries(copia[c]).every(([id, d]) => esObjeto(d) && !id.includes('/'))))
       return aviso('Ese archivo no es una copia de seguridad de esta web.');
-    if (!confirm('Importar la copia del ' + String(copia.fecha || '?').slice(0, 10) + ' SUSTITUYE todos los inventarios, tripulaciones, tablero y correcciones actuales, también para los demás. ¿Seguro?')) return;
+    if (!confirm('Importar la copia del ' + String(copia.fecha || '?').slice(0, 10) + ' SUSTITUYE todos los inventarios, tripulaciones, barcos, tablero y correcciones actuales, también para los demás. ¿Seguro?')) return;
     const ops = [];
     for (const c of incluidas) {       // lo que la copia no trae (copias antiguas) se deja como está
       const actuales = c === 'apuestas' || c === 'registro' ? (await F.getDocs(F.collection(db, c))).docs.map(d => d.id) : [...S.datos[c].keys()];
@@ -336,16 +354,17 @@ function editarObjeto(id, crew, pj, apartado) {
     return;
   }
   let icono = o.icono, tocado = !!o.icono;
+  const tropa = apartadoDe(o) === 'tropas';
   const grupos = [...new Set(Iconos.APARTADOS.map(a => a.grupo))];
   const d = dialogo(
-    '<h2>' + (id ? 'Editar objeto' : 'Nuevo objeto') + '</h2>' + donde +
+    '<h2>' + (id ? (tropa ? 'Editar tropa' : 'Editar objeto') : (tropa ? 'Nueva tropa' : 'Nuevo objeto')) + '</h2>' + donde +
     '<div class="fila-icono"><button type="button" class="elegir-icono" title="Cambiar icono"></button><span>Toca el icono para cambiarlo</span></div>' +
     '<label>Nombre<input name="nombre" required maxlength="80" value="' + esc(o.nombre) + '"></label>' +
     '<label>Apartado<select name="apartado">' + grupos.map(g => '<optgroup label="' + esc(g) + '">' + Iconos.APARTADOS.filter(a => a.grupo === g)
       .map(a => '<option value="' + a.clave + '"' + (a.clave === apartadoDe(o) ? ' selected' : '') + '>' + esc(a.nombre) + '</option>').join('') + '</optgroup>').join('') + '</select></label>' +
     '<div class="dos"><label>Cantidad<input name="cantidad" type="number" min="0" step="any" value="' + esc(o.cantidad == null ? 1 : o.cantidad) + '"></label>' +
     '<label class="check"><input name="infinito" type="checkbox"' + (o.infinito ? ' checked' : '') + '> ∞ (infinito)</label></div>' +
-    (dueno ? '<label class="check"><input name="equipado" type="checkbox"' + (o.equipado ? ' checked' : '') + '> ✔ Equipado</label>' : '') +
+    (dueno && !tropa ? '<label class="check"><input name="equipado" type="checkbox"' + (o.equipado ? ' checked' : '') + '> ✔ Equipado</label>' : '') +
     '<label>Descripción<textarea name="descripcion" rows="3" maxlength="2000">' + esc(o.descripcion || '') + '</textarea></label>' +
     '<div class="pie-form">' + (id ? '<button type="button" class="btn peligro" data-borrar>Eliminar</button><button type="button" class="btn sec" data-mover>⇄ Mover</button>' : '') +
     '<button data-cerrar class="btn sec">Cancelar</button><button class="btn">Guardar</button></div>',
@@ -354,7 +373,8 @@ function editarObjeto(id, crew, pj, apartado) {
       if (!nombre) return false;
       const n = Number(f.cantidad.value);
       const datos = {nombre, apartado: f.apartado.value, icono: icono || defecto(f.apartado.value), descripcion: f.descripcion.value.trim(),
-        cantidad: f.cantidad.value === '' || !isFinite(n) ? 1 : n, infinito: f.infinito.checked, equipado: !!(dueno && f.equipado.checked)};
+        cantidad: f.cantidad.value === '' || !isFinite(n) ? 1 : n, infinito: f.infinito.checked,
+        equipado: !!(dueno && f.apartado.value !== 'tropas' && f.equipado && f.equipado.checked)};
       /* al editar no se toca dónde está: así no se deshace un traspaso hecho por otra persona mientras tanto */
       if (id) escribir(F.updateDoc(ref('objetos', id), datos));
       else escribir(F.setDoc(ref('objetos', nuevoId()), Object.assign(datos, {inv: crew, pj, creado: Date.now()})));
@@ -780,8 +800,9 @@ function reordenar(crew, pid, paso) {
 }
 
 function vistaTripulaciones($app, arg) {
-  const [c0, pid] = String(arg || '').split('/');
+  const [c0, pid, barco] = String(arg || '').split('/');
   const crew = TRIPULACIONES.some(x => x[0] === c0) ? c0 : 'talaso';
+  if (pid === 'barco') return window.Barcos.vista($app, nucleo, crew, barco);
   const nombreCrew = TRIPULACIONES.find(x => x[0] === crew)[1];
   const cabecera = () => '<h1 class="titulo-pag">Nuestras tripulaciones</h1><div class="raiz">' + barraSesion() +
     '<div class="tabs">' + TRIPULACIONES.map(([k, n]) => '<a href="#/tripulaciones/' + k + '" class="' + (k === crew ? 'on' : '') + '">' + esc(n) + '</a>').join('') + '</div>';
@@ -801,13 +822,13 @@ function vistaTripulaciones($app, arg) {
     estabaCargado = cargado();
     if (!estabaCargado) { $app.innerHTML = cabecera() + '<p class="vacio">Cargando…</p></div>'; accionesSesion($('.raiz', $app)); return; }
     if (pid) return detalle();
-    $app.innerHTML = cabecera() + '<div class="dos-mitades"><div class="perg"><h2>' + esc(nombreCrew) + '</h2><p><a href="#/inventarios/' + crew + '">🎒 Inventario de la tripulación</a></p><div class="miembros lista-pj"></div>' +
+    $app.innerHTML = cabecera() + '<div class="perg caja-barcos"></div><div class="dos-mitades"><div class="perg"><h2>' + esc(nombreCrew) + '</h2><p><a href="#/inventarios/' + crew + '">🎒 Inventario de la tripulación</a></p><div class="miembros lista-pj"></div>' +
       (S.editor ? '<p><button type="button" class="btn nuevo-pj">＋ Personaje</button></p>' : '') + '</div>' +
       '<div class="perg"><h2>Notas de la tripulación</h2><div class="caja-notas"></div></div></div></div>';
     const raiz = $('.raiz', $app);
     accionesSesion(raiz);
     lista();
-    parches.push(lista, notas($('.caja-notas', raiz), () => (S.datos.tripulaciones.get(crew) || {}).notas,
+    parches.push(window.Barcos.seccion($('.caja-barcos', raiz), nucleo, crew), lista, notas($('.caja-notas', raiz), () => (S.datos.tripulaciones.get(crew) || {}).notas,
       v => escribir(F.setDoc(ref('tripulaciones', crew), {notas: v}, {merge: true}))));
     raiz.addEventListener('click', ev => {
       const b = ev.target.closest('button'); if (!b) return;
@@ -857,7 +878,7 @@ function vistaTripulaciones($app, arg) {
 const nucleo = {
   S, get F() { return F; }, get db() { return db; }, W, TRIPULACIONES,
   ref: (c, id) => ref(c, id), nuevoId, esc: s => esc(s), escribir: p => escribir(p), aviso, dialogo,
-  barraSesion, accionesSesion, miembros: k => miembros(k), nombreDe: p => nombreDe(p), fichaWiki: p => fichaWiki(p), tituloCrew: k => tituloCrew(k)
+  barraSesion, accionesSesion, miembros: k => miembros(k), retratoDe: (p, c) => retratoDe(p, c), nombreDe: p => nombreDe(p), fichaWiki: p => fichaWiki(p), tituloCrew: k => tituloCrew(k)
 };
 function salir() {
   pendientes.forEach(f => f()); pendientes = [];

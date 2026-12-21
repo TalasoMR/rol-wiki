@@ -28,7 +28,8 @@ const APARTADOS = [
   ['tun-elementales', 'Túnicas elementales', 'Armaduras', '#a0468c', lista('robe cloak fire-dash snowflake-2 water-drop lightning-helix')],
   ['tun-normales', 'Túnicas normales', 'Armaduras', '#5a6d9a', lista('robe cloak pointy-hat dress')],
   ['botas', 'Botas', 'Armaduras', '#8a5a2b', lista('leather-boot boots steeltoe-boots walking-boot')],
-  ['escudos', 'Escudos', 'Armaduras', '#4a6fa5', lista('shield round-shield checked-shield templar-shield viking-shield')]
+  ['escudos', 'Escudos', 'Armaduras', '#4a6fa5', lista('shield round-shield checked-shield templar-shield viking-shield')],
+  ['tropas', 'Tropas', 'Tropas', '#9a4a2f', lista('rally-the-troops minions guards barracks spartan-helmet swordman pikeman archer mounted-knight team-idea')]
 ].map(([clave, nombre, grupo, color, sugeridos]) => ({clave, nombre, grupo, color, sugeridos}));
 const porClave = Object.fromEntries(APARTADOS.map(a => [a.clave, a]));
 const imagenValida = s => /^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(s || '');

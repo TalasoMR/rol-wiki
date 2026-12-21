@@ -91,9 +91,15 @@ function aplicar(crudo) {
   /* 1. fichas ocultas enteras */
   const ocultas = new Set();
   for (const e of Object.values(crudo.ent)) {
-    const c = activa('ent~' + e.id);
-    if (c && c.op === 'ocultar') { if (c.h === huella(firmaFicha(e))) ocultas.add(e.id); else aviso(c, e.nombre); }
+    // «ocultar» desde el lápiz del nombre (nom~) también oculta la ficha entera
+    for (const [clave, firma] of [['ent~' + e.id, firmaFicha(e)], ['nom~' + e.id, e.nombre]]) {
+      const c = activa(clave);
+      if (c && c.op === 'ocultar') { if (c.h === huella(firma)) ocultas.add(e.id); else aviso(c, e.nombre); }
+    }
   }
+  /* los personajes de un grupo oculto no desaparecen: suben al grupo de arriba */
+  const heredados = g => (g.miembros || []).concat(...(g.subgrupos || []).filter(s => ocultas.has(s) && crudo.ent[s]).map(s => heredados(crudo.ent[s])));
+  const subVisibles = g => [].concat(...(g.subgrupos || []).filter(s => crudo.ent[s]).map(s => ocultas.has(s) ? subVisibles(crudo.ent[s]) : [s]));
   const vivo = i => i && crudo.ent[i] && !ocultas.has(i);
 
   /* 2. fichas */
@@ -109,6 +115,7 @@ function aplicar(crudo) {
       const a = campo('alias~' + id, e0.alias.join(', '), e0.nombre + ' › también');
       m.alias = a.m; e.alias = a.oculto ? [] : a.valor === e0.alias.join(', ') ? e0.alias : a.valor.split(',').map(x => x.trim()).filter(Boolean);
     }
+    m.nom.ficha = m.ficha;
     e.datos = {}; m.datos = {};
     for (const k of Object.keys(e0.datos || {})) {
       const d = campo('dato~' + id + '~' + k, e0.datos[k], e0.nombre + ' › ' + k);
@@ -148,7 +155,7 @@ function aplicar(crudo) {
       e.resumen = e.portador ? 'Portador actual: ' + e.portador.nombre : 'Portador actual desconocido';
     }
     if (e0.tipo === 'grupo') {
-      e.miembros = (e0.miembros || []).filter(vivo); e.subgrupos = (e0.subgrupos || []).filter(vivo);
+      e.miembros = [...new Set(heredados(e0))].filter(vivo); e.subgrupos = subVisibles(e0).filter(vivo);
       e.resumen = e.resumen.replace(/\d+(?= personaje\(s\) de los apuntes)/, e.miembros.length);
     }
     ent[id] = e;
@@ -168,6 +175,13 @@ function aplicar(crudo) {
 
   /* 3. menú */
   const menu = [];
+  const sinRepetir = l => l.filter((n, i) => !n.id || l.findIndex(x => x.id === n.id) === i);
+  /* un grupo oculto deja su sitio a sus miembros; «quitar solo del menú» se lleva la rama entera */
+  const nodos = l => sinRepetir([].concat(...l.map(n => {
+    if (n.id && ocultas.has(n.id) && n.hijos) return nodos(n.hijos);
+    const r = nodo(n);
+    return r ? [r] : [];
+  })));
   const nodo = n => {
     if (n.id && (ocultas.has(n.id) || (activa('menu~' + n.id) || {}).op === 'ocultar')) return null;
     const r = Object.assign({}, n);
@@ -179,10 +193,10 @@ function aplicar(crudo) {
       if (d.oculto) return null;
       r.nombre = d.valor; r.m = d.m;
     }
-    if (n.hijos) r.hijos = n.hijos.map(nodo).filter(Boolean);
+    if (n.hijos) r.hijos = nodos(n.hijos);
     return r;
   };
-  for (const n of crudo.menu) { const r = nodo(n); if (r) menu.push(r); }
+  menu.push(...nodos(crudo.menu));
 
   /* 4. árboles: fuera los nodos ocultos y sus líneas, nombres corregidos y muertes retiradas */
   const etiquetas = (crudo.arboles && crudo.arboles.etiquetas) || {};
@@ -209,6 +223,7 @@ function aplicar(crudo) {
       const corr = activa(k + '~' + f);
       c.campos[f] = {k: k + '~' + f, h: huella(c0[f]), e: etq, t: 'parrafo', actual: c0[f]};
       if (corr && corr.op === 'corregir') { c[f] = c.campos[f].actual = corr.nuevo; }
+      else if (corr && corr.op === 'ocultar') { delete c[f]; delete c.campos[f]; }
     }
     if (estado && estado.op === 'resuelto') { c.nota = estado.nuevo || ''; resueltas.push(c); } else items.push(c);
   }
@@ -340,6 +355,9 @@ function abrir(m) {
   } else if (m.t === 'rev') {
     opciones.push(['✔ Marcar como resuelto', () => dialogoResolver(m)]);
     ocultar('🗑 Ocultar la entrada', m, 'esta entrada');
+  } else if (m.ficha) {
+    corregir('✎ Corregir el nombre', m);
+    ocultar('🗑 Ocultar en toda la web', m.ficha, 'la ficha entera');
   } else { corregir('✎ Corregir', m); ocultar('🗑 Ocultar', m, 'este texto'); }
   if (m.corregido) opciones.push(['↺ Volver al texto original', () => escribirCambio(m, 'restaurar', '', '', m.actual)]);
   const d = N().dialogo('<h2>Editar</h2><p class="apagado">' + esc(m.e) + '</p><div class="pie-form columna">' +
