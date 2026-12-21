@@ -271,7 +271,7 @@
     "Rol": "Tripulación; ex Sierpe Negra, traidor",
     "Relaciones": "Quiere capturar a Lirio y matar a \"sus padres\" (Padre y Madre); superior: Bargello; pareja fallecida: Throne (amigo); tiene un hijo perdido (amigo)",
     "Primera aparición": "yo: Equipo · amigo: Cap 0",
-    "Datos clave": "5 vida, 6 daño; Ataque sigiloso, Asesinato. Ganó el duelo de veneno a Bargello, que le dijo que Madre está en Glaucoburgo. Cap 3: buscar a Madre en el Jardín de la Infancia (Heliodor). Leones Azules (Garreg March)"
+    "Datos clave": "5 vida, 6 daño; Ataque sigiloso, Asesinato, Rastrear objetivo (yo). Se lee el libro de Cazador y sale bien (yo). Ganó el duelo de veneno a Bargello, que le dijo que Madre está en Glaucoburgo. Cap 3: buscar a Madre en el Jardín de la Infancia (Heliodor). Leones Azules (Garreg March)"
    },
    "secciones_apuntes": [
     "Tripulación de Talaso (núcleo)",
@@ -577,13 +577,13 @@
      "subgrupo_id": null
     }
    ],
-   "resumen": "Tripulación — Bailarina/maga de electricidad (nº 9)",
+   "resumen": "Tripulación — Bailarina/maga de electricidad (nº 9.5)",
    "datos": {
-    "Raza/clase": "Bailarina/maga de electricidad (nº 9)",
+    "Raza/clase": "Bailarina/maga de electricidad (nº 9.5)",
     "Rol": "Tripulación",
     "Relaciones": "Madre de los mellizos Shez y Sindria; padre: Talaso o Lorenz (amigo)",
     "Primera aparición": "Equipo",
-    "Datos clave": "6 vida; Baile. Quiere un noble que la mantenga; teme morir pobre. Cap 1: Rocaudaz, Plegia (pasado)"
+    "Datos clave": "6 vida; Baile, Trueno, Sobrecarga eléctrica (yo). Iguala a Talaso en habilidades mágicas tras la lectura (yo). Quiere un noble que la mantenga; teme morir pobre. Cap 1: Rocaudaz, Plegia (pasado)"
    },
    "secciones_apuntes": [
     "Tripulación de Talaso (núcleo)",
@@ -669,13 +669,13 @@
      "subgrupo_id": null
     }
    ],
-   "resumen": "Tripulación — Cocinero (nº 9.5), aldeano de Ylisse sur (amigo)",
+   "resumen": "Tripulación — Cocinero (nº 10), aldeano de Ylisse sur (amigo)",
    "datos": {
-    "Raza/clase": "Cocinero (nº 9.5), aldeano de Ylisse sur (amigo)",
+    "Raza/clase": "Cocinero (nº 10), aldeano de Ylisse sur (amigo)",
     "Rol": "Tripulación",
     "Relaciones": "Casado con Bernadetta (amigo)",
     "Primera aparición": "yo: Equipo · amigo: Cap 0",
-    "Datos clave": "Olla de oro; cura envenenamiento. Objetivo: 7 samuráis de Hoshido para su pueblo. Recompensa 30.000 → 50.000, \"traidor de la marina\". Se lleva bien con Zenobia"
+    "Datos clave": "Olla de oro; Cebolla asada (cura envenenamiento) y Sopa de cebolla (mejora la relación entre dos personajes) (yo). Consigue una habilidad nueva con la lectura, sin especificar cuál (yo). Objetivo: 7 samuráis de Hoshido para su pueblo. Recompensa 30.000 → 50.000, \"traidor de la marina\". Se lleva bien con Zenobia"
    },
    "secciones_apuntes": [
     "Tripulación de Talaso (núcleo)"
@@ -786,7 +786,7 @@
     "Rol": "Tripulación; reconstruir Garreg March",
     "Relaciones": "Falco la acogió; Piratas Xandria",
     "Primera aparición": "Equipo",
-    "Datos clave": "6 vida, magia de trueno/viento. Barco volador. Con su viento liberó a Talaso"
+    "Datos clave": "6 vida, magia de trueno/viento. Barco volador. Con su viento liberó a Talaso. Talaso planea pedirle que vuelva con los Xandria y reclutarla más adelante (yo)"
    },
    "secciones_apuntes": [
     "Tripulación de Talaso (núcleo)"
@@ -1027,11 +1027,11 @@
    ],
    "resumen": "Diosa cuyo arma legendaria es un martillo; preside los Juegos de Zenobia y acaba uniéndose a la tripulación de Talaso (unidad aérea y guerrera). Revali y Adenine la rechazan; Donnel y Tauro la aceptan.",
    "datos": {
-    "Raza/clase": "Diosa/unidad aérea guerrera (nº 5)",
+    "Raza/clase": "Diosa/unidad aérea guerrera (nº 5.1)",
     "Rol": "Preside los Juegos de Zenobia; se une a Talaso",
     "Relaciones": "Revali y Adenine la rechazan; Donnel y Tauro la aceptan",
     "Primera aparición": "yo: Equipo · amigo: Cap 2 (martillo legendario) / Cap 3",
-    "Datos clave": "27 vida, 8 daño. Su arma legendaria es un martillo (amigo). Intentó ahogar a Donnel"
+    "Datos clave": "27 vida, 8 daño. Su arma legendaria es un martillo (amigo). Intentó ahogar a Donnel. Talaso planea que se vaya y mandarla a pelearse con algún dios (yo)"
    },
    "secciones_apuntes": [
     "Tripulación de Talaso (núcleo)"
@@ -1081,7 +1081,10 @@
      "t": "… deuda está salvada, solo se escuchan llantos. Parte de su tripulación se van, se quedan Linfan, Juniper y Drake. Talaso, Zelkov, Revali y Zenobia, al fin llega con su tripulación, genera mucho revuelo la entrada de Zenobia, en especial de Revali. La tripulación de Dago, Dave, sin brazo, y el resto. Comunica la noticia Alibaba. Dave abandona la tripulación. Alibaba se desmaya, y recuerda sus primeros …"
     }
    ],
-   "n_apariciones": 6
+   "n_apariciones": 6,
+   "armas": [
+    "a-martillo-de-zenobia"
+   ]
   },
   "p-juanito": {
    "id": "p-juanito",
@@ -1116,6 +1119,49 @@
    "relacionados": [
     "p-lirio",
     "g-galopolis"
+   ],
+   "arboles": [],
+   "apariciones": [],
+   "n_apariciones": 0,
+   "estado": "muerto",
+   "muerte": {
+    "detalle": "Lo matan cuando intenta quitar las cadenas a Talaso en Galópolis.",
+    "fuente": "yo"
+   }
+  },
+  "p-serpiente-negra": {
+   "id": "p-serpiente-negra",
+   "nombre": "Serpiente Negra",
+   "tipo": "personaje",
+   "alias": [],
+   "retrato": null,
+   "clasificacion": [
+    {
+     "categoria": "Piratas",
+     "grupo": "Tripulación de Talaso",
+     "subgrupo": null,
+     "grupo_id": "g-tripulacion-de-talaso",
+     "subgrupo_id": null
+    }
+   ],
+   "resumen": "Mensajera de Zelkov — Serpiente; mascota principalmente estética",
+   "datos": {
+    "Raza/clase": "Serpiente; mascota principalmente estética",
+    "Rol": "Mensajera de Zelkov",
+    "Relaciones": "Muy protectora con Zelkov; desconfía de Talaso; odia a Lirio",
+    "Primera aparición": "Equipo (yo)",
+    "Datos clave": "Muy presumida y orgullosa (yo)"
+   },
+   "secciones_apuntes": [
+    "Tripulación de Talaso (núcleo)"
+   ],
+   "duda": false,
+   "duda_drive": "",
+   "datos_compartidos": false,
+   "relacionados": [
+    "p-talaso",
+    "p-zelkov",
+    "p-lirio"
    ],
    "arboles": [],
    "apariciones": [],
@@ -1252,7 +1298,12 @@
      "t": "Dasu y los suyos están en una avioneta camino al torneo. Tala se reúne con su tripulación y da la noticia de que Bóreas ha fallecido. Gronzo se va a buscar a su padre. Y presentan a Revali, muestra indiferencia con el grupo. Llegamos a las puertas de piedra, allí nos encontramos con los Piratas Joker, Piratas Colmillo, Piratas Estrega, Raphael y Owen, y la Tripulación de …"
     }
    ],
-   "n_apariciones": 7
+   "n_apariciones": 7,
+   "estado": "muerto",
+   "muerte": {
+    "detalle": "Muere al caer del pájaro gigante del poblado Orni.",
+    "fuente": "yo + amigo"
+   }
   },
   "p-gronzo": {
    "id": "p-gronzo",
@@ -1475,7 +1526,12 @@
      "t": "… (9 años) de Megalópolis, transferencia de poder (fragmento heredado), hermano de Sinbad. Primeros recuerdos de favoritismos de su padre (Bard) hacia él y no hacia Tala. Habla con Fuga (calvo) le informa el paradero de su hermano y un racimo de uvas. Se encuentra a una conocida Zainab, y se encuentra a un hombre al que Simbad esta defendiendo a un señor Fauno herido con un escudo de Plegia. …"
     }
    ],
-   "n_apariciones": 1
+   "n_apariciones": 1,
+   "estado": "muerto",
+   "muerte": {
+    "detalle": "El padre de Talaso le dejó el fragmento «antes de morir».",
+    "fuente": "amigo"
+   }
   },
   "p-madre-de-talaso": {
    "id": "p-madre-de-talaso",
@@ -1513,7 +1569,12 @@
     }
    ],
    "apariciones": [],
-   "n_apariciones": 0
+   "n_apariciones": 0,
+   "estado": "muerta",
+   "muerte": {
+    "detalle": "Talaso comunica a Sinbad el fallecimiento de su madre.",
+    "fuente": "amigo"
+   }
   },
   "p-sinbad": {
    "id": "p-sinbad",
@@ -1946,7 +2007,12 @@
      "t": "… juntos van a buscarlo. De allí van a un mirador. Kasumi le dice a Jassy que Solon es uno de los que asesinó a su padre con una marca de águila. Al reunirse deciden buscarlos ya que Milo estaría en peligro. Encuentran a Narr atosigando a Dago, lo salvan y matan a Narr. Van en búsqueda de Solon. Tras Dasu proteger al hermano de Milo, nos dan 100 monedas y un servicio a Partitio. Se van todos de allí. …"
     }
    ],
-   "n_apariciones": 3
+   "n_apariciones": 3,
+   "estado": "muerto",
+   "muerte": {
+    "detalle": "Muere en el plan contra el mercader de Brisia.",
+    "fuente": "amigo"
+   }
   },
   "p-jessica": {
    "id": "p-jessica",
@@ -2245,7 +2311,12 @@
      "t": "… a por la búsqueda de los 7 samurais. Pero antes, Tala se gana la confianza de Zelkov y le cuenta al mismo que tuvo un encuentro con Throne, la amada de Zelkov y la preferida de Madre, escucho a Throne pedir ayuda y fue al rescate, y le reveló que parió y que escondiera al bebé como fuera, lo acabo dejando en la Iglesia, dejándoselo a Milard, un clérigo, y que el color del pelo del niño era …"
     }
    ],
-   "n_apariciones": 2
+   "n_apariciones": 2,
+   "estado": "muerta",
+   "muerte": {
+    "detalle": "La Sierpe Negra la manda matar a Zelkov y muere.",
+    "fuente": "amigo"
+   }
   },
   "p-bargello": {
    "id": "p-bargello",
@@ -2288,7 +2359,12 @@
      "t": "… que está habiendo en el pueblo. Se acercan a una casa en la que al parecer Zelkov vio un logo de la Sierpe Negra. Allí se encuentra a Barguello, les dice que es el siguiente al mando después de Padre, Zelkov dice que quiere encontrar a Madre, dado que no le cree, lo reta a una competición de veneno a cambio de información. Zelkov gana la competición y le dice que Madre está en Glaucoburgo. Dasu …"
     }
    ],
-   "n_apariciones": 1
+   "n_apariciones": 1,
+   "estado": "muerto",
+   "muerte": {
+    "detalle": "Zelkov gana la ruleta de veneno; Bargello habla «antes de morir».",
+    "fuente": "yo"
+   }
   },
   "p-millard": {
    "id": "p-millard",
@@ -2985,7 +3061,12 @@
    ],
    "arboles": [],
    "apariciones": [],
-   "n_apariciones": 0
+   "n_apariciones": 0,
+   "estado": "muerta",
+   "muerte": {
+    "detalle": "Se convierte en polvo durante el Gommage.",
+    "fuente": "yo"
+   }
   },
   "p-isurd": {
    "id": "p-isurd",
@@ -3764,7 +3845,12 @@
      "t": "… de Talaso se reúne, llegan a una puerta y entran, se encuentran en el laberinto del minotauro, no encuentran salida. Consiguen escapar sin Ansia Oscura, fallece. Va a matarlos. Consiguen escapar pero se llevan a Servando, fallece. Pero salen. Vuelven al equipo del hambre. Deben de pasar mares peligrosos. A la que pueden pasar con un sacrificio. Reaniman a 2 animales que resultan ser de la Tripulación de …"
     }
    ],
-   "n_apariciones": 13
+   "n_apariciones": 13,
+   "estado": "muerto",
+   "muerte": {
+    "detalle": "Muere en el laberinto del minotauro, definitivamente.",
+    "fuente": "yo + amigo"
+   }
   },
   "p-waver-velvet": {
    "id": "p-waver-velvet",
@@ -4112,7 +4198,12 @@
      "t": "… peligrosos. A la que pueden pasar con un sacrificio. Reaniman a 2 animales que resultan ser de la Tripulación de Joker. La bestia elige a Skull y muere. El grupo de Talaso ve a alguien sentado en el trono, aparece Arsene, el dios de la muerte. Les platean 3 opciones, la vida de Rigabell le pertenece, dice que no es humano, pasan tras morir definitivamente Servando y Ansia Oscura. Llegan donde …"
     }
    ],
-   "n_apariciones": 8
+   "n_apariciones": 8,
+   "estado": "muerto",
+   "muerte": {
+    "detalle": "La bestia lo elige como sacrificio en la prueba del barco.",
+    "fuente": "yo + amigo"
+   }
   },
   "p-charlotte": {
    "id": "p-charlotte",
@@ -4473,7 +4564,12 @@
      "t": "… y le menciona que es lo único que queda de Cuernoburgo, los niños desaparecen y tras enfrentarse en una cueva a bandidos se enfrentan a Lon Ku, que tras vencerlo, se dan cuenta de que su katana pertenece al cuñado de Olberic, Erdhart. La hoja increbantable de Cuernoburgo, Olberic Heisenberg, el mejor luchador del rey de exgobernador junto a su hermano, que Erdhart acabó traicionando al reino, y …"
     }
    ],
-   "n_apariciones": 1
+   "n_apariciones": 1,
+   "estado": "muerto",
+   "muerte": {
+    "detalle": "El grupo de Dasu acaba con su vida.",
+    "fuente": "amigo"
+   }
   },
   "p-ashera": {
    "id": "p-ashera",
@@ -4609,7 +4705,10 @@
      "t": "… aplazando todo el rato y por lo visto se haría en 10 meses. Tala revela la identidad de Dasu y que está vivo, manda a Benedict a llamar a Noctis para contactar con Dasu. Al parecer Dasu ha dejado un mensaje para su padre pero ni él mismo lo recuerda. Tala, le habla de sus aliados y le revela que es el fragmento del tiempo. Deciden por ir a Octagonia, allí entra en la biblioteca y se encuentra con …"
     }
    ],
-   "n_apariciones": 8
+   "n_apariciones": 8,
+   "armas": [
+    "a-arma-de-noctis"
+   ]
   },
   "p-klife": {
    "id": "p-klife",
@@ -4994,7 +5093,12 @@
      "t": "… que tiene la ruleta gestral, en el que apuestas la vida, si ganas, te llevas todas las pertenencias del perdedor. - 3La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio …"
     }
    ],
-   "n_apariciones": 33
+   "n_apariciones": 33,
+   "estado": "muerto",
+   "muerte": {
+    "detalle": "Muere intentando matar al Gigante en los Juegos de Zenobia. Alibaba y la tripulación deciden intentar revivirlo; no consta que lo consigan.",
+    "fuente": "yo + amigo"
+   }
   },
   "p-alibaba": {
    "id": "p-alibaba",
@@ -5240,7 +5344,12 @@
      "t": "… del minotauro, no encuentran salida. Consiguen escapar sin Ansia Oscura, fallece. Va a matarlos. Consiguen escapar pero se llevan a Servando, fallece. Pero salen. Vuelven al equipo del hambre. Deben de pasar mares peligrosos. A la que pueden pasar con un sacrificio. Reaniman a 2 animales que resultan ser de la Tripulación de Joker. La bestia elige a Skull y muere. El grupo de Talaso ve a alguien …"
     }
    ],
-   "n_apariciones": 8
+   "n_apariciones": 8,
+   "estado": "muerto",
+   "muerte": {
+    "detalle": "Muere en el laberinto del minotauro; ante Arsene queda muerto definitivamente.",
+    "fuente": "yo + amigo"
+   }
   },
   "p-ringabel": {
    "id": "p-ringabel",
@@ -5495,7 +5604,12 @@
      "t": "… y Dago al buscarle se encuentra con él, pelean. Dasu y Partitio se dirigen hacia allí. Se reencuentran en la taberna y allí se encuentra Narr. Nos dicen que Galopolis ha sido comprada por el Imperio Rem, toda la actividad económica le pertenece a Hoshido. Entra Solon y se pone a jugar al ajedrez. La gente empieza a desaparecer. Juniper y Dasu va detrás de ellos en unas catacumbas, encuentran a …"
     }
    ],
-   "n_apariciones": 2
+   "n_apariciones": 2,
+   "estado": "muerto",
+   "muerte": {
+    "detalle": "El grupo lo mata cuando acosaba a Dago.",
+    "fuente": "amigo"
+   }
   },
   "p-tressa": {
    "id": "p-tressa",
@@ -5683,7 +5797,10 @@
      "t": "… del agua. Se ven en Uraya. Resulta que Uraya es una ballena enorme. La recompensa de Dago sube exponencialmente a 700000, Alibaba 100000 y Rex 250000, por allí estaría Roc y Vandham, inician en combate. Y los derrotan en combate. Los cogen para obtener el fragmento y Dromarch se limita a observar. Lo llevan a una ciudad de Uraya llamada Royaume, allí los amenazan. Aceptan el trato de ganar el …"
     }
    ],
-   "n_apariciones": 3
+   "n_apariciones": 3,
+   "armas": [
+    "a-espada-epsilon"
+   ]
   },
   "p-oceana": {
    "id": "p-oceana",
@@ -6302,7 +6419,7 @@
    "resumen": "Capitán; pacto con Aladdin; fragmento de la luz (?)",
    "datos": {
     "Rol": "Capitán; pacto con Aladdin; fragmento de la luz (?)",
-    "Datos clave": "Recompensa 50.000; Minthara"
+    "Datos clave": "Recompensa 50.000; Minthara. Unos piratas lo matan (?) en los Juegos de Zenobia y Takaya consigue su fragmento; después se pide un deseo para salvar a todos"
    },
    "secciones_apuntes": [
     "Tripulación de Jassy (amigo salvo indicación)"
@@ -6311,9 +6428,13 @@
    "duda_drive": "",
    "datos_compartidos": false,
    "relacionados": [
+    "p-zenobia",
     "p-minthara",
     "d-aladdin",
-    "o-fragmentos"
+    "p-takaya",
+    "g-piratas",
+    "o-fragmentos",
+    "s-juegos-de-zenobia"
    ],
    "arboles": [
     {
@@ -6418,7 +6539,12 @@
      "t": "Dasu vuelve solo, llega a su barco en el que le esperan el resto de la tripulación. Llantos y vomitos los rodean. La tripulación de Jassy, Drake dice que su deuda está salvada, solo se escuchan llantos. Parte de su tripulación se van, se quedan Linfan, Juniper y Drake. Talaso, Zelkov, Revali y Zenobia, al fin llega con su tripulación, genera mucho revuelo la entrada de Zenobia, en especial de …"
     }
    ],
-   "n_apariciones": 19
+   "n_apariciones": 19,
+   "estado": "muerto?",
+   "muerte": {
+    "detalle": "«Unos piratas han matado a Jassy» y Takaya consigue su fragmento; justo después se pide un deseo para «salvarnos a todos», así que no está claro si sigue muerto.",
+    "fuente": "amigo"
+   }
   },
   "p-linfan": {
    "id": "p-linfan",
@@ -7290,7 +7416,10 @@
      "t": "Cuando Rhea ve a Byleth lo manda directamente al trono de la sabiduría, para que reciba un mensaje de la madre, Sothis, la que una vez estuvo casada con Vetustel y la madre de Rhea, la Diosa Madre. Byleth se sienta en el trono, dice que la escucha desde que tiene uso de razón. Se …"
     }
    ],
-   "n_apariciones": 10
+   "n_apariciones": 10,
+   "armas": [
+    "a-espada-de-nemesis"
+   ]
   },
   "p-yamuraiha": {
    "id": "p-yamuraiha",
@@ -7532,7 +7661,12 @@
      "t": "… un ataque por aldeanos y Mónica, la antigua alumna, nos acompañará. Los aldeanos poseídos, los vencen y Monica a traición acaba con Alois y un desconocido se lleva a Monica. Thales aparece detrás nuestra. Fue Kronia la que acabó con Alois poseyéndola. Ambos de la Secta Oscura, esto deduce que la carta que Zelkov leyó tenía un sello adrestiano… Ocurre lo que Dasu vio en su misión, Byleth se …"
     }
    ],
-   "n_apariciones": 7
+   "n_apariciones": 7,
+   "estado": "muerto",
+   "muerte": {
+    "detalle": "Muere en Remire a manos de Kronya, que había poseído a Mónica.",
+    "fuente": "yo + amigo"
+   }
   },
   "p-monica": {
    "id": "p-monica",
@@ -7621,7 +7755,10 @@
      "t": "… escuela. Lysithea habla con Ringabell. Le dan miedo los fantasmas por motivos desconocidos y pertenece a la casa Ordelia. Dasu habla con Catherine en la oficina, le dice que existe un arma legendaria por cada Dios, construidas por la Diosa Mineru, la Diosa de la Herreria. Mila una daga, Zenobia un martillo, Izanagi una katana, Némesis látigo, Mikoto arco. Evento del mes, Tala, Dago y Dąsu van a la …"
     }
    ],
-   "n_apariciones": 2
+   "n_apariciones": 2,
+   "armas": [
+    "a-arma-de-catherine"
+   ]
   },
   "p-gustave": {
    "id": "p-gustave",
@@ -7794,7 +7931,10 @@
      "t": "… estaba allí. Dago y Dąsu se unen a Faerghus. Comienza la guerra. Edelgard saca su arma legendaria, Amir, su arma legendaria un hacha y Dimitri saca la suya, una lanza. Aparecen los aliados de ambos. Rhea resulta ser Seiros y se convierte en un dragón gigante que hace destruir su propia isla al completo, cumpliendo así el diario de Ringabell. Intentan huir, el maremoto afecta a todos, a Talaso lo …"
     }
    ],
-   "n_apariciones": 8
+   "n_apariciones": 8,
+   "armas": [
+    "a-lanza-del-rey-lambert"
+   ]
   },
   "p-mercedes": {
    "id": "p-mercedes",
@@ -8219,7 +8359,10 @@
      "t": "… la Shichibukai, Akane. - Se ve a Falco, Aedelgard y al resto hablando con el jefe de Falco, Bana. - Dohalim, marine, arregla a Aigis. - Edelgard planifica diciendo que ella estaría desaparecida pero con la foto de su hermana, ella volvería a ser el Emperador de fuego. - Se ve a Leon Bastralle llegando al Bastion del Vencedor para recordar a Maxwell, se les incorpora Sojiro. - Clife, tuvo una sanción …"
     }
    ],
-   "n_apariciones": 11
+   "n_apariciones": 11,
+   "armas": [
+    "a-amir"
+   ]
   },
   "p-hubert": {
    "id": "p-hubert",
@@ -8808,7 +8951,12 @@
      "t": "… libre. Tala habla con Bernadetta, le convence de que su casamiento será muy bueno. Dasu habla con Témenos. Investiga la desaparición de Elion, llegando a la conclusión que probablemente sea algo en relación con la Iglesia de Seiros o con Lumiere, ya que se decía que Elion tenía una magia similar a la de Lumiere y que todo su reino se murió por magia venenosa, por lo tanto todo guiaba a un pasadizo …"
     }
    ],
-   "n_apariciones": 5
+   "n_apariciones": 5,
+   "estado": "muerto",
+   "muerte": {
+    "detalle": "Dasu encuentra su cuerpo descompuesto.",
+    "fuente": "amigo"
+   }
   },
   "p-aedelgard": {
    "id": "p-aedelgard",
@@ -9130,7 +9278,12 @@
      "t": "… Adrestia. Ven a Témenos, se ha repetido un asesinato igual al del Abad Francisco, en el pueblo. Ansia Oscura se infiltra y ve a Giovanna muerta, ve marcas mágicas, las mismas que las de Abad Francisco. Témenos dice que este asesinato encaja con el libro del que hablaba del asesinato de esa tripulación ficticia. Segun el libro la siguiente es una bailarina llamada Rubi la cual trabajaba para …"
     }
    ],
-   "n_apariciones": 2
+   "n_apariciones": 2,
+   "estado": "muerta",
+   "muerte": {
+    "detalle": "Aparece asesinada en Canalsobre.",
+    "fuente": "amigo"
+   }
   },
   "p-lambert": {
    "id": "p-lambert",
@@ -9171,7 +9324,15 @@
      "t": "… Miklain, empieza el combate. Lo vencen, al parecer el arma lo controlaba a él. Al volver Lady Rhea dice que ese arma perteneció al Rey Lambert, el padre de Dimitri, pero ahora será posesión de la Iglesia. Hablan de una Rossé que está en la nobleza en Faerghus. Rufus, próximo rey Faerghus, Cornelia su reciente esposa Rossé, y hablan que esos poderes demoniacos eran ciertos, alguien en una esquina …"
     }
    ],
-   "n_apariciones": 1
+   "n_apariciones": 1,
+   "estado": "muerto",
+   "muerte": {
+    "detalle": "Padre de Dimitri, ya fallecido cuando se recupera su arma.",
+    "fuente": "amigo"
+   },
+   "armas": [
+    "a-lanza-del-rey-lambert"
+   ]
   },
   "p-rufus": {
    "id": "p-rufus",
@@ -9416,7 +9577,12 @@
      "t": "… a Zelos y a Jassy, al que acaban liberando pronto. Rhea llama a Byleth y a Dimitri, les presenta a Catherine, el filo del Trueno. Lord Lonato de Faerghus ha invocado un enfrentamiento a la Iglesia. Se enfrentarán a él a pesar de ser un aliado. Águilas negras, entrenamiento. Ciervos Dorados, compras. Leones Azules, Byleth pregunta si alguien conoce a Lonato, Ashe es su hijo adoptivo y da la orden …"
     }
    ],
-   "n_apariciones": 1
+   "n_apariciones": 1,
+   "estado": "muerto",
+   "muerte": {
+    "detalle": "La Iglesia manda acabar con él y la misión termina en victoria.",
+    "fuente": "amigo"
+   }
   },
   "p-miklain": {
    "id": "p-miklain",
@@ -9464,7 +9630,10 @@
      "t": "Final del quinto mes, Miklain en hermano de Sylvain ha robado un arma legendaria, van hacia la misión Talaso, Dago, Hikari, Lirio, Waver y Sylvain llegamos a Faerghus, Gustave se ha encargado junto al ejercito de los bandidos, ahí se encontraba Rodrigue padre de Felix, y ahí estaba …"
     }
    ],
-   "n_apariciones": 2
+   "n_apariciones": 2,
+   "armas": [
+    "a-lanza-del-rey-lambert"
+   ]
   },
   "p-sephoria": {
    "id": "p-sephoria",
@@ -10308,7 +10477,12 @@
      "t": "… y Dasu se adentran en la taberna, se busca de Skull 12000, Dagas 9B, Tytos 800M y Glodell 70000. Hablan con el Abad Francisco y aparece Rinwell, nos dice que el cuartel de la marina en la que seguramente se encuentre Charlotte es en Frihiad. Dan a entender de que Lumiere y Aladdin tienen una situación complicada. Se encuentran a Temenos hablando con los niños y dicen que Lumiere pertenece a una …"
     }
    ],
-   "n_apariciones": 2
+   "n_apariciones": 2,
+   "estado": "muerta?",
+   "muerte": {
+    "detalle": "Los apuntes hablan de una marine, «Ringwell», hallada muerta; puede que no sea Rinwell.",
+    "fuente": "amigo"
+   }
   },
   "p-aigis": {
    "id": "p-aigis",
@@ -11558,7 +11732,12 @@
      "t": "… buscando a El Águila de Ku. Brodia tiene armas, armaduras super buenas, mucho torneo, y hay un barrio oculto y nos dirigimos, vemos a Yuzu y pasamos juntos a un pasadizo donde hay una batalla. Allí encontramos la verdadera Octagonia, subsuelo de batalla, combates a muerte, Hikari decepcionado. Yusuke, el Águila de Ku, se presenta. Él como estratega de Ku los ayudará, a cambio de saldar su deuda …"
     }
    ],
-   "n_apariciones": 3
+   "n_apariciones": 3,
+   "estado": "muerta?",
+   "muerte": {
+    "detalle": "Pierde contra Hikari y Leoxes obliga a matarla; no consta expresamente que lo haga.",
+    "fuente": "amigo"
+   }
   },
   "p-saymon": {
    "id": "p-saymon",
@@ -12651,7 +12830,12 @@
      "t": "- Dasu va a Faerghus, Fraguahelada, de camino investigan los restos de Dyle y se ve claramente que ha sido hechos por garras. Llegan a un Faerghus algo distinto, nos encontramos con la antigua clase de los Leones Azules. Se dirigen a la guerra. Al vencer a las tropas más bajas suyas, nos encontramos a Rufus y Cornelia finalmente. Y …"
     }
    ],
-   "n_apariciones": 3
+   "n_apariciones": 3,
+   "estado": "muerto",
+   "muerte": {
+    "detalle": "Desaparece en Nohr; investigan sus restos.",
+    "fuente": "amigo"
+   }
   },
   "p-barnabas": {
    "id": "p-barnabas",
@@ -12729,7 +12913,12 @@
      "t": "… casar a su hijo como próximo heredero a Fatuo. Y huyeron de Valsena. Descubrieron el documento de las arcas de Tuno. Su capitán falleció Kratos, decían que era el espadachín más hábil de la historia. Tuvo un hijo pero no conocen el paradero y su mujer se fue a la luna, Barnabas, su hijo, con 6 años acabó con una tripulación de 30 personas. Origin, no se sabe nada de él. Si necesitamos información de …"
     }
    ],
-   "n_apariciones": 1
+   "n_apariciones": 1,
+   "estado": "muerto",
+   "muerte": {
+    "detalle": "Capitán de la Tripulación de la Espada, fallecido.",
+    "fuente": "amigo"
+   }
   },
   "p-origin": {
    "id": "p-origin",
@@ -13075,7 +13264,12 @@
      "t": "… con Morag, nos dice que es la jefa del Imperio de Mor Ardain. Se alían momentáneamente para encontrar al sospechoso del Gremio de Bana. En el momento en el que entra aparece Yukumi, y los confunde diciendo que Poppi que ha estado causando revuelo en la ciudad. Vamos a las aguas termales. Agnea y Ansia Oscura conversan. Morag nos da malas noticias, nos paran el paso para encarcelarnos. …"
     }
    ],
-   "n_apariciones": 5
+   "n_apariciones": 5,
+   "estado": "muerto?",
+   "muerte": {
+    "detalle": "«Cae al abismo» al huir; no se dice que muera.",
+    "fuente": "amigo"
+   }
   },
   "p-leon-bastralle": {
    "id": "p-leon-bastralle",
@@ -13797,7 +13991,12 @@
      "t": "… al lobo y devuelven a H’aanit, Juniper se une y se van a Leicester. Llegan a una isleta y siguen el sonido del canto de una sirena llamada Michelle que pregunta por Grey, que se encuentra en Salalulú, para ello le dan un barco putrefacto para dirigirse allí para ella. Camino a Solalulú, Valentia, un país veraniego y precioso, buscan a Grey. Agnea en la taberna bailando, dice que Grey se ha ido a por un …"
     }
    ],
-   "n_apariciones": 1
+   "n_apariciones": 1,
+   "estado": "muerta",
+   "muerte": {
+    "detalle": "Fallece tras cumplir su misión.",
+    "fuente": "amigo"
+   }
   },
   "p-magilou": {
    "id": "p-magilou",
@@ -14250,7 +14449,12 @@
      "t": "… el ejercito de Zophia. Solalulú ha sido conquistada por unos piratas misteriosos. - En Valentia se muestra que ha muerto el rey de Zophia, Lima IV, lo sustituye Desaix. - Ahí mismo el reino se plantea una rebelión en contra de Desaix, como líder de los libertadores, Yuuta, esperando a que Mycen se una a ellos. - En Galopolis, el rey, ha tenido un hijo con Timerra al que han llamado Will, están …"
     }
    ],
-   "n_apariciones": 1
+   "n_apariciones": 1,
+   "estado": "muerto",
+   "muerte": {
+    "detalle": "El rey de Zophia muere y lo sustituye Desaix.",
+    "fuente": "yo + amigo"
+   }
   },
   "p-lukas": {
    "id": "p-lukas",
@@ -15299,7 +15503,12 @@
      "t": "… teatro, Dromarch habla con Dago y les notifica que él y Mia se han salido de la tripulación de Torna. Allí se encuentran con Mahlos y un Akhos, un compañero, Vandham lo combate y lo matan. Dago ordena la huida y Akhos lanza una flecha. Consiguen escapar. Oceana los ha ayudado a la salida. Resultaba ser otro antiguo tripulante de la Tripulación de la Espada junto a Vandham. Por otro lado Dasu y los …"
     }
    ],
-   "n_apariciones": 1
+   "n_apariciones": 1,
+   "estado": "muerto?",
+   "muerte": {
+    "detalle": "La frase «Vandham lo combate y lo matan» es ambigua y después se dice que Akhos lanza una flecha.",
+    "fuente": "amigo"
+   }
   },
   "p-magus": {
    "id": "p-magus",
@@ -15840,7 +16049,12 @@
      "t": "… Yusuke, el Águila de Ku, se presenta. Él como estratega de Ku los ayudará, a cambio de saldar su deuda en el torneo. Primer combate contra Hammy y Hikari la mata. Segundo combate contra Yuzu y gana, Leoxes lo obliga a matarla. Tercer combate contra Jorn y lo deja muy malherido, rompiendo así su katana, coge del suelo una espada y una lanza. Finalmente acaba con él. Nuevo ganador del torneo, con todo …"
     }
    ],
-   "n_apariciones": 1
+   "n_apariciones": 1,
+   "estado": "muerta",
+   "muerte": {
+    "detalle": "Hikari la mata en el torneo subterráneo de Octagonia.",
+    "fuente": "amigo"
+   }
   },
   "p-jorn": {
    "id": "p-jorn",
@@ -15881,7 +16095,12 @@
      "t": "… Primer combate contra Hammy y Hikari la mata. Segundo combate contra Yuzu y gana, Leoxes lo obliga a matarla. Tercer combate contra Jorn y lo deja muy malherido, rompiendo así su katana, coge del suelo una espada y una lanza. Finalmente acaba con él. Nuevo ganador del torneo, con todo el dinero obtenido, compra el terreno y libera a 60 gladiadores para el reino de Ku. Se ve a Leoxis con …"
     }
    ],
-   "n_apariciones": 1
+   "n_apariciones": 1,
+   "estado": "muerto",
+   "muerte": {
+    "detalle": "Hikari acaba con él en el torneo subterráneo.",
+    "fuente": "amigo"
+   }
   },
   "p-louis": {
    "id": "p-louis",
@@ -16380,7 +16599,12 @@
      "t": "… Se reúnen con Pandreo y se encuentran con Talaso y los suyos para montar una fiesta ya que echan a Pandreo de su Iglesia. Ahí conocen a Shigure, y a un goron al cual le roban una estatua con forma de lobo. Organizan la fiesta y viene tanta gente que no caben en la Iglesia. Viene Shamir como invitada. La fiesta comienza y detienen a Karlach por interrumpir la fiesta, pero la dejan ir. Drake intenta …"
     }
    ],
-   "n_apariciones": 1
+   "n_apariciones": 1,
+   "estado": "muerto",
+   "muerte": {
+    "detalle": "Se suicida en la fiesta de Ignea.",
+    "fuente": "amigo"
+   }
   },
   "p-shamir": {
    "id": "p-shamir",
@@ -17070,7 +17294,10 @@
      "t": "… hacer algo. Parte del fragmento de la fuerza ha pasado a Rex como guardián de la fuerza. Epsilon la Espada legendaria, fue empuñada por Klaus, le habla a Rex. Alibaba recibe el otro guardián de la fuerza. Dago despierta su Icon, su forma final. Los tira al abismo y Azurda los rescata. E intentan huir. Jin y Mahlos hacen un ataque final y Azurda se pone en medio. Caen al abismo."
     }
    ],
-   "n_apariciones": 1
+   "n_apariciones": 1,
+   "armas": [
+    "a-espada-epsilon"
+   ]
   },
   "d-lumiere": {
    "id": "d-lumiere",
@@ -17287,7 +17514,12 @@
      "t": "… consiguen. Y llegan a la base de Tora. Resulta que las instrucciones del mekhon vienen de generación en generación proveniente de la Diosa Mineru sobre el primer mekhon, de Cuernoburgo. Construir el mekhon es ilegal, pero lo hacen. Esta era Poppi. Raptan a Tora, Virion. Le dice que debería ser del gremio de Bana. Lo persiguen."
     }
    ],
-   "n_apariciones": 3
+   "n_apariciones": 3,
+   "estado": "muerta",
+   "muerte": {
+    "detalle": "«Mineru ya muerta».",
+    "fuente": "amigo"
+   }
   },
   "d-nemesis": {
    "id": "d-nemesis",
@@ -17340,7 +17572,15 @@
      "t": "… vencer a sus hombres, y que Waver cayera, y Byleth se interpone con uno que quedaba, y al recoger la reliquia, que era la espada del Dios Némesis. Quinto mes de clase. Seteth habla con Rhea con dudas, ya que un profesor de la escuela ha conseguido un arma legendaria, justo aparece Gustave, Hikari, Tala, Ringabell y Dago van a verlo. Miklain, hermano de Sylvain, quiere robar otra arma legendaria …"
     }
    ],
-   "n_apariciones": 2
+   "n_apariciones": 2,
+   "estado": "muerto",
+   "muerte": {
+    "detalle": "Seiros acabó con Némesis.",
+    "fuente": "amigo"
+   },
+   "armas": [
+    "a-espada-de-nemesis"
+   ]
   },
   "d-rauru": {
    "id": "d-rauru",
@@ -17394,7 +17634,12 @@
      "t": "… el agua del manantial, incendios, los aldeanos culpan a los tieflings, piden una iglesia con un clérigo y un Dios correspondiente. Pero Rauru está muerto, pero tuvo dos hijos, Mineru ya muerta, Pandoria y Alier, fue derrotado por Judal, está en coma, en el Pretorio Indolino. Hace falta también una mano para Partitio, aquí costará 50 monedas, y también hace falta un mercader para comercializar el …"
     }
    ],
-   "n_apariciones": 3
+   "n_apariciones": 3,
+   "estado": "muerto",
+   "muerte": {
+    "detalle": "«Rauru está muerto».",
+    "fuente": "amigo"
+   }
   },
   "d-rhea": {
    "id": "d-rhea",
@@ -17596,7 +17841,12 @@
      "t": "… Gilchris, es la maldad personificada al parecer. De pequeño hacia, peleas clandestinas hasta la muerte. También le habla de acerca el Dios Vetustel, por culpa de los rosse, Vetustel tenia su propia familia, un hermano con su propia descendencia, hay más dioses, y se rumorea que su hermano Vetustel está en esta misma ciudad. Centurio está organizando el plan de reconstruir la ciudad, no se sabía el …"
     }
    ],
-   "n_apariciones": 4
+   "n_apariciones": 4,
+   "estado": "muerto",
+   "muerte": {
+    "detalle": "Los apuntes hablan de la muerte de Vetustel.",
+    "fuente": "amigo"
+   }
   },
   "p-sanada": {
    "id": "p-sanada",
@@ -17772,7 +18022,12 @@
      "t": "… al culpable de los incendios. Se dirigen seguidamente a Canalsobre, Adrestia. Ven a Témenos, se ha repetido un asesinato igual al del Abad Francisco, en el pueblo. Ansia Oscura se infiltra y ve a Giovanna muerta, ve marcas mágicas, las mismas que las de Abad Francisco. Témenos dice que este asesinato encaja con el libro del que hablaba del asesinato de esa tripulación ficticia. Segun el libro la …"
     }
    ],
-   "n_apariciones": 5
+   "n_apariciones": 5,
+   "estado": "muerto",
+   "muerte": {
+    "detalle": "Aparece asesinado en la gran iglesia.",
+    "fuente": "amigo"
+   }
   },
   "p-efrain": {
    "id": "p-efrain",
@@ -18118,7 +18373,12 @@
      "t": "… foto de su hermana, ella volvería a ser el Emperador de fuego. - Se ve a Leon Bastralle llegando al Bastion del Vencedor para recordar a Maxwell, se les incorpora Sojiro. - Clife, tuvo una sanción de la marina, él pasó a ser guardaespaldas del sultán de Galopolis. - Noctis vuelve a Cuernoburgo. Prompto habla con los Piratas del Colmillo para firmar un pacto de no agresión, Reyna, manda a Axel hablar …"
     }
    ],
-   "n_apariciones": 1
+   "n_apariciones": 1,
+   "estado": "muerto?",
+   "muerte": {
+    "detalle": "León Bastralle va al Bastión del Vencedor «para recordar a Maxwell».",
+    "fuente": "amigo"
+   }
   },
   "p-axel": {
    "id": "p-axel",
@@ -18660,7 +18920,10 @@
      "t": "… Aparece Zeke con un cristal incrustado en el pecho, para recuperar el fragmento de Dago. Zeke despierta el fragmento conectando la cola de Pandoria en él. Zeke le arranca un brazo a Dave. Dago despierta el fragmento. Zeke despierta de nuevo el fragmento y se convierte en Odin. Consigue vencer a Zeke y escapar, Vandham lo recoge. Servando lo despierta. Allí ven una obra de un tal Adam que pide ayuda de …"
     }
    ],
-   "n_apariciones": 4
+   "n_apariciones": 4,
+   "armas": [
+    "a-arma-de-catherine"
+   ]
   },
   "p-soleil": {
    "id": "p-soleil",
@@ -20273,6 +20536,513 @@
    ],
    "n_apariciones": 1
   },
+  "a-amir": {
+   "id": "a-amir",
+   "nombre": "Amir",
+   "tipo": "arma",
+   "alias": [],
+   "icono": "battle-axe",
+   "duda": false,
+   "retrato": null,
+   "resumen": "Portador actual: Edelgard",
+   "datos": {},
+   "portador": {
+    "nombre": "Edelgard",
+    "id": "p-edelgard",
+    "duda": false,
+    "fuente": "yo + amigo"
+   },
+   "anteriores": [],
+   "historia": [],
+   "poderes": [
+    {
+     "texto": "Es un hacha.",
+     "fuente": "yo + amigo"
+    },
+    {
+     "texto": "Edelgard la saca cuando empieza la guerra contra Faerghus.",
+     "fuente": "amigo"
+    }
+   ],
+   "relacionados": [
+    "p-edelgard"
+   ],
+   "arboles": [],
+   "apariciones": [
+    {
+     "f": "amigo",
+     "sec": "4-junio",
+     "t": "… los suyos se alían con ellos y Adenine estaba allí. Dago y Dąsu se unen a Faerghus. Comienza la guerra. Edelgard saca su arma legendaria, Amir, su arma legendaria un hacha y Dimitri saca la suya, una lanza. Aparecen los aliados de ambos. Rhea resulta ser Seiros y se convierte en un dragón gigante que hace destruir su propia isla al completo, cumpliendo así el diario de Ringabell. Intentan huir, el …"
+    }
+   ],
+   "n_apariciones": 1
+  },
+  "a-lanza-del-rey-lambert": {
+   "id": "a-lanza-del-rey-lambert",
+   "nombre": "Lanza del rey Lambert",
+   "tipo": "arma",
+   "alias": [],
+   "icono": "trident",
+   "duda": false,
+   "retrato": null,
+   "resumen": "Portador actual: Dimitri",
+   "datos": {},
+   "portador": {
+    "nombre": "Dimitri",
+    "id": "p-dimitri",
+    "duda": false,
+    "fuente": "amigo"
+   },
+   "anteriores": [
+    {
+     "nombre": "Lambert",
+     "id": "p-lambert",
+     "duda": false,
+     "fuente": "amigo"
+    },
+    {
+     "nombre": "Miklain",
+     "id": "p-miklain",
+     "duda": false,
+     "fuente": "amigo"
+    },
+    {
+     "nombre": "Iglesia de Seiros",
+     "id": null,
+     "duda": false,
+     "fuente": "amigo"
+    }
+   ],
+   "historia": [
+    {
+     "texto": "Perteneció al rey Lambert, padre de Dimitri.",
+     "fuente": "amigo"
+    },
+    {
+     "texto": "Miklain, hermano de Sylvain, la roba de la escuela; el arma lo controlaba.",
+     "fuente": "amigo"
+    },
+    {
+     "texto": "Tras vencer a Miklain, Rhea la deja en posesión de la Iglesia.",
+     "fuente": "amigo"
+    },
+    {
+     "texto": "Dimitri supera sus pruebas y es digno de empuñarla.",
+     "fuente": "amigo"
+    }
+   ],
+   "poderes": [
+    {
+     "texto": "Es una lanza; los apuntes no le dan nombre. En la guerra Dimitri saca «una lanza» legendaria (?).",
+     "fuente": "amigo"
+    }
+   ],
+   "relacionados": [
+    "p-dimitri",
+    "p-lambert",
+    "p-miklain"
+   ],
+   "arboles": [],
+   "apariciones": [
+    {
+     "f": "amigo",
+     "sec": "31-mayo",
+     "t": "Final del quinto mes, Miklain en hermano de Sylvain ha robado un arma legendaria, van hacia la misión Talaso, Dago, Hikari, Lirio, Waver y Sylvain llegamos a Faerghus, Gustave se ha encargado junto al ejercito de los bandidos, ahí se encontraba Rodrigue padre de Felix, y ahí estaba Miklain, empieza el combate. Lo vencen, al parecer el …"
+    },
+    {
+     "f": "amigo",
+     "sec": "31-mayo",
+     "t": "dice que Fleyn ha desaparecido. Dimitri se enfrenta a las pruebas del Arma legendaria que le corresponde y es completamente digno para empuñarla, Rhea le comenta la misión del mes, la cual ha cambiado, encontrar a Fleyn. Jassy habla con Témenos, el cual todas las pistas del alumno desaparecido llegan a él. Sexto mes Águilas Negras, resolver …"
+    },
+    {
+     "f": "amigo",
+     "sec": "4-junio",
+     "t": "… estaba allí. Dago y Dąsu se unen a Faerghus. Comienza la guerra. Edelgard saca su arma legendaria, Amir, su arma legendaria un hacha y Dimitri saca la suya, una lanza. Aparecen los aliados de ambos. Rhea resulta ser Seiros y se convierte en un dragón gigante que hace destruir su propia isla al completo, cumpliendo así el diario de Ringabell. Intentan huir, el maremoto afecta a todos, a Talaso lo mandan a …"
+    }
+   ],
+   "n_apariciones": 3
+  },
+  "a-espada-de-nemesis": {
+   "id": "a-espada-de-nemesis",
+   "nombre": "Espada de Némesis",
+   "tipo": "arma",
+   "alias": [
+    "Reliquia de Némesis"
+   ],
+   "icono": "broadsword",
+   "duda": false,
+   "retrato": null,
+   "resumen": "Portador actual: Byleth",
+   "datos": {},
+   "portador": {
+    "nombre": "Byleth",
+    "id": "d-byleth",
+    "duda": false,
+    "fuente": "amigo"
+   },
+   "anteriores": [
+    {
+     "nombre": "Nemesis",
+     "id": "d-nemesis",
+     "duda": false,
+     "fuente": "amigo"
+    }
+   ],
+   "historia": [
+    {
+     "texto": "Era la espada del dios Némesis y se guardaba como reliquia (Mausoleo).",
+     "fuente": "amigo"
+    },
+    {
+     "texto": "Byleth la recoge al defender el Mausoleo y pasa a tener un arma legendaria.",
+     "fuente": "amigo"
+    }
+   ],
+   "poderes": [
+    {
+     "texto": "El Caballero Sanguinario quiere atacar a Byleth para robársela.",
+     "fuente": "yo"
+    }
+   ],
+   "relacionados": [
+    "d-byleth",
+    "d-nemesis"
+   ],
+   "arboles": [],
+   "apariciones": [
+    {
+     "f": "amigo",
+     "sec": "22-mayo",
+     "t": "… huyendo tras vencer a sus hombres, y que Waver cayera, y Byleth se interpone con uno que quedaba, y al recoger la reliquia, que era la espada del Dios Némesis. Quinto mes de clase. Seteth habla con Rhea con dudas, ya que un profesor de la escuela ha conseguido un arma legendaria, justo aparece Gustave, Hikari, Tala, Ringabell y Dago van a verlo. Miklain, hermano de Sylvain, quiere robar otra arma legendaria …"
+    }
+   ],
+   "n_apariciones": 1
+  },
+  "a-arma-de-catherine": {
+   "id": "a-arma-de-catherine",
+   "nombre": "Arma de Catherine",
+   "tipo": "arma",
+   "alias": [],
+   "icono": "relic-blade",
+   "duda": false,
+   "retrato": null,
+   "resumen": "Portador actual: Catherine",
+   "datos": {},
+   "portador": {
+    "nombre": "Catherine",
+    "id": "p-catherine",
+    "duda": false,
+    "fuente": "amigo"
+   },
+   "anteriores": [
+    {
+     "nombre": "Pandoria",
+     "id": "p-pandoria",
+     "duda": true,
+     "fuente": "amigo"
+    }
+   ],
+   "historia": [],
+   "poderes": [
+    {
+     "texto": "Arma legendaria; desprende un aura parecida a la de Dasu.",
+     "fuente": "amigo"
+    },
+    {
+     "texto": "Adenine dice que Seiros acabó con Némesis con un arma similar a la de Catherine, que antes venía de Pandoria (?).",
+     "fuente": "amigo"
+    }
+   ],
+   "relacionados": [
+    "p-catherine",
+    "p-pandoria"
+   ],
+   "arboles": [],
+   "apariciones": [
+    {
+     "f": "amigo",
+     "sec": "22-mayo",
+     "t": "… y se dirigen, Dasu, Zelkov, Alibaba, Drake y Ashe. Se dirigen junto a Catherine en un camino de niebla, Dasu se fija que su arma es un arma Legendaria que emite un aura similar a la suya. Mencionan a Cuernoburgo y comienza la batalla, acaban venciendo, pero se dan cuenta de que Catherine no es alguien normal y que han acabado con aldeanos al parecer inocentes. Hablan Edelgard y Talaso con Rhea y Catherine que les informa, …"
+    }
+   ],
+   "n_apariciones": 1
+  },
+  "a-daga-de-mila": {
+   "id": "a-daga-de-mila",
+   "nombre": "Daga de Mila",
+   "tipo": "arma",
+   "alias": [],
+   "icono": "plain-dagger",
+   "duda": false,
+   "retrato": null,
+   "resumen": "Portador actual desconocido",
+   "datos": {},
+   "portador": null,
+   "anteriores": [],
+   "historia": [],
+   "poderes": [
+    {
+     "texto": "Daga asociada a la diosa Mila.",
+     "fuente": "amigo"
+    },
+    {
+     "texto": "Catherine cuenta que hay un arma legendaria por cada dios, forjadas por Mineru, diosa de la herrería.",
+     "fuente": "amigo"
+    }
+   ],
+   "relacionados": [],
+   "arboles": [],
+   "apariciones": [
+    {
+     "f": "amigo",
+     "sec": "22-mayo",
+     "t": "… Catherine en la oficina, le dice que existe un arma legendaria por cada Dios, construidas por la Diosa Mineru, la Diosa de la Herreria. Mila una daga, Zenobia un martillo, Izanagi una katana, Némesis látigo, Mikoto arco. Evento del mes, Tala, Dago y Dąsu van a la taberna, aparece Nyel contando historias, la leyenda del Yonkou que no murió, la tripulación Enigma, Nero, el capitán desapareció en combate. La …"
+    }
+   ],
+   "n_apariciones": 1
+  },
+  "a-martillo-de-zenobia": {
+   "id": "a-martillo-de-zenobia",
+   "nombre": "Martillo de Zenobia",
+   "tipo": "arma",
+   "alias": [
+    "Martillo de los cielos"
+   ],
+   "icono": "warhammer",
+   "duda": false,
+   "retrato": null,
+   "resumen": "Portador actual: Zenobia",
+   "datos": {},
+   "portador": {
+    "nombre": "Zenobia",
+    "id": "p-zenobia",
+    "duda": false,
+    "fuente": "yo + amigo"
+   },
+   "anteriores": [],
+   "historia": [],
+   "poderes": [
+    {
+     "texto": "Martillo asociado a Zenobia.",
+     "fuente": "amigo"
+    },
+    {
+     "texto": "«Martillo de los cielos»: 9 de daño; con +15 hace 4 de daño a otro enemigo.",
+     "fuente": "yo"
+    },
+    {
+     "texto": "Catherine cuenta que hay un arma legendaria por cada dios, forjadas por Mineru, diosa de la herrería.",
+     "fuente": "amigo"
+    }
+   ],
+   "relacionados": [
+    "p-zenobia"
+   ],
+   "arboles": [],
+   "apariciones": [
+    {
+     "f": "amigo",
+     "sec": "22-mayo",
+     "t": "… la oficina, le dice que existe un arma legendaria por cada Dios, construidas por la Diosa Mineru, la Diosa de la Herreria. Mila una daga, Zenobia un martillo, Izanagi una katana, Némesis látigo, Mikoto arco. Evento del mes, Tala, Dago y Dąsu van a la taberna, aparece Nyel contando historias, la leyenda del Yonkou que no murió, la tripulación Enigma, Nero, el capitán desapareció en combate. La tripulación sigue …"
+    }
+   ],
+   "n_apariciones": 1
+  },
+  "a-katana-de-izanagi": {
+   "id": "a-katana-de-izanagi",
+   "nombre": "Katana de Izanagi",
+   "tipo": "arma",
+   "alias": [],
+   "icono": "katana",
+   "duda": false,
+   "retrato": null,
+   "resumen": "Portador actual desconocido",
+   "datos": {},
+   "portador": null,
+   "anteriores": [],
+   "historia": [],
+   "poderes": [
+    {
+     "texto": "Katana asociada al dios Izanagi.",
+     "fuente": "amigo"
+    },
+    {
+     "texto": "Catherine cuenta que hay un arma legendaria por cada dios, forjadas por Mineru, diosa de la herrería.",
+     "fuente": "amigo"
+    }
+   ],
+   "relacionados": [],
+   "arboles": [],
+   "apariciones": [
+    {
+     "f": "amigo",
+     "sec": "22-mayo",
+     "t": "… que existe un arma legendaria por cada Dios, construidas por la Diosa Mineru, la Diosa de la Herreria. Mila una daga, Zenobia un martillo, Izanagi una katana, Némesis látigo, Mikoto arco. Evento del mes, Tala, Dago y Dąsu van a la taberna, aparece Nyel contando historias, la leyenda del Yonkou que no murió, la tripulación Enigma, Nero, el capitán desapareció en combate. La tripulación sigue por ahí, su deber es …"
+    }
+   ],
+   "n_apariciones": 1
+  },
+  "a-latigo-de-nemesis": {
+   "id": "a-latigo-de-nemesis",
+   "nombre": "Látigo de Némesis",
+   "tipo": "arma",
+   "alias": [],
+   "icono": "whip",
+   "duda": true,
+   "retrato": null,
+   "resumen": "Portador actual desconocido",
+   "datos": {},
+   "portador": null,
+   "anteriores": [],
+   "historia": [],
+   "poderes": [
+    {
+     "texto": "Látigo asociado a Némesis.",
+     "fuente": "amigo"
+    },
+    {
+     "texto": "Catherine cuenta que hay un arma legendaria por cada dios, forjadas por Mineru, diosa de la herrería.",
+     "fuente": "amigo"
+    }
+   ],
+   "relacionados": [],
+   "arboles": [],
+   "apariciones": [
+    {
+     "f": "amigo",
+     "sec": "22-mayo",
+     "t": "… por cada Dios, construidas por la Diosa Mineru, la Diosa de la Herreria. Mila una daga, Zenobia un martillo, Izanagi una katana, Némesis látigo, Mikoto arco. Evento del mes, Tala, Dago y Dąsu van a la taberna, aparece Nyel contando historias, la leyenda del Yonkou que no murió, la tripulación Enigma, Nero, el capitán desapareció en combate. La tripulación sigue por ahí, su deber es descubrirlos. Se …"
+    }
+   ],
+   "n_apariciones": 1
+  },
+  "a-arco-de-mikoto": {
+   "id": "a-arco-de-mikoto",
+   "nombre": "Arco de Mikoto",
+   "tipo": "arma",
+   "alias": [],
+   "icono": "high-shot",
+   "duda": false,
+   "retrato": null,
+   "resumen": "Portador actual desconocido",
+   "datos": {},
+   "portador": null,
+   "anteriores": [],
+   "historia": [],
+   "poderes": [
+    {
+     "texto": "Arco asociado a Mikoto.",
+     "fuente": "amigo"
+    },
+    {
+     "texto": "Catherine cuenta que hay un arma legendaria por cada dios, forjadas por Mineru, diosa de la herrería.",
+     "fuente": "amigo"
+    }
+   ],
+   "relacionados": [],
+   "arboles": [],
+   "apariciones": [
+    {
+     "f": "amigo",
+     "sec": "22-mayo",
+     "t": "… Dios, construidas por la Diosa Mineru, la Diosa de la Herreria. Mila una daga, Zenobia un martillo, Izanagi una katana, Némesis látigo, Mikoto arco. Evento del mes, Tala, Dago y Dąsu van a la taberna, aparece Nyel contando historias, la leyenda del Yonkou que no murió, la tripulación Enigma, Nero, el capitán desapareció en combate. La tripulación sigue por ahí, su deber es descubrirlos. Se marcha por el …"
+    }
+   ],
+   "n_apariciones": 1
+  },
+  "a-arma-de-noctis": {
+   "id": "a-arma-de-noctis",
+   "nombre": "Arma de Noctis",
+   "tipo": "arma",
+   "alias": [],
+   "icono": "winged-sword",
+   "duda": false,
+   "retrato": null,
+   "resumen": "Portador actual: Noctis",
+   "datos": {},
+   "portador": {
+    "nombre": "Noctis",
+    "id": "p-noctis",
+    "duda": false,
+    "fuente": "amigo"
+   },
+   "anteriores": [],
+   "historia": [],
+   "poderes": [
+    {
+     "texto": "Noctis tiene un arma legendaria; los apuntes no dicen cuál es.",
+     "fuente": "amigo"
+    }
+   ],
+   "relacionados": [
+    "p-noctis"
+   ],
+   "arboles": [],
+   "apariciones": [
+    {
+     "f": "amigo",
+     "sec": "Capítulo 1 de Lirio finalizado. Seguidamente van a Mekhonis, Resistencia Huma, Dumban los",
+     "t": "… y Prompto 15000. Se reconocen tras hablar y se dice que tienen un mismo objetivo, Cuernoburgo, y tienen pensado una alianza con Adrestia, Noctis tiene un arma legendaria. Como siguiente misión tienen pensado hacer la boda con Lunafreya. Descubro el nombre del Rey Trode y de mi hermana. Tienen planteado hacer una alianza con los Piratas Colmillos, los Piratas de Estrega son muy poderosos. Después de todo esto se dirigen hacia …"
+    }
+   ],
+   "n_apariciones": 1
+  },
+  "a-espada-epsilon": {
+   "id": "a-espada-epsilon",
+   "nombre": "Espada Epsilon",
+   "tipo": "arma",
+   "alias": [
+    "Epsilon"
+   ],
+   "icono": "shard-sword",
+   "duda": false,
+   "retrato": null,
+   "resumen": "Portador actual: Rex",
+   "datos": {},
+   "portador": {
+    "nombre": "Rex",
+    "id": "p-rex",
+    "duda": false,
+    "fuente": "amigo"
+   },
+   "anteriores": [
+    {
+     "nombre": "Klaus",
+     "id": "d-klaus",
+     "duda": false,
+     "fuente": "amigo"
+    }
+   ],
+   "historia": [
+    {
+     "texto": "La empuñó Klaus.",
+     "fuente": "amigo"
+    },
+    {
+     "texto": "Rex la tiene: resulta ser el avatar de la espada y la espada le habla.",
+     "fuente": "amigo"
+    }
+   ],
+   "poderes": [
+    {
+     "texto": "Espada legendaria; Rex ha tenido visiones desde el arma.",
+     "fuente": "amigo"
+    }
+   ],
+   "relacionados": [
+    "p-rex",
+    "d-klaus"
+   ],
+   "arboles": [],
+   "apariciones": [
+    {
+     "f": "amigo",
+     "sec": "7-sep",
+     "t": "… acabando la misión sin ellos, se meten en la misión. Rex levanta el arma y Jin lo asesina. Rex no suelta la espada y resultaba ser el avatar de la espada. Dago para defenderse, despierta el fragmento. Dago habla con Efreet para quitarse la mitad de la vida para revivir a Rex e intentar hacer algo. Parte del fragmento de la fuerza ha pasado a Rex como guardián de la fuerza. Epsilon la Espada legendaria, fue …"
+    }
+   ],
+   "n_apariciones": 1
+  },
   "g-tripulacion-de-talaso": {
    "id": "g-tripulacion-de-talaso",
    "nombre": "Tripulación de Talaso",
@@ -20284,7 +21054,7 @@
    "categoria": "Piratas",
    "alias": [],
    "retrato": null,
-   "resumen": "15 personaje(s) de los apuntes en este grupo.",
+   "resumen": "16 personaje(s) de los apuntes en este grupo.",
    "datos": {},
    "miembros": [
     "p-adenine",
@@ -20296,6 +21066,7 @@
     "p-juanito",
     "p-lirio",
     "p-revali",
+    "p-serpiente-negra",
     "p-shez",
     "p-shindria",
     "p-talaso",

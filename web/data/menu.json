@@ -17,7 +17,8 @@
         "id": "p-giovanna",
         "nombre": "Giovanna",
         "tipo": "persona",
-        "retrato": "img/p-giovanna.webp"
+        "retrato": "img/p-giovanna.webp",
+        "estado": "muerta"
        },
        {
         "id": "p-regal",
@@ -306,7 +307,8 @@
         "id": "p-yuzu",
         "nombre": "Yuzu",
         "tipo": "persona",
-        "retrato": "img/p-yuzu.webp"
+        "retrato": "img/p-yuzu.webp",
+        "estado": "muerta?"
        }
       ]
      },
@@ -319,7 +321,8 @@
         "id": "p-hammy",
         "nombre": "Hammy",
         "tipo": "persona",
-        "retrato": "img/p-hammy.webp"
+        "retrato": "img/p-hammy.webp",
+        "estado": "muerta"
        }
       ]
      },
@@ -413,13 +416,15 @@
         "id": "p-lambert",
         "nombre": "Lambert",
         "tipo": "persona",
-        "retrato": "img/p-lambert.webp"
+        "retrato": "img/p-lambert.webp",
+        "estado": "muerto"
        },
        {
         "id": "p-lonato",
         "nombre": "Lonato",
         "tipo": "persona",
-        "retrato": "img/p-lonato.webp"
+        "retrato": "img/p-lonato.webp",
+        "estado": "muerto"
        },
        {
         "id": "p-mercedes",
@@ -481,7 +486,8 @@
         "id": "p-abad-francisco",
         "nombre": "Abad Francisco",
         "tipo": "persona",
-        "retrato": "img/p-abad-francisco.webp"
+        "retrato": "img/p-abad-francisco.webp",
+        "estado": "muerto"
        },
        {
         "id": "p-linfan",
@@ -613,7 +619,8 @@
         "id": "p-ansia-oscura",
         "nombre": "Ansia Oscura",
         "tipo": "persona",
-        "retrato": "img/p-ansia-oscura.webp"
+        "retrato": "img/p-ansia-oscura.webp",
+        "estado": "muerto"
        },
        {
         "id": "p-eraqus",
@@ -770,7 +777,8 @@
         "id": "p-boreas",
         "nombre": "Bóreas",
         "tipo": "persona",
-        "retrato": "img/p-boreas.webp"
+        "retrato": "img/p-boreas.webp",
+        "estado": "muerto"
        },
        {
         "id": "p-juniper",
@@ -875,7 +883,8 @@
         "id": "p-bard",
         "nombre": "Bard",
         "tipo": "persona",
-        "retrato": null
+        "retrato": null,
+        "estado": "muerto"
        },
        {
         "id": "p-eric",
@@ -887,7 +896,8 @@
         "id": "p-madre-de-talaso",
         "nombre": "Madre de Talaso",
         "tipo": "persona",
-        "retrato": null
+        "retrato": null,
+        "estado": "muerta"
        },
        {
         "id": "p-zainab",
@@ -960,7 +970,8 @@
         "id": "p-aguila",
         "nombre": "Águila",
         "tipo": "persona",
-        "retrato": "img/p-aguila.webp"
+        "retrato": "img/p-aguila.webp",
+        "estado": "muerto"
        }
       ]
      },
@@ -1042,7 +1053,8 @@
       "id": "d-nemesis",
       "nombre": "Nemesis",
       "tipo": "persona",
-      "retrato": "img/d-nemesis.webp"
+      "retrato": "img/d-nemesis.webp",
+      "estado": "muerto"
      },
      {
       "id": "p-nina",
@@ -1264,7 +1276,8 @@
         "id": "p-shigure",
         "nombre": "Shigure",
         "tipo": "persona",
-        "retrato": "img/p-shigure.webp"
+        "retrato": "img/p-shigure.webp",
+        "estado": "muerto"
        }
       ]
      },
@@ -1522,7 +1535,8 @@
         "id": "p-throne",
         "nombre": "Throne",
         "tipo": "persona",
-        "retrato": "img/p-throne.webp"
+        "retrato": "img/p-throne.webp",
+        "estado": "muerta"
        }
       ]
      }
@@ -1786,7 +1800,8 @@
         "id": "d-mineru",
         "nombre": "Mineru",
         "tipo": "persona",
-        "retrato": "img/d-mineru.webp"
+        "retrato": "img/d-mineru.webp",
+        "estado": "muerta"
        },
        {
         "id": "p-olberic-heisenberg",
@@ -1798,7 +1813,8 @@
         "id": "d-rauru",
         "nombre": "Rauru",
         "tipo": "persona",
-        "retrato": "img/d-rauru.webp"
+        "retrato": "img/d-rauru.webp",
+        "estado": "muerto"
        },
        {
         "id": "p-sonia",
@@ -1928,7 +1944,8 @@
         "id": "p-bargello",
         "nombre": "Bargello",
         "tipo": "persona",
-        "retrato": "img/p-bargello.webp"
+        "retrato": "img/p-bargello.webp",
+        "estado": "muerto"
        },
        {
         "id": "p-devin",
@@ -1997,7 +2014,8 @@
         "id": "p-michelle",
         "nombre": "Michelle",
         "tipo": "persona",
-        "retrato": "img/p-michelle.webp"
+        "retrato": "img/p-michelle.webp",
+        "estado": "muerta"
        }
       ]
      },
@@ -2168,7 +2186,8 @@
       "id": "p-dyle",
       "nombre": "Dyle",
       "tipo": "persona",
-      "retrato": "img/p-dyle.webp"
+      "retrato": "img/p-dyle.webp",
+      "estado": "muerto"
      },
      {
       "id": "p-gunter",
@@ -2260,7 +2279,8 @@
         "id": "p-narr",
         "nombre": "Narr",
         "tipo": "persona",
-        "retrato": "img/p-narr.webp"
+        "retrato": "img/p-narr.webp",
+        "estado": "muerto"
        },
        {
         "id": "p-osvald",
@@ -2526,7 +2546,8 @@
       "id": "p-maxwell",
       "nombre": "Maxwell",
       "tipo": "persona",
-      "retrato": "img/p-maxwell.webp"
+      "retrato": "img/p-maxwell.webp",
+      "estado": "muerto?"
      },
      {
       "id": "p-richard",
@@ -2613,7 +2634,8 @@
       "id": "p-kratos",
       "nombre": "Kratos",
       "tipo": "persona",
-      "retrato": "img/p-kratos.webp"
+      "retrato": "img/p-kratos.webp",
+      "estado": "muerto"
      },
      {
       "id": "p-luna",
@@ -2680,7 +2702,8 @@
       "id": "p-skull",
       "nombre": "Skull",
       "tipo": "persona",
-      "retrato": "img/p-skull.webp"
+      "retrato": "img/p-skull.webp",
+      "estado": "muerto"
      }
     ]
    },
@@ -2693,7 +2716,8 @@
       "id": "p-hammy",
       "nombre": "Hammy",
       "tipo": "persona",
-      "retrato": "img/p-hammy.webp"
+      "retrato": "img/p-hammy.webp",
+      "estado": "muerta"
      },
      {
       "id": "p-hortensia",
@@ -3058,7 +3082,8 @@
       "id": "p-boreas",
       "nombre": "Bóreas",
       "tipo": "persona",
-      "retrato": "img/p-boreas.webp"
+      "retrato": "img/p-boreas.webp",
+      "estado": "muerto"
      },
      {
       "id": "p-dave",
@@ -3076,7 +3101,8 @@
       "id": "p-servando",
       "nombre": "Servando",
       "tipo": "persona",
-      "retrato": "img/p-servando.webp"
+      "retrato": "img/p-servando.webp",
+      "estado": "muerto"
      },
      {
       "id": "p-severa",
@@ -3107,7 +3133,8 @@
       "id": "p-akhos",
       "nombre": "Akhos",
       "tipo": "persona",
-      "retrato": "img/p-akhos.webp"
+      "retrato": "img/p-akhos.webp",
+      "estado": "muerto?"
      },
      {
       "id": "p-dromarch",
@@ -3305,7 +3332,8 @@
       "id": "p-dago",
       "nombre": "Dago",
       "tipo": "persona",
-      "retrato": null
+      "retrato": null,
+      "estado": "muerto"
      },
      {
       "id": "p-dave",
@@ -3347,7 +3375,8 @@
       "id": "p-narr",
       "nombre": "Narr",
       "tipo": "persona",
-      "retrato": "img/p-narr.webp"
+      "retrato": "img/p-narr.webp",
+      "estado": "muerto"
      },
      {
       "id": "p-oceana",
@@ -3389,7 +3418,8 @@
       "id": "p-servando",
       "nombre": "Servando",
       "tipo": "persona",
-      "retrato": "img/p-servando.webp"
+      "retrato": "img/p-servando.webp",
+      "estado": "muerto"
      },
      {
       "id": "p-tressa",
@@ -3420,7 +3450,8 @@
       "id": "p-ansia-oscura",
       "nombre": "Ansia Oscura",
       "tipo": "persona",
-      "retrato": "img/p-ansia-oscura.webp"
+      "retrato": "img/p-ansia-oscura.webp",
+      "estado": "muerto"
      },
      {
       "id": "p-ashera",
@@ -3480,7 +3511,8 @@
       "id": "p-lon-ku",
       "nombre": "Lon Ku",
       "tipo": "persona",
-      "retrato": null
+      "retrato": null,
+      "estado": "muerto"
      },
      {
       "id": "p-noctis",
@@ -3504,7 +3536,8 @@
       "id": "p-skull",
       "nombre": "Skull",
       "tipo": "persona",
-      "retrato": "img/p-skull.webp"
+      "retrato": "img/p-skull.webp",
+      "estado": "muerto"
      },
      {
       "id": "p-trode",
@@ -3565,7 +3598,8 @@
       "id": "p-jassy",
       "nombre": "Jassy",
       "tipo": "persona",
-      "retrato": null
+      "retrato": null,
+      "estado": "muerto?"
      },
      {
       "id": "p-juniper",
@@ -3620,7 +3654,8 @@
       "id": "p-boreas",
       "nombre": "Bóreas",
       "tipo": "persona",
-      "retrato": "img/p-boreas.webp"
+      "retrato": "img/p-boreas.webp",
+      "estado": "muerto"
      },
      {
       "id": "p-capitan-sanada",
@@ -3650,7 +3685,8 @@
       "id": "p-juanito",
       "nombre": "Juanito",
       "tipo": "persona",
-      "retrato": null
+      "retrato": null,
+      "estado": "muerto"
      },
      {
       "id": "p-lirio",
@@ -3663,6 +3699,12 @@
       "nombre": "Revali",
       "tipo": "persona",
       "retrato": "img/p-revali.webp"
+     },
+     {
+      "id": "p-serpiente-negra",
+      "nombre": "Serpiente Negra",
+      "tipo": "persona",
+      "retrato": null
      },
      {
       "id": "p-shez",
@@ -3717,13 +3759,15 @@
       "id": "p-alois",
       "nombre": "Alois",
       "tipo": "persona",
-      "retrato": null
+      "retrato": null,
+      "estado": "muerto"
      },
      {
       "id": "p-elion",
       "nombre": "Elion",
       "tipo": "persona",
-      "retrato": null
+      "retrato": null,
+      "estado": "muerto"
      },
      {
       "id": "p-gustave",
@@ -3754,13 +3798,15 @@
       "id": "p-jorn",
       "nombre": "Jorn",
       "tipo": "persona",
-      "retrato": "img/p-jorn.webp"
+      "retrato": "img/p-jorn.webp",
+      "estado": "muerto"
      },
      {
       "id": "p-narr",
       "nombre": "Narr",
       "tipo": "persona",
-      "retrato": "img/p-narr.webp"
+      "retrato": "img/p-narr.webp",
+      "estado": "muerto"
      }
     ]
    },
@@ -3791,7 +3837,8 @@
       "id": "p-servando",
       "nombre": "Servando",
       "tipo": "persona",
-      "retrato": "img/p-servando.webp"
+      "retrato": "img/p-servando.webp",
+      "estado": "muerto"
      }
     ]
    },
@@ -3804,7 +3851,8 @@
       "id": "p-bana",
       "nombre": "Bana",
       "tipo": "persona",
-      "retrato": "img/p-bana.webp"
+      "retrato": "img/p-bana.webp",
+      "estado": "muerto?"
      },
      {
       "id": "p-poppi",
@@ -3882,7 +3930,8 @@
         "id": "d-nemesis",
         "nombre": "Nemesis",
         "tipo": "persona",
-        "retrato": "img/d-nemesis.webp"
+        "retrato": "img/d-nemesis.webp",
+        "estado": "muerto"
        },
        {
         "id": "d-rhea",
@@ -3919,7 +3968,8 @@
         "id": "p-abad-francisco",
         "nombre": "Abad Francisco",
         "tipo": "persona",
-        "retrato": "img/p-abad-francisco.webp"
+        "retrato": "img/p-abad-francisco.webp",
+        "estado": "muerto"
        },
        {
         "id": "p-linfan",
@@ -4031,7 +4081,8 @@
         "id": "p-shigure",
         "nombre": "Shigure",
         "tipo": "persona",
-        "retrato": "img/p-shigure.webp"
+        "retrato": "img/p-shigure.webp",
+        "estado": "muerto"
        }
       ]
      }
@@ -4338,7 +4389,8 @@
     "id": "p-rinwell",
     "nombre": "Rinwell",
     "tipo": "persona",
-    "retrato": "img/p-rinwell.webp"
+    "retrato": "img/p-rinwell.webp",
+    "estado": "muerta?"
    },
    {
     "id": "p-sanada",
@@ -4452,19 +4504,22 @@
     "id": "d-mineru",
     "nombre": "Mineru",
     "tipo": "persona",
-    "retrato": "img/d-mineru.webp"
+    "retrato": "img/d-mineru.webp",
+    "estado": "muerta"
    },
    {
     "id": "d-nemesis",
     "nombre": "Nemesis",
     "tipo": "persona",
-    "retrato": "img/d-nemesis.webp"
+    "retrato": "img/d-nemesis.webp",
+    "estado": "muerto"
    },
    {
     "id": "d-rauru",
     "nombre": "Rauru",
     "tipo": "persona",
-    "retrato": "img/d-rauru.webp"
+    "retrato": "img/d-rauru.webp",
+    "estado": "muerto"
    },
    {
     "id": "d-rhea",
@@ -4500,7 +4555,8 @@
     "id": "d-vetustel",
     "nombre": "Vetustel",
     "tipo": "persona",
-    "retrato": "img/d-vetustel.webp"
+    "retrato": "img/d-vetustel.webp",
+    "estado": "muerto"
    },
    {
     "id": "p-zenobia",
@@ -4529,13 +4585,15 @@
       "id": "p-dago",
       "nombre": "Dago",
       "tipo": "persona",
-      "retrato": null
+      "retrato": null,
+      "estado": "muerto"
      },
      {
       "id": "p-elion",
       "nombre": "Elion",
       "tipo": "persona",
-      "retrato": null
+      "retrato": null,
+      "estado": "muerto"
      },
      {
       "id": "p-hilda",
@@ -4620,7 +4678,8 @@
       "id": "p-lon-ku",
       "nombre": "Lon Ku",
       "tipo": "persona",
-      "retrato": null
+      "retrato": null,
+      "estado": "muerto"
      },
      {
       "id": "p-noctis",
@@ -4730,7 +4789,8 @@
       "id": "p-bana",
       "nombre": "Bana",
       "tipo": "persona",
-      "retrato": "img/p-bana.webp"
+      "retrato": "img/p-bana.webp",
+      "estado": "muerto?"
      },
      {
       "id": "p-dagas",
@@ -4815,7 +4875,8 @@
       "id": "p-alois",
       "nombre": "Alois",
       "tipo": "persona",
-      "retrato": null
+      "retrato": null,
+      "estado": "muerto"
      },
      {
       "id": "d-byleth",
@@ -4943,13 +5004,15 @@
       "id": "p-dyle",
       "nombre": "Dyle",
       "tipo": "persona",
-      "retrato": "img/p-dyle.webp"
+      "retrato": "img/p-dyle.webp",
+      "estado": "muerto"
      },
      {
       "id": "p-kratos",
       "nombre": "Kratos",
       "tipo": "persona",
-      "retrato": "img/p-kratos.webp"
+      "retrato": "img/p-kratos.webp",
+      "estado": "muerto"
      },
      {
       "id": "p-montario",
@@ -5133,13 +5196,15 @@
     "id": "p-lima-iv",
     "nombre": "Lima IV",
     "tipo": "persona",
-    "retrato": null
+    "retrato": null,
+    "estado": "muerto"
    },
    {
     "id": "p-sophie",
     "nombre": "Sophie",
     "tipo": "persona",
-    "retrato": null
+    "retrato": null,
+    "estado": "muerta"
    },
    {
     "id": "p-termi",

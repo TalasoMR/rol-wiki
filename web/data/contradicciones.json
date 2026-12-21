@@ -112,6 +112,69 @@
   {
    "id": "cd6",
    "n": "D6",
+   "dato": "¿Ha muerto Jassy?",
+   "yo": "",
+   "amigo": "",
+   "detalle": "«Unos piratas han matado a Jassy» y Takaya consigue su fragmento; justo después se pide un deseo para «salvarnos a todos», así que no está claro si sigue muerto.",
+   "origen": "muerte"
+  },
+  {
+   "id": "cd7",
+   "n": "D7",
+   "dato": "¿Ha muerto Yuzu?",
+   "yo": "",
+   "amigo": "",
+   "detalle": "Pierde contra Hikari y Leoxes obliga a matarla; no consta expresamente que lo haga.",
+   "origen": "muerte"
+  },
+  {
+   "id": "cd8",
+   "n": "D8",
+   "dato": "¿Ha muerto Rinwell?",
+   "yo": "",
+   "amigo": "",
+   "detalle": "Los apuntes hablan de una marine, «Ringwell», hallada muerta; puede que no sea Rinwell.",
+   "origen": "muerte"
+  },
+  {
+   "id": "cd9",
+   "n": "D9",
+   "dato": "¿Ha muerto Akhos?",
+   "yo": "",
+   "amigo": "",
+   "detalle": "La frase «Vandham lo combate y lo matan» es ambigua y después se dice que Akhos lanza una flecha.",
+   "origen": "muerte"
+  },
+  {
+   "id": "cd10",
+   "n": "D10",
+   "dato": "¿Ha muerto Bana?",
+   "yo": "",
+   "amigo": "",
+   "detalle": "«Cae al abismo» al huir; no se dice que muera.",
+   "origen": "muerte"
+  },
+  {
+   "id": "cd11",
+   "n": "D11",
+   "dato": "¿Ha muerto Maxwell?",
+   "yo": "",
+   "amigo": "",
+   "detalle": "León Bastralle va al Bastión del Vencedor «para recordar a Maxwell».",
+   "origen": "muerte"
+  },
+  {
+   "id": "cd12",
+   "n": "D12",
+   "dato": "Espada de Némesis",
+   "yo": "",
+   "amigo": "",
+   "detalle": "Los apuntes de mi amigo dan a Némesis una espada (la reliquia que recoge Byleth) y también dicen que el arma legendaria de Némesis es un látigo.",
+   "origen": "arma"
+  },
+  {
+   "id": "cd13",
+   "n": "D13",
    "dato": "Emparejamiento del retrato del Drive «Panette»",
    "yo": "",
    "amigo": "",
@@ -119,8 +182,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd7",
-   "n": "D7",
+   "id": "cd14",
+   "n": "D14",
    "dato": "Emparejamiento del retrato del Drive «Zelon»",
    "yo": "",
    "amigo": "",
@@ -128,8 +191,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd8",
-   "n": "D8",
+   "id": "cd15",
+   "n": "D15",
    "dato": "Emparejamiento del retrato del Drive «Leon»",
    "yo": "",
    "amigo": "",
@@ -137,8 +200,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd9",
-   "n": "D9",
+   "id": "cd16",
+   "n": "D16",
    "dato": "Emparejamiento del retrato del Drive «Durand»",
    "yo": "",
    "amigo": "",
@@ -146,8 +209,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd10",
-   "n": "D10",
+   "id": "cd17",
+   "n": "D17",
    "dato": "Emparejamiento del retrato del Drive «Miklan»",
    "yo": "",
    "amigo": "",
@@ -155,8 +218,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd11",
-   "n": "D11",
+   "id": "cd18",
+   "n": "D18",
    "dato": "Emparejamiento del retrato del Drive «Marcello»",
    "yo": "",
    "amigo": "",
@@ -164,8 +227,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd12",
-   "n": "D12",
+   "id": "cd19",
+   "n": "D19",
    "dato": "Emparejamiento del retrato del Drive «Sérénica»",
    "yo": "",
    "amigo": "",
@@ -173,8 +236,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd13",
-   "n": "D13",
+   "id": "cd20",
+   "n": "D20",
    "dato": "Emparejamiento del retrato del Drive «Ansia Ocura»",
    "yo": "",
    "amigo": "",
@@ -182,8 +245,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd14",
-   "n": "D14",
+   "id": "cd21",
+   "n": "D21",
    "dato": "Emparejamiento del retrato del Drive «Quahuag»",
    "yo": "",
    "amigo": "",
@@ -191,8 +254,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd15",
-   "n": "D15",
+   "id": "cd22",
+   "n": "D22",
    "dato": "Emparejamiento del retrato del Drive «Ninae»",
    "yo": "",
    "amigo": "",
@@ -200,8 +263,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd16",
-   "n": "D16",
+   "id": "cd23",
+   "n": "D23",
    "dato": "Emparejamiento del retrato del Drive «Cordelia»",
    "yo": "",
    "amigo": "",
@@ -209,8 +272,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd17",
-   "n": "D17",
+   "id": "cd24",
+   "n": "D24",
    "dato": "Emparejamiento del retrato del Drive «Serinoa TS»",
    "yo": "",
    "amigo": "",
@@ -218,8 +281,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd18",
-   "n": "D18",
+   "id": "cd25",
+   "n": "D25",
    "dato": "Emparejamiento del retrato del Drive «Randal»",
    "yo": "",
    "amigo": "",
@@ -227,8 +290,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd19",
-   "n": "D19",
+   "id": "cd26",
+   "n": "D26",
    "dato": "Emparejamiento del retrato del Drive «Manuel»",
    "yo": "",
    "amigo": "",
@@ -236,8 +299,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd20",
-   "n": "D20",
+   "id": "cd27",
+   "n": "D27",
    "dato": "Emparejamiento del retrato del Drive «Zenon»",
    "yo": "",
    "amigo": "",
@@ -245,8 +308,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd21",
-   "n": "D21",
+   "id": "cd28",
+   "n": "D28",
    "dato": "Emparejamiento del retrato del Drive «Flora»",
    "yo": "",
    "amigo": "",
@@ -254,8 +317,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd22",
-   "n": "D22",
+   "id": "cd29",
+   "n": "D29",
    "dato": "Emparejamiento del retrato del Drive «Brigitte»",
    "yo": "",
    "amigo": "",
@@ -263,8 +326,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd23",
-   "n": "D23",
+   "id": "cd30",
+   "n": "D30",
    "dato": "Emparejamiento del retrato del Drive «Olberic»",
    "yo": "",
    "amigo": "",
@@ -272,8 +335,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd24",
-   "n": "D24",
+   "id": "cd31",
+   "n": "D31",
    "dato": "Emparejamiento del retrato del Drive «Gangrel»",
    "yo": "",
    "amigo": "",
@@ -281,8 +344,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd25",
-   "n": "D25",
+   "id": "cd32",
+   "n": "D32",
    "dato": "Emparejamiento del retrato del Drive «Fernand»",
    "yo": "",
    "amigo": "",
@@ -290,8 +353,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd26",
-   "n": "D26",
+   "id": "cd33",
+   "n": "D33",
    "dato": "Emparejamiento del retrato del Drive «rodolph»",
    "yo": "",
    "amigo": "",
@@ -299,8 +362,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd27",
-   "n": "D27",
+   "id": "cd34",
+   "n": "D34",
    "dato": "Emparejamiento del retrato del Drive «Azura»",
    "yo": "",
    "amigo": "",
@@ -308,8 +371,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd28",
-   "n": "D28",
+   "id": "cd35",
+   "n": "D35",
    "dato": "Emparejamiento del retrato del Drive «Chrom»",
    "yo": "",
    "amigo": "",
@@ -317,8 +380,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd29",
-   "n": "D29",
+   "id": "cd36",
+   "n": "D36",
    "dato": "Emparejamiento del retrato del Drive «Lissa»",
    "yo": "",
    "amigo": "",

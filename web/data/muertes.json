@@ -1,0 +1,337 @@
+{
+ "muertes": [
+  {
+   "id": "dago",
+   "nombre": "Dago",
+   "alias": [],
+   "duda": false,
+   "fuente": "yo + amigo",
+   "detalle": "Muere intentando matar al Gigante en los Juegos de Zenobia. Alibaba y la tripulación deciden intentar revivirlo; no consta que lo consigan."
+  },
+  {
+   "id": "boreas",
+   "nombre": "Bóreas",
+   "alias": [
+    "Boreas"
+   ],
+   "duda": false,
+   "fuente": "yo + amigo",
+   "detalle": "Muere al caer del pájaro gigante del poblado Orni."
+  },
+  {
+   "id": "servando",
+   "nombre": "Servando",
+   "alias": [],
+   "duda": false,
+   "fuente": "yo + amigo",
+   "detalle": "Muere en el laberinto del minotauro; ante Arsene queda muerto definitivamente."
+  },
+  {
+   "id": "ansia-oscura",
+   "nombre": "Ansia Oscura",
+   "alias": [],
+   "duda": false,
+   "fuente": "yo + amigo",
+   "detalle": "Muere en el laberinto del minotauro, definitivamente."
+  },
+  {
+   "id": "skull",
+   "nombre": "Skull",
+   "alias": [],
+   "duda": false,
+   "fuente": "yo + amigo",
+   "detalle": "La bestia lo elige como sacrificio en la prueba del barco."
+  },
+  {
+   "id": "jassy",
+   "nombre": "Jassy",
+   "alias": [],
+   "duda": true,
+   "fuente": "amigo",
+   "detalle": "«Unos piratas han matado a Jassy» y Takaya consigue su fragmento; justo después se pide un deseo para «salvarnos a todos», así que no está claro si sigue muerto."
+  },
+  {
+   "id": "bard",
+   "nombre": "Bard",
+   "alias": [],
+   "duda": false,
+   "fuente": "amigo",
+   "detalle": "El padre de Talaso le dejó el fragmento «antes de morir»."
+  },
+  {
+   "id": "madre-de-talaso",
+   "nombre": "Madre de Talaso",
+   "alias": [],
+   "duda": false,
+   "fuente": "amigo",
+   "detalle": "Talaso comunica a Sinbad el fallecimiento de su madre.",
+   "genero": "f"
+  },
+  {
+   "id": "throne",
+   "nombre": "Throne",
+   "alias": [],
+   "duda": false,
+   "fuente": "amigo",
+   "detalle": "La Sierpe Negra la manda matar a Zelkov y muere.",
+   "genero": "f"
+  },
+  {
+   "id": "aguila",
+   "nombre": "Águila",
+   "alias": [],
+   "duda": false,
+   "fuente": "amigo",
+   "detalle": "Muere en el plan contra el mercader de Brisia."
+  },
+  {
+   "id": "lon-ku",
+   "nombre": "Lon Ku",
+   "alias": [],
+   "duda": false,
+   "fuente": "amigo",
+   "detalle": "El grupo de Dasu acaba con su vida."
+  },
+  {
+   "id": "billy",
+   "nombre": "Billy",
+   "alias": [],
+   "duda": false,
+   "fuente": "amigo",
+   "detalle": "León Bastralle lo mata."
+  },
+  {
+   "id": "papp",
+   "nombre": "Papp",
+   "alias": [],
+   "duda": false,
+   "fuente": "yo + amigo",
+   "detalle": "Fallecido por enfermedad; lo entierran en Cumbrecantal."
+  },
+  {
+   "id": "abad-francisco",
+   "nombre": "Abad Francisco",
+   "alias": [
+    "Francisco"
+   ],
+   "duda": false,
+   "fuente": "amigo",
+   "detalle": "Aparece asesinado en la gran iglesia."
+  },
+  {
+   "id": "michelle",
+   "nombre": "Michelle",
+   "alias": [],
+   "duda": false,
+   "fuente": "amigo",
+   "detalle": "Fallece tras cumplir su misión.",
+   "genero": "f"
+  },
+  {
+   "id": "alois",
+   "nombre": "Alois",
+   "alias": [],
+   "duda": false,
+   "fuente": "yo + amigo",
+   "detalle": "Muere en Remire a manos de Kronya, que había poseído a Mónica."
+  },
+  {
+   "id": "elion",
+   "nombre": "Elion",
+   "alias": [],
+   "duda": false,
+   "fuente": "amigo",
+   "detalle": "Dasu encuentra su cuerpo descompuesto."
+  },
+  {
+   "id": "lonato",
+   "nombre": "Lonato",
+   "alias": [
+    "Lord Lonato"
+   ],
+   "duda": false,
+   "fuente": "amigo",
+   "detalle": "La Iglesia manda acabar con él y la misión termina en victoria."
+  },
+  {
+   "id": "lambert",
+   "nombre": "Lambert",
+   "alias": [],
+   "duda": false,
+   "fuente": "amigo",
+   "detalle": "Padre de Dimitri, ya fallecido cuando se recupera su arma."
+  },
+  {
+   "id": "bargello",
+   "nombre": "Bargello",
+   "alias": [
+    "Barguello"
+   ],
+   "duda": false,
+   "fuente": "yo",
+   "detalle": "Zelkov gana la ruleta de veneno; Bargello habla «antes de morir»."
+  },
+  {
+   "id": "juanito",
+   "nombre": "Juanito",
+   "alias": [],
+   "duda": false,
+   "fuente": "yo",
+   "detalle": "Lo matan cuando intenta quitar las cadenas a Talaso en Galópolis."
+  },
+  {
+   "id": "sophie",
+   "nombre": "Sophie",
+   "alias": [
+    "Sofie"
+   ],
+   "duda": false,
+   "fuente": "yo",
+   "detalle": "Se convierte en polvo durante el Gommage.",
+   "genero": "f"
+  },
+  {
+   "id": "shigure",
+   "nombre": "Shigure",
+   "alias": [],
+   "duda": false,
+   "fuente": "amigo",
+   "detalle": "Se suicida en la fiesta de Ignea."
+  },
+  {
+   "id": "narr",
+   "nombre": "Narr",
+   "alias": [],
+   "duda": false,
+   "fuente": "amigo",
+   "detalle": "El grupo lo mata cuando acosaba a Dago."
+  },
+  {
+   "id": "hammy",
+   "nombre": "Hammy",
+   "alias": [],
+   "duda": false,
+   "fuente": "amigo",
+   "detalle": "Hikari la mata en el torneo subterráneo de Octagonia.",
+   "genero": "f"
+  },
+  {
+   "id": "jorn",
+   "nombre": "Jorn",
+   "alias": [],
+   "duda": false,
+   "fuente": "amigo",
+   "detalle": "Hikari acaba con él en el torneo subterráneo."
+  },
+  {
+   "id": "yuzu",
+   "nombre": "Yuzu",
+   "alias": [],
+   "duda": true,
+   "fuente": "amigo",
+   "detalle": "Pierde contra Hikari y Leoxes obliga a matarla; no consta expresamente que lo haga.",
+   "genero": "f"
+  },
+  {
+   "id": "dyle",
+   "nombre": "Dyle",
+   "alias": [],
+   "duda": false,
+   "fuente": "amigo",
+   "detalle": "Desaparece en Nohr; investigan sus restos."
+  },
+  {
+   "id": "giovanna",
+   "nombre": "Giovanna",
+   "alias": [],
+   "duda": false,
+   "fuente": "amigo",
+   "detalle": "Aparece asesinada en Canalsobre.",
+   "genero": "f"
+  },
+  {
+   "id": "rinwell",
+   "nombre": "Rinwell",
+   "alias": [
+    "Ringwell"
+   ],
+   "duda": true,
+   "fuente": "amigo",
+   "detalle": "Los apuntes hablan de una marine, «Ringwell», hallada muerta; puede que no sea Rinwell.",
+   "genero": "f"
+  },
+  {
+   "id": "akhos",
+   "nombre": "Akhos",
+   "alias": [],
+   "duda": true,
+   "fuente": "amigo",
+   "detalle": "La frase «Vandham lo combate y lo matan» es ambigua y después se dice que Akhos lanza una flecha."
+  },
+  {
+   "id": "bana",
+   "nombre": "Bana",
+   "alias": [],
+   "duda": true,
+   "fuente": "amigo",
+   "detalle": "«Cae al abismo» al huir; no se dice que muera."
+  },
+  {
+   "id": "maxwell",
+   "nombre": "Maxwell",
+   "alias": [],
+   "duda": true,
+   "fuente": "amigo",
+   "detalle": "León Bastralle va al Bastión del Vencedor «para recordar a Maxwell»."
+  },
+  {
+   "id": "kratos",
+   "nombre": "Kratos",
+   "alias": [],
+   "duda": false,
+   "fuente": "amigo",
+   "detalle": "Capitán de la Tripulación de la Espada, fallecido."
+  },
+  {
+   "id": "lima-iv",
+   "nombre": "Lima IV",
+   "alias": [],
+   "duda": false,
+   "fuente": "yo + amigo",
+   "detalle": "El rey de Zophia muere y lo sustituye Desaix."
+  },
+  {
+   "id": "vetustel",
+   "nombre": "Vetustel",
+   "alias": [],
+   "duda": false,
+   "fuente": "amigo",
+   "detalle": "Los apuntes hablan de la muerte de Vetustel."
+  },
+  {
+   "id": "rauru",
+   "nombre": "Rauru",
+   "alias": [],
+   "duda": false,
+   "fuente": "amigo",
+   "detalle": "«Rauru está muerto»."
+  },
+  {
+   "id": "mineru",
+   "nombre": "Mineru",
+   "alias": [],
+   "duda": false,
+   "fuente": "amigo",
+   "detalle": "«Mineru ya muerta».",
+   "genero": "f"
+  },
+  {
+   "id": "nemesis",
+   "nombre": "Némesis",
+   "alias": [],
+   "duda": false,
+   "fuente": "amigo",
+   "detalle": "Seiros acabó con Némesis."
+  }
+ ]
+}

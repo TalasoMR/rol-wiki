@@ -1,0 +1,342 @@
+{
+ "armas": [
+  {
+   "id": "amir",
+   "nombre": "Amir",
+   "alias": [],
+   "icono": "battle-axe",
+   "duda": false,
+   "portador": "Edelgard",
+   "portador_fuente": "yo + amigo",
+   "anteriores": [],
+   "historia": [],
+   "datos": [
+    {
+     "texto": "Es un hacha.",
+     "fuente": "yo + amigo"
+    },
+    {
+     "texto": "Edelgard la saca cuando empieza la guerra contra Faerghus.",
+     "fuente": "amigo"
+    }
+   ],
+   "buscar": [
+    "Amir",
+    "hacha legendaria"
+   ]
+  },
+  {
+   "id": "lanza-del-rey-lambert",
+   "nombre": "Lanza del rey Lambert",
+   "alias": [],
+   "icono": "trident",
+   "duda": false,
+   "portador": "Dimitri",
+   "portador_fuente": "amigo",
+   "anteriores": [
+    {
+     "nombre": "Lambert",
+     "fuente": "amigo",
+     "duda": false
+    },
+    {
+     "nombre": "Miklain",
+     "fuente": "amigo",
+     "duda": false
+    },
+    {
+     "nombre": "Iglesia de Seiros",
+     "fuente": "amigo",
+     "duda": false
+    }
+   ],
+   "historia": [
+    {
+     "texto": "Perteneció al rey Lambert, padre de Dimitri.",
+     "fuente": "amigo"
+    },
+    {
+     "texto": "Miklain, hermano de Sylvain, la roba de la escuela; el arma lo controlaba.",
+     "fuente": "amigo"
+    },
+    {
+     "texto": "Tras vencer a Miklain, Rhea la deja en posesión de la Iglesia.",
+     "fuente": "amigo"
+    },
+    {
+     "texto": "Dimitri supera sus pruebas y es digno de empuñarla.",
+     "fuente": "amigo"
+    }
+   ],
+   "datos": [
+    {
+     "texto": "Es una lanza; los apuntes no le dan nombre. En la guerra Dimitri saca «una lanza» legendaria (?).",
+     "fuente": "amigo"
+    }
+   ],
+   "buscar": [
+    "arma legendaria en forma de lanza",
+    "Miklain en hermano de Sylvain ha robado un arma legendaria",
+    "pruebas del Arma legendaria",
+    "Dimitri saca la suya"
+   ]
+  },
+  {
+   "id": "espada-de-nemesis",
+   "nombre": "Espada de Némesis",
+   "alias": [
+    "Reliquia de Némesis"
+   ],
+   "icono": "broadsword",
+   "duda": false,
+   "portador": "Byleth",
+   "portador_fuente": "amigo",
+   "anteriores": [
+    {
+     "nombre": "Némesis",
+     "fuente": "amigo",
+     "duda": false
+    }
+   ],
+   "historia": [
+    {
+     "texto": "Era la espada del dios Némesis y se guardaba como reliquia (Mausoleo).",
+     "fuente": "amigo"
+    },
+    {
+     "texto": "Byleth la recoge al defender el Mausoleo y pasa a tener un arma legendaria.",
+     "fuente": "amigo"
+    }
+   ],
+   "datos": [
+    {
+     "texto": "El Caballero Sanguinario quiere atacar a Byleth para robársela.",
+     "fuente": "yo"
+    }
+   ],
+   "buscar": [
+    "espada del Dios Némesis",
+    "profesor de la escuela ha conseguido un arma legendaria",
+    "robarle el arma"
+   ],
+   "contradiccion": "Los apuntes de mi amigo dan a Némesis una espada (la reliquia que recoge Byleth) y también dicen que el arma legendaria de Némesis es un látigo."
+  },
+  {
+   "id": "arma-de-catherine",
+   "nombre": "Arma de Catherine",
+   "alias": [],
+   "icono": "relic-blade",
+   "duda": false,
+   "portador": "Catherine",
+   "portador_fuente": "amigo",
+   "anteriores": [
+    {
+     "nombre": "Pandoria",
+     "fuente": "amigo",
+     "duda": true
+    }
+   ],
+   "historia": [],
+   "datos": [
+    {
+     "texto": "Arma legendaria; desprende un aura parecida a la de Dasu.",
+     "fuente": "amigo"
+    },
+    {
+     "texto": "Adenine dice que Seiros acabó con Némesis con un arma similar a la de Catherine, que antes venía de Pandoria (?).",
+     "fuente": "amigo"
+    }
+   ],
+   "buscar": [
+    "un arma Legendaria que emite un aura",
+    "similar a la de Catherine"
+   ]
+  },
+  {
+   "id": "daga-de-mila",
+   "nombre": "Daga de Mila",
+   "alias": [],
+   "icono": "plain-dagger",
+   "duda": false,
+   "portador": null,
+   "portador_fuente": null,
+   "anteriores": [],
+   "historia": [],
+   "datos": [
+    {
+     "texto": "Daga asociada a la diosa Mila.",
+     "fuente": "amigo"
+    },
+    {
+     "texto": "Catherine cuenta que hay un arma legendaria por cada dios, forjadas por Mineru, diosa de la herrería.",
+     "fuente": "amigo"
+    }
+   ],
+   "buscar": [
+    "Mila una daga"
+   ]
+  },
+  {
+   "id": "martillo-de-zenobia",
+   "nombre": "Martillo de Zenobia",
+   "alias": [
+    "Martillo de los cielos"
+   ],
+   "icono": "warhammer",
+   "duda": false,
+   "portador": "Zenobia",
+   "portador_fuente": "yo + amigo",
+   "anteriores": [],
+   "historia": [],
+   "datos": [
+    {
+     "texto": "Martillo asociado a Zenobia.",
+     "fuente": "amigo"
+    },
+    {
+     "texto": "«Martillo de los cielos»: 9 de daño; con +15 hace 4 de daño a otro enemigo.",
+     "fuente": "yo"
+    },
+    {
+     "texto": "Catherine cuenta que hay un arma legendaria por cada dios, forjadas por Mineru, diosa de la herrería.",
+     "fuente": "amigo"
+    }
+   ],
+   "buscar": [
+    "Zenobia un martillo",
+    "Martillo de los cielos"
+   ]
+  },
+  {
+   "id": "katana-de-izanagi",
+   "nombre": "Katana de Izanagi",
+   "alias": [],
+   "icono": "katana",
+   "duda": false,
+   "portador": null,
+   "portador_fuente": null,
+   "anteriores": [],
+   "historia": [],
+   "datos": [
+    {
+     "texto": "Katana asociada al dios Izanagi.",
+     "fuente": "amigo"
+    },
+    {
+     "texto": "Catherine cuenta que hay un arma legendaria por cada dios, forjadas por Mineru, diosa de la herrería.",
+     "fuente": "amigo"
+    }
+   ],
+   "buscar": [
+    "Izanagi una katana"
+   ]
+  },
+  {
+   "id": "latigo-de-nemesis",
+   "nombre": "Látigo de Némesis",
+   "alias": [],
+   "icono": "whip",
+   "duda": true,
+   "portador": null,
+   "portador_fuente": null,
+   "anteriores": [],
+   "historia": [],
+   "datos": [
+    {
+     "texto": "Látigo asociado a Némesis.",
+     "fuente": "amigo"
+    },
+    {
+     "texto": "Catherine cuenta que hay un arma legendaria por cada dios, forjadas por Mineru, diosa de la herrería.",
+     "fuente": "amigo"
+    }
+   ],
+   "buscar": [
+    "Némesis látigo"
+   ]
+  },
+  {
+   "id": "arco-de-mikoto",
+   "nombre": "Arco de Mikoto",
+   "alias": [],
+   "icono": "high-shot",
+   "duda": false,
+   "portador": null,
+   "portador_fuente": null,
+   "anteriores": [],
+   "historia": [],
+   "datos": [
+    {
+     "texto": "Arco asociado a Mikoto.",
+     "fuente": "amigo"
+    },
+    {
+     "texto": "Catherine cuenta que hay un arma legendaria por cada dios, forjadas por Mineru, diosa de la herrería.",
+     "fuente": "amigo"
+    }
+   ],
+   "buscar": [
+    "Mikoto arco"
+   ]
+  },
+  {
+   "id": "arma-de-noctis",
+   "nombre": "Arma de Noctis",
+   "alias": [],
+   "icono": "winged-sword",
+   "duda": false,
+   "portador": "Noctis",
+   "portador_fuente": "amigo",
+   "anteriores": [],
+   "historia": [],
+   "datos": [
+    {
+     "texto": "Noctis tiene un arma legendaria; los apuntes no dicen cuál es.",
+     "fuente": "amigo"
+    }
+   ],
+   "buscar": [
+    "Noctis tiene un arma legendaria"
+   ]
+  },
+  {
+   "id": "espada-epsilon",
+   "nombre": "Espada Epsilon",
+   "alias": [
+    "Epsilon"
+   ],
+   "icono": "shard-sword",
+   "duda": false,
+   "portador": "Rex",
+   "portador_fuente": "amigo",
+   "anteriores": [
+    {
+     "nombre": "Klaus",
+     "fuente": "amigo",
+     "duda": false
+    }
+   ],
+   "historia": [
+    {
+     "texto": "La empuñó Klaus.",
+     "fuente": "amigo"
+    },
+    {
+     "texto": "Rex la tiene: resulta ser el avatar de la espada y la espada le habla.",
+     "fuente": "amigo"
+    }
+   ],
+   "datos": [
+    {
+     "texto": "Espada legendaria; Rex ha tenido visiones desde el arma.",
+     "fuente": "amigo"
+    }
+   ],
+   "buscar": [
+    "Epsilon",
+    "la Espada legendaria",
+    "avatar de la espada"
+   ]
+  }
+ ]
+}
