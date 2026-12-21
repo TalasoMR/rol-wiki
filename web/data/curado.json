@@ -1,196 +1,924 @@
 {
  "lugares": [
-  {"nombre": "Octagonia", "alias": [], "fuente": "yo + amigo",
+  {
+   "nombre": "Octagonia",
+   "alias": [],
+   "fuente": "yo + amigo",
    "resumen": "Capital de Brodia, «parecida a Roma» (amigo). Mejor sitio para comprar armas y armaduras (yo). Allí se celebró el torneo por la Rama Iris (7-feb). Bajo la ciudad está la «verdadera Octagonia»: combates a muerte en el subsuelo (amigo). Se habla de cambiar la capital por un conflicto entre el rey Morion y su hermano Iskandar.",
-   "datos": {"Tiendas (yo)": "Biblioteca (25 de oro por libro), defensa (armadura pesada 100: +2 vida, −1 evasión; ligera 80: +1 vida, +1 evasión; normal 50: +1 vida), tuneo de vestimenta (10 de oro por pieza), magia (tomos 60), armas (báculos y varitas 300: +1 daño; shuriken básico 100/2 daño, plata 150/3, oro 200/4)"},
-   "relacionados": ["Brodia", "Rama Iris", "Morion", "Iskandar", "Gilchris", "Leoxes", "Spartos"]},
-  {"nombre": "Galópolis", "alias": ["Galopolis"], "fuente": "yo + amigo",
+   "datos": {
+    "Tiendas (yo)": "Biblioteca (25 de oro por libro), defensa (armadura pesada 100: +2 vida, −1 evasión; ligera 80: +1 vida, +1 evasión; normal 50: +1 vida), tuneo de vestimenta (10 de oro por pieza), magia (tomos 60), armas (báculos y varitas 300: +1 daño; shuriken básico 100/2 daño, plata 150/3, oro 200/4)"
+   },
+   "relacionados": [
+    "Brodia",
+    "Rama Iris",
+    "Morion",
+    "Iskandar",
+    "Gilchris",
+    "Leoxes",
+    "Spartos"
+   ]
+  },
+  {
+   "nombre": "Galópolis",
+   "alias": [
+    "Galopolis"
+   ],
+   "fuente": "yo + amigo",
    "resumen": "Reino que incluye Megalópolis, Pueblo Greñudo, Termalia y Nebal (amigo). Su capital tiene un casino y cura (yo). Murió la reina; Faris es el actual príncipe y Alibaba el legítimo heredero (yo). Después el Imperio Rem compró Galópolis (los dos apuntes).",
-   "datos": {}, "relacionados": ["Sephoria", "Faris", "Alibaba", "Timerra", "Will", "Imperio Rem"]},
-  {"nombre": "Nebal", "alias": [], "fuente": "amigo",
+   "datos": {},
+   "relacionados": [
+    "Sephoria",
+    "Faris",
+    "Alibaba",
+    "Timerra",
+    "Will",
+    "Imperio Rem"
+   ]
+  },
+  {
+   "nombre": "Nebal",
+   "alias": [],
+   "fuente": "amigo",
    "resumen": "Lugar de política interior «muy negada al resto del mundo» (amigo). Con el Kan Azor y su nueva esposa Belladona llegan el crimen organizado y la banda rival, la Sierpe Negra. Objetivo de Talaso: conquistar Nebal (yo). Después de lo ocurrido allí, Brisia cae sobre Nebal (amigo).",
-   "datos": {}, "relacionados": ["Kan Azor", "Belladona", "Sierpe Negra", "Brisia"]},
-  {"nombre": "Garreg March", "alias": ["Isla de Garreg March"], "fuente": "yo + amigo",
+   "datos": {},
+   "relacionados": [
+    "Kan Azor",
+    "Belladona",
+    "Sierpe Negra",
+    "Brisia"
+   ]
+  },
+  {
+   "nombre": "Garreg March",
+   "alias": [
+    "Isla de Garreg March"
+   ],
+   "fuente": "yo + amigo",
    "resumen": "Escuela e isla de la Iglesia de Seiros, con tres casas: Leones Azules, Águilas Negras y Ciervos Dorados. La dirige Rhea. Al final de la guerra Rhea, que es la diosa Seiros, se convierte en dragón, destruye la isla y provoca un maremoto (cumpliendo el diario de Ringabel). Adenine tiene que reconstruirla.",
-   "datos": {}, "relacionados": ["Rhea", "Seteth", "Byleth", "Leones Azules", "Águilas Negras", "Ciervos Dorados"]},
-  {"nombre": "Cuernoburgo", "alias": ["Nuevo Cuernoburgo", "Antiguo Cuernoburgo"], "fuente": "yo + amigo",
+   "datos": {},
+   "relacionados": [
+    "Rhea",
+    "Seteth",
+    "Byleth",
+    "Leones Azules",
+    "Águilas Negras",
+    "Ciervos Dorados"
+   ]
+  },
+  {
+   "nombre": "Cuernoburgo",
+   "alias": [
+    "Nuevo Cuernoburgo",
+    "Antiguo Cuernoburgo"
+   ],
+   "fuente": "yo + amigo",
    "resumen": "«El inicio de la Tierra, donde se esconde el secreto del Elíseo» (yo). Podría ser el núcleo de la colonización humana (amigo). De allí es Dasu; Olberic es lo único que queda del reino. La Tragedia de Duscur ocurrió por el territorio entre Cuernoburgo y Faerghus. La Puerta de Finis debería conectar con la de Arbolia y dar paso al Elíseo.",
-   "datos": {}, "relacionados": ["Dasu", "Olberic Heisenberg", "Tauro", "Tragedia de Duscur", "Puerta de Finis", "Elíseo"]},
-  {"nombre": "Elíseo", "alias": ["Elisio"], "fuente": "yo + amigo",
+   "datos": {},
+   "relacionados": [
+    "Dasu",
+    "Olberic Heisenberg",
+    "Tauro",
+    "Tragedia de Duscur",
+    "Puerta de Finis",
+    "Elíseo"
+   ]
+  },
+  {
+   "nombre": "Elíseo",
+   "alias": [
+    "Elisio"
+   ],
+   "fuente": "yo + amigo",
    "resumen": "Lugar «arriba» al que quieren llegar muchos, entre ellos Belladona, Talaso (su padre murió intentándolo), Lirio y Elvis. Se llega por la Puerta de Finis si se dan las condiciones adecuadas (amigo).",
-   "datos": {}, "relacionados": ["Talaso", "Belladona", "Puerta de Finis", "Cuernoburgo"]},
-  {"nombre": "Éntida", "alias": ["Entida", "Alcamoth"], "fuente": "yo + amigo",
+   "datos": {},
+   "relacionados": [
+    "Talaso",
+    "Belladona",
+    "Puerta de Finis",
+    "Cuernoburgo"
+   ]
+  },
+  {
+   "nombre": "Éntida",
+   "alias": [
+    "Entida",
+    "Alcamoth"
+   ],
+   "fuente": "yo + amigo",
    "resumen": "Reino del cielo. Solo se sube con la Rama Iris, desde Fierolia. Su capital es Alcamoth. Allí reinan Sorean y Yumea, con la princesa Melia (coronada en el Cap 3).",
-   "datos": {}, "relacionados": ["Melia", "Rama Iris", "Fierolia", "Juegos de Zenobia"]},
-  {"nombre": "Fierolia", "alias": ["Trophop", "TropHop"], "fuente": "yo + amigo",
+   "datos": {},
+   "relacionados": [
+    "Melia",
+    "Rama Iris",
+    "Fierolia",
+    "Juegos de Zenobia"
+   ]
+  },
+  {
+   "nombre": "Fierolia",
+   "alias": [
+    "Trophop",
+    "TropHop"
+   ],
+   "fuente": "yo + amigo",
    "resumen": "Poblado de animales (TropHop) y reino con el rey Gauser. Allí se abren las puertas a Éntida (hace falta la Rama Iris). Desde el Cap 3 se puede acceder al cielo desde Fierolia; con unidad aérea, desde cualquier punto.",
-   "datos": {}, "relacionados": ["Gauser", "Kevin", "Bóreas", "Gronzo"]},
-  {"nombre": "Mekonis", "alias": ["Mekhonis", "Agniratha"], "fuente": "yo + amigo",
+   "datos": {},
+   "relacionados": [
+    "Gauser",
+    "Kevin",
+    "Bóreas",
+    "Gronzo"
+   ]
+  },
+  {
+   "nombre": "Mekonis",
+   "alias": [
+    "Mekhonis",
+    "Agniratha"
+   ],
+   "fuente": "yo + amigo",
    "resumen": "Reino de los mecon. Su capital, Agniratha, es una ciudad completamente de metal. Allí está la Resistencia Huma, nómada, que cura en Mekonis. El rey Akira creó a los Shichibukai.",
-   "datos": {}, "relacionados": ["Akira", "Resistencia Huma", "Dunban"]},
-  {"nombre": "Mercantia", "alias": ["Marcantia"], "fuente": "yo + amigo",
+   "datos": {},
+   "relacionados": [
+    "Akira",
+    "Resistencia Huma",
+    "Dunban"
+   ]
+  },
+  {
+   "nombre": "Mercantia",
+   "alias": [
+    "Marcantia"
+   ],
+   "fuente": "yo + amigo",
    "resumen": "Ciudad de mercaderes: sirve para arreglar barcos y hay boticarios, bastiones, bibliotecas y un coliseo donde los mercaderes compiten con sus adquisiciones. Allí termina el diario de Perder.",
-   "datos": {}, "relacionados": ["Acheron", "Tressa"]},
-  {"nombre": "Lumiere (ciudad)", "alias": ["Ciudad de la Muerte"], "fuente": "yo",
+   "datos": {},
+   "relacionados": [
+    "Acheron",
+    "Tressa"
+   ]
+  },
+  {
+   "nombre": "Lumiere (ciudad)",
+   "alias": [
+    "Ciudad de la Muerte"
+   ],
+   "fuente": "yo",
    "resumen": "«La Ciudad de la Muerte» (ficticia), donde Lirio se reúne con su maestro Arsene y con Sophie. Allí ocurre el Gommage.",
-   "datos": {}, "relacionados": ["Lirio", "Arsene", "Sophie", "Gommage"]},
-  {"nombre": "Uraya", "alias": [], "fuente": "amigo",
+   "datos": {},
+   "relacionados": [
+    "Lirio",
+    "Arsene",
+    "Sophie",
+    "Gommage"
+   ]
+  },
+  {
+   "nombre": "Uraya",
+   "alias": [],
+   "fuente": "amigo",
    "resumen": "Resulta ser una ballena enorme. Allí está Royaume, la ciudad donde Dago y los suyos aceptan el trato de ganar el campeonato de Zenobia. Vandham y Oceana son de allí.",
-   "datos": {}, "relacionados": ["Dago", "Vandham", "Oceana"]},
-  {"nombre": "Mor Ardain", "alias": [], "fuente": "amigo",
+   "datos": {},
+   "relacionados": [
+    "Dago",
+    "Vandham",
+    "Oceana"
+   ]
+  },
+  {
+   "nombre": "Mor Ardain",
+   "alias": [],
+   "fuente": "amigo",
    "resumen": "Otro titán volador gigante que anda sobre los reinos de nubes; lo gobierna Morag. Allí está el laboratorio de Bana.",
-   "datos": {}, "relacionados": ["Morag", "Bana", "Tora"]},
-  {"nombre": "Gestralia", "alias": [], "fuente": "yo + amigo",
+   "datos": {},
+   "relacionados": [
+    "Morag",
+    "Bana",
+    "Tora"
+   ]
+  },
+  {
+   "nombre": "Gestralia",
+   "alias": [],
+   "fuente": "yo + amigo",
    "resumen": "En Faerindell, habitada por gestrales. Tiene el gran casino, una arena y una casa misteriosa en una zona nevada. El Gobernador tiene la ruleta gestral, donde se apuesta la vida.",
-   "datos": {}, "relacionados": ["Monoco"]},
-  {"nombre": "Puerto Valor", "alias": [], "fuente": "yo + amigo",
+   "datos": {},
+   "relacionados": [
+    "Monoco"
+   ]
+  },
+  {
+   "nombre": "Puerto Valor",
+   "alias": [],
+   "fuente": "yo + amigo",
    "resumen": "En Heliodor. Tiene un casino y la mansión de Silvio. Con Puerto Santo (Ylisse) y Solalulú (Valentia), uno de los puertos que quedan abiertos cuando los reyes cierran fronteras.",
-   "datos": {}, "relacionados": ["Silvio", "Servando"]},
-  {"nombre": "Wolfort", "alias": ["Glaucoburgo"], "fuente": "yo + amigo",
+   "datos": {},
+   "relacionados": [
+    "Silvio",
+    "Servando"
+   ]
+  },
+  {
+   "nombre": "Wolfort",
+   "alias": [
+    "Glaucoburgo"
+   ],
+   "fuente": "yo + amigo",
    "resumen": "Territorio de Glaucoburgo (Heliodor), un «minipaís dentro de un país» con minas potentes. Gobierna el patriarca Saymon. Se prepara una boda con Fraguahelada.",
-   "datos": {}, "relacionados": ["Saymon", "Serinoa", "Dasu", "Fraguahelada"]},
-  {"nombre": "Cumbrecantal", "alias": [], "fuente": "yo + amigo",
+   "datos": {},
+   "relacionados": [
+    "Saymon",
+    "Serinoa",
+    "Dasu",
+    "Fraguahelada"
+   ]
+  },
+  {
+   "nombre": "Cumbrecantal",
+   "alias": [],
+   "fuente": "yo + amigo",
    "resumen": "Pueblo de Plegia de donde es Partitio; allí murió su padre, Papp. Mercaderes y una gran mansión; Zelkov se enfrenta a Bargello.",
-   "datos": {}, "relacionados": ["Partitio", "Papp", "Bargello", "Jess"]},
-  {"nombre": "Lumenwald", "alias": [], "fuente": "amigo",
+   "datos": {},
+   "relacionados": [
+    "Partitio",
+    "Papp",
+    "Bargello",
+    "Jess"
+   ]
+  },
+  {
+   "nombre": "Lumenwald",
+   "alias": [],
+   "fuente": "amigo",
    "resumen": "En Faerghus. Iglesia de la diosa Lumiere, con el Abad Francisco (asesinado) y Ophilia. Allí vive Linfan de pequeño; Osvald es cuidado allí por Ophilia.",
-   "datos": {}, "relacionados": ["Abad Francisco", "Ophilia", "Linfan", "Osvald"]},
-  {"nombre": "Astladam", "alias": ["Ástladam"], "fuente": "amigo",
+   "datos": {},
+   "relacionados": [
+    "Abad Francisco",
+    "Ophilia",
+    "Linfan",
+    "Osvald"
+   ]
+  },
+  {
+   "nombre": "Astladam",
+   "alias": [
+    "Ástladam"
+   ],
+   "fuente": "amigo",
    "resumen": "Escuela de Altena de donde viene Waver y donde enseña Cyrus.",
-   "datos": {}, "relacionados": ["Waver Velvet", "Cyrus", "Magilou", "Yukiko"]},
-  {"nombre": "Valsena", "alias": [], "fuente": "yo + amigo",
+   "datos": {},
+   "relacionados": [
+    "Waver Velvet",
+    "Cyrus",
+    "Magilou",
+    "Yukiko"
+   ]
+  },
+  {
+   "nombre": "Valsena",
+   "alias": [],
+   "fuente": "yo + amigo",
    "resumen": "Capital del mundo, en Nohr. Allí están las arcas de Tuno y gobiernan Richard el Grande y Eve.",
-   "datos": {}, "relacionados": ["Tuno", "Richard", "Eve"]},
-  {"nombre": "Valla", "alias": [], "fuente": "yo + amigo",
+   "datos": {},
+   "relacionados": [
+    "Tuno",
+    "Richard",
+    "Eve"
+   ]
+  },
+  {
+   "nombre": "Valla",
+   "alias": [],
+   "fuente": "yo + amigo",
    "resumen": "De acceso difícil, cubierta de niebla. Drakon deja allí a su hija Nowi al unirse a la Legión de Piedranegra.",
-   "datos": {}, "relacionados": ["Drakon", "Nowi", "Gunter"]},
-  {"nombre": "Enbarr", "alias": ["Embarr", "Emberr"], "fuente": "yo + amigo",
+   "datos": {},
+   "relacionados": [
+    "Drakon",
+    "Nowi",
+    "Gunter"
+   ]
+  },
+  {
+   "nombre": "Enbarr",
+   "alias": [
+    "Embarr",
+    "Emberr"
+   ],
+   "fuente": "yo + amigo",
    "resumen": "Capital de Adrestia. Allí está Linhart, el único que puede revertir los fragmentos artificiales. Edelgard se declara emperatriz.",
-   "datos": {}, "relacionados": ["Edelgard", "Linhart", "Adrestia"]}
+   "datos": {},
+   "relacionados": [
+    "Edelgard",
+    "Linhart",
+    "Adrestia"
+   ]
+  }
  ],
  "objetos": [
-  {"nombre": "Rama Iris", "alias": ["Rama iris"], "fuente": "yo + amigo",
+  {
+   "nombre": "Rama Iris",
+   "alias": [
+    "Rama iris"
+   ],
+   "fuente": "yo + amigo",
    "resumen": "Hace falta para subir a Éntida desde Fierolia. En el torneo de Octagonia la ganó Dago (Jassy y Dago combatieron por ella); luego se anunció que Lirio la había robado. Jassy y Dasu consiguieron otra en el Poblado Goblin. Jin y Mahlos suben con una Rama Iris Oscura.",
-   "datos": {}, "relacionados": ["Octagonia", "Éntida", "Lirio", "Dago", "Jassy"]},
-  {"nombre": "Fragmentos", "alias": ["Fragmento", "Fragmento artificial"], "fuente": "yo + amigo",
+   "datos": {},
+   "relacionados": [
+    "Octagonia",
+    "Éntida",
+    "Lirio",
+    "Dago",
+    "Jassy"
+   ]
+  },
+  {
+   "nombre": "Fragmentos",
+   "alias": [
+    "Fragmento",
+    "Fragmento artificial"
+   ],
+   "fuente": "yo + amigo",
    "resumen": "Poder heredado o despertado en algunos personajes (fragmento del tiempo, la fuerza, la luz, el hielo, la oscuridad, el viento, el espacio, la electricidad…). Quien tiene uno puede «despertarlo». Los fragmentos artificiales se crearon con experimentos en Adrestia y Heliodor y reducen la esperanza de vida a unos 10 años; Linhart sabe revertirlos.",
-   "datos": {}, "relacionados": ["Talaso", "Dasu", "Dago", "Jassy", "Edelgard", "Lysithea", "Linhart"]},
-  {"nombre": "Armas legendarias", "alias": ["Arma legendaria"], "fuente": "amigo",
+   "datos": {},
+   "relacionados": [
+    "Talaso",
+    "Dasu",
+    "Dago",
+    "Jassy",
+    "Edelgard",
+    "Lysithea",
+    "Linhart"
+   ]
+  },
+  {
+   "nombre": "Armas legendarias",
+   "alias": [
+    "Arma legendaria"
+   ],
+   "fuente": "amigo",
    "resumen": "Existe un arma legendaria por cada dios, construidas por la diosa Mineru: Mila una daga, Zenobia un martillo, Izanagi una katana, Némesis un látigo, Mikoto un arco. Edelgard tiene un hacha legendaria (Amir) y Dimitri una lanza; Noctis también tiene una.",
-   "datos": {}, "relacionados": ["Mineru", "Zenobia", "Edelgard", "Dimitri", "Noctis"]},
-  {"nombre": "Carteles de Se Busca", "alias": ["Recompensas", "Se busca"], "fuente": "yo + amigo",
+   "datos": {},
+   "relacionados": [
+    "Mineru",
+    "Zenobia",
+    "Edelgard",
+    "Dimitri",
+    "Noctis"
+   ]
+  },
+  {
+   "nombre": "Carteles de Se Busca",
+   "alias": [
+    "Recompensas",
+    "Se busca"
+   ],
+   "fuente": "yo + amigo",
    "resumen": "Los carteles de recompensa de la partida. La evolución de las recompensas aparece al final de la página de Historia.",
-   "datos": {}, "relacionados": ["Talaso", "Dago", "Lirio"]},
-  {"nombre": "Colgante divino de Elvis", "alias": ["Colgante de Elvis"], "fuente": "amigo",
+   "datos": {},
+   "relacionados": [
+    "Talaso",
+    "Dago",
+    "Lirio"
+   ]
+  },
+  {
+   "nombre": "Colgante divino de Elvis",
+   "alias": [
+    "Colgante de Elvis"
+   ],
+   "fuente": "amigo",
    "resumen": "Colgante que Elvis tiene y Tauro necesita; al final se rompe y deja la pista de Cuernoburgo (la segunda pista queda en Hoshido).",
-   "datos": {}, "relacionados": ["Elvis", "Tauro", "Hoshido"]},
-  {"nombre": "Diario de Ringabel", "alias": ["Libro de Ringabel"], "fuente": "amigo",
+   "datos": {},
+   "relacionados": [
+    "Elvis",
+    "Tauro",
+    "Hoshido"
+   ]
+  },
+  {
+   "nombre": "Diario de Ringabel",
+   "alias": [
+    "Libro de Ringabel"
+   ],
+   "fuente": "amigo",
    "resumen": "Libro que escribe solo el futuro. Anunciaba la llegada de la Sonrisa Dorada y que, tras el año de formación en Garreg March, la catástrofe sentenciaría la historia del mundo.",
-   "datos": {}, "relacionados": ["Ringabel", "Garreg March"]},
-  {"nombre": "Vinilo", "alias": [], "fuente": "yo + amigo",
+   "datos": {},
+   "relacionados": [
+    "Ringabel",
+    "Garreg March"
+   ]
+  },
+  {
+   "nombre": "Vinilo",
+   "alias": [],
+   "fuente": "yo + amigo",
    "resumen": "Lo inventaron Tuno y Partitio; con él ya se puede escuchar música. Hace falta un mercader para comercializarlo en Cuernoburgo.",
-   "datos": {}, "relacionados": ["Tuno", "Partitio"]},
-  {"nombre": "Máquina de vapor", "alias": [], "fuente": "amigo",
+   "datos": {},
+   "relacionados": [
+    "Tuno",
+    "Partitio"
+   ]
+  },
+  {
+   "nombre": "Máquina de vapor",
+   "alias": [],
+   "fuente": "amigo",
    "resumen": "Alonzo pide 100.000.000 de monedas de oro por sus derechos en Nobiliaria (Leicester).",
-   "datos": {}, "relacionados": ["Alonzo"]},
-  {"nombre": "Puerta de Finis", "alias": [], "fuente": "yo + amigo",
+   "datos": {},
+   "relacionados": [
+    "Alonzo"
+   ]
+  },
+  {
+   "nombre": "Puerta de Finis",
+   "alias": [],
+   "fuente": "yo + amigo",
    "resumen": "Debería estar conectada a la de Arbolia y dar paso al Elíseo si se dan las condiciones adecuadas. Podría estar relacionada con la Tragedia de Duscur.",
-   "datos": {}, "relacionados": ["Elíseo", "Cuernoburgo", "Tragedia de Duscur"]},
-  {"nombre": "Barco de Talaso", "alias": ["Barco del Capitán Sanada"], "fuente": "yo + amigo",
+   "datos": {},
+   "relacionados": [
+    "Elíseo",
+    "Cuernoburgo",
+    "Tragedia de Duscur"
+   ]
+  },
+  {
+   "nombre": "Barco de Talaso",
+   "alias": [
+    "Barco del Capitán Sanada"
+   ],
+   "fuente": "yo + amigo",
    "resumen": "Pertenece al capitán Sanada (se descubre por una carta). Lleva tres escopetas, cinco cimitarras, alimentos y vestuarios (yo). Lo pintaron al estilo cebolla.",
-   "datos": {}, "relacionados": ["Capitán Sanada", "Talaso"]}
+   "datos": {},
+   "relacionados": [
+    "Capitán Sanada",
+    "Talaso"
+   ]
+  }
  ],
  "sucesos": [
-  {"nombre": "Torneo de la Rama Iris", "alias": [], "fecha": "7-feb", "fuente": "amigo",
+  {
+   "nombre": "Torneo de la Rama Iris",
+   "alias": [],
+   "fecha": "7-feb",
+   "fuente": "amigo",
    "resumen": "En Octagonia, en parejas aleatorias con máscaras, presentado por Batlin. La final fue Jassy y Dago contra Tala y Lirio; ganó el Equipo Burbuja. Después Jassy y Dago combatieron 1 contra 1 por la Rama Iris y ganó Dago.",
-   "datos": {}, "relacionados": ["Octagonia", "Rama Iris", "Dago", "Jassy", "Talaso", "Lirio"]},
-  {"nombre": "Gommage", "alias": ["Gomage"], "fecha": "Cap 3 de Lirio", "fuente": "yo + amigo",
+   "datos": {},
+   "relacionados": [
+    "Octagonia",
+    "Rama Iris",
+    "Dago",
+    "Jassy",
+    "Talaso",
+    "Lirio"
+   ]
+  },
+  {
+   "nombre": "Gommage",
+   "alias": [
+    "Gomage"
+   ],
+   "fecha": "Cap 3 de Lirio",
+   "fuente": "yo + amigo",
    "resumen": "Evento en Lumiere: aparece una figura gigantesca que pinta y la gente se convierte en polvo (Sophie, una de ellas). Lirio va a la expedición para derrotar a la pintora, que representa a Arsene; Yuga los ataca con bombas de pintura.",
-   "datos": {}, "relacionados": ["Lirio", "Sophie", "Arsene", "Isurd", "Yuga"]},
-  {"nombre": "Tragedia de Duscur", "alias": ["Tragedia de Duskur"], "fecha": "", "fuente": "yo + amigo",
+   "datos": {},
+   "relacionados": [
+    "Lirio",
+    "Sophie",
+    "Arsene",
+    "Isurd",
+    "Yuga"
+   ]
+  },
+  {
+   "nombre": "Tragedia de Duscur",
+   "alias": [
+    "Tragedia de Duskur"
+   ],
+   "fecha": "",
+   "fuente": "yo + amigo",
    "resumen": "Provocó la muerte del hermano de Dimitri. Cuernoburgo atacó a Faerghus y murió mucha gente; Tauro cree que tiene que haber algo más detrás de ese ataque.",
-   "datos": {}, "relacionados": ["Dimitri", "Cuernoburgo", "Tauro", "Dasu"]},
-  {"nombre": "Guerra de Garreg March", "alias": ["Destrucción de Garreg March"], "fecha": "4-junio", "fuente": "amigo",
+   "datos": {},
+   "relacionados": [
+    "Dimitri",
+    "Cuernoburgo",
+    "Tauro",
+    "Dasu"
+   ]
+  },
+  {
+   "nombre": "Guerra de Garreg March",
+   "alias": [
+    "Destrucción de Garreg March"
+   ],
+   "fecha": "4-junio",
+   "fuente": "amigo",
    "resumen": "Edelgard ataca como Emperador de Fuego; la clase de Águilas Negras y el Caballero Sanguinario se unen al imperio, Talaso y los suyos se alían con ellos, y Dago y Dasu se unen a Faerghus. Rhea resulta ser Seiros y, convertida en dragón, destruye su isla. El maremoto dispersa a todos: Talaso a Altena, Dasu a Nohr, Dago a Hoshido y Jassy a Brodia.",
-   "datos": {}, "relacionados": ["Edelgard", "Dimitri", "Rhea", "Garreg March"]},
-  {"nombre": "Ejecución de Talaso en Galópolis", "alias": [], "fecha": "Acciones del Cap 3", "fuente": "yo + amigo",
+   "datos": {},
+   "relacionados": [
+    "Edelgard",
+    "Dimitri",
+    "Rhea",
+    "Garreg March"
+   ]
+  },
+  {
+   "nombre": "Ejecución de Talaso en Galópolis",
+   "alias": [],
+   "fecha": "Acciones del Cap 3",
+   "fuente": "yo + amigo",
    "resumen": "Tras robar en la tienda de armas de Octagonia lo pilla la Marina y lo llevan a ejecutar a Galópolis, con unos 300 marines, el almirante Dohalim y Klife. Adenine, con magia de viento, le consigue la llave; Talaso usa y despierta su fragmento, libera a Lirio y huyen por los callejones subterráneos hasta el puerto, donde espera Tauro. Juanito muere al intentar quitar las cadenas.",
-   "datos": {}, "relacionados": ["Talaso", "Adenine", "Tauro", "Lirio", "Dohalim", "Klife"]},
-  {"nombre": "Secuestro de Aedelgard", "alias": [], "fecha": "3-junio", "fuente": "yo + amigo",
+   "datos": {},
+   "relacionados": [
+    "Talaso",
+    "Adenine",
+    "Tauro",
+    "Lirio",
+    "Dohalim",
+    "Klife"
+   ]
+  },
+  {
+   "nombre": "Secuestro de Aedelgard",
+   "alias": [],
+   "fecha": "3-junio",
+   "fuente": "yo + amigo",
    "resumen": "Durante el espectáculo del bufón de las mil máscaras en Enbarr raptan a la princesa Aedelgard (sin querer también a Magus). Fue un secuestro por un pago, con Falco y Adenine. Edelgard convence a su padre y se declara emperatriz.",
-   "datos": {}, "relacionados": ["Aedelgard", "Edelgard", "Falco", "Adenine", "Magus"]},
-  {"nombre": "Fusión de Byleth con Sothis", "alias": [], "fecha": "3-4 junio", "fuente": "yo + amigo",
+   "datos": {},
+   "relacionados": [
+    "Aedelgard",
+    "Edelgard",
+    "Falco",
+    "Adenine",
+    "Magus"
+   ]
+  },
+  {
+   "nombre": "Fusión de Byleth con Sothis",
+   "alias": [],
+   "fecha": "3-4 junio",
+   "fuente": "yo + amigo",
    "resumen": "En la pelea de Remire Kronya, que había poseído a Mónica, mata a Alois y meten a Byleth en un portal: se fusiona con una niña de pelo verde (Sothis) y le queda un color de pelo como el de Flayn o Rhea. Rhea lo manda al trono de la sabiduría.",
-   "datos": {}, "relacionados": ["Byleth", "Sothis", "Kronya", "Alois", "Rhea"]},
-  {"nombre": "Juegos de Zenobia", "alias": ["Campeonato de Zenobia"], "fecha": "21-julio a 14-sep", "fuente": "yo + amigo",
-   "resumen": "Reto en el que se cumple cualquier deseo. Empieza en Fierolia (hace falta la Rama Iris para subir a Éntida). En las puertas de piedra unos remolinos dispersan y mezclan los equipos; hay pruebas (el Gigante, los cerdos, el laberinto del minotauro, la bestia del barco). Murieron Dago, Ansia Oscura, Servando y Skull; Leon Bastralle es el nuevo fragmento de la fuerza. Zenobia se une a la tripulación de Talaso.",
-   "datos": {}, "relacionados": ["Zenobia", "Dago", "Ansia Oscura", "Servando", "Skull", "Leon Bastralle"]},
-  {"nombre": "Coronación de Melia", "alias": ["Prueba de los antiguos"], "fecha": "7-sep", "fuente": "yo + amigo",
+   "datos": {},
+   "relacionados": [
+    "Byleth",
+    "Sothis",
+    "Kronya",
+    "Alois",
+    "Rhea"
+   ]
+  },
+  {
+   "nombre": "Juegos de Zenobia",
+   "alias": [
+    "Campeonato de Zenobia"
+   ],
+   "fecha": "21-julio a 14-sep",
+   "fuente": "yo + amigo",
+   "resumen": "Reto en el que se cumple cualquier deseo, al que acuden las cuatro tripulaciones. En las puertas de piedra unos remolinos las dispersan y mezclan. Dago muere en la prueba del Gigante; el grupo de Dasu supera la de los cerdos y pierde a Skull en la del barco; el de Talaso pierde a Ansia Oscura y Servando en el laberinto del minotauro; unos piratas matan a Jassy (?). León Bastralle es el nuevo fragmento de la fuerza y Zenobia se une a la tripulación de Talaso.",
+   "datos": {},
+   "relacionados": [
+    "Zenobia",
+    "Dago",
+    "Ansia Oscura",
+    "Servando",
+    "Skull",
+    "Leon Bastralle"
+   ]
+  },
+  {
+   "nombre": "Coronación de Melia",
+   "alias": [
+    "Prueba de los antiguos"
+   ],
+   "fecha": "7-sep",
+   "fuente": "yo + amigo",
    "resumen": "Melia pasa la prueba de los antiguos en la sala de los espejos y llega a una cámara con un diario; allí su madre avisa de Yumea, cuya hermana es Benedikta, el fragmento del viento. La coronan con una corona que es la máscara que intentó matarlos. Talaso recibe 10.000 de oro de recompensa.",
-   "datos": {}, "relacionados": ["Melia", "Yumea", "Benedikta", "Talaso"]},
-  {"nombre": "Muerte de Dago", "alias": [], "fecha": "14-sep", "fuente": "amigo",
+   "datos": {},
+   "relacionados": [
+    "Melia",
+    "Yumea",
+    "Benedikta",
+    "Talaso"
+   ]
+  },
+  {
+   "nombre": "Muerte de Dago",
+   "alias": [],
+   "fecha": "14-sep",
+   "fuente": "amigo",
    "resumen": "En la prueba del Gigante Dago intenta matarlo y acaba muriendo. Tras su muerte los rosé se han relevado y ya no se los mata, solo se los esclaviza. Alibaba toma la capitanía de la Sonrisa Dorada y deciden intentar revivirlo.",
-   "datos": {}, "relacionados": ["Dago", "Alibaba", "Azurda"]},
-  {"nombre": "Muerte de Bóreas", "alias": [], "fecha": "Cap 3", "fuente": "yo + amigo",
+   "datos": {},
+   "relacionados": [
+    "Dago",
+    "Alibaba",
+    "Azurda"
+   ]
+  },
+  {
+   "nombre": "Muerte de Bóreas",
+   "alias": [],
+   "fecha": "Cap 3",
+   "fuente": "yo + amigo",
    "resumen": "Al derrotar al pájaro gigante del Poblado Orni, en la caída Bóreas no puede venir por su peso y muere. Gronzo se va a buscar a su padre y Revali se une a la tripulación de Talaso.",
-   "datos": {}, "relacionados": ["Bóreas", "Gronzo", "Revali"]},
-  {"nombre": "Muertes de Ansia Oscura, Servando y Skull", "alias": [], "fecha": "14-sep", "fuente": "yo + amigo",
+   "datos": {},
+   "relacionados": [
+    "Bóreas",
+    "Gronzo",
+    "Revali"
+   ]
+  },
+  {
+   "nombre": "Muertes de Ansia Oscura, Servando y Skull",
+   "alias": [],
+   "fecha": "14-sep",
+   "fuente": "yo + amigo",
    "resumen": "El minotauro mata a Ansia Oscura; Servando no llega a la salida; la bestia del barco elige a Skull. En su última prueba Talaso habla con Arsene y elige que Ringabel viva y que Servando y Ansia Oscura mueran definitivamente.",
-   "datos": {}, "relacionados": ["Ansia Oscura", "Servando", "Skull", "Ringabel", "Arsene"]},
-  {"nombre": "Revuelta de Alibaba en Galópolis", "alias": [], "fecha": "Acciones del Cap 3", "fuente": "amigo",
+   "datos": {},
+   "relacionados": [
+    "Ansia Oscura",
+    "Servando",
+    "Skull",
+    "Ringabel",
+    "Arsene"
+   ]
+  },
+  {
+   "nombre": "Revuelta de Alibaba en Galópolis",
+   "alias": [],
+   "fecha": "Acciones del Cap 3",
+   "fuente": "amigo",
    "resumen": "Alibaba marcha con su rebelión (los bandidos Aluha) al centro de la ciudad. Sharrkan lo enfrenta y pierde; Kouen, emperador del Imperio Rem, manda a Judal, y Dago y Servando son derrotados por un monstruo hasta que llegan Jassy, Linfan y Juniper.",
-   "datos": {}, "relacionados": ["Alibaba", "Dago", "Servando", "Kouen", "Judal", "Jassy"]},
-  {"nombre": "Compra de Galópolis por el Imperio Rem", "alias": [], "fecha": "Entre Caps 2 y 3", "fuente": "yo + amigo",
+   "datos": {},
+   "relacionados": [
+    "Alibaba",
+    "Dago",
+    "Servando",
+    "Kouen",
+    "Judal",
+    "Jassy"
+   ]
+  },
+  {
+   "nombre": "Compra de Galópolis por el Imperio Rem",
+   "alias": [],
+   "fecha": "Entre Caps 2 y 3",
+   "fuente": "yo + amigo",
    "resumen": "El Imperio Rem ha comprado Galópolis; toda la actividad económica pertenece a Hoshido (amigo).",
-   "datos": {}, "relacionados": ["Galópolis", "Kouen"]},
-  {"nombre": "Asesinatos en Lumenwald y Canalsobre", "alias": [], "fecha": "Cap 2", "fuente": "amigo",
+   "datos": {},
+   "relacionados": [
+    "Galópolis",
+    "Kouen"
+   ]
+  },
+  {
+   "nombre": "Asesinatos en Lumenwald y Canalsobre",
+   "alias": [],
+   "fecha": "Cap 2",
+   "fuente": "amigo",
    "resumen": "Matan al Abad Francisco (lobo) en Lumenwald; en Canalsobre se repite un asesinato igual (Giovanna, con las mismas marcas mágicas). Témenos lo relaciona con un libro sobre el asesinato de una tripulación ficticia; la siguiente víctima sería la bailarina Rubi. Regal es vencido y Addam se salva.",
-   "datos": {}, "relacionados": ["Abad Francisco", "Giovanna", "Témenos", "Rubi", "Addam"]},
-  {"nombre": "Fiesta e incendio de la Iglesia de Ignea", "alias": [], "fecha": "Cap 2", "fuente": "amigo",
-   "resumen": "Echan a Pandreo de su iglesia y montan una fiesta con Talaso y los suyos; Shigure se suicida, llega la Marina y la iglesia se incendia por culpa de Linfan. Huyen tras vencer al goron Darunia, consiguen trajes contra el fuego y Pandreo se une a ellos.",
-   "datos": {}, "relacionados": ["Pandreo", "Linfan", "Shigure", "Darunia"]},
-  {"nombre": "Boda de Donnel y Bernadetta", "alias": [], "fecha": "Cap 3", "fuente": "yo + amigo",
+   "datos": {},
+   "relacionados": [
+    "Abad Francisco",
+    "Giovanna",
+    "Témenos",
+    "Rubi",
+    "Addam"
+   ]
+  },
+  {
+   "nombre": "Fiesta e incendio de la Iglesia de Ignea",
+   "alias": [],
+   "fecha": "Cap 2",
+   "fuente": "amigo",
+   "resumen": "Echan a Pandreo de su iglesia y Jassy y los suyos, junto a Talaso y los suyos, le montan una fiesta. Shigure se suicida, llega la Marina y la iglesia se incendia por culpa de Linfan. Huyen tras vencer al goron Darunia, consiguen trajes contra el fuego y Pandreo se une a ellos.",
+   "datos": {},
+   "relacionados": [
+    "Pandreo",
+    "Linfan",
+    "Shigure",
+    "Darunia"
+   ]
+  },
+  {
+   "nombre": "Boda de Donnel y Bernadetta",
+   "alias": [],
+   "fecha": "Cap 3",
+   "fuente": "yo + amigo",
    "resumen": "Talaso convence a Bernadetta de casarse con Donnel; la boda se celebra en Adrestia.",
-   "datos": {}, "relacionados": ["Donnel", "Bernadetta", "Talaso"]},
-  {"nombre": "Nacimiento de Shez y Sindria", "alias": [], "fecha": "7-sep", "fuente": "yo + amigo",
+   "datos": {},
+   "relacionados": [
+    "Donnel",
+    "Bernadetta",
+    "Talaso"
+   ]
+  },
+  {
+   "nombre": "Nacimiento de Shez y Sindria",
+   "alias": [],
+   "fecha": "7-sep",
+   "fuente": "yo + amigo",
    "resumen": "Dorothea rompe aguas en Éntida y Eunie los acoge en su casa. Nacen mellizos, un niño (Shez) y una niña (Sindria). Dorothea no sabe si el padre es Talaso o Lorenz (amigo).",
-   "datos": {}, "relacionados": ["Dorothea", "Eunie", "Shez", "Sindria"]},
-  {"nombre": "Caída de Brisia", "alias": [], "fecha": "Entre Caps 2 y 3", "fuente": "yo + amigo",
+   "datos": {},
+   "relacionados": [
+    "Dorothea",
+    "Eunie",
+    "Shez",
+    "Sindria"
+   ]
+  },
+  {
+   "nombre": "Caída de Brisia",
+   "alias": [],
+   "fecha": "Entre Caps 2 y 3",
+   "fuente": "yo + amigo",
    "resumen": "Hamil trabaja con Belladona y conquistan Brisia, matando a mucha gente, incluida la familia real salvo Lis (cuyo paradero se desconoce).",
-   "datos": {}, "relacionados": ["Hamil", "Belladona", "Lis"]},
-  {"nombre": "Experimentos de fragmentos artificiales", "alias": [], "fecha": "", "fuente": "yo + amigo",
+   "datos": {},
+   "relacionados": [
+    "Hamil",
+    "Belladona",
+    "Lis"
+   ]
+  },
+  {
+   "nombre": "Experimentos de fragmentos artificiales",
+   "alias": [],
+   "fecha": "",
+   "fuente": "yo + amigo",
    "resumen": "Experimentos en Adrestia y Heliodor por los que murieron los hermanos de Edelgard y de Lysithea; sobrevivieron ellas. Los portadores tienen unos 10 años de vida. Un soldado de Heliodor hizo los experimentos y tiene un objeto con el mismo poder; podría haber estado involucrado un fragmento oscuro (Mahlos o Bella Donna).",
-   "datos": {}, "relacionados": ["Edelgard", "Lysithea", "Linhart", "Arundel"]}
+   "datos": {},
+   "relacionados": [
+    "Edelgard",
+    "Lysithea",
+    "Linhart",
+    "Arundel"
+   ]
+  }
  ],
  "dioses": [
-  {"nombre": "Rhea", "alias": ["Seiros", "Arzobispa Rhea"],
+  {
+   "nombre": "Rhea",
+   "alias": [
+    "Seiros",
+    "Arzobispa Rhea"
+   ],
    "resumen": "Arzobispa de Garreg March; en realidad es la diosa Seiros, la Diosa de las Religiones, hija de Sothis. Fundó la primera Iglesia (Seiros) y acabó con Némesis, el Dios del Éter. Tras la guerra destruye la isla en forma de dragón.",
-   "datos": {}},
-  {"nombre": "Sothis", "alias": ["Diosa Madre"],
-   "resumen": "La Diosa Madre, madre de Rhea, que una vez estuvo casada con Vetustel. Está dentro de Byleth, que lleva toda la vida hablando con ella.", "datos": {}},
-  {"nombre": "Vetustel", "alias": ["Betustel"],
-   "resumen": "Dios del que descienden todos los dioses que se conocen. Se ha descubierto que tenía un hermano, una de cuyas hijas era la diosa de los rosé; por eso esa existencia se ha tapado. El Cap 0 menciona su muerte y la caída del observatorio (amigo).", "datos": {}},
-  {"nombre": "Lumiere", "alias": ["Diosa del Veneno"],
-   "resumen": "Diosa del Veneno, de lo perjudicial; hija de Vetustel y de Rea, «la diosa de las religiones» (?: el texto es ambiguo), y fundó Garreg March (amigo); está enemistada con Dunálgida. Pertenece a una tripulación pirata según Témenos. Su iglesia está en Lumenwald.", "datos": {}},
-  {"nombre": "Arsene", "alias": ["Dios de la muerte"],
-   "resumen": "Dios de la Muerte, maestro y pacto de Lirio, con un mundo propio. La gente lo relaciona con la Secta Oscura. La pintora del Gommage es una representación suya. Lirio debe absorber la energía de un fragmento, un arma legendaria o un dios y dársela a Arsene o le quedan 6 años de vida.", "datos": {}},
-  {"nombre": "Efreet", "alias": ["Dios del fuego"],
-   "resumen": "Dios del fuego. Linfan hizo un pacto con él (puede hacer llamas de colores); Dago firma otro contrato con Efreet. Pandreo pasó de la iglesia de Lumiere a la de Efreet.", "datos": {}},
-  {"nombre": "Aladdin", "alias": [],
-   "resumen": "Dios con el que Jassy ha cerrado pacto; reclamó su llegada a Garreg March.", "datos": {}},
-  {"nombre": "Mineru", "alias": ["Diosa de la Herrería"],
-   "resumen": "Diosa de la Herrería. Construyó las armas legendarias (una por cada dios) y las instrucciones del primer mekhon, de Cuernoburgo. Ya ha muerto (hija de Rauru).", "datos": {}},
-  {"nombre": "Zenobia", "alias": ["Diosa de los vientos", "Diosa inalcanzable"],
-   "resumen": "Diosa cuyo arma legendaria es un martillo; preside los Juegos de Zenobia y acaba uniéndose a la tripulación de Talaso (unidad aérea y guerrera). Revali y Adenine la rechazan; Donnel y Tauro la aceptan.", "datos": {}},
-  {"nombre": "Rauru", "alias": [],
-   "resumen": "Antiguo fragmento del tiempo y dios que dejó pistas para su sucesor; está muerto pero tuvo dos hijos: Mineru (ya muerta), Pandoria y Alier. Alier fue derrotado por Judal y está en coma en el Pretorio Indolino.", "datos": {}},
-  {"nombre": "Sonia", "alias": [],
-   "resumen": "Dios mencionado junto a Rauru en las nanas de Cuernoburgo y en la visión de Tauro; podían escoger a un guerrero digno para empuñar un arma muy poderosa.", "datos": {}},
-  {"nombre": "Némesis", "alias": ["Dios del Éter"],
-   "resumen": "Dios del Éter, derrotado por Seiros. Su arma legendaria es un látigo; la reliquia que se roba en el Mausoleo de Garreg March es su espada.", "datos": {}},
-  {"nombre": "Mila", "alias": ["Diosa de la Vida"],
-   "resumen": "Diosa de la Vida. Su arma legendaria es una daga; llamó a Célica, que va a su templo con Boey, Mae, Genny y Cédric.", "datos": {}},
-  {"nombre": "Termi", "alias": ["Dios de las termitas"],
-   "resumen": "Dios de las termitas, en Trophop. Tala habla con él y ahora puede ir encima de él (amigo).", "datos": {}}
+   "datos": {}
+  },
+  {
+   "nombre": "Sothis",
+   "alias": [
+    "Diosa Madre"
+   ],
+   "resumen": "La Diosa Madre, madre de Rhea, que una vez estuvo casada con Vetustel. Está dentro de Byleth, que lleva toda la vida hablando con ella.",
+   "datos": {}
+  },
+  {
+   "nombre": "Vetustel",
+   "alias": [
+    "Betustel"
+   ],
+   "resumen": "Dios del que descienden todos los dioses que se conocen. Se ha descubierto que tenía un hermano, una de cuyas hijas era la diosa de los rosé; por eso esa existencia se ha tapado. El Cap 0 menciona su muerte y la caída del observatorio (amigo).",
+   "datos": {}
+  },
+  {
+   "nombre": "Lumiere",
+   "alias": [
+    "Diosa del Veneno"
+   ],
+   "resumen": "Diosa del Veneno, de lo perjudicial; hija de Vetustel y de Rea, «la diosa de las religiones» (?: el texto es ambiguo), y fundó Garreg March (amigo); está enemistada con Dunálgida. Pertenece a una tripulación pirata según Témenos. Su iglesia está en Lumenwald.",
+   "datos": {}
+  },
+  {
+   "nombre": "Arsene",
+   "alias": [
+    "Dios de la muerte"
+   ],
+   "resumen": "Dios de la Muerte, maestro y pacto de Lirio, con un mundo propio. La gente lo relaciona con la Secta Oscura. La pintora del Gommage es una representación suya. Lirio debe absorber la energía de un fragmento, un arma legendaria o un dios y dársela a Arsene o le quedan 6 años de vida.",
+   "datos": {}
+  },
+  {
+   "nombre": "Efreet",
+   "alias": [
+    "Dios del fuego"
+   ],
+   "resumen": "Dios del fuego. Linfan hizo un pacto con él (puede hacer llamas de colores); Dago firma otro contrato con Efreet. Pandreo pasó de la iglesia de Lumiere a la de Efreet.",
+   "datos": {}
+  },
+  {
+   "nombre": "Aladdin",
+   "alias": [],
+   "resumen": "Dios con el que Jassy ha cerrado pacto; reclamó su llegada a Garreg March.",
+   "datos": {}
+  },
+  {
+   "nombre": "Mineru",
+   "alias": [
+    "Diosa de la Herrería"
+   ],
+   "resumen": "Diosa de la Herrería. Construyó las armas legendarias (una por cada dios) y las instrucciones del primer mekhon, de Cuernoburgo. Ya ha muerto (hija de Rauru).",
+   "datos": {}
+  },
+  {
+   "nombre": "Zenobia",
+   "alias": [
+    "Diosa de los vientos",
+    "Diosa inalcanzable"
+   ],
+   "resumen": "Diosa cuyo arma legendaria es un martillo; preside los Juegos de Zenobia y acaba uniéndose a la tripulación de Talaso (unidad aérea y guerrera). Revali y Adenine la rechazan; Donnel y Tauro la aceptan.",
+   "datos": {}
+  },
+  {
+   "nombre": "Rauru",
+   "alias": [],
+   "resumen": "Antiguo fragmento del tiempo y dios que dejó pistas para su sucesor; está muerto pero tuvo dos hijos: Mineru (ya muerta), Pandoria y Alier. Alier fue derrotado por Judal y está en coma en el Pretorio Indolino.",
+   "datos": {}
+  },
+  {
+   "nombre": "Sonia",
+   "alias": [],
+   "resumen": "Dios mencionado junto a Rauru en las nanas de Cuernoburgo y en la visión de Tauro; podían escoger a un guerrero digno para empuñar un arma muy poderosa.",
+   "datos": {}
+  },
+  {
+   "nombre": "Némesis",
+   "alias": [
+    "Dios del Éter"
+   ],
+   "resumen": "Dios del Éter, derrotado por Seiros. Su arma legendaria es un látigo; la reliquia que se roba en el Mausoleo de Garreg March es su espada.",
+   "datos": {}
+  },
+  {
+   "nombre": "Mila",
+   "alias": [
+    "Diosa de la Vida"
+   ],
+   "resumen": "Diosa de la Vida. Su arma legendaria es una daga; llamó a Célica, que va a su templo con Boey, Mae, Genny y Cédric.",
+   "datos": {}
+  },
+  {
+   "nombre": "Termi",
+   "alias": [
+    "Dios de las termitas"
+   ],
+   "resumen": "Dios de las termitas, en Trophop. Tala habla con él y ahora puede ir encima de él (amigo).",
+   "datos": {}
+  }
+ ],
+ "protagonistas": [
+  {
+   "id": "talaso",
+   "nombre": "Talaso",
+   "resumen": "Uno de los cuatro protagonistas, capitán de los Revolucionarios de las Sombras. Portador de un fragmento heredado, lucha con dos katanas. Estudia en las Águilas Negras, se alía con Adrestia, despierta su fragmento al escapar de su ejecución en Galópolis y busca el Elíseo, como quiso su padre. En los Juegos de Zenobia atraviesa el laberinto del minotauro y suma a Zenobia a su tripulación."
+  },
+  {
+   "id": "dago",
+   "nombre": "Dago",
+   "resumen": "Uno de los cuatro protagonistas, capitán de la Sonrisa Dorada y nieto de Osvald. Gana la Rama Iris en Octagonia, reúne a Alibaba, Servando, Tressa, Ringabel y Dave, pasa por los Ciervos Dorados, lucha por Faerghus en la guerra, se casa con Lysithea y firma un contrato con Efreet. Despierta su forma final contra los Torna; muere en la prueba del Gigante y su tripulación quiere revivirlo."
+  },
+  {
+   "id": "dasu",
+   "nombre": "Dasu",
+   "resumen": "Uno de los cuatro protagonistas, al frente del Reino de Cuernoburgo. Príncipe de Cuernoburgo (?) y portador del fragmento del tiempo, puede leer el pasado de otros. Levanta de nuevo su reino con ayuda de los tieflings, estudia en los Leones Azules, lucha por Faerghus, libera gladiadores en Brodia y regresa solo de las pruebas de Zenobia."
+  },
+  {
+   "id": "jassy",
+   "nombre": "Jassy",
+   "resumen": "Uno de los cuatro protagonistas, capitán de la Tripulación del Sol. Pacta con Aladdin, aprende a curar, rescata a Jade y a Drake, salva a la Sonrisa Dorada en la revuelta de Galópolis y consigue con Dasu la Rama Iris. En los Juegos de Zenobia unos piratas lo matan (?) y Takaya se queda su fragmento."
+  }
+ ],
+ "tripulaciones": [
+  {
+   "nombre": "Tripulación de Talaso",
+   "alias": [
+    "Revolucionarios de las Sombras"
+   ],
+   "fuente": "yo + amigo",
+   "resumen": "Los Revolucionarios de las Sombras, una de las cuatro tripulaciones protagonistas, capitaneada por Talaso. Nacen como grupo en Trophop, navegan en el barco que fue del capitán Sanada y acaban los Juegos de Zenobia con Zelkov, Revali y Zenobia junto a su capitán."
+  },
+  {
+   "nombre": "Tripulación de Dago (Sonrisa Dorada)",
+   "alias": [
+    "Sonrisa Dorada",
+    "Piratas de la Sonrisa Dorada"
+   ],
+   "fuente": "amigo",
+   "resumen": "La Sonrisa Dorada, una de las cuatro tripulaciones protagonistas, fundada por Dago. Se forma con Alibaba, Servando y Tressa y crece con Ringabel y Dave; vive del mercado y los espectáculos además del combate. Tras la muerte de Dago, Alibaba toma la capitanía."
+  },
+  {
+   "nombre": "Tripulación de Dasu",
+   "alias": [
+    "Reino de Cuernoburgo"
+   ],
+   "fuente": "amigo",
+   "resumen": "El Reino de Cuernoburgo, una de las cuatro tripulaciones protagonistas, capitaneada por Dasu. Su meta es levantar Cuernoburgo: suma a los tieflings y a gladiadores liberados, y por ella pasan Hikari, Ansia Oscura, Partitio, Waver, Témenos y Agnea."
+  },
+  {
+   "nombre": "Tripulación de Jassy",
+   "alias": [
+    "Tripulación del Sol"
+   ],
+   "fuente": "amigo",
+   "resumen": "La Tripulación del Sol, una de las cuatro tripulaciones protagonistas, capitaneada por Jassy. Con ella van Linfan, Juniper, Drake y Pandreo, y rescata a sus aliados en los momentos más difíciles. Tras los Juegos de Zenobia quedan Linfan, Juniper y Drake."
+  }
  ]
 }

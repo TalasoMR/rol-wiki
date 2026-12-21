@@ -1,223 +1,413 @@
 {
- "introduccion": "Resumen cronológico de la partida según los apuntes de mi amigo (la crónica «HistoriaPLAY», con fechas de sesión) y los míos (marcados con YO cuando solo salen en los míos). Las fechas son las de las sesiones tal como están escritas; los apuntes no indican el año.",
+ "introduccion": "La partida contada por capítulos, con sus cuatro protagonistas: Talaso, Dago, Dasu y Jassy, y sus tripulaciones. Combina la crónica «HistoriaPLAY» (con las fechas de sesión tal como están escritas; no indican el año) y los apuntes de Talaso. Cada apartado señala de qué apuntes sale.",
  "ultimo": {
   "fecha": "20-dic",
-  "titulo": "Tras los Juegos de Zenobia: duelos, entrenamientos y la boda de Wolfort",
+  "titulo": "Después de los Juegos de Zenobia: las cuatro tripulaciones",
   "resumen": [
-   "Dasu vuelve solo a su barco, donde espera su tripulación entre llantos. La tripulación de Jassy se reduce a Linfan, Juniper y Drake.",
-   "Talaso, Zelkov, Revali y Zenobia llegan al fin con su tripulación; la entrada de Zenobia causa mucho revuelo, sobre todo en Revali. Revali y Adenine no la quieren; hay que ganarse su respeto.",
-   "En la tripulación de Dago, Dave (sin brazo) se va y Alibaba toma la capitanía; deciden intentar revivir a Dago. Tras su muerte los rosé ya no son asesinados, solo esclavizados.",
-   "Los reyes del mundo cierran fronteras pero abren Puerto Valor (Heliodor), Puerto Santo (Ylisse) y Solalulú (Valentia). Desde Fierolia se puede subir a las ciudades del cielo; quien tenga unidad aérea entra por cualquier punto.",
-   "Talaso va a Wolfort (Glaucoburgo): conoce a Reyn, a Erador, al patriarca Saymon (padre de Dasu), a Anna, Benedict y Serinoa, y les revela que Dasu está vivo; lo descubren como criminal de medio millón de recompensa. Después compra de todo en Octagonia, donde se habla de cambiar la capital.",
-   "YO: lecturas de Cocina y Magia de Trueno (Donnel consigue una habilidad, Dorothea me iguala en magia) y de Cazador (a Zelkov le sale bien)."
+   "Talaso llega con Zelkov, Revali y Zenobia, cuya entrada causa mucho revuelo (Revali y Adenine no la quieren). Entrena magia en Éntida; en Wolfort revela a Saymon que su hijo Dasu está vivo y lo descubren como criminal de medio millón de recompensa; después compra en Octagonia. Sus lecturas dan a Donnel una habilidad nueva, a Dorothea la iguala con Talaso en magia y a Zelkov le salen bien.",
+   "La Sonrisa Dorada llora a Dago: Dave (sin brazo) abandona la tripulación, Alibaba toma la capitanía y deciden intentar revivirlo. Van a Fierolia a entrenar, a la capital de Ylisse, a Rocaudaz (un antiguo boticario y el diario de Peredir) y a S'wakii.",
+   "Dasu vuelve solo a su barco, donde su tripulación lo recibe entre llantos. Entrena en Fierolia con Agnea y marcha a Gestralia, donde gana mucho dinero en el casino y la arena y conoce al Gobernador y su ruleta, en la que se apuesta la vida.",
+   "En la Tripulación del Sol solo se oyen llantos: a Jassy lo habían matado unos piratas (?). Drake da su deuda por saldada, parte de la tripulación se va y quedan Linfan, Juniper y Drake.",
+   "En el mundo: los reyes cierran fronteras, pero abren Puerto Valor, Puerto Santo y Solalulú; desde Fierolia se puede subir a las ciudades del cielo. Tras la muerte de Dago, a los rosé ya no se los mata, sino que se los esclaviza."
   ]
  },
  "arcos": [
-  {"id": "c0-megalopolis", "grupo": "Capítulo 0 — El pasado de Talaso", "fecha": "6-feb", "fuente": "amigo", "titulo": "Megalópolis: el fragmento heredado",
+  {
+   "id": "c0-megalopolis",
+   "grupo": "Capítulo 0 — Orígenes",
+   "fecha": "6-feb",
+   "fuente": "amigo",
+   "titulo": "Megalópolis: el fragmento heredado",
    "resumen": [
-    "Tala, de 9 años, es de Megalópolis (Galópolis) y recibe el fragmento por transferencia de poder. Es hermano de Sinbad; su padre, Bard, tenía favoritismos hacia Sinbad.",
+    "Talaso, de 9 años, es de Megalópolis (Galópolis) y recibe el fragmento por transferencia de poder. Es hermano de Sinbad; su padre, Bard, tenía favoritismos hacia Sinbad.",
     "Habla con Fuga, se encuentra con Zainab y con Sinbad defendiendo a un fauno herido con un escudo de Plegia; Sharrkan, joven despiadado, pudo con los guerreros plegianos.",
     "Despierta su fragmento y placa a un plegiano que amenazaba a Sinbad; el padre acaba con el hombre.",
     "Tres días después la reina de Galópolis, Sephoria, se lleva a Bard para la guerra. Dos semanas más tarde dan a entender que ha muerto y entregan un anillo suyo."
-   ]},
-  {"id": "c0-nebal", "grupo": "Capítulo 0 — El pasado de Talaso", "fecha": "6-feb", "fuente": "amigo", "titulo": "Nebal: la Sierpe Negra y el Kan Azor",
+   ]
+  },
+  {
+   "id": "c0-nebal",
+   "grupo": "Capítulo 0 — Orígenes",
+   "fecha": "6-feb",
+   "fuente": "amigo",
+   "titulo": "Nebal: la Sierpe Negra y el Kan Azor",
    "resumen": [
-    "Siete años después Kassim y Zainab le sugieren a Tala irse a Nebal. Allí notan crimen organizado y conocen a Eric.",
+    "Siete años después Kassim y Zainab le sugieren a Talaso irse a Nebal. Allí notan crimen organizado y conocen a Eric.",
     "Entran en el escuadrón del hijo del Kan Azor, Águila, por encima de Ali Baba; conocen a su hermana Jessica. La Sierpe Negra se une a Nebal tras la llegada de Belladona, nueva mujer del Kan Azor; aparecen Cloe (hermana de Belladona) y Zelkov.",
-    "El plan conjunto es robar a un gran mercader de Brisia. Belladona (fragmento de la lengua / del espacio) descubre a Tala como fragmento; Águila muere y ella amenaza a los demás con que no se sepa nada.",
-    "Zelkov persigue a Tala, que huye; hablan y deciden ir a Nueva Delsta (Leicester)."
-   ]},
-  {"id": "c0-nueva-delsta", "grupo": "Capítulo 0 — El pasado de Talaso", "fecha": "6-feb", "fuente": "amigo", "titulo": "Nueva Delsta: Padre y Madre",
+    "El plan conjunto es robar a un gran mercader de Brisia. Belladona (fragmento de la lengua / del espacio) descubre a Talaso como fragmento; Águila muere y ella amenaza a los demás con que no se sepa nada.",
+    "Zelkov persigue a Talaso, que huye; hablan y deciden ir a Nueva Delsta (Leicester)."
+   ]
+  },
+  {
+   "id": "c0-nueva-delsta",
+   "grupo": "Capítulo 0 — Orígenes",
+   "fecha": "6-feb",
+   "fuente": "amigo",
+   "titulo": "Nueva Delsta: Padre y Madre",
    "resumen": [
     "Zelkov confirma que, como mucha gente, Belladona quiere llegar al Elíseo; habla del contexto del Cap 0 (muerte de Vetustel y caída del observatorio) y de la teoría de que Belladona pertenece a la Secta Oscura.",
-    "Nueva Delsta es una ciudad victoriana: de día, éxitos sociales; de noche, la ciudad de la Sierpe Negra. Se presenta Millard, clérigo cuentacuentos, y conocen a Padre (Cless) y a Madre (Chloé). Tala acaba yendo con Throne y Padre."
-   ]},
-  {"id": "c1-torneo", "grupo": "Capítulo 1", "fecha": "7-feb", "fuente": "amigo", "titulo": "Octagonia: el torneo de la Rama Iris",
+    "Nueva Delsta es una ciudad victoriana: de día, éxitos sociales; de noche, la ciudad de la Sierpe Negra. Se presenta Millard, clérigo cuentacuentos, y conocen a Padre (Cless) y a Madre (Chloé). Talaso acaba yendo con Throne y Padre."
+   ]
+  },
+  {
+   "id": "c0-capitanes",
+   "grupo": "Capítulo 0 — Orígenes",
+   "fecha": "6-feb y 7-feb",
+   "fuente": "yo + amigo",
+   "titulo": "Jassy, Dago y Dasu: una infancia en común",
    "resumen": [
-    "Tala y Zelkov llegan a Octagonia (capital de Brodia). Zelkov ve a Lirio, a quien debe matar por encargo de Padre; Lirio también busca la Rama Iris y se lleva bien con Tala.",
-    "Se reencuentran las tripulaciones de Jassy, Dago y Dasu (Dasu tras 1 año y Tala con Sinbad tras 3). Torneo en parejas aleatorias con máscaras, presentado por Batlin. La final: Jassy y Dago contra Tala y Lirio; gana el Equipo Burbuja.",
-    "Rob, abuelo de Jassy, cuenta que los salvó con Jade y que Osvald, abuelo de Dago, está en la cárcel. Lirio dice pertenecer a la Legión de su jefa Apollyon.",
-    "Jassy y Dago combaten 1 contra 1 por la Rama Iris y gana Dago; el público persigue a «un rosé» y acaba en victoria para Dago y compañía."
-   ]},
-  {"id": "c1-acciones-1", "grupo": "Capítulo 1", "fecha": "Acciones", "fuente": "amigo", "titulo": "Primeras acciones: Cuernoburgo, Kora, Ylisse y Lumenwald",
+    "De pequeños, Jade y Rob, abuelo de Jassy y exgobernador de Dundrasyll, salvaron a Jassy, Dago y Dasu. Los tres recuerdan haber visto a Cornalino curarse casi al instante de sus heridas de guerra.",
+    "Dago es nieto de Osvald, que está en la cárcel. Dasu viene de Cuernoburgo y es hijo de Saymon, patriarca de Wolfort."
+   ]
+  },
+  {
+   "id": "c1-torneo",
+   "grupo": "Capítulo 0 — Octagonia y primeras acciones",
+   "fecha": "7-feb",
+   "fuente": "amigo",
+   "titulo": "Octagonia: el torneo de la Rama Iris",
    "resumen": [
-    "Dasu: Goreman (Goremand) ha secuestrado a Heath, hermano de Charlotte, que se une a la tripulación. En Cuernoburgo conocen a Olberic Heisenberg, único superviviente del reino; vencen a Lon Ku, cuya katana era de Erdhart, cuñado de Olberic. Dasu pregunta por sus primos Noctis y Klife. Olberic pide ir a Mekonis a por su hermana Ashera.",
-    "Dago: llega a la isla de Kora (Piratas de Lindoria) y combate con ella y su tripulación; Zeke parte la isla por la mitad. Acaba en Termalia, conoce a Tressa y llega a Leon Bastralle (Yonkou), que mata a Billy; Tressa se une a su tripulación.",
-    "Tala: en Ylisse conoce a Donel, a Chrome y Lisa; se enfrentan a Plegia y a Sho, y Donel se une al equipo hacia Hoshido. Zelkov le cuenta a Tala lo de Throne: parió un bebé de pelo blanco que dejó con Millard.",
-    "Jassy: rescatan a Jade (princesa de Dundrasyll, emparentada con Jassy). En Lumenwald conocen a Linfan, que tiene pacto con Efreet; hacen el Rito de la Llama Sagrada y Linfan se une a la tripulación.",
-    "Noticias: la Rama Iris ha sido robada por Lirio (recompensa 50.000, visto por última vez en Faerindell)."
-   ]},
-  {"id": "c1-faerindell", "grupo": "Capítulo 1", "fecha": "8-mar y 13-mar", "fuente": "amigo", "titulo": "Faerindell: druidas, goblins y la Rama Iris",
+    "En Octagonia (capital de Brodia) coinciden las cuatro tripulaciones para luchar por la Rama Iris: Dasu se reencuentra con los de Jassy tras 1 año y Talaso con su hermano Sinbad tras 3. Zelkov ve a Lirio, a quien debía matar por encargo de Padre, y Lirio se entiende con Talaso.",
+    "Torneo en parejas aleatorias con máscaras, presentado por Batlin. La final: Jassy y Dago contra Talaso y Lirio; gana el Equipo Burbuja.",
+    "Jassy y Dago combaten 1 contra 1 por la Rama Iris y gana Dago; el público persigue a «un rosé» y Dago y los suyos salen victoriosos.",
+    "Rob cuenta a Jassy, Dago y Dasu que Osvald está preso y que necesita la Rama Iris para hablar con Sorean, rey de los éntidas. Dasu marcha a Cuernoburgo."
+   ]
+  },
+  {
+   "id": "c1-acciones-1",
+   "grupo": "Capítulo 0 — Octagonia y primeras acciones",
+   "fecha": "Acciones",
+   "fuente": "amigo",
+   "titulo": "Primeras acciones de las cuatro tripulaciones",
    "resumen": [
-    "Dasu busca a sus primos en la base de la Marina de Heliodor; recibe la carta de Ansia Oscura. Un vicealmirante captura a Dago por admitir que es capitán; los Piratas de la Sonrisa Dorada lo rescatan con ayuda de Motoha.",
-    "Las tripulaciones llegan al Poblado Druida; vencen a los goblins que atacaban. Elvis y Tauro estudian el origen de Cuernoburgo (núcleo de la colonización humana) y el colgante divino de Elvis. Dasu compra a una niña a Floren, gobernadora de Faerindell.",
-    "En el Poblado Goblin: Jassy se enfrenta a Minthara; Dasu lee su pasado (minera del Under Dark con símbolo de la luz). Jassy y Dasu consiguen la Rama Iris; Tala escapa con Lirio, Tauro y Elvis. Mitsuru se lleva a Charlotte herida.",
-    "Tala sabe por Yan Long que el bebé de Zelkov se perdió; Millard se ha unido a la tripulación de Dagas. Sinbad se enfada por la muerte de su madre.",
-    "Tauro obtiene su información: Cuernoburgo podría ser el inicio de la Tierra; menciona a los dioses Sonia y Rauru y que la segunda pista queda en Hoshido; el colgante se rompe.",
-    "Muere la reina de Galópolis; Sephoria es consejera del Sultán y Faris el próximo heredero (no Alibaba)."
-   ]},
-  {"id": "c1-acciones-2", "grupo": "Capítulo 1", "fecha": "Acciones", "fuente": "amigo", "titulo": "Segundas acciones: Trophop, Cumbrecantal, Nobiliaria y Solalulú",
+    "Talaso: roba un puñal en Octagonia y en Ylisse conoce a Donnel, Chrome y Lisa; con Zelkov derrota al príncipe Sho de Plegia. Donnel se une al equipo y Talaso cuenta a Zelkov que ayudó a Throne a esconder a su bebé, de pelo blanco.",
+    "Dago: combate contra Kora y los Piratas de Lindoria hasta que Zeke parte la isla; en Termalia conoce a Tressa, salva a Servando y Alibaba y se enfrenta al territorio de León Bastralle. Tressa se une a la Sonrisa Dorada.",
+    "Dasu: Charlotte se une mientras busca a su hermano Heath; en Cuernoburgo conoce a Olberic, vence a Lon Ku, revela quién es y el pueblo lo aclama. Olberic le pide recuperar a su hermana Ashera en Mekonis.",
+    "Jassy: con Drake rescata en Octagonia a Jade, princesa de Dundrasyll y pariente suya; en Lumenwald conoce a Linfan, que se une tras el Rito de la Llama Sagrada.",
+    "Noticias: Lirio ha robado la Rama Iris (50.000 de recompensa)."
+   ]
+  },
+  {
+   "id": "c1-faerindell",
+   "grupo": "Capítulo 1",
+   "fecha": "8-mar y 13-mar",
+   "fuente": "amigo",
+   "titulo": "Faerindell: druidas, goblins y la Rama Iris",
    "resumen": [
-    "Tala: hace las paces entre Lirio y Zelkov; va a Trophop (Fierolia), donde conoce a Bóreas y al príncipe Kevin; Goreman convierte en niño a Gronzo, el lobo amigo de Kevin. Bóreas y Gronzo se unen a la tripulación; el barco pertenece al capitán Sanada. Se nombran «Revolucionarios de las Sombras». En Cumbrecantal Zelkov gana el duelo de veneno a Barguello, que le dice que Madre está en Glaucoburgo.",
-    "Dasu: afianza la relación con Karlach y los tieflings y mejora Cuernoburgo. En Nobiliaria (Leicester) Alonzo los timó y pide 100.000.000 por la máquina de vapor. En Lumenwald encuentran asesinado al Abad Francisco.",
-    "Jassy: con Linfan, ayuda en Fierolia a Juniper, que se une; en Solalulú ayudan a Grey y a la sirena Michelle.",
-    "Dago: recluta a Ringabel y su libro del futuro; Tressa y Alibaba van a Cumbrecantal y vencen a Lionel y Yugo; en Puerto Santo conocen a Dave y Narr."
-   ]},
-  {"id": "c1-mundo", "grupo": "Capítulo 1", "fecha": "Entre Caps 1 y 2", "fuente": "yo + amigo", "titulo": "Qué pasa en el mundo",
+    "Dasu recibe en Heliodor una carta de Ansia Oscura y lo guía hasta el Poblado Druida, donde ya están las tripulaciones de Jassy y Talaso. Un vicealmirante apresa a Dago por declararse capitán; su tripulación paga a Motoha para rescatarlo.",
+    "En el Poblado Druida, Elvis y Tauro estudian el origen de Cuernoburgo. Dasu compra a una niña a la gobernadora Floren.",
+    "En el Poblado Goblin: Dago salva a Yan Long; Jassy se enfrenta a Minthara y Dasu lee su pasado. Jassy y Dasu consiguen juntos la Rama Iris; Talaso escapa con Lirio, Tauro y Elvis. Dasu lleva a los tieflings a Cuernoburgo.",
+    "Talaso descubre que el bebé perdido era el de Zelkov y comunica a Sinbad la muerte de su madre. Dago se hace con los corazones de los druidas.",
+    "Tauro ve que Cuernoburgo podría ser el inicio de la Tierra. Muere la reina de Galópolis. Jassy acaba con Minthara."
+   ]
+  },
+  {
+   "id": "c1-acciones-2",
+   "grupo": "Capítulo 1",
+   "fecha": "Acciones",
+   "fuente": "amigo",
+   "titulo": "Segundas acciones de las cuatro tripulaciones",
+   "resumen": [
+    "Talaso: hace las paces entre Lirio y Zelkov; en Trophop se le unen Bóreas y Gronzo, y la tripulación se nombra «Revolucionarios de las Sombras». En Cumbrecantal Zelkov gana a Barguello el duelo de veneno.",
+    "Dago: fortalece a su tripulación y su fragmento con Servando; recluta a Ringabel y su libro del futuro, gana 1.000 de oro cazando un grifo, gana con Tressa una competición mercantil en Cumbrecantal y en Puerto Santo recluta a Dave, que resulta ser familia suya.",
+    "Dasu: mejora la defensa de Cuernoburgo y convence al pueblo de convivir con los tieflings; en Leicester le timan con la máquina de vapor; en Lumenwald halla asesinado al Abad Francisco y parte hacia Garreg March.",
+    "Jassy: aprende a curar, recluta a Juniper en Fierolia y en Solalulú cumple la misión de la sirena Michelle, que les cede un barco. Se plantea ser paladín de Aladdin."
+   ]
+  },
+  {
+   "id": "c1-mundo",
+   "grupo": "Capítulo 1",
+   "fecha": "Entre Caps 1 y 2",
+   "fuente": "yo + amigo",
+   "titulo": "Qué pasa en el mundo",
    "resumen": [
     "Faris es nombrado heredero de Galópolis. Timerra (hija de Sephoria) es la prometida del Sultán, que le saca unos 35 años y tiene cáncer de piel; Faris se casará con Zephia (hermana de Sho) y se acuesta con Orochi.",
     "Sho no atacó Ylisse: fue un clon. Naji pertenece al Gremio de Bana. Trode (troll) habla con su hija Medea, convertida en caballo, para reclamar Cuernoburgo.",
     "Jin y Mahlos cuelgan en su barco sus carteles de recompensa (hielo y oscuridad) y suben a Éntida con una Rama Iris Oscura.",
-    "Nuevas recompensas: Lirio 60.000, Talaso 25.000, Donel 30.000, Zeke 50.000, Kora 20.000, Newte 5.000."
-   ]},
-  {"id": "c2-llegada", "grupo": "Capítulo 2 — Garreg March", "fecha": "14-abril", "fuente": "yo + amigo", "titulo": "Camino a la escuela: Remire y Garreg March",
+    "Nuevas recompensas: Lirio 60.000, Talaso 25.000, Donnel 30.000, Zeke 50.000, Kora 20.000, Newte 5.000."
+   ]
+  },
+  {
+   "id": "c2-llegada",
+   "grupo": "Capítulo 2 — Garreg March",
+   "fecha": "14-abril",
+   "fuente": "yo + amigo",
+   "titulo": "Camino a la escuela: Remire y Garreg March",
    "resumen": [
-    "Tala elige la ruta Sur hacia Garreg March; en Remire, bajo ataque de bandidos, les llega una carta: la Iglesia de Seiros vela por los rosé. Nueva página del diario de Ringabel: tras el año de formación, la catástrofe sentencia la historia del mundo.",
-    "Rhea (arzobispa), Seteth y Flayn los reciben. Jassy habla con Aladdin y cierra pacto; Témenos busca una alianza con Lumiere. Entran Dago, Dasu, Edelgard, Dimitri, Claude, Byleth y finalmente Tala, Zelkov y Lirio.",
-    "Témenos explica que los rosé tienen poderes propios y fundaron la Secta Oscura hace unos 1000 años; Belladona es una rosé. Los grupos se separan (Partitio, Sinbad y Linfan por dinero; Dave, Servando, Tressa y Donel con el espectáculo; Ansia Oscura espera en la puerta el año completo).",
-    "YO: si haces un pacto con el dios de tu fragmento, o te fortaleces o el fragmento te domina; los primeros rosé crearon la Secta Oscura; Cloe (Madre) es hermana de Belladona."
-   ]},
-  {"id": "c2-escuela", "grupo": "Capítulo 2 — Garreg March", "fecha": "6-mayo a 12-mayo", "fuente": "yo + amigo", "titulo": "Los primeros meses de clase",
+    "Las cuatro tripulaciones llegan a Garreg March. Talaso pasa por Remire, atacada por bandidos; Dago recibe una carta de la Iglesia de Seiros, que vela por los rosé; Ringabel lee que tras el año de formación llegará una catástrofe.",
+    "Jassy sella un pacto con Aladdin y entra como guerrero de Rhea. Dasu entra a clase mientras Témenos busca una alianza con Lumiere. Dago y Talaso se incorporan también; comparten información y coinciden en que Jassy necesita fortalecerse.",
+    "Témenos explica que los rosé fundaron la Secta Oscura hace unos 1000 años y que Belladona es rosé. Según los apuntes de Talaso, quien pacta con el dios de su fragmento o se fortalece o el fragmento lo domina."
+   ]
+  },
+  {
+   "id": "c2-escuela",
+   "grupo": "Capítulo 2 — Garreg March",
+   "fecha": "6-mayo a 12-mayo",
+   "fuente": "yo + amigo",
+   "titulo": "Los primeros meses de clase",
    "resumen": [
-    "Adenine, la bibliotecaria, presenta las tres casas: Águilas Negras (Edelgard; magia y política), Leones Azules (Dimitri, príncipe de Faerghus; militar) y Ciervos Dorados (Claude; arqueros, mercaderes y clérigos). Se añade Waver Velvet a las Águilas.",
-    "Reparto de alumnos. Leones Azules: Drake, Alibaba, Zelkov y Dasu, con Byleth de profesor. Águilas Negras: Talaso, Lirio, Hikari y Dorothea, con Yamuraiha. Ciervos Dorados: Dago, Ringabel, Elion y Juniper, con Manuela.",
-    "Dasu habla con Dimitri y Dedu de la Tragedia de Duscur. Petra enseña a Tala y Hikari a despertar la magia. Hikari consigue la Miasma Oscura con Waver.",
-    "Elion recibe una llamada de Lumiere, que le exige obtener el orbe. Tala combate contra Hubert y recupera su túnica (más tarde Hubert se la vuelve a robar).",
-    "Torneo de la cantina: gana Drake el combate de comer. Se anuncia el torneo de Garreg March entre las casas."
-   ]},
-  {"id": "c2-misiones", "grupo": "Capítulo 2 — Garreg March", "fecha": "22-mayo a 31-mayo", "fuente": "amigo", "titulo": "Lonato, el Mausoleo y el arma de Miklain",
+    "Tres casas: Águilas Negras (Edelgard), con Talaso; Leones Azules (Dimitri), con Dasu y el profesor Byleth; Ciervos Dorados (Claude), con Dago.",
+    "Talaso aprende a despertar la magia con Petra, recupera su túnica en un combate con Hubert, consigue un hechizo en la biblioteca y entabla lazos con Dorothea.",
+    "Dago entrena con Alois, habla con Flayn y con Marianne y va con los Ciervos al cañón de Zanado.",
+    "Dasu habla con Dimitri de la Tragedia de Duscur, guarda con Waver el secreto de un libro prohibido y conoce la historia de Ashe.",
+    "En el cañón, Jassy vence con su nueva habilidad, Flash, a un bandido hechizado para que no hable."
+   ]
+  },
+  {
+   "id": "c2-misiones",
+   "grupo": "Capítulo 2 — Garreg March",
+   "fecha": "22-mayo a 31-mayo",
+   "fuente": "amigo",
+   "titulo": "Lonato, el Mausoleo y el arma de Miklain",
    "resumen": [
-    "Los Ciervos Dorados vencen a un bandido (Zelos), al que un mago hechizó para que no hablara; Hubert, aliado del Emperador de Fuego, lo hechizó. Elion desaparece.",
-    "Misión contra Lord Lonato (de la Iglesia de Jill, la del hielo, que planeaba asesinar a Rhea). Dasu nota que el arma de Catherine es legendaria. Talaso habla con Edelgard de su hermana melliza Aedelgard, que la sustituiría si ella muriera, y confirma su alianza con Adrestia.",
-    "Un jinete misterioso asalta el Mausoleo; Byleth se interpone y recoge la reliquia, la espada del dios Némesis. Miklain, hermano de Sylvain, roba otra arma legendaria; la recuperan y pasa a la Iglesia (perteneció al rey Lambert, padre de Dimitri).",
-    "Edelgard confía a Talaso que sus hermanos murieron en los experimentos que también afectaron a Lysithea: es un fragmento artificial. Su tío Arundel fue responsable de la alianza con Heliodor.",
-    "Drake pierde ante Byleth y lo sacan de la escuela. Flayn desaparece."
-   ]},
-  {"id": "c2-flayn", "grupo": "Capítulo 2 — Garreg March", "fecha": "Junio", "fuente": "amigo", "titulo": "Flayn, el Caballero Sanguinario y Elion",
+    "Jassy es liberado del calabozo cuando Dago va a ver al bandido Zelos; más tarde da una clase de daño a los Ciervos.",
+    "Misión contra Lord Lonato con Dasu, que reconoce el arma legendaria de Catherine. Catherine le cuenta que hay un arma por cada dios.",
+    "Byleth recoge en el Mausoleo la espada de Némesis. Miklain roba otra arma legendaria; Talaso y Dago van en la misión para recuperarla.",
+    "Talaso habla con Edelgard de su melliza Aedelgard, firma una alianza con Adrestia y sabe que ambas son fragmentos artificiales.",
+    "Desaparece Flayn. Jassy sigue su rastro con Témenos. Ringabel y Lysithea, de la clase de Dago, juran casarse."
+   ]
+  },
+  {
+   "id": "c2-flayn",
+   "grupo": "Capítulo 2 — Garreg March",
+   "fecha": "Junio",
+   "fuente": "amigo",
+   "titulo": "Flayn, pactos entre casas y el torneo",
    "resumen": [
-    "Dasu, Zelkov y Alibaba descubren un pasadizo en la habitación de Manuela con restos de la Secta Oscura, a Flayn y a Manuela malheridas, y al Caballero Sanguinario, que resulta ser Jeritza (Yeritza), hermano mellizo de Mercedes.",
-    "Dasu investiga la desaparición de Elion y halla su cuerpo descompuesto en un pasadizo; Seteth lo expulsa de la escuela y Dasu se dirige a Canalsobre (Adrestia).",
-    "Zelkov explora el pasadizo: encuentra un contrato con sello de Adrestia dedicado al Caballero Sanguinario, firmado por Solon, Kronya y Thales, y salva a Mónica, secuestrada más de un año.",
-    "Tala convence a Bernadetta de casarse con Donnel; Dago pacta con Marianne su casamiento con Alibaba.",
-    "Festival de la Garza Blanca (gana Ringabel) y batalla de las tres casas en Adrestia: ganan las Águilas."
-   ]},
-  {"id": "c2-enbarr", "grupo": "Capítulo 2 — Garreg March", "fecha": "3-junio", "fuente": "yo + amigo", "titulo": "Enbarr: el secuestro de Aedelgard y la emperatriz",
+    "Dasu, Zelkov y Alibaba hallan a Flayn y Manuela malheridas y desenmascaran al Caballero Sanguinario: es Jeritza. Zelkov, explorando el pasadizo, salva a Mónica.",
+    "Dasu investiga la muerte de Elion y lo expulsan por ello; sella con Dimitri un pacto de ayuda mutua, propone a Ingrid casarse si la obligan y amenaza a Byleth, cuyo pasado y futuro ve.",
+    "Dago pacta con Marianne su boda con Alibaba a cambio de información sobre los rosé, se acerca a Lysithea y averigua por Rhea que su libro podría estar en Dunálgida.",
+    "Talaso convence a Bernadetta de casarse con Donnel y aprende con Linhart sobre los fragmentos artificiales.",
+    "Festival de la Garza Blanca (gana Ringabel) y batalla de las tres casas: ganan las Águilas."
+   ]
+  },
+  {
+   "id": "c2-enbarr",
+   "grupo": "Capítulo 2 — Garreg March",
+   "fecha": "3-junio",
+   "fuente": "yo + amigo",
+   "titulo": "Enbarr: el secuestro de Aedelgard y la emperatriz",
    "resumen": [
     "Linhart descubre que en Adrestia se crearon fragmentos artificiales (a los portadores les quedan unos 10 años) y que sabe revertirlos con una cápsula; está en Enbarr.",
-    "Edelgard pide a Talaso ir a Enbarr: van Tala, Zelkov, Dasu y Hikari. En la posada ven carteles (Sinbad 40k ya capturado, Zeke 200k, Tytos 1,6M…) y la posadera cuenta que raptaron a la princesa Aedelgard tras el espectáculo.",
+    "Edelgard pide a Talaso ir a Enbarr: van Talaso, Zelkov, Dasu y Hikari. En la posada ven carteles (Sinbad 40k ya capturado, Zeke 200k, Tytos 1,6M…) y la posadera cuenta que raptaron a la princesa Aedelgard tras el espectáculo.",
     "Siguen un rastro de hojas hasta un barco volador: Falco habla con Aedelgard y Magus; Bergliez (padre de Caspar) dispara una flecha a Zelkov; sale Adenine. Fue un secuestro por un pago en una función ante el rey Iorius.",
     "Edelgard convence a su padre y se declara emperatriz. Zelkov y Falco se cuelan en el castillo y ven a Edelgard y Hubert con el Caballero Sanguinario, Arundel y Dhoulmagus."
-   ]},
-  {"id": "c2-guerra", "grupo": "Capítulo 2 — Garreg March", "fecha": "3-junio a 4-junio", "fuente": "yo + amigo", "titulo": "Remire, Byleth y la destrucción de Garreg March",
+   ]
+  },
+  {
+   "id": "c2-guerra",
+   "grupo": "Capítulo 2 — Garreg March",
+   "fecha": "3-junio a 4-junio",
+   "fuente": "yo + amigo",
+   "titulo": "Remire, Byleth y la destrucción de Garreg March",
    "resumen": [
-    "En Remire los aldeanos poseídos atacan; Mónica (poseída por Kronya) mata a Alois. Meten a Byleth en un portal y se fusiona con Sothis, quedando con el pelo como Rhea. Talaso despierta su fragmento ante Mónica y Byleth (YO).",
+    "En Remire los aldeanos poseídos atacan; Mónica (poseída por Kronya) mata a Alois. Meten a Byleth en un portal y se fusiona con Sothis, quedando con el pelo como Rhea. Talaso despierta su fragmento ante Mónica y Byleth (solo en los apuntes de Talaso).",
     "Rhea manda a Byleth al trono de la sabiduría; entran el Emperador de Fuego (Edelgard) y Hubert. Atacan los de Adrestia: la clase y el Caballero Sanguinario se unen al imperio, Talaso y los suyos se alían con ellos y Dago y Dasu con Faerghus.",
     "Edelgard saca su arma legendaria (hacha) y Dimitri una lanza. Rhea resulta ser Seiros y se convierte en un dragón gigante que destruye su propia isla. El maremoto dispersa a todos: Talaso a Altena, Dasu a Nohr, Dago a Hoshido y Jassy a Brodia."
-   ]},
-  {"id": "sec-partitio", "grupo": "Misiones secundarias (Cap 2)", "fecha": "7.º mes de navegación", "fuente": "yo + amigo", "titulo": "Secundaria de Partitio: Mekonis, Valsena y Valla",
+   ]
+  },
+  {
+   "id": "sec-partitio",
+   "grupo": "Misiones secundarias (Cap 2)",
+   "fecha": "7.º mes de navegación",
+   "fuente": "yo + amigo",
+   "titulo": "Secundaria de Partitio: Mekonis, Valsena y Valla",
    "resumen": [
     "Partitio, Linfan y Sinbad llevan la llama: en Agniratha (ciudad de metal, Mekonis) escapan del Cara Metálica y llegan al barrio secreto, donde conocen a Valdi, que quiere enfrentarse al rey Akira; Heralda trabaja con Akira. Conocen a Tuno, de la Tripulación de la Espada, y con él inventan el vinilo.",
     "En Valsena (Nohr) recogen las arcas de Tuno y conocen a Richard el Grande, a Eve y a sus hijos (Alfred, Sheba, Fatuo), a Duran y Silas.",
     "Descubren que Kratos, capitán de la Tripulación de la Espada, murió; su hijo Barnabas acabó con una tripulación de 30 con 6 años. Vandham, en Uraya, da información de la tripulación.",
     "En Valla conocen a Drakon, que se une a la Legión de Piedranegra y deja a su hija Nowi; se les une como timonel Dyle."
-   ]},
-  {"id": "sec-tauro", "grupo": "Misiones secundarias (Cap 2)", "fecha": "Meses", "fuente": "yo + amigo", "titulo": "Secundaria de Tauro: la Puerta de Finis",
+   ]
+  },
+  {
+   "id": "sec-tauro",
+   "grupo": "Misiones secundarias (Cap 2)",
+   "fecha": "Meses",
+   "fuente": "yo + amigo",
+   "titulo": "Secundaria de Tauro: la Puerta de Finis",
    "resumen": [
     "Tauro, tras mucho buscar, llega a Cuernoburgo; Olberic lo recibe. Las nanas que recuerda hablaban de Rauru y Sonia y se las cantaban al príncipe Dasu.",
     "Cuernoburgo atacó a Faerghus (Tragedia de Duscur); Tauro cree que hay algo más. La Puerta de Finis debería conectar con la de Arbolia y dar paso al Elíseo.",
     "Aparte, Tauro, Bóreas y Gronzo se equivocan y acaban en Fierolia; Gronzo crece y Fabienne se ofrece a criarlo."
-   ]},
-  {"id": "sec-sinbad", "grupo": "Misiones secundarias (Cap 2)", "fecha": "Meses", "fuente": "yo + amigo", "titulo": "Secundaria de Sinbad: Marina, cárcel y Osvald",
+   ]
+  },
+  {
+   "id": "sec-sinbad",
+   "grupo": "Misiones secundarias (Cap 2)",
+   "fecha": "Meses",
+   "fuente": "yo + amigo",
+   "titulo": "Secundaria de Sinbad: Marina, cárcel y Osvald",
    "resumen": [
     "Sinbad llega a Zophia (Valentia), conoce a Mathilda y entra en la Marina bajo el comandante Yuan. Salva a Artoria del mar y asciende de cadete a oficial; Ganabelt, hermano de Artoria, quería dejarla morir.",
     "En su boda con Mathilda lo arrestan. Torturado, escapa y le ponen una recompensa de 40.000; Claive, primo de Mathilda, objeta el matrimonio. Lo capturan y lo encierran.",
     "En la cárcel conoce a Nelucce y a Osvald (abuelo de Dago). Cless ayuda a Osvald, que escapa de forma escandalosa y acaba en el norte de Faerghus con 650.000 de recompensa y Talaso con 70.000."
-   ]},
-  {"id": "sec-jassy", "grupo": "Misiones secundarias (Cap 2)", "fecha": "Un mes después", "fuente": "yo + amigo", "titulo": "Secundaria de Jassy: Drake, Ignea y el futuro",
-   "resumen": [
-    "Van a ejecutar a Drake en Ylisse (Regnaferox) con 20.000 de recompensa; Kisara lo capturó. Jassy lo rescata. Fafnir, un dragón, busca jinete; Drake conoce a Montario (de la Tripulación de la Espada) en Kaelstrom y consigue el grito del dragón.",
-    "En Galópolis (Nebal) Solon habla con Belladona tras haber raptado a Drake y Linfan (?); el grupo recibe nuevas recompensas (Jassy 50.000, Linfan 5.000, Juniper 15.000).",
-    "En Ignea se reúnen con Pandreo y con Talaso para montar una fiesta; la iglesia se incendia por culpa de Linfan, vencen a Darunia, consiguen trajes contra el fuego y Pandreo se une a ellos.",
-    "Visión del futuro de Drake y Jassy: Talaso con pelo blanco y katanas moradas, debe elegir entre matar a Edelgard o a Aedelgard; Tauro oye «El pasado no debe ser reescrito, sino redescubierto»; Alibaba lucha contra Hakuryuu y, moribundo, pide perdón a Dago."
-   ]},
-  {"id": "c2-mundo", "grupo": "Misiones secundarias (Cap 2)", "fecha": "Entre Caps 2 y 3", "fuente": "yo + amigo", "titulo": "Qué pasa en el mundo",
-   "resumen": [
-    "Solalulú ha sido conquistada por unos piratas misteriosos; muere el rey de Zophia, Lima IV, y lo sustituye Desaix. Yuta se declara líder de los libertadores de Valentia.",
-    "El rey de Galópolis, en sus últimos momentos, tiene un hijo con Timerra, Will, y esperan un segundo. Nombran a Will heredero por encima de Faris, que empieza a tener relaciones con Tithi.",
-    "Célica reúne a Boey, Mae, Genny y Cédric para ir al templo de Mila. Zeke forma la tripulación de los Piratas del Trueno (Soleil, Olba, Harley, Kaeldori) para acabar con los Piratas de la Rosa Rencorosa y la Shichibukai Akane.",
-    "Falco se une a Bana; Klife queda sancionado y pasa a ser guardaespaldas del sultán; Noctis vuelve a Cuernoburgo; Hamil y Belladona conquistan Brisia; Osvald está en Lumenwald cuidado por Ophilia; Edelgard planea un cartel de se busca de su hermana con 70.000."
-   ]},
-  {"id": "c3-acciones-lirio", "grupo": "Capítulo 3 — Acciones", "fecha": "Acciones del Cap 3", "fuente": "yo + amigo", "titulo": "Lirio: el Gommage y la Resistencia Huma",
-   "resumen": [
-    "Lirio va a Lumiere, la Ciudad de la Muerte, a ver a su maestro Arsene y a Sophie. Sucede el Gommage: Sophie se convierte en polvo. Isurd propone una expedición para matar a la pintora (representación de Arsene); van Lirio, Isurd, Levan, Miyabi y Rinyuu.",
-    "Yuga los ataca con bombas de pintura; Lirio despierta con la mitad de su vida y, a punto de suicidarse, lee un cartel que dice que Levan (su ahijado) está vivo. Se enfrenta solo al Sepulturero y sale muy malherido; Arsene le dice que debe absorber la energía de un fragmento, un arma legendaria o un dios, o le quedan 6 años.",
-    "En Mekonis, la Resistencia Huma (nómada) lo cura: Dunban, Sharla (médica), Xeno, Electra y Luis."
-   ]},
-  {"id": "c3-acciones-tala", "grupo": "Capítulo 3 — Acciones", "fecha": "Acciones del Cap 3", "fuente": "yo + amigo", "titulo": "Talaso: Xandria, Octagonia y la ejecución en Galópolis",
+   ]
+  },
+  {
+   "id": "c3-acciones-tala",
+   "grupo": "Acciones antes del Capítulo 3",
+   "fecha": "Entre Caps 2 y 3",
+   "fuente": "yo + amigo",
+   "titulo": "Talaso: Xandria, Octagonia y la ejecución en Galópolis",
    "resumen": [
     "Dorothea cuenta a Talaso que está embarazada de dos hijos y que no sabe si el padre es él o Lorenz. Boda de Donnel con Bernadetta en Adrestia.",
     "En Enbarr, Falco y Adenine los mandan a sustituir a Aedelgard por Edelgard; se llaman los Piratas Xandria y Adenine se une a ellos mientras el resto reconstruye Garreg March.",
     "En Octagonia intentan robar en la tienda de armas y la Marina los pilla; los llevan a ejecutar a Galópolis con el almirante Dohalim y Klife. Adenine consigue quitarle las llaves; Talaso despierta su fragmento, libera a Lirio y huyen por los callejones al puerto, donde espera Tauro.",
-    "Tala vuelve a Fierolia, se encuentra con Gronzo y Bóreas y habla con Termi, el Dios de las termitas."
-   ]},
-  {"id": "c3-acciones-dago", "grupo": "Capítulo 3 — Acciones", "fecha": "Acciones del Cap 3", "fuente": "amigo", "titulo": "Dago: la revuelta de Galópolis y los matrimonios",
+    "Talaso vuelve a Fierolia, se encuentra con Gronzo y Bóreas y habla con Termi, el Dios de las termitas."
+   ]
+  },
+  {
+   "id": "c3-acciones-dago",
+   "grupo": "Acciones antes del Capítulo 3",
+   "fecha": "Entre Caps 2 y 3",
+   "fuente": "amigo",
+   "titulo": "Dago: la revuelta de Galópolis y los matrimonios",
    "resumen": [
     "En Galópolis encuentran a Anna (la princesa Timerra está embarazada del Sultán). Alibaba, con la rebelión de los bandidos Aluha, vence a Sharrkan; llega Kouen, emperador del Imperio Rem, y Judal. Un monstruo derrota a Dago hasta que Jassy, Linfan y Juniper lo vencen; todos huyen.",
     "Dago, con Ringabel, va a Leicester a casarse con Lysithea; luego pacta con Hilda hacerse noble para casarse con su hermana. En Mercantia conocen a Acheron, líder de la ciudad. Dago firma un contrato con Efreet.",
     "Servando y la Sonrisa Dorada hacen su espectáculo en Faerindell y ganan dinero; Servando se cura en la Resistencia Huma."
-   ]},
-  {"id": "c3-acciones-dasu", "grupo": "Capítulo 3 — Acciones", "fecha": "Acciones del Cap 3", "fuente": "amigo", "titulo": "Dasu: Faerghus, Brodia y Cuernoburgo",
+   ]
+  },
+  {
+   "id": "c3-acciones-dasu",
+   "grupo": "Acciones antes del Capítulo 3",
+   "fecha": "Entre Caps 2 y 3",
+   "fuente": "amigo",
+   "titulo": "Dasu: Faerghus, Brodia y Cuernoburgo",
    "resumen": [
     "En Faerghus vencen a Rufus y Cornelia (que desaparece); el hijo de Rufus, Gustadolph, es el heredero, y les dan 20 tanques. En Derdriu (Leicester) hablan con Raphael y Owain y ven a Judith y Claude en el parlamento.",
     "En Puerto Valor visitan a Silvio; actualizan recompensas (Dago 30.000, Alibaba 25.000, Servando 1.000). En Brodia, Hikari gana el torneo subterráneo y libera a 60 gladiadores para el reino de Ku.",
     "Tras Nebal, en Megalópolis, Igor ataca el campamento (Partitio sin dedos «por Ansia Oscura», según el texto); Dasu entra en una ilusión. En Cuernoburgo aparecen los incendios y se pide iglesia y mercader para el vinilo.",
     "En Canalsobre se repite el asesinato del Abad Francisco (Giovanna); Témenos se une a ellos. En Tradia compran un hada, en el Nuevo Poblado Goblin hablan con los de Nocturnia (Noctis, Ignis, Cindy, Prompto), y en Solalulú Agnea se une a ellos. En Astladam hablan con Magilou, Yukiko y Cyrus."
-   ]},
-  {"id": "c3-inicio", "grupo": "Capítulo 3 — Los Juegos de Zenobia", "fecha": "21-julio", "fuente": "yo + amigo", "titulo": "Comienzan los Juegos de Zenobia",
+   ]
+  },
+  {
+   "id": "sec-jassy",
+   "grupo": "Acciones antes del Capítulo 3",
+   "fecha": "Entre Caps 2 y 3",
+   "fuente": "yo + amigo",
+   "titulo": "Jassy: el rescate de Drake, Nebal e Ignea",
    "resumen": [
-    "Los Juegos conceden cualquier deseo. Hay que ir a Fierolia, donde se abren las puertas a Éntida, pero hace falta la Rama Iris. Aparecen Kora, Noctis y Falco; Reyna, capitana de los Piratas Colmillo, tiene 250.000 de recompensa y va con Travis y Trish.",
-    "Tala, perdido, se encuentra con Riki, que le pide ayuda para salvar a una chica malherida (Melia, princesa de Éntida) rodeada de gente muerta. Van a Magna, donde Talaso mata a casi todos los nopon (los extingue, solo quedan unos pocos por el mundo) y huyen perseguidos por Riki.",
-    "Choque con los Piratas Joker (Motoha, Skull, Morgana, Futaba, Ann): raptan a Skull y escapan con él.",
-    "Dago se topa con Máscara de Hierro, Zoik y Tatiana (tripulación del Shichibukai Wolf); huyen con un cóctel molotov de Dave y cae del cielo Rex."
-   ]},
-  {"id": "c3-entida", "grupo": "Capítulo 3 — Los Juegos de Zenobia", "fecha": "7-sep", "fuente": "yo + amigo", "titulo": "Éntida: Melia, el arma de Riki y los mellizos",
+    "Jassy rescata a Drake cuando iban a ejecutarlo en Ylisse; Drake consigue el grito del dragón.",
+    "En Nebal (Galópolis, comprada por el Imperio Rem) Jassy busca con Juniper a los desaparecidos, sabe por Kasumi que Solon mató a su padre y con su grupo acaba con Narr. Echan a Solon y Belladona, que habían raptado a Drake y Linfan (?).",
+    "Recompensas: Jassy 50.000, Juniper 15.000, Linfan 5.000.",
+    "En Ignea montan con Talaso una fiesta para Pandreo; la iglesia arde por culpa de Linfan, vencen a Darunia y Pandreo se une a ellos.",
+    "En Solalulú Juniper se queda un huevo de Cateracta. En Kaelstrom leen el futuro: Drake sobre otro dragón, Talaso decidiendo entre Edelgard y Aedelgard, Tauro ante una revelación sobre el pasado y Alibaba moribundo pidiendo perdón a Dago."
+   ]
+  },
+  {
+   "id": "c3-acciones-lirio",
+   "grupo": "Acciones antes del Capítulo 3",
+   "fecha": "Entre Caps 2 y 3",
+   "fuente": "yo + amigo",
+   "titulo": "Lirio: el Gommage y la Resistencia Huma",
+   "resumen": [
+    "Lirio va a Lumiere, la Ciudad de la Muerte, a ver a su maestro Arsene y a Sophie. Sucede el Gommage: Sophie se convierte en polvo. Isurd propone una expedición para matar a la pintora (representación de Arsene); van Lirio, Isurd, Levan, Miyabi y Rinyuu.",
+    "Yuga los ataca con bombas de pintura; Lirio despierta con la mitad de su vida y, a punto de suicidarse, lee un cartel que dice que Levan (su ahijado) está vivo. Se enfrenta solo al Sepulturero y sale muy malherido; Arsene le dice que debe absorber la energía de un fragmento, un arma legendaria o un dios, o le quedan 6 años.",
+    "En Mekonis, la Resistencia Huma (nómada) lo cura: Dunban, Sharla (médica), Xeno, Electra y Luis."
+   ]
+  },
+  {
+   "id": "c2-mundo",
+   "grupo": "Acciones antes del Capítulo 3",
+   "fecha": "Entre Caps 2 y 3",
+   "fuente": "yo + amigo",
+   "titulo": "Qué pasa en el mundo",
+   "resumen": [
+    "Solalulú ha sido conquistada por unos piratas misteriosos; muere el rey de Zophia, Lima IV, y lo sustituye Desaix. Yuta se declara líder de los libertadores de Valentia.",
+    "El rey de Galópolis, en sus últimos momentos, tiene un hijo con Timerra, Will, y esperan un segundo. Nombran a Will heredero por encima de Faris, que empieza a tener relaciones con Tithi.",
+    "Célica reúne a Boey, Mae, Genny y Cédric para ir al templo de Mila. Zeke forma la tripulación de los Piratas del Trueno (Soleil, Olba, Harley, Kaeldori) para acabar con los Piratas de la Rosa Rencorosa y la Shichibukai Akane.",
+    "Falco se une a Bana; Klife queda sancionado y pasa a ser guardaespaldas del sultán; Noctis vuelve a Cuernoburgo; Hamil y Belladona conquistan Brisia; Osvald está en Lumenwald cuidado por Ophilia; Edelgard planea un cartel de se busca de su hermana con 70.000."
+   ]
+  },
+  {
+   "id": "c3-inicio",
+   "grupo": "Capítulo 3 — Los Juegos de Zenobia",
+   "fecha": "21-julio",
+   "fuente": "yo + amigo",
+   "titulo": "Comienzan los Juegos de Zenobia",
+   "resumen": [
+    "Los Juegos conceden cualquier deseo. Las cuatro tripulaciones van a Fierolia para subir a Éntida con la Rama Iris; una flecha parte la rama en tres: Jassy va directo a la puerta, Dasu toma el camino del centro y la derecha, y Talaso la izquierda. Reyna y los Piratas Colmillo están allí.",
+    "Talaso acaba en la cascada; con Riki salva a Melia, princesa de Éntida, y casi extingue a los nopon.",
+    "Dasu choca con los Piratas Joker, rapta a Skull y escapa con él.",
+    "Dago se topa con Máscara de Hierro, Zoik y Tatiana; huye con un cóctel molotov de Dave y le cae del cielo Rex."
+   ]
+  },
+  {
+   "id": "c3-entida",
+   "grupo": "Capítulo 3 — Los Juegos de Zenobia",
+   "fecha": "7-sep",
+   "fuente": "yo + amigo",
+   "titulo": "Éntida: Melia, el arma de Riki y los mellizos",
    "resumen": [
     "Riki es el nuevo monarca de los nopon. Talaso le quita el arma, tiene una visión del símbolo de Belladona (una lengua): es su catalizador, con parte de su poder. La cogió de una bolsa en Nebal.",
     "En Alcamoth, capital de Éntida, conocen a Kallian, Yumea (madrastra de Melia, que la quiere muerta) y Sorean. Dorothea rompe aguas: Eunie los acoge y nacen mellizos, Shez y Sindria.",
     "Melia pasa la prueba de los antiguos (sala de los espejos, sala de esqueletos, máscara en movimiento, seis puertas idénticas) y lee el diario de su madre: Yumea es hermana de Benedikta, el fragmento del viento. La coronan con la máscara. Talaso recibe 10.000 de oro.",
     "Lirio es secuestrado por una niña y por Artemina; Benedikta lo revisa. Las noticias no dicen nada de Lirio."
-   ]},
-  {"id": "c3-dago-rex", "grupo": "Capítulo 3 — Los Juegos de Zenobia", "fecha": "7-sep a 13-sep", "fuente": "amigo", "titulo": "Dago, Rex y los Torna",
+   ]
+  },
+  {
+   "id": "c3-dago-rex",
+   "grupo": "Capítulo 3 — Los Juegos de Zenobia",
+   "fecha": "7-sep a 13-sep",
+   "fuente": "amigo",
+   "titulo": "Dago, Rex y los Torna",
    "resumen": [
     "Dago, rodeado de titanes, acaba en una casa-titán de Krauser; sigue a Rex, que pertenece al Gremio de Bana. Alibaba va con Rex a ver a Bana, que les presenta a la Tripulación de Torna (Mahlos, Jin, Nia y Dromarch).",
     "Jin mata a Rex, que resulta ser el avatar de la espada Epsilon; Dago despierta su fragmento y le quita la mitad de su vida a cambio de revivir a Rex. Azurda los rescata y cae al abismo.",
     "En Uraya (una ballena) suben las recompensas: Dago 700.000, Alibaba 100.000, Rex 250.000. Aceptan el trato de ganar el campeonato de Zenobia. Azurda muere y reencarna en un mini Azurda.",
     "Zeke, con un cristal en el pecho, se convierte en Odin; Dago lo vence y escapa con Vandham. Dromarch y Mia dejan la tripulación de Torna; Oceana, antiguo de la Tripulación de la Espada, los ayuda a escapar de Mahlos y Akhos."
-   ]},
-  {"id": "c3-mekhon", "grupo": "Capítulo 3 — Los Juegos de Zenobia", "fecha": "8-sep a 13-sep", "fuente": "amigo", "titulo": "Dasu: Gormott, Tora y Mor Ardain",
+   ]
+  },
+  {
+   "id": "c3-mekhon",
+   "grupo": "Capítulo 3 — Los Juegos de Zenobia",
+   "fecha": "8-sep a 13-sep",
+   "fuente": "amigo",
+   "titulo": "Dasu: Gormott, Tora y Mor Ardain",
    "resumen": [
     "Dasu y los suyos llegan a Gormott (titán); marcan alianza con Skull. Hikari y Skull llegan a Tora, un nopon que quiere construir un mekhon (Poppi) con material de la Marina; las instrucciones vienen de la diosa Mineru.",
     "Virion rapta a Tora; lo persiguen hasta Mor Ardain (titán volador), donde Morag, jefa del imperio, se alía con ellos. En el laboratorio de Bana, Ansia Oscura y Waver derrotan a Rosa, Skull golpea a Bana, que cae al abismo, y el laboratorio explota; salvan a Tora."
-   ]},
-  {"id": "c3-orni", "grupo": "Capítulo 3 — Los Juegos de Zenobia", "fecha": "8-sep y 14-sep", "fuente": "yo + amigo", "titulo": "El Poblado Orni, Revali y Bóreas",
+   ]
+  },
+  {
+   "id": "c3-orni",
+   "grupo": "Capítulo 3 — Los Juegos de Zenobia",
+   "fecha": "8-sep y 14-sep",
+   "fuente": "yo + amigo",
+   "titulo": "El Poblado Orni, Revali y Bóreas",
    "resumen": [
-    "Un Orni pide ayuda: un pájaro gigante (mekhon) lanza ráfagas de viento. Tala va con Bóreas al Poblado Orni, conoce a Revali y juntos suben al pájaro y derrotan al jefe (la ira del viento de Ganon).",
+    "Un Orni pide ayuda: un pájaro gigante (mekhon) lanza ráfagas de viento. Talaso va con Bóreas al Poblado Orni, conoce a Revali y juntos suben al pájaro y derrotan al jefe (la ira del viento de Ganon).",
     "En la caída Bóreas no puede venir por su peso y muere. Revali se une a la tripulación; Gronzo se va a buscar a su padre. A Zelkov le gusta por primera vez el nuevo integrante."
-   ]},
-  {"id": "c3-pruebas", "grupo": "Capítulo 3 — Los Juegos de Zenobia", "fecha": "14-sep", "fuente": "yo + amigo", "titulo": "Las pruebas de Zenobia",
+   ]
+  },
+  {
+   "id": "c3-pruebas",
+   "grupo": "Capítulo 3 — Los Juegos de Zenobia",
+   "fecha": "14-sep",
+   "fuente": "yo + amigo",
+   "titulo": "Las pruebas de Zenobia",
    "resumen": [
-    "En las puertas de piedra están los Piratas Joker, Colmillo, Strega, Raphael y Owen, y la tripulación de Jassy. Unos remolinos dispersan y mezclan los equipos.",
-    "Equipo de Dago: la prueba del Gigante (comida, ovejas, cíclope); Dago muere. Equipo del hambre de Dasu (Dasu, Skull, Donel, Adenine, Zelkov): la prueba de los cerdos, donde Zelkov se transforma en carnero (yo) o cabra (amigo) y Donel lo revierte haciendo reír.",
-    "Equipo de Talaso: el laberinto del minotauro (muere Ansia Oscura, luego Servando) y la prueba del barco (la bestia elige a Skull). Talaso habla con Arsene y elige que Ringabel viva y que Servando y Ansia Oscura mueran definitivamente.",
-    "Unos piratas matan a Jassy y atrapan al resto; Leon Bastralle es el nuevo fragmento de la fuerza. Piden el deseo de salvarse todos y Zenobia se une a su tripulación."
-   ]},
-  {"id": "c3-despues", "grupo": "Después de los Juegos", "fecha": "20-dic", "fuente": "yo + amigo", "titulo": "Regreso a los barcos y nuevas acciones",
+    "En las puertas de piedra coinciden las tripulaciones; unos remolinos las dispersan y mezclan.",
+    "Dago: en la prueba del Gigante, intentando matarlo, muere.",
+    "Dasu (con Skull, Donnel, Adenine y Zelkov): en la prueba de los cerdos consigue que todos salgan con vida; Donnel revierte el hechizo de Zelkov haciendo reír. En la prueba del barco la bestia elige a Skull.",
+    "Talaso: en el laberinto del minotauro caen Ansia Oscura y Servando; ante Arsene elige que viva Ringabel y que los otros dos mueran definitivamente.",
+    "Jassy: unos piratas lo matan (?) y atrapan al resto; Takaya se queda su fragmento. León Bastralle es el nuevo fragmento de la fuerza.",
+    "Piden el deseo de salvarse todos uniéndose a su tripulación (?) y Zenobia se une a la de Talaso."
+   ]
+  },
+  {
+   "id": "c3-despues",
+   "grupo": "Después de los Juegos",
+   "fecha": "20-dic",
+   "fuente": "yo + amigo",
+   "titulo": "El regreso de las cuatro tripulaciones",
    "resumen": [
-    "Dasu vuelve solo a su barco. De la tripulación de Jassy se quedan Linfan, Juniper y Drake. Talaso llega con Zelkov, Revali y Zenobia; en la de Dago, Dave se va y Alibaba toma la capitanía y recuerda sus primeros recuerdos con Dago. A Azurda le suena el libro de la Sonrisa Dorada.",
-    "Los reyes del mundo cierran fronteras salvo Puerto Valor, Puerto Santo y Solalulú. A partir de Fierolia se puede acceder a las ciudades del cielo. Tras la muerte de Dago, los rosé ya no se matan: se esclavizan.",
-    "Talaso (acciones): entrena magia con Adenine en Éntida (sale mal) y va a Wolfort, en Glaucoburgo: se enteran de la boda del hijo adoptivo del patriarca con la hija rosé de Fraguahelada (se pospone a diez meses). Descubre a Saymon, que es padre de Dasu, y le dice que está vivo; Anna lo descubre y huye con medio millón de recompensa. Después va a Octagonia (compra mucho; se habla de cambiar la capital; Gilchris; Vetustel tenía un hermano).",
-    "Dasu: entrena daño con Agnea; en Gestralia (Faerindell) gana mucho en el casino y la arena y conoce al Gobernador y su ruleta gestral. La tripulación de Dago: entrena vida y va a la capital de Ylisse, a Rocaudaz y a S'wakii, donde Ringabel liga con Inyoni.",
-    "YO: entrenamientos 1 (habilidad mágica) y 2 (vida con Zelkov, sale mal); lecturas de Cocina, Magia de Trueno y Cazador."
-   ]}
+    "Talaso: regresa con Zelkov, Revali y Zenobia; entrena (magia con Adenine, que sale mal, y una habilidad mágica), lee y viaja a Wolfort y Octagonia, donde se habla de cambiar la capital y de que Vetustel tenía un hermano.",
+    "Dago: Alibaba recuerda sus primeros momentos con él y toma la capitanía; a Azurda le suena el libro de la Sonrisa Dorada. Rocaudaz y S'wakii, donde Ringabel liga con Inyoni.",
+    "Dasu: entrena daño con Agnea y en Gestralia recibe unas botas muy pesadas, apuesta en la arena y conoce a Monoco y al Gobernador.",
+    "Jassy: su tripulación queda en Linfan, Juniper y Drake."
+   ]
+  }
  ]
 }

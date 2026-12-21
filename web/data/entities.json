@@ -19,16 +19,16 @@
      "subgrupo_id": null
     }
    ],
-   "resumen": "Protagonista/capitán de su tripulación — Espadachín de dos katanas (yo); portador de fragmento (velocidad (?), amigo)",
+   "resumen": "Uno de los cuatro protagonistas, capitán de los Revolucionarios de las Sombras. Portador de un fragmento heredado, lucha con dos katanas. Estudia en las Águilas Negras, se alía con Adrestia, despierta su fragmento al escapar de su ejecución en Galópolis y busca el Elíseo, como quiso su padre. En los Juegos de Zenobia atraviesa el laberinto del minotauro y suma a Zenobia a su tripulación.",
    "datos": {
     "Raza/clase": "Espadachín de dos katanas (yo); portador de fragmento (velocidad (?), amigo)",
-    "Rol": "Protagonista/capitán de su tripulación",
+    "Rol": "Capitán de los Revolucionarios de las Sombras; protagonista",
     "Relaciones": "Hermano de Sinbad (amigo); padre Bard (amigo); amigo de Zelkov; aliado de Edelgard; Águilas Negras; pareja de Dorothea (amigo)",
     "Primera aparición": "yo: Equipo · amigo: Cap 0",
     "Datos clave": "6 vida, 5 daño, evasión 13, armadura ligera, katanas de Hoshido, Trueno/Sobrecarga eléctrica (yo). De Megalópolis; a los 9 años recibe el fragmento heredado; a los 16 va a Nebal con Kassim y Zainab, entra en el escuadrón del Kan Azor y lo descubren como fragmento; huye (amigo). Padre venció a un fragmento intentando llegar al Elíseo; su última voluntad fue llegar. Objetivos: conquistar Nebal y llegar al Elíseo (yo). Despierta fragmento en Remire y en Galópolis. Visión: pelo blanco, katanas moradas, decidir matar a Edelgard o Aedelgard"
    },
    "secciones_apuntes": [
-    "Tripulación de Talaso (núcleo)",
+    "Tripulación de Talaso — Revolucionarios de las Sombras",
     "Academia de Garreg March"
    ],
    "duda": false,
@@ -44,6 +44,7 @@
     "p-kan-azor",
     "p-edelgard",
     "p-aedelgard",
+    "g-tripulacion-de-talaso",
     "g-hoshido",
     "g-galopolis",
     "g-galopolis-megalopolis",
@@ -274,7 +275,7 @@
     "Datos clave": "5 vida, 6 daño; Ataque sigiloso, Asesinato, Rastrear objetivo (yo). Se lee el libro de Cazador y sale bien (yo). Ganó el duelo de veneno a Bargello, que le dijo que Madre está en Glaucoburgo. Cap 3: buscar a Madre en el Jardín de la Infancia (Heliodor). Leones Azules (Garreg March)"
    },
    "secciones_apuntes": [
-    "Tripulación de Talaso (núcleo)",
+    "Tripulación de Talaso — Revolucionarios de las Sombras",
     "Academia de Garreg March"
    ],
    "duda": false,
@@ -431,7 +432,7 @@
     "Datos clave": "4 vida; Nigromancia, Marca del cazador. Le quedan 6 años de vida: debe absorber la energía de un fragmento/arma legendaria/dios (Arsene). Con Benedikta tras ser secuestrado (Cap 3) (yo). Sin ligar con Manuela: la acompaña (amigo)"
    },
    "secciones_apuntes": [
-    "Tripulación de Talaso (núcleo)",
+    "Tripulación de Talaso — Revolucionarios de las Sombras",
     "Academia de Garreg March"
    ],
    "duda": false,
@@ -586,7 +587,7 @@
     "Datos clave": "6 vida; Baile, Trueno, Sobrecarga eléctrica (yo). Iguala a Talaso en habilidades mágicas tras la lectura (yo). Quiere un noble que la mantenga; teme morir pobre. Cap 1: Rocaudaz, Plegia (pasado)"
    },
    "secciones_apuntes": [
-    "Tripulación de Talaso (núcleo)",
+    "Tripulación de Talaso — Revolucionarios de las Sombras",
     "Academia de Garreg March"
    ],
    "duda": false,
@@ -678,7 +679,7 @@
     "Datos clave": "Olla de oro; Cebolla asada (cura envenenamiento) y Sopa de cebolla (mejora la relación entre dos personajes) (yo). Consigue una habilidad nueva con la lectura, sin especificar cuál (yo). Objetivo: 7 samuráis de Hoshido para su pueblo. Recompensa 30.000 → 50.000, \"traidor de la marina\". Se lleva bien con Zenobia"
    },
    "secciones_apuntes": [
-    "Tripulación de Talaso (núcleo)"
+    "Tripulación de Talaso — Revolucionarios de las Sombras"
    ],
    "duda": false,
    "duda_drive": "",
@@ -789,7 +790,7 @@
     "Datos clave": "6 vida, magia de trueno/viento. Barco volador. Con su viento liberó a Talaso. Talaso planea pedirle que vuelva con los Xandria y reclutarla más adelante (yo)"
    },
    "secciones_apuntes": [
-    "Tripulación de Talaso (núcleo)"
+    "Tripulación de Talaso — Revolucionarios de las Sombras"
    ],
    "duda": false,
    "duda_drive": "",
@@ -878,7 +879,7 @@
     "Datos clave": "Familia de bardos asesinada por la Secta Oscura (amigo). Busca la Puerta de Finis/Elíseo. Frase de su visión: \"El pasado no debe ser reescrito, sino descubierto\""
    },
    "secciones_apuntes": [
-    "Tripulación de Talaso (núcleo)"
+    "Tripulación de Talaso — Revolucionarios de las Sombras"
    ],
    "duda": false,
    "duda_drive": "",
@@ -971,7 +972,7 @@
     "Datos clave": "7 vida. Derrotaron al pájaro/mekhon gigante (¿Ganon (?)); Bóreas murió"
    },
    "secciones_apuntes": [
-    "Tripulación de Talaso (núcleo)"
+    "Tripulación de Talaso — Revolucionarios de las Sombras"
    ],
    "duda": false,
    "duda_drive": "",
@@ -1034,7 +1035,7 @@
     "Datos clave": "27 vida, 8 daño. Su arma legendaria es un martillo (amigo). Intentó ahogar a Donnel. Talaso planea que se vaya y mandarla a pelearse con algún dios (yo)"
    },
    "secciones_apuntes": [
-    "Tripulación de Talaso (núcleo)"
+    "Tripulación de Talaso — Revolucionarios de las Sombras"
    ],
    "duda": false,
    "duda_drive": "",
@@ -1111,7 +1112,7 @@
     "Datos clave": "Muere en la ejecución de Galópolis (yo)"
    },
    "secciones_apuntes": [
-    "Tripulación de Talaso (núcleo)"
+    "Tripulación de Talaso — Revolucionarios de las Sombras"
    ],
    "duda": false,
    "duda_drive": "",
@@ -1153,7 +1154,7 @@
     "Datos clave": "Muy presumida y orgullosa (yo)"
    },
    "secciones_apuntes": [
-    "Tripulación de Talaso (núcleo)"
+    "Tripulación de Talaso — Revolucionarios de las Sombras"
    ],
    "duda": false,
    "duda_drive": "",
@@ -1189,7 +1190,7 @@
     "Datos clave": "Se descubre por una carta (amigo)"
    },
    "secciones_apuntes": [
-    "Tripulación de Talaso (núcleo)"
+    "Tripulación de Talaso — Revolucionarios de las Sombras"
    ],
    "duda": false,
    "duda_drive": "",
@@ -1245,7 +1246,7 @@
     "Datos clave": "Apagado durante años; Tauro lo repara; cae del pájaro gigante"
    },
    "secciones_apuntes": [
-    "Tripulación de Talaso (núcleo)"
+    "Tripulación de Talaso — Revolucionarios de las Sombras"
    ],
    "duda": false,
    "duda_drive": "",
@@ -1336,7 +1337,7 @@
     "Datos clave": "Crece (habla tras 5 meses) y se va a buscar a Bóreas. Fabienne ofrece criarlo (amigo)"
    },
    "secciones_apuntes": [
-    "Tripulación de Talaso (núcleo)"
+    "Tripulación de Talaso — Revolucionarios de las Sombras"
    ],
    "duda": false,
    "duda_drive": "",
@@ -1406,7 +1407,7 @@
     "Datos clave": "Nacen en casa de Eunie (Éntida)"
    },
    "secciones_apuntes": [
-    "Tripulación de Talaso (núcleo)"
+    "Tripulación de Talaso — Revolucionarios de las Sombras"
    ],
    "duda": false,
    "duda_drive": "",
@@ -1457,7 +1458,7 @@
     "Datos clave": "Nacen en casa de Eunie (Éntida)"
    },
    "secciones_apuntes": [
-    "Tripulación de Talaso (núcleo)"
+    "Tripulación de Talaso — Revolucionarios de las Sombras"
    ],
    "duda": false,
    "duda_drive": "",
@@ -1615,7 +1616,7 @@
    },
    "secciones_apuntes": [
     "Familia y pasado de Talaso (Megalópolis, Nebal)",
-    "Tripulación de Jassy (amigo salvo indicación)"
+    "Tripulación de Jassy — Tripulación del Sol (amigo salvo indicación)"
    ],
    "duda": false,
    "duda_drive": "",
@@ -3316,15 +3317,15 @@
      "subgrupo_id": null
     }
    ],
-   "resumen": "Capitán — Fragmento del tiempo",
+   "resumen": "Uno de los cuatro protagonistas, al frente del Reino de Cuernoburgo. Príncipe de Cuernoburgo (?) y portador del fragmento del tiempo, puede leer el pasado de otros. Levanta de nuevo su reino con ayuda de los tieflings, estudia en los Leones Azules, lucha por Faerghus, libera gladiadores en Brodia y regresa solo de las pruebas de Zenobia.",
    "datos": {
     "Raza/clase": "Fragmento del tiempo",
-    "Rol": "Capitán",
-    "Relaciones": "Hijo de Saymon (Wolfort); primo de Noctis y Klife; \"Dsu\"",
-    "Datos clave": "Leones Azules. Mejora Cuernoburgo; alianza con los Tie ing. Se ve a sí mismo en visiones"
+    "Rol": "Capitán del Reino de Cuernoburgo; protagonista",
+    "Relaciones": "Hijo de Saymon (Wolfort); hermano adoptivo: Serinoa (amigo); primo de Noctis y Klife; \"Dsu\"; pacto de ayuda mutua con Dimitri (amigo)",
+    "Datos clave": "Salvado de niño por Jade y Rob junto a Jassy y Dago (amigo). Leones Azules; lucha por Faerghus. Lee el pasado de otros (Minthara, Byleth). Consigue con Jassy la Rama Iris; levanta Cuernoburgo con los tieflings y libera 60 gladiadores (amigo). Se ve a sí mismo en visiones. Cree su padre que está muerto hasta que Talaso le dice que vive (yo + amigo). Vuelve solo de las pruebas de Zenobia; después, entrena y va a Gestralia (amigo)"
    },
    "secciones_apuntes": [
-    "Tripulación de Dasu (amigo salvo indicación)",
+    "Tripulación de Dasu — Reino de Cuernoburgo (amigo salvo indicación)",
     "Academia de Garreg March",
     "Otros (grupos y personajes sueltos)"
    ],
@@ -3332,11 +3333,25 @@
    "duda_drive": "",
    "datos_compartidos": false,
    "relacionados": [
+    "p-talaso",
+    "p-zenobia",
+    "p-minthara",
     "p-noctis",
     "p-klife",
+    "p-dago",
+    "p-jassy",
+    "p-jade",
+    "d-byleth",
+    "p-dimitri",
     "p-saymon",
+    "p-serinoa",
+    "p-iris",
+    "g-tripulacion-de-dasu",
+    "g-faerghus",
+    "g-faerindell-gestralia",
     "g-cuernoburgo",
     "g-leones-azules",
+    "o-rama-iris",
     "o-fragmentos"
    ],
    "arboles": [
@@ -3544,7 +3559,7 @@
     "Datos clave": "Aprende Miasma Oscura; teme su poder"
    },
    "secciones_apuntes": [
-    "Tripulación de Dasu (amigo salvo indicación)",
+    "Tripulación de Dasu — Reino de Cuernoburgo (amigo salvo indicación)",
     "Academia de Garreg March"
    ],
    "duda": false,
@@ -3667,7 +3682,7 @@
     "Datos clave": "Perdió dedos (Ansia Oscura); desarrolla el vinilo con Tuno"
    },
    "secciones_apuntes": [
-    "Tripulación de Dasu (amigo salvo indicación)"
+    "Tripulación de Dasu — Reino de Cuernoburgo (amigo salvo indicación)"
    ],
    "duda": false,
    "duda_drive": "",
@@ -3768,7 +3783,7 @@
     "Datos clave": "Muere en la prueba del laberinto; no recuerda nada (carta)"
    },
    "secciones_apuntes": [
-    "Tripulación de Dasu (amigo salvo indicación)"
+    "Tripulación de Dasu — Reino de Cuernoburgo (amigo salvo indicación)"
    ],
    "duda": true,
    "duda_drive": "Ansia Ocura",
@@ -3891,7 +3906,7 @@
     "Datos clave": "Busca un libro prohibido (\"Los confines del infierno\")"
    },
    "secciones_apuntes": [
-    "Tripulación de Dasu (amigo salvo indicación)",
+    "Tripulación de Dasu — Reino de Cuernoburgo (amigo salvo indicación)",
     "Academia de Garreg March"
    ],
    "duda": false,
@@ -3986,7 +4001,7 @@
     "Relaciones": "Dasu"
    },
    "secciones_apuntes": [
-    "Tripulación de Dasu (amigo salvo indicación)"
+    "Tripulación de Dasu — Reino de Cuernoburgo (amigo salvo indicación)"
    ],
    "duda": false,
    "duda_drive": "",
@@ -4059,7 +4074,7 @@
     "Datos clave": "Investiga los asesinatos"
    },
    "secciones_apuntes": [
-    "Tripulación de Dasu (amigo salvo indicación)"
+    "Tripulación de Dasu — Reino de Cuernoburgo (amigo salvo indicación)"
    ],
    "duda": false,
    "duda_drive": "",
@@ -4143,7 +4158,7 @@
     "Datos clave": "Muere en la prueba del barco. Recompensa 12.000 → 25.000"
    },
    "secciones_apuntes": [
-    "Tripulación de Dasu (amigo salvo indicación)"
+    "Tripulación de Dasu — Reino de Cuernoburgo (amigo salvo indicación)"
    ],
    "duda": false,
    "duda_drive": "",
@@ -4241,7 +4256,7 @@
     "Datos clave": "Herida; la lleva Mitsuru"
    },
    "secciones_apuntes": [
-    "Tripulación de Dasu (amigo salvo indicación)"
+    "Tripulación de Dasu — Reino de Cuernoburgo (amigo salvo indicación)"
    ],
    "duda": false,
    "duda_drive": "",
@@ -4305,7 +4320,7 @@
     "Datos clave": "Quiere conocimiento absoluto"
    },
    "secciones_apuntes": [
-    "Tripulación de Dasu (amigo salvo indicación)"
+    "Tripulación de Dasu — Reino de Cuernoburgo (amigo salvo indicación)"
    ],
    "duda": false,
    "duda_drive": "",
@@ -4363,7 +4378,7 @@
     "Datos clave": "Ayuda en el torneo subterráneo"
    },
    "secciones_apuntes": [
-    "Tripulación de Dasu (amigo salvo indicación)"
+    "Tripulación de Dasu — Reino de Cuernoburgo (amigo salvo indicación)"
    ],
    "duda": false,
    "duda_drive": "",
@@ -4411,7 +4426,7 @@
     "Relaciones": "Cuernoburgo"
    },
    "secciones_apuntes": [
-    "Tripulación de Dasu (amigo salvo indicación)"
+    "Tripulación de Dasu — Reino de Cuernoburgo (amigo salvo indicación)"
    ],
    "duda": false,
    "duda_drive": "",
@@ -4466,7 +4481,7 @@
     "Descripción": "\"La hoja inquebrantable\"; hermano de Ashera, cuñado de Erdhart"
    },
    "secciones_apuntes": [
-    "Tripulación de Dasu (amigo salvo indicación)"
+    "Tripulación de Dasu — Reino de Cuernoburgo (amigo salvo indicación)"
    ],
    "duda": true,
    "duda_drive": "Olberic",
@@ -4505,7 +4520,7 @@
     "Descripción": "traidor, perdió ante Brodia"
    },
    "secciones_apuntes": [
-    "Tripulación de Dasu (amigo salvo indicación)"
+    "Tripulación de Dasu — Reino de Cuernoburgo (amigo salvo indicación)"
    ],
    "duda": false,
    "duda_drive": "",
@@ -4548,7 +4563,7 @@
     "Descripción": "muerto por el grupo; katana de Erdhart"
    },
    "secciones_apuntes": [
-    "Tripulación de Dasu (amigo salvo indicación)"
+    "Tripulación de Dasu — Reino de Cuernoburgo (amigo salvo indicación)"
    ],
    "duda": false,
    "duda_drive": "",
@@ -4598,7 +4613,7 @@
     "Descripción": "hermana de Olberic, líder de rebelión en Mekhonis"
    },
    "secciones_apuntes": [
-    "Tripulación de Dasu (amigo salvo indicación)"
+    "Tripulación de Dasu — Reino de Cuernoburgo (amigo salvo indicación)"
    ],
    "duda": false,
    "duda_drive": "",
@@ -4648,7 +4663,7 @@
     "Descripción": "primo de Dasu, vuelve a Cuernoburgo"
    },
    "secciones_apuntes": [
-    "Tripulación de Dasu (amigo salvo indicación)"
+    "Tripulación de Dasu — Reino de Cuernoburgo (amigo salvo indicación)"
    ],
    "duda": false,
    "duda_drive": "",
@@ -4737,7 +4752,7 @@
     "Descripción": "primo de Dasu · marine, primo de Dasu, guardaespaldas del sultán"
    },
    "secciones_apuntes": [
-    "Tripulación de Dasu (amigo salvo indicación)",
+    "Tripulación de Dasu — Reino de Cuernoburgo (amigo salvo indicación)",
     "La Marina"
    ],
    "duda": false,
@@ -4799,7 +4814,7 @@
     "Descripción": "troll verde, rey (?); hija Medea convertida en caballo"
    },
    "secciones_apuntes": [
-    "Tripulación de Dasu (amigo salvo indicación)"
+    "Tripulación de Dasu — Reino de Cuernoburgo (amigo salvo indicación)"
    ],
    "duda": true,
    "duda_drive": "",
@@ -4856,7 +4871,7 @@
     "Descripción": "refugiado de Cuernoburgo, con Dimitri"
    },
    "secciones_apuntes": [
-    "Tripulación de Dasu (amigo salvo indicación)",
+    "Tripulación de Dasu — Reino de Cuernoburgo (amigo salvo indicación)",
     "Academia de Garreg March"
    ],
    "duda": false,
@@ -4901,11 +4916,11 @@
      "subgrupo_id": null
     }
    ],
-   "resumen": "Capitán; fragmento de la fuerza (?)",
+   "resumen": "Uno de los cuatro protagonistas, capitán de la Sonrisa Dorada y nieto de Osvald. Gana la Rama Iris en Octagonia, reúne a Alibaba, Servando, Tressa, Ringabel y Dave, pasa por los Ciervos Dorados, lucha por Faerghus en la guerra, se casa con Lysithea y firma un contrato con Efreet. Despierta su forma final contra los Torna; muere en la prueba del Gigante y su tripulación quiere revivirlo.",
    "datos": {
-    "Rol": "Capitán; fragmento de la fuerza (?)",
-    "Relaciones": "Nieto de Osvald; Alibaba, Servando",
-    "Datos clave": "Muere en el Gigante (Cap 3); Alibaba intenta revivirlo. Recompensa 5.000 → 700.000"
+    "Rol": "Capitán de la Sonrisa Dorada; protagonista; fragmento de la fuerza (?)",
+    "Relaciones": "Nieto de Osvald; pariente de Dave (amigo); casado con Lysithea (amigo); Alibaba, Servando",
+    "Datos clave": "Salvado de niño por Jade y Rob junto a Jassy y Dasu (amigo). Gana la Rama Iris en Octagonia; Ciervos Dorados; lucha por Faerghus; contrato con Efreet; despierta su forma final contra los Torna (amigo). Muere en la prueba del Gigante (Cap 3); Alibaba intenta revivirlo. Recompensa 5.000 → 700.000"
    },
    "secciones_apuntes": [
     "Tripulación de Dago — Sonrisa Dorada (amigo salvo indicación)",
@@ -4915,9 +4930,21 @@
    "duda_drive": "",
    "datos_compartidos": false,
    "relacionados": [
+    "p-dasu",
     "p-alibaba",
     "p-servando",
+    "p-dave",
+    "p-lysithea",
+    "p-jassy",
+    "p-jade",
+    "d-efreet",
     "p-osvald",
+    "p-iris",
+    "g-faerghus",
+    "g-brodia-octagonia",
+    "g-tripulacion-de-dago-sonrisa-dorada",
+    "g-ciervos-dorados",
+    "o-rama-iris",
     "o-fragmentos"
    ],
    "arboles": [
@@ -6416,13 +6443,13 @@
      "subgrupo_id": null
     }
    ],
-   "resumen": "Capitán; pacto con Aladdin; fragmento de la luz (?)",
+   "resumen": "Uno de los cuatro protagonistas, capitán de la Tripulación del Sol. Pacta con Aladdin, aprende a curar, rescata a Jade y a Drake, salva a la Sonrisa Dorada en la revuelta de Galópolis y consigue con Dasu la Rama Iris. En los Juegos de Zenobia unos piratas lo matan (?) y Takaya se queda su fragmento.",
    "datos": {
-    "Rol": "Capitán; pacto con Aladdin; fragmento de la luz (?)",
-    "Datos clave": "Recompensa 50.000; Minthara. Unos piratas lo matan (?) en los Juegos de Zenobia y Takaya consigue su fragmento; después se pide un deseo para salvar a todos"
+    "Rol": "Capitán de la Tripulación del Sol; protagonista; pacto con Aladdin; fragmento de la luz (?)",
+    "Datos clave": "Salvado de niño por Jade y por su abuelo Rob junto a Dago y Dasu; pariente de Jade (amigo). Consigue con Dasu la Rama Iris; aprende a curar; rescata a Drake y salva a la Sonrisa Dorada en Galópolis (amigo). Recompensa 50.000; Minthara. Unos piratas lo matan (?) en los Juegos de Zenobia y Takaya consigue su fragmento; después se pide un deseo para salvar a todos"
    },
    "secciones_apuntes": [
-    "Tripulación de Jassy (amigo salvo indicación)"
+    "Tripulación de Jassy — Tripulación del Sol (amigo salvo indicación)"
    ],
    "duda": false,
    "duda_drive": "",
@@ -6430,9 +6457,18 @@
    "relacionados": [
     "p-zenobia",
     "p-minthara",
+    "p-dasu",
+    "p-dago",
+    "p-drake",
+    "p-jade",
     "d-aladdin",
     "p-takaya",
+    "p-iris",
+    "g-galopolis",
+    "g-tripulacion-de-jassy",
+    "g-tripulacion-de-dago-sonrisa-dorada",
     "g-piratas",
+    "o-rama-iris",
     "o-fragmentos",
     "s-juegos-de-zenobia"
    ],
@@ -6588,7 +6624,7 @@
     "Datos clave": "Recompensa 5.000; hermana: Ophilia"
    },
    "secciones_apuntes": [
-    "Tripulación de Jassy (amigo salvo indicación)"
+    "Tripulación de Jassy — Tripulación del Sol (amigo salvo indicación)"
    ],
    "duda": false,
    "duda_drive": "",
@@ -6686,7 +6722,7 @@
     "Datos clave": "15.000"
    },
    "secciones_apuntes": [
-    "Tripulación de Jassy (amigo salvo indicación)",
+    "Tripulación de Jassy — Tripulación del Sol (amigo salvo indicación)",
     "Academia de Garreg March"
    ],
    "duda": false,
@@ -6751,7 +6787,7 @@
     "Datos clave": "Casi ejecutado en Ylisse (20.000); grito del dragón"
    },
    "secciones_apuntes": [
-    "Tripulación de Jassy (amigo salvo indicación)",
+    "Tripulación de Jassy — Tripulación del Sol (amigo salvo indicación)",
     "Academia de Garreg March"
    ],
    "duda": false,
@@ -6847,7 +6883,7 @@
     "Datos clave": "100.000"
    },
    "secciones_apuntes": [
-    "Tripulación de Jassy (amigo salvo indicación)"
+    "Tripulación de Jassy — Tripulación del Sol (amigo salvo indicación)"
    ],
    "duda": false,
    "duda_drive": "",
@@ -6909,7 +6945,7 @@
     "Descripción": "vendedora"
    },
    "secciones_apuntes": [
-    "Tripulación de Jassy (amigo salvo indicación)",
+    "Tripulación de Jassy — Tripulación del Sol (amigo salvo indicación)",
     "Octagonia / Brodia"
    ],
    "duda": false,
@@ -6976,7 +7012,7 @@
     "Datos clave": "Jade es princesa; Rob es abuelo de Jassy"
    },
    "secciones_apuntes": [
-    "Tripulación de Jassy (amigo salvo indicación)"
+    "Tripulación de Jassy — Tripulación del Sol (amigo salvo indicación)"
    ],
    "duda": false,
    "duda_drive": "",
@@ -7028,7 +7064,7 @@
     "Datos clave": "Jade es princesa; Rob es abuelo de Jassy"
    },
    "secciones_apuntes": [
-    "Tripulación de Jassy (amigo salvo indicación)"
+    "Tripulación de Jassy — Tripulación del Sol (amigo salvo indicación)"
    ],
    "duda": false,
    "duda_drive": "",
@@ -7068,7 +7104,7 @@
     "Datos clave": "Jade es princesa; Rob es abuelo de Jassy"
    },
    "secciones_apuntes": [
-    "Tripulación de Jassy (amigo salvo indicación)"
+    "Tripulación de Jassy — Tripulación del Sol (amigo salvo indicación)"
    ],
    "duda": false,
    "duda_drive": "",
@@ -7129,7 +7165,7 @@
     "Rol": "Capturó a Drake"
    },
    "secciones_apuntes": [
-    "Tripulación de Jassy (amigo salvo indicación)",
+    "Tripulación de Jassy — Tripulación del Sol (amigo salvo indicación)",
     "Ylisse y Plegia"
    ],
    "duda": false,
@@ -21052,9 +21088,11 @@
     "Tripulación de Talaso"
    ],
    "categoria": "Piratas",
-   "alias": [],
+   "alias": [
+    "Revolucionarios de las Sombras"
+   ],
    "retrato": null,
-   "resumen": "16 personaje(s) de los apuntes en este grupo.",
+   "resumen": "Los Revolucionarios de las Sombras, una de las cuatro tripulaciones protagonistas, capitaneada por Talaso. Nacen como grupo en Trophop, navegan en el barco que fue del capitán Sanada y acaban los Juegos de Zenobia con Zelkov, Revali y Zenobia junto a su capitán. 16 personaje(s) de los apuntes en este grupo.",
    "datos": {},
    "miembros": [
     "p-adenine",
@@ -21078,9 +21116,15 @@
    "origen": "drive",
    "relacionados": [],
    "arboles": [],
-   "fuente": "",
-   "apariciones": [],
-   "n_apariciones": 0
+   "fuente": "yo + amigo",
+   "apariciones": [
+    {
+     "f": "amigo",
+     "sec": "13-mar",
+     "t": "… Tala organiza una charla grupal, dice Zelkov que quiere partir hacia Cumbrecantal, Lirio tiene misiones él solo y se nombran como la Revolucionarios de las Sombras. Descubren en una carta que el barco pertenece al capitán Sanada. Se dirigen a Cumbrecantal, están enterrando a Papp, padre de Partitio. Tauro llama a una casa cercana y le abre la puerta Jess, les habla acerca de las desapariciones que está habiendo en el …"
+    }
+   ],
+   "n_apariciones": 1
   },
   "g-piratas-enigma": {
    "id": "g-piratas-enigma",
@@ -22287,9 +22331,11 @@
     "Tripulación de Jassy"
    ],
    "categoria": "Piratas",
-   "alias": [],
+   "alias": [
+    "Tripulación del Sol"
+   ],
    "retrato": null,
-   "resumen": "11 personaje(s) de los apuntes en este grupo.",
+   "resumen": "La Tripulación del Sol, una de las cuatro tripulaciones protagonistas, capitaneada por Jassy. Con ella van Linfan, Juniper, Drake y Pandreo, y rescata a sus aliados en los momentos más difíciles. Tras los Juegos de Zenobia quedan Linfan, Juniper y Drake. 11 personaje(s) de los apuntes en este grupo.",
    "datos": {},
    "miembros": [
     "p-diamant",
@@ -22308,7 +22354,7 @@
    "origen": "drive",
    "relacionados": [],
    "arboles": [],
-   "fuente": "",
+   "fuente": "amigo",
    "apariciones": [
     {
      "f": "amigo",
@@ -23374,9 +23420,11 @@
     "Tripulación de Dasu"
    ],
    "categoria": "Piratas",
-   "alias": [],
+   "alias": [
+    "Reino de Cuernoburgo"
+   ],
    "retrato": null,
-   "resumen": "20 personaje(s) de los apuntes en este grupo.",
+   "resumen": "El Reino de Cuernoburgo, una de las cuatro tripulaciones protagonistas, capitaneada por Dasu. Su meta es levantar Cuernoburgo: suma a los tieflings y a gladiadores liberados, y por ella pasan Hikari, Ansia Oscura, Partitio, Waver, Témenos y Agnea. 20 personaje(s) de los apuntes en este grupo.",
    "datos": {},
    "miembros": [
     "p-agnea",
@@ -23404,9 +23452,15 @@
    "origen": "drive",
    "relacionados": [],
    "arboles": [],
-   "fuente": "",
-   "apariciones": [],
-   "n_apariciones": 0
+   "fuente": "amigo",
+   "apariciones": [
+    {
+     "f": "amigo",
+     "sec": "13-mar",
+     "t": "… Trode, un trol verde, habla con su hija Medea, convertida en caballo diciendo que necesitan volver a su forma original para reclamar el reino de Cuernoburgo Jin y Mahlos, cuelgan en su propio barco sus recompensas de 9B y 8B. Anuncian que ambos tienen un fragmento en su poder (Jin hielo y Mahlos oscuridad) suben a Éntida con una Rama Iris Oscura. Nuevas recompensas, Lirio sube a 60000, Talaso 25000 y Donel 30000 …"
+    }
+   ],
+   "n_apariciones": 1
   },
   "g-hoshido-ku": {
    "id": "g-hoshido-ku",
@@ -24224,9 +24278,12 @@
     "Tripulación de Dago (Sonrisa Dorada)"
    ],
    "categoria": "Piratas",
-   "alias": [],
+   "alias": [
+    "Sonrisa Dorada",
+    "Piratas de la Sonrisa Dorada"
+   ],
    "retrato": null,
-   "resumen": "19 personaje(s) de los apuntes en este grupo.",
+   "resumen": "La Sonrisa Dorada, una de las cuatro tripulaciones protagonistas, fundada por Dago. Se forma con Alibaba, Servando y Tressa y crece con Ringabel y Dave; vive del mercado y los espectáculos además del combate. Tras la muerte de Dago, Alibaba toma la capitanía. 19 personaje(s) de los apuntes en este grupo.",
    "datos": {},
    "miembros": [
     "p-alibaba",
@@ -24253,9 +24310,30 @@
    "origen": "drive",
    "relacionados": [],
    "arboles": [],
-   "fuente": "",
-   "apariciones": [],
-   "n_apariciones": 0
+   "fuente": "amigo",
+   "apariciones": [
+    {
+     "f": "amigo",
+     "sec": "Localización actual: Faerindell",
+     "t": "… Dasu junto a sus compañeros y Ansia Oscura entran al Poblado Druida cubriendo previamente de prendas al dracónido. Mientras tanto los Piratas de la Sonrisa Dorada planean rescatar a Dago, recurren a hablar con Motoha, artillera de los Piratas Joker, con Ann de 7000 monedas y Skull capitán del mismo con 12000, consiguen pagarle a Motoha para que se adentre en el barco de la Marina a rescatar a Dago, consiguen escapar. …"
+    },
+    {
+     "f": "amigo",
+     "sec": "13-mar",
+     "t": "… facilidad, revelando que tiene un libro que escribe solo el futuro, en el que decía que se llama Ringabel y que la tripulación de la Sonrisa Dorada vendrá a reclutarlo. Además se ve “Salvarás a Edea de las manos del pequeño Magus”, le encomiendan la misión de derrotar al grifo a cambio de 1000 monedas. Conoce en una casa a Magilou que dice que el espíritu de su hermano asesinado por el ejército …"
+    },
+    {
+     "f": "amigo",
+     "sec": "Capítulo 1 de Lirio finalizado. Seguidamente van a Mekhonis, Resistencia Huma, Dumban los",
+     "t": "… empieza a destrozar la ciudad. Entran Jassy, Linfan y Juniper. Jassy vence a el monstruo a duras penas y Juniper y Linfan salvan a la sonrisa dorada. Todos huyen. Dago, buscando sitio para curarse, Derdriu, se encontró a Raphael y Owain e intentaron curarlo, Alibaba salió afectado. Dago va junto a Ringabell y los suyos hacia Leicester para casarse con Lysithea. Finalmente se casan. Dago se folla a Hilda …"
+    },
+    {
+     "f": "amigo",
+     "sec": "20-dic",
+     "t": "… y recuerda sus primeros recuerdos con Dago. Se hace con la capitanía de la tripulación. A Azurda le suena escuchar algo del libro de la sonrisa dorada. Se deciden por intentar revivir a Dago. Empiezan las acciones. A partir de Fierolia, podemos acceder a las ciudades del cielo, a excepción de los que tengan unidad aérea, que podrán acceder desde cualquier punto sin necesidad de barco. Se reúnen los reyes …"
+    }
+   ],
+   "n_apariciones": 4
   },
   "g-heliodor-glaucoburgo": {
    "id": "g-heliodor-glaucoburgo",
@@ -27891,6 +27969,7 @@
    "relacionados": [
     "g-iglesia-garreg-march",
     "g-garreg-march",
+    "g-tripulacion-de-dago-sonrisa-dorada",
     "p-ringabel"
    ],
    "arboles": [],
@@ -28192,7 +28271,7 @@
    "alias": [
     "Campeonato de Zenobia"
    ],
-   "resumen": "Reto en el que se cumple cualquier deseo. Empieza en Fierolia (hace falta la Rama Iris para subir a Éntida). En las puertas de piedra unos remolinos dispersan y mezclan los equipos; hay pruebas (el Gigante, los cerdos, el laberinto del minotauro, la bestia del barco). Murieron Dago, Ansia Oscura, Servando y Skull; Leon Bastralle es el nuevo fragmento de la fuerza. Zenobia se une a la tripulación de Talaso.",
+   "resumen": "Reto en el que se cumple cualquier deseo, al que acuden las cuatro tripulaciones. En las puertas de piedra unos remolinos las dispersan y mezclan. Dago muere en la prueba del Gigante; el grupo de Dasu supera la de los cerdos y pierde a Skull en la del barco; el de Talaso pierde a Ansia Oscura y Servando en el laberinto del minotauro; unos piratas matan a Jassy (?). León Bastralle es el nuevo fragmento de la fuerza y Zenobia se une a la tripulación de Talaso.",
    "datos": {},
    "fecha": "21-julio a 14-sep",
    "fuente": "yo + amigo",
@@ -28212,16 +28291,15 @@
    "relacionados": [
     "p-talaso",
     "p-zenobia",
+    "p-dasu",
     "p-ansia-oscura",
     "p-skull",
     "p-dago",
     "p-servando",
+    "p-jassy",
     "p-leon-bastralle",
-    "p-iris",
     "g-tripulacion-de-talaso",
-    "g-entida",
-    "g-fierolia",
-    "o-rama-iris",
+    "g-piratas",
     "o-fragmentos"
    ],
    "arboles": [],
@@ -28276,6 +28354,7 @@
    "relacionados": [
     "p-dago",
     "p-alibaba",
+    "g-tripulacion-de-dago-sonrisa-dorada",
     "p-azurda"
    ],
    "arboles": [],
@@ -28399,7 +28478,7 @@
    "nombre": "Fiesta e incendio de la Iglesia de Ignea",
    "tipo": "suceso",
    "alias": [],
-   "resumen": "Echan a Pandreo de su iglesia y montan una fiesta con Talaso y los suyos; Shigure se suicida, llega la Marina y la iglesia se incendia por culpa de Linfan. Huyen tras vencer al goron Darunia, consiguen trajes contra el fuego y Pandreo se une a ellos.",
+   "resumen": "Echan a Pandreo de su iglesia y Jassy y los suyos, junto a Talaso y los suyos, le montan una fiesta. Shigure se suicida, llega la Marina y la iglesia se incendia por culpa de Linfan. Huyen tras vencer al goron Darunia, consiguen trajes contra el fuego y Pandreo se une a ellos.",
    "datos": {},
    "fecha": "Cap 2",
    "fuente": "amigo",
@@ -28407,6 +28486,7 @@
    "n_apariciones": 0,
    "relacionados": [
     "p-talaso",
+    "p-jassy",
     "p-linfan",
     "p-pandreo",
     "p-shigure",
