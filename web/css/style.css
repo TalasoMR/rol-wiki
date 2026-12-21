@@ -310,3 +310,53 @@ ul.ciudades span{font-size:.88rem;color:var(--tinta2)}
   .mapa-wrap.interactivo .mapa-ctl{flex-direction:row;left:50%;right:auto;top:.25rem;transform:translateX(-50%);gap:.25rem}
   .mapa-wrap.interactivo .mapa-ctl button{width:1.9rem;height:1.9rem;font-size:1rem}
 }
+
+/* dado d20 */
+.pie{padding-bottom:5.5rem}
+.dado-boton{position:fixed;right:max(.8rem,env(safe-area-inset-right));bottom:max(.8rem,env(safe-area-inset-bottom));z-index:40;width:3.6rem;height:3.6rem;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 4px 8px #000a)}
+.dado-boton svg,.dado-figura svg{width:100%;height:100%;display:block}
+.dado-boton b,.dado-figura b{position:absolute;left:0;right:0;top:50%;transform:translateY(-38%);text-align:center;font-family:var(--serif);color:var(--tinta)}
+.dado-boton b{font-size:1rem}
+.dado-boton:hover{transform:scale(1.08)}
+.dado-boton .cara,.dado-figura .cara{fill:var(--oro);stroke:var(--tinta);stroke-width:3;stroke-linejoin:round}
+.dado-boton .arista,.dado-figura .arista{fill:none;stroke:#2a1d1070;stroke-width:2;stroke-linejoin:round}
+.dado-panel{position:fixed;right:.8rem;bottom:5rem;z-index:40;width:min(22rem,calc(100vw - 1.6rem));max-height:calc(100vh - 9rem);max-height:calc(100dvh - 9rem);overflow-y:auto;
+  background:linear-gradient(180deg,var(--perg),var(--perg2));border:2px solid var(--oro);border-radius:14px;box-shadow:var(--sombra);padding:.8rem 1rem}
+.dado-cab{display:flex;justify-content:space-between;align-items:center}
+.dado-cab h2{margin:0;font-size:1.3rem}
+.dado-cerrar,.dado-contexto button{cursor:pointer;border:0;background:none;color:var(--tinta);font-size:1.2rem;padding:.2rem .5rem}
+.dado-contexto{margin:.2rem 0;text-align:center;font-weight:700}
+.dado-contexto button{font-size:.9rem}
+.dado-escena{display:flex;justify-content:center;margin:.3rem 0}
+.dado-figura{position:relative;width:6rem;height:6rem}
+.dado-figura b{font-size:1.7rem}
+.dado-figura.girando svg{animation:girar .75s linear}
+.dado-figura.critico .cara{fill:#ffd75e}
+.dado-figura.pifia .cara{fill:#d9705f}
+@keyframes girar{from{transform:rotate(0) scale(.85)}50%{transform:rotate(360deg) scale(1.08)}to{transform:rotate(720deg) scale(1)}}
+.dado-resultado{min-height:3.4rem;text-align:center}
+.dado-resultado p{margin:.1rem 0;font-size:.88rem}
+.dado-resultado .grande{font:700 2.5rem var(--serif);line-height:1.2;border-radius:10px}
+.dado-resultado .grande.critico{color:#5a3d00;background:linear-gradient(120deg,#ffe58a,#d9a441,#fff0b0);box-shadow:0 0 16px #f0c96b;animation:brillo .9s ease-in-out 3}
+.dado-resultado .grande.pifia{color:#fff;background:var(--rojo)}
+.dado-resultado .aviso-d{font-weight:800;font-size:1.05rem}
+.aviso-d.critico{color:#8a6200}.aviso-d.pifia{color:var(--rojo)}
+.varios{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center}
+.varios span{font:700 1.2rem var(--serif);border:1px solid #8a7442;border-radius:8px;background:#fff8e6;padding:.15rem .5rem}
+.varios span.critico,.dado-historial span.critico{background:#ffd75e;color:#4a3200;font-weight:800}
+.varios span.pifia,.dado-historial span.pifia{background:var(--rojo);color:#fff;font-weight:800}
+.dado-historial span{border-radius:4px;padding:0 .2rem}
+.dado-panel s{opacity:.55;font-size:.85em;margin-left:.2rem}
+@keyframes brillo{50%{box-shadow:0 0 30px 6px #ffe58a;transform:scale(1.04)}}
+.dado-opciones{display:grid;grid-template-columns:1fr .8fr 1.3fr;gap:.5rem;margin:.6rem 0}
+.dado-opciones label{font-size:.78rem;font-weight:700;min-width:0}
+.dado-opciones input,.dado-opciones select{display:block;width:100%;margin-top:.15rem;padding:.35rem;border:1px solid #8a7442;border-radius:8px;background:#fff8e6;font:400 16px var(--sans);color:var(--tinta)}
+.dado-tirar{width:100%;font-size:1.05rem;padding:.55rem}
+.dado-tirar:disabled{opacity:.6}
+.dado-panel h3{margin:.7rem 0 .2rem;font-size:1rem}
+.dado-historial{margin:0;padding-left:1.3rem;font-size:.85rem}
+.tirar-stat{cursor:pointer;border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--tinta);text-align:left;width:100%;min-height:1.6rem}
+.tirar-stat span{opacity:.45;font-size:.85em}
+.tirar-stat:hover{color:var(--rojo)}
+.tirar-stat:hover span{opacity:1}
+@media(prefers-reduced-motion:reduce){.dado-figura.girando svg,.dado-resultado .grande.critico{animation:none}.dado-boton:hover{transform:none}}

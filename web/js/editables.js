@@ -634,7 +634,7 @@ const cargarPartida = () => partida || (partida = fetch('data/fichas.json', {cac
 function tablasStats(caja, pid) {
   let base = null;                 // hasta tener los valores de partida no se muestra ni se deja escribir
   const tabla = (campo, titulo, filas) => '<div><h3>' + titulo + '</h3><table class="ficha-tabla"><tbody>' + filas.map(([k, n]) =>
-    '<tr><th>' + n + '</th><td><input type="number" step="1" data-g="' + campo + '" data-k="' + k + '" aria-label="' + esc(n) + '" autocomplete="off" readonly></td></tr>').join('') + '</tbody></table></div>';
+    '<tr><th><button type="button" class="tirar-stat" title="Tirar d20 + ' + esc(n) + '">' + n + ' <span aria-hidden="true">🎲</span></button></th><td><input type="number" step="1" data-g="' + campo + '" data-k="' + k + '" aria-label="' + esc(n) + '" autocomplete="off" readonly></td></tr>').join('') + '</tbody></table></div>';
   caja.innerHTML = '<div class="dos-tablas">' + tabla('atributos', 'Atributos', ATRIBUTOS) + tabla('habilidades', 'Habilidades', HABILIDADES) + '</div>';
   const valor = (campo, k) => {
     const guardado = ((S.datos.personajes.get(pid) || {})[campo] || {})[k];
@@ -648,6 +648,12 @@ function tablasStats(caja, pid) {
       if (i !== document.activeElement || !S.editor) i.value = valor(i.dataset.g, i.dataset.k);
     });
   }
+  caja.addEventListener('click', ev => {
+    const b = ev.target.closest('.tirar-stat'), p = S.datos.personajes.get(pid);
+    if (!b || !p || !base) return;
+    const i = b.closest('tr').querySelector('input');
+    window.Dado.tirar({titulo: nombreDe(p) + ' · ' + b.firstChild.textContent.trim(), mod: valor(i.dataset.g, i.dataset.k)});
+  });
   caja.addEventListener('change', ev => {
     const i = ev.target.closest('input[data-g]'); if (!i || !S.editor || !base) return;
     const n = i.value === '' ? 0 : Number(i.value);
