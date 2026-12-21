@@ -465,12 +465,16 @@ function ruta() {
   document.querySelectorAll('#menu a').forEach(a => a.classList.toggle('activo',
     a.dataset.ruta === (r === '' || r === 'buscar' ? 'buscar' : r === 'ficha' ? '' : r)));
   window.scrollTo(0, 0);
+  const activo = document.querySelector('#menu a.activo');
+  if (activo) activo.parentNode.scrollLeft = activo.offsetLeft - activo.parentNode.offsetLeft - 40;
+  Editables.salir();
   switch (r) {
     case '': case 'buscar': return vistaBuscar(arg);
     case 'ficha': return vistaFicha(arg);
     case 'historia': return vistaHistoria();
     case 'personajes': return vistaPersonajes();
     case 'armas': return vistaArmas();
+    case 'inventarios': case 'tripulaciones': return Editables.abrir(r, arg);
     case 'creditos': return vistaCreditos();
     case 'mapa': return vistaMapa();
     case 'arboles': return vistaArboles(arg);
@@ -509,6 +513,7 @@ async function inicio() {
     $app.innerHTML = '<div class="perg"><h2>No se han podido cargar los datos</h2><p>' + esc(e.message || e) + '</p><p>Si abres el archivo directamente desde el disco, el navegador lo bloquea: usa la dirección publicada de la web.</p></div>';
   }
 }
+window.Wiki = {D, esc, norm, nom, avatar};
 window.addEventListener('hashchange', () => { if (D.ent) ruta(); });
 inicio();
 })();

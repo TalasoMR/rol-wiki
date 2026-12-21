@@ -1,0 +1,1324 @@
+{
+ "version": 1,
+ "fecha": "2026-12-21T00:00:00Z",
+ "inventarios": {
+  "talaso": {
+   "monedas": {
+    "Oro": 8310
+   }
+  },
+  "dasu": {
+   "monedas": {
+    "Oro": 0
+   }
+  },
+  "dago": {
+   "monedas": {
+    "Oro": 0
+   }
+  },
+  "jassy": {
+   "monedas": {
+    "Oro": 0
+   }
+  }
+ },
+ "objetos": {
+  "ini-001": {
+   "inv": "talaso",
+   "nombre": "Katana de Hoshido",
+   "apartado": "katanas",
+   "icono": "katana",
+   "descripcion": "Equipo de Talaso: dos katanas importadas de Hoshido.",
+   "cantidad": 2,
+   "infinito": false,
+   "creado": 1
+  },
+  "ini-002": {
+   "inv": "talaso",
+   "nombre": "Puñal",
+   "apartado": "espadas",
+   "icono": "plain-dagger",
+   "descripcion": "Equipo de Talaso: 1 de daño.",
+   "cantidad": 1,
+   "infinito": false,
+   "creado": 2
+  },
+  "ini-003": {
+   "inv": "talaso",
+   "nombre": "Armadura ligera",
+   "apartado": "arm-ligeras",
+   "icono": "leather-armor",
+   "descripcion": "Equipo de Talaso.",
+   "cantidad": 1,
+   "infinito": false,
+   "creado": 3
+  },
+  "ini-004": {
+   "inv": "talaso",
+   "nombre": "Armadura de fuego",
+   "apartado": "arm-normales",
+   "icono": "chest-armor",
+   "descripcion": "De mi bolsa (mis apuntes). Con ella puesta se puede acceder a Ignea.",
+   "cantidad": 1,
+   "infinito": false,
+   "creado": 4
+  },
+  "ini-005": {
+   "inv": "talaso",
+   "nombre": "Armadura pesada",
+   "apartado": "arm-pesadas",
+   "icono": "breastplate",
+   "descripcion": "De mi bolsa (mis apuntes).",
+   "cantidad": 1,
+   "infinito": false,
+   "creado": 5
+  },
+  "ini-006": {
+   "inv": "talaso",
+   "nombre": "Armadura normal",
+   "apartado": "arm-normales",
+   "icono": "mail-shirt",
+   "descripcion": "De mi bolsa (mis apuntes). Para Lirio.",
+   "cantidad": 1,
+   "infinito": false,
+   "creado": 6
+  },
+  "ini-007": {
+   "inv": "talaso",
+   "nombre": "Tomo de magia de trueno",
+   "apartado": "grimorios",
+   "icono": "spell-book",
+   "descripcion": "De mi bolsa (mis apuntes). Para Dorothea.",
+   "cantidad": 1,
+   "infinito": false,
+   "creado": 7
+  },
+  "ini-008": {
+   "inv": "talaso",
+   "nombre": "Varita mágica",
+   "apartado": "varitas",
+   "icono": "crystal-wand",
+   "descripcion": "De mi bolsa (mis apuntes). Para Lirio.",
+   "cantidad": 1,
+   "infinito": false,
+   "creado": 8
+  },
+  "ini-009": {
+   "inv": "talaso",
+   "nombre": "Libro de Cazador",
+   "apartado": "objetos",
+   "icono": "book-cover",
+   "descripcion": "De mi bolsa (mis apuntes).",
+   "cantidad": 1,
+   "infinito": false,
+   "creado": 9
+  },
+  "ini-010": {
+   "inv": "talaso",
+   "nombre": "Libro de Cocinero",
+   "apartado": "objetos",
+   "icono": "book-cover",
+   "descripcion": "De mi bolsa (mis apuntes).",
+   "cantidad": 1,
+   "infinito": false,
+   "creado": 10
+  },
+  "ini-011": {
+   "inv": "talaso",
+   "nombre": "Colgante cebollas perennes",
+   "apartado": "objetos",
+   "icono": "gem-pendant",
+   "descripcion": "De mi bolsa (mis apuntes). De Donnel. Si lo llevo en Trop Hop sabrán que somos amigos.",
+   "cantidad": 1,
+   "infinito": false,
+   "creado": 11
+  },
+  "ini-012": {
+   "inv": "talaso",
+   "nombre": "Equipo de forja",
+   "apartado": "objetos",
+   "icono": "anvil",
+   "descripcion": "De mi bolsa (mis apuntes). De Zelkov.",
+   "cantidad": 1,
+   "infinito": false,
+   "creado": 12
+  },
+  "ini-013": {
+   "inv": "talaso",
+   "nombre": "Materiales de herrería",
+   "apartado": "objetos",
+   "icono": "metal-bar",
+   "descripcion": "De mi bolsa (mis apuntes). De Zelkov.",
+   "cantidad": 1,
+   "infinito": false,
+   "creado": 13
+  },
+  "ini-014": {
+   "inv": "talaso",
+   "nombre": "Anillo valioso",
+   "apartado": "valor",
+   "icono": "ring",
+   "descripcion": "De mi bolsa (mis apuntes). Vale unos 600 según Revali.",
+   "cantidad": 1,
+   "infinito": false,
+   "creado": 14
+  },
+  "ini-015": {
+   "inv": "talaso",
+   "nombre": "Catalizador de Belladona",
+   "apartado": "objetos",
+   "icono": "orb-wand",
+   "descripcion": "El arma de Riki, con parte del poder de Belladona; se la queda Talaso (apuntes de ambos).",
+   "cantidad": 1,
+   "infinito": false,
+   "creado": 15
+  },
+  "ini-016": {
+   "inv": "talaso",
+   "nombre": "Escopetas",
+   "apartado": "objetos",
+   "icono": "blunderbuss",
+   "descripcion": "En el barco (mis apuntes).",
+   "cantidad": 3,
+   "infinito": false,
+   "creado": 16
+  },
+  "ini-017": {
+   "inv": "talaso",
+   "nombre": "Cimitarras",
+   "apartado": "cimitarras",
+   "icono": "croc-sword",
+   "descripcion": "En el barco (mis apuntes).",
+   "cantidad": 5,
+   "infinito": false,
+   "creado": 17
+  },
+  "ini-018": {
+   "inv": "talaso",
+   "nombre": "Alimentos",
+   "apartado": "objetos",
+   "icono": "meat",
+   "descripcion": "En el barco (mis apuntes).",
+   "cantidad": 1,
+   "infinito": false,
+   "creado": 18
+  },
+  "ini-019": {
+   "inv": "talaso",
+   "nombre": "Vestuarios",
+   "apartado": "tun-normales",
+   "icono": "robe",
+   "descripcion": "En el barco (mis apuntes).",
+   "cantidad": 1,
+   "infinito": false,
+   "creado": 19
+  },
+  "ini-020": {
+   "inv": "dasu",
+   "nombre": "Colgante con inmunidad al fuego",
+   "apartado": "objetos",
+   "icono": "gem-pendant",
+   "descripcion": "Se lo entrega Partitio. Según los apuntes de mi amigo; no consta si se conserva (?).",
+   "cantidad": 1,
+   "infinito": false,
+   "creado": 20
+  },
+  "ini-021": {
+   "inv": "dasu",
+   "nombre": "Rama Iris",
+   "apartado": "valor",
+   "icono": "vine-leaf",
+   "descripcion": "La comparten Dasu y Jassy. Según los apuntes de mi amigo; no consta si se conserva (?).",
+   "cantidad": 1,
+   "infinito": false,
+   "creado": 21
+  },
+  "ini-022": {
+   "inv": "dasu",
+   "nombre": "Botas muy pesadas",
+   "apartado": "botas",
+   "icono": "boots",
+   "descripcion": "Regalo en los comercios de Gestralia. Según los apuntes de mi amigo; no consta si se conserva (?).",
+   "cantidad": 1,
+   "infinito": false,
+   "creado": 22
+  },
+  "ini-023": {
+   "inv": "dago",
+   "nombre": "Rama Iris",
+   "apartado": "valor",
+   "icono": "vine-leaf",
+   "descripcion": "Se la da Vandham. Según los apuntes de mi amigo; no consta si se conserva (?).",
+   "cantidad": 1,
+   "infinito": false,
+   "creado": 23
+  },
+  "ini-024": {
+   "inv": "jassy",
+   "nombre": "Rama Iris",
+   "apartado": "valor",
+   "icono": "vine-leaf",
+   "descripcion": "La comparten Jassy y Dasu. Según los apuntes de mi amigo; no consta si se conserva (?).",
+   "cantidad": 1,
+   "infinito": false,
+   "creado": 24
+  },
+  "ini-025": {
+   "inv": "jassy",
+   "nombre": "Espada",
+   "apartado": "espadas",
+   "icono": "broadsword",
+   "descripcion": "Jassy la gana en Octagonia. Según los apuntes de mi amigo; no consta si se conserva (?).",
+   "cantidad": 1,
+   "infinito": false,
+   "creado": 25
+  }
+ },
+ "tripulaciones": {
+  "talaso": {
+   "notas": ""
+  },
+  "dasu": {
+   "notas": ""
+  },
+  "dago": {
+   "notas": ""
+  },
+  "jassy": {
+   "notas": ""
+  }
+ },
+ "personajes": {
+  "ini-talaso-talaso": {
+   "crew": "talaso",
+   "nombre": "Talaso",
+   "wikiId": "p-talaso",
+   "orden": 1,
+   "hoja": {
+    "cols": [
+     {
+      "id": "c1",
+      "n": "Valor"
+     },
+     {
+      "id": "c2",
+      "n": "Bonus"
+     },
+     {
+      "id": "c3",
+      "n": "Total"
+     }
+    ],
+    "filas": [
+     {
+      "id": "f1",
+      "n": "Vida"
+     },
+     {
+      "id": "f2",
+      "n": "Daño"
+     },
+     {
+      "id": "f3",
+      "n": "Evasión"
+     },
+     {
+      "id": "f4",
+      "n": "Iniciativa"
+     }
+    ],
+    "celdas": {
+     "f1_c1": "6",
+     "f2_c1": "5",
+     "f3_c1": "13",
+     "f4_c1": "1"
+    }
+   },
+   "notas": "<h3>Equipo y habilidades</h3><ul><li>6 Vida</li><li>5 Daño</li><li>Dos katanas importadas de Hoshido</li><li>Armadura ligera</li><li>Evasión: +2 para hacerme daño (13)</li><li>Manejo dos armas (tirar con ventaja)</li><li>Trueno: 1 daño + 1 turno parálisis</li><li>Electrificar katana: mismo daño con 2 usos por pelea de probabilidad de parálisis</li><li>Sobrecarga eléctrica: 4 daño,+14 parálisis un turno. Si ese enemigo ya está paralizado de antes 6 daño. (2 usos)</li><li>Puñal 1 daño</li><li>Habilidades fragmento:</li><li>Ida y vuelta - Golpeo y no me lo pueden devolver (1 daño)</li><li>Golpe veloz - Doble ataque con dos dados a destreza a 3 y 3 Daño</li><li>+1 iniciativa</li></ul><h3>Objetivos</h3><ul><li>Conquistar Nebal</li><li>Llegar al Elíseo</li></ul>"
+  },
+  "ini-talaso-zelkov": {
+   "crew": "talaso",
+   "nombre": "Zelkov",
+   "wikiId": "p-zelkov",
+   "orden": 2,
+   "hoja": {
+    "cols": [
+     {
+      "id": "c1",
+      "n": "Valor"
+     },
+     {
+      "id": "c2",
+      "n": "Bonus"
+     },
+     {
+      "id": "c3",
+      "n": "Total"
+     }
+    ],
+    "filas": [
+     {
+      "id": "f1",
+      "n": "Vida"
+     },
+     {
+      "id": "f2",
+      "n": "Daño"
+     },
+     {
+      "id": "f3",
+      "n": "Evasión"
+     },
+     {
+      "id": "f4",
+      "n": "Iniciativa"
+     }
+    ],
+    "celdas": {
+     "f1_c1": "5",
+     "f2_c1": "6"
+    }
+   },
+   "notas": "<h3>Equipo y habilidades</h3><ul><li>5 Vida</li><li>6 Daño</li><li>Armadura ligera</li><li>Puñal con empuñadura de serpiente</li><li>Shuriken oro: 4 daño</li><li>Puntería: Puedo lanzar daga</li><li>Manejo de dos armas (tirar con ventaja)</li><li>Bloque con destreza a los demás</li><li>Ataque sigiloso: 1 turno esconder + 1 turno ataque. +1 de daño y no me pueden responder. Siempre +5 en tirada</li><li>Esquive contra: Sí esquivo con +3 de diferencia en tirada quito 1 de daño. Crítico quito 2. (3 por pelea)</li><li>Asesinato. Si consigue atacar al objetivo sin que lo vean, le quita más daño o lo insta mata (solo en rol)</li><li>Rastrear objetivo</li><li>Mascota: Serpiente Negra. Principalmente estético. Sirve como mensajera. Es muy protectora con Zelkov, muy presumida, muy orgullosa, desconfía de mí, odia a Lirio.</li></ul><h3>Objetivos</h3><ul><li>Capturar a Lirio</li><li>Matar a sus padres</li><li>CAP 2: IR A CUMBRECANTAL A POR MADRE (hecho)</li><li>CAP 3: IR A JARDÍN DE INFANCIA, GLAUCOBURGO, HELIODOR. BUSCAR A MADRE (no le corre bulla pero es interesante)</li></ul>"
+  },
+  "ini-talaso-lirio": {
+   "crew": "talaso",
+   "nombre": "Lirio",
+   "wikiId": "p-lirio",
+   "orden": 3,
+   "hoja": {
+    "cols": [
+     {
+      "id": "c1",
+      "n": "Valor"
+     },
+     {
+      "id": "c2",
+      "n": "Bonus"
+     },
+     {
+      "id": "c3",
+      "n": "Total"
+     }
+    ],
+    "filas": [
+     {
+      "id": "f1",
+      "n": "Vida"
+     },
+     {
+      "id": "f2",
+      "n": "Daño"
+     },
+     {
+      "id": "f3",
+      "n": "Evasión"
+     },
+     {
+      "id": "f4",
+      "n": "Iniciativa"
+     }
+    ],
+    "celdas": {
+     "f1_c1": "4"
+    }
+   },
+   "notas": "<h3>Equipo y habilidades</h3><ul><li>4 Vida</li><li>Esclavo invisible (Juanito)</li><li>Descarga sobrenatural: 3 daño</li><li>Descarga plus: 2 Desc. Sobre.: Primera 3 daño y Segunda 2 daño</li><li>Cigarro necrótico: 2 Daño Físico</li><li>Nigromancia: Hablar con muertos</li><li>Protección invisible: Juanito le protege (1 por pelea)</li><li>Marca del cazador: Puede poner rastreadores mediante maldición</li><li>Armadura de mago oscuro (Oneshoteo a full vida revive con 1 Vida)</li></ul><h3>Objetivos</h3><ul><li>Seguir las órdenes de su pacto</li><li>Tener un barrio sin que la marina de por culo</li><li>Fumarse un peta en el Elíseo</li><li>CAP 1: PARANOIAS DE SU PACTO (hecho)</li><li>CAP 2: PARANOIAS DE SU PACTO (tiene que fortalecerse)</li></ul>"
+  },
+  "ini-talaso-dorothea": {
+   "crew": "talaso",
+   "nombre": "Dorothea",
+   "wikiId": "p-dorothea",
+   "orden": 4,
+   "hoja": {
+    "cols": [
+     {
+      "id": "c1",
+      "n": "Valor"
+     },
+     {
+      "id": "c2",
+      "n": "Bonus"
+     },
+     {
+      "id": "c3",
+      "n": "Total"
+     }
+    ],
+    "filas": [
+     {
+      "id": "f1",
+      "n": "Vida"
+     },
+     {
+      "id": "f2",
+      "n": "Daño"
+     },
+     {
+      "id": "f3",
+      "n": "Evasión"
+     },
+     {
+      "id": "f4",
+      "n": "Iniciativa"
+     }
+    ],
+    "celdas": {
+     "f1_c1": "6"
+    }
+   },
+   "notas": "<h3>Equipo y habilidades</h3><ul><li>6 Vida</li><li>Baile: Cambia su turno por otro personaje</li><li>Armadura ligera mejorada</li><li>Trueno: 1 daño + 1 turno parálisis</li><li>Sobrecarga eléctrica: 4 daño,+14 parálisis un turno. Si ese enemigo ya está paralizado de antes 6 daño. (2 usos)</li></ul><h3>Objetivos</h3><ul><li>CAP 1: IR A ROCAUDAZ, PLEGIA. COSAS DE SU PASADO</li></ul>"
+  },
+  "ini-talaso-donnel": {
+   "crew": "talaso",
+   "nombre": "Donnel",
+   "wikiId": "p-donnel",
+   "orden": 5,
+   "hoja": {
+    "cols": [
+     {
+      "id": "c1",
+      "n": "Valor"
+     },
+     {
+      "id": "c2",
+      "n": "Bonus"
+     },
+     {
+      "id": "c3",
+      "n": "Total"
+     }
+    ],
+    "filas": [
+     {
+      "id": "f1",
+      "n": "Vida"
+     },
+     {
+      "id": "f2",
+      "n": "Daño"
+     },
+     {
+      "id": "f3",
+      "n": "Evasión"
+     },
+     {
+      "id": "f4",
+      "n": "Iniciativa"
+     }
+    ],
+    "celdas": {}
+   },
+   "notas": "<h3>Equipo y habilidades</h3><ul><li>Olla de oro. Bonus al cocinar</li><li>Cebolla asada: Cura envenenamiento</li><li>Sopa de cebolla: Ayuda a mejorar la relación entre dos personajes</li></ul><h3>Objetivos</h3><ul><li>Fichar a 7 samurais de Hoshido para su pueblo</li><li>CAP 2: HOSHIDO A POR LOS SIETE SAMURÁIS PARA EL PUEBLO (medianamente urgente)</li><li>No le gusta que robe</li></ul>"
+  },
+  "ini-talaso-adenine": {
+   "crew": "talaso",
+   "nombre": "Adenine",
+   "wikiId": "p-adenine",
+   "orden": 6,
+   "hoja": {
+    "cols": [
+     {
+      "id": "c1",
+      "n": "Valor"
+     },
+     {
+      "id": "c2",
+      "n": "Bonus"
+     },
+     {
+      "id": "c3",
+      "n": "Total"
+     }
+    ],
+    "filas": [
+     {
+      "id": "f1",
+      "n": "Vida"
+     },
+     {
+      "id": "f2",
+      "n": "Daño"
+     },
+     {
+      "id": "f3",
+      "n": "Evasión"
+     },
+     {
+      "id": "f4",
+      "n": "Iniciativa"
+     }
+    ],
+    "celdas": {
+     "f1_c1": "6"
+    }
+   },
+   "notas": "<h3>Equipo y habilidades</h3><ul><li>Magia de trueno</li><li>6 Vida</li><li>Corrientes de Vientos</li><li>Totem de aire: +1 Daño y +1 Evasión</li><li>Armadura normal</li></ul><h3>Objetivos</h3><ul><li>CAP 2: RECONSTRUCCIÓN DE GARREG MARCH</li><li>No le gusta que robe</li></ul>"
+  },
+  "ini-talaso-tauro": {
+   "crew": "talaso",
+   "nombre": "Tauro",
+   "wikiId": "p-tauro",
+   "orden": 7,
+   "hoja": {
+    "cols": [
+     {
+      "id": "c1",
+      "n": "Valor"
+     },
+     {
+      "id": "c2",
+      "n": "Bonus"
+     },
+     {
+      "id": "c3",
+      "n": "Total"
+     }
+    ],
+    "filas": [
+     {
+      "id": "f1",
+      "n": "Vida"
+     },
+     {
+      "id": "f2",
+      "n": "Daño"
+     },
+     {
+      "id": "f3",
+      "n": "Evasión"
+     },
+     {
+      "id": "f4",
+      "n": "Iniciativa"
+     }
+    ],
+    "celdas": {}
+   },
+   "notas": "<h3>Objetivos</h3><ul><li>Conocimiento de Cuernoburgo</li><li>CAP 2: IR A HOSHIDO A POR LA SEGUNDA PISTA DE CUERNOBURGO</li></ul>"
+  },
+  "ini-talaso-revali": {
+   "crew": "talaso",
+   "nombre": "Revali",
+   "wikiId": "p-revali",
+   "orden": 8,
+   "hoja": {
+    "cols": [
+     {
+      "id": "c1",
+      "n": "Valor"
+     },
+     {
+      "id": "c2",
+      "n": "Bonus"
+     },
+     {
+      "id": "c3",
+      "n": "Total"
+     }
+    ],
+    "filas": [
+     {
+      "id": "f1",
+      "n": "Vida"
+     },
+     {
+      "id": "f2",
+      "n": "Daño"
+     },
+     {
+      "id": "f3",
+      "n": "Evasión"
+     },
+     {
+      "id": "f4",
+      "n": "Iniciativa"
+     }
+    ],
+    "celdas": {
+     "f1_c1": "7",
+     "f2_c1": "4"
+    }
+   },
+   "notas": "<h3>Equipo y habilidades</h3><ul><li>7 Vida</li><li>4 Daño</li><li>Armadura normal</li><li>Arco Golondrina</li><li>Flecha Vendaval: Ataque distancia 4 Daño. +15, empuje que es igual a un stun.</li><li>Tornado: Causa 2 Daño a todo el mundo (2 usos)</li><li>Vuelo: Durante 1 turno no puede ser alcanzado en ataques cuerpo a cuerpo</li><li>Tirador aéreo: Si estoy haciendo vuelo, mi ataque hace +2 daño.</li><li>Orgullo Orni: 1 por combate, si falla una flecha, puede tirar otra.</li></ul><h3>Objetivos</h3><ul><li>CAP 1: POBLADO ORNI, VAH MEDOH (hecho)</li></ul>"
+  },
+  "ini-talaso-zenobia": {
+   "crew": "talaso",
+   "nombre": "Zenobia",
+   "wikiId": "p-zenobia",
+   "orden": 9,
+   "hoja": {
+    "cols": [
+     {
+      "id": "c1",
+      "n": "Valor"
+     },
+     {
+      "id": "c2",
+      "n": "Bonus"
+     },
+     {
+      "id": "c3",
+      "n": "Total"
+     }
+    ],
+    "filas": [
+     {
+      "id": "f1",
+      "n": "Vida"
+     },
+     {
+      "id": "f2",
+      "n": "Daño"
+     },
+     {
+      "id": "f3",
+      "n": "Evasión"
+     },
+     {
+      "id": "f4",
+      "n": "Iniciativa"
+     }
+    ],
+    "celdas": {
+     "f1_c1": "27",
+     "f2_c1": "8",
+     "f3_c1": "12",
+     "f4_c1": "3"
+    }
+   },
+   "notas": "<h3>Equipo y habilidades</h3><ul><li>Al ser unidad aérea, le hacen x2 las flechas y x0.5 la magia.</li><li>27 Vida</li><li>8 Daño</li><li>+3 iniciativa</li><li>12 evasión</li><li>Armadura pesada</li><li>Martillo de los cielos: 9 de daño, +15 hace 4 daño a otro enemigo</li><li>Dominio del vendaval: 5 de daño a todos, +15 todos stun</li><li>Diosa inalcanzable: 2 turnos elevada sin que le puedan atacar cuerpo a cuerpo (1 uso por combate)</li><li>Ondas de viento: 4 daño, en Diosa inalcanzable 6 daño</li><li>Velocidad divina: 2 ataques consecutivos que hacen 5 daño cada uno (2 usos por combate)</li><li>Juicio de los cielos: 8 daño a todos y stunea (1 uso por combate)</li><li>Presencia divina: los enemigos normales sienten el poder de Zenobia.-2 en tiradas contra ella</li><li>Señora de los vientos: invulnerable porque me convierto en viento una vez por combate</li><li>Poder de diosa: cuando tiene menos de 10 de vida, +2 daño en todos los ataques y sus habilidades de viento hacen 6 daño de normal</li></ul>"
+  },
+  "ini-dasu-dasu": {
+   "crew": "dasu",
+   "nombre": "Dasu",
+   "wikiId": "p-dasu",
+   "orden": 1,
+   "hoja": {
+    "cols": [
+     {
+      "id": "c1",
+      "n": "Valor"
+     },
+     {
+      "id": "c2",
+      "n": "Bonus"
+     },
+     {
+      "id": "c3",
+      "n": "Total"
+     }
+    ],
+    "filas": [
+     {
+      "id": "f1",
+      "n": "Vida"
+     },
+     {
+      "id": "f2",
+      "n": "Daño"
+     },
+     {
+      "id": "f3",
+      "n": "Evasión"
+     },
+     {
+      "id": "f4",
+      "n": "Iniciativa"
+     }
+    ],
+    "celdas": {}
+   },
+   "notas": ""
+  },
+  "ini-dasu-hikari": {
+   "crew": "dasu",
+   "nombre": "Hikari",
+   "wikiId": "p-hikari",
+   "orden": 2,
+   "hoja": {
+    "cols": [
+     {
+      "id": "c1",
+      "n": "Valor"
+     },
+     {
+      "id": "c2",
+      "n": "Bonus"
+     },
+     {
+      "id": "c3",
+      "n": "Total"
+     }
+    ],
+    "filas": [
+     {
+      "id": "f1",
+      "n": "Vida"
+     },
+     {
+      "id": "f2",
+      "n": "Daño"
+     },
+     {
+      "id": "f3",
+      "n": "Evasión"
+     },
+     {
+      "id": "f4",
+      "n": "Iniciativa"
+     }
+    ],
+    "celdas": {}
+   },
+   "notas": ""
+  },
+  "ini-dasu-partitio": {
+   "crew": "dasu",
+   "nombre": "Partitio",
+   "wikiId": "p-partitio",
+   "orden": 3,
+   "hoja": {
+    "cols": [
+     {
+      "id": "c1",
+      "n": "Valor"
+     },
+     {
+      "id": "c2",
+      "n": "Bonus"
+     },
+     {
+      "id": "c3",
+      "n": "Total"
+     }
+    ],
+    "filas": [
+     {
+      "id": "f1",
+      "n": "Vida"
+     },
+     {
+      "id": "f2",
+      "n": "Daño"
+     },
+     {
+      "id": "f3",
+      "n": "Evasión"
+     },
+     {
+      "id": "f4",
+      "n": "Iniciativa"
+     }
+    ],
+    "celdas": {}
+   },
+   "notas": ""
+  },
+  "ini-dasu-waver-velvet": {
+   "crew": "dasu",
+   "nombre": "Waver Velvet",
+   "wikiId": "p-waver-velvet",
+   "orden": 4,
+   "hoja": {
+    "cols": [
+     {
+      "id": "c1",
+      "n": "Valor"
+     },
+     {
+      "id": "c2",
+      "n": "Bonus"
+     },
+     {
+      "id": "c3",
+      "n": "Total"
+     }
+    ],
+    "filas": [
+     {
+      "id": "f1",
+      "n": "Vida"
+     },
+     {
+      "id": "f2",
+      "n": "Daño"
+     },
+     {
+      "id": "f3",
+      "n": "Evasión"
+     },
+     {
+      "id": "f4",
+      "n": "Iniciativa"
+     }
+    ],
+    "celdas": {}
+   },
+   "notas": ""
+  },
+  "ini-dasu-agnea": {
+   "crew": "dasu",
+   "nombre": "Agnea",
+   "wikiId": "p-agnea",
+   "orden": 5,
+   "hoja": {
+    "cols": [
+     {
+      "id": "c1",
+      "n": "Valor"
+     },
+     {
+      "id": "c2",
+      "n": "Bonus"
+     },
+     {
+      "id": "c3",
+      "n": "Total"
+     }
+    ],
+    "filas": [
+     {
+      "id": "f1",
+      "n": "Vida"
+     },
+     {
+      "id": "f2",
+      "n": "Daño"
+     },
+     {
+      "id": "f3",
+      "n": "Evasión"
+     },
+     {
+      "id": "f4",
+      "n": "Iniciativa"
+     }
+    ],
+    "celdas": {}
+   },
+   "notas": ""
+  },
+  "ini-dasu-temenos": {
+   "crew": "dasu",
+   "nombre": "Témenos",
+   "wikiId": "p-temenos",
+   "orden": 6,
+   "hoja": {
+    "cols": [
+     {
+      "id": "c1",
+      "n": "Valor"
+     },
+     {
+      "id": "c2",
+      "n": "Bonus"
+     },
+     {
+      "id": "c3",
+      "n": "Total"
+     }
+    ],
+    "filas": [
+     {
+      "id": "f1",
+      "n": "Vida"
+     },
+     {
+      "id": "f2",
+      "n": "Daño"
+     },
+     {
+      "id": "f3",
+      "n": "Evasión"
+     },
+     {
+      "id": "f4",
+      "n": "Iniciativa"
+     }
+    ],
+    "celdas": {}
+   },
+   "notas": ""
+  },
+  "ini-dago-dago": {
+   "crew": "dago",
+   "nombre": "Dago",
+   "wikiId": "p-dago",
+   "orden": 1,
+   "hoja": {
+    "cols": [
+     {
+      "id": "c1",
+      "n": "Valor"
+     },
+     {
+      "id": "c2",
+      "n": "Bonus"
+     },
+     {
+      "id": "c3",
+      "n": "Total"
+     }
+    ],
+    "filas": [
+     {
+      "id": "f1",
+      "n": "Vida"
+     },
+     {
+      "id": "f2",
+      "n": "Daño"
+     },
+     {
+      "id": "f3",
+      "n": "Evasión"
+     },
+     {
+      "id": "f4",
+      "n": "Iniciativa"
+     }
+    ],
+    "celdas": {}
+   },
+   "notas": ""
+  },
+  "ini-dago-alibaba": {
+   "crew": "dago",
+   "nombre": "Alibaba",
+   "wikiId": "p-alibaba",
+   "orden": 2,
+   "hoja": {
+    "cols": [
+     {
+      "id": "c1",
+      "n": "Valor"
+     },
+     {
+      "id": "c2",
+      "n": "Bonus"
+     },
+     {
+      "id": "c3",
+      "n": "Total"
+     }
+    ],
+    "filas": [
+     {
+      "id": "f1",
+      "n": "Vida"
+     },
+     {
+      "id": "f2",
+      "n": "Daño"
+     },
+     {
+      "id": "f3",
+      "n": "Evasión"
+     },
+     {
+      "id": "f4",
+      "n": "Iniciativa"
+     }
+    ],
+    "celdas": {}
+   },
+   "notas": ""
+  },
+  "ini-dago-ringabel": {
+   "crew": "dago",
+   "nombre": "Ringabel",
+   "wikiId": "p-ringabel",
+   "orden": 3,
+   "hoja": {
+    "cols": [
+     {
+      "id": "c1",
+      "n": "Valor"
+     },
+     {
+      "id": "c2",
+      "n": "Bonus"
+     },
+     {
+      "id": "c3",
+      "n": "Total"
+     }
+    ],
+    "filas": [
+     {
+      "id": "f1",
+      "n": "Vida"
+     },
+     {
+      "id": "f2",
+      "n": "Daño"
+     },
+     {
+      "id": "f3",
+      "n": "Evasión"
+     },
+     {
+      "id": "f4",
+      "n": "Iniciativa"
+     }
+    ],
+    "celdas": {}
+   },
+   "notas": ""
+  },
+  "ini-dago-tressa": {
+   "crew": "dago",
+   "nombre": "Tressa",
+   "wikiId": "p-tressa",
+   "orden": 4,
+   "hoja": {
+    "cols": [
+     {
+      "id": "c1",
+      "n": "Valor"
+     },
+     {
+      "id": "c2",
+      "n": "Bonus"
+     },
+     {
+      "id": "c3",
+      "n": "Total"
+     }
+    ],
+    "filas": [
+     {
+      "id": "f1",
+      "n": "Vida"
+     },
+     {
+      "id": "f2",
+      "n": "Daño"
+     },
+     {
+      "id": "f3",
+      "n": "Evasión"
+     },
+     {
+      "id": "f4",
+      "n": "Iniciativa"
+     }
+    ],
+    "celdas": {}
+   },
+   "notas": ""
+  },
+  "ini-dago-azurda": {
+   "crew": "dago",
+   "nombre": "Azurda",
+   "wikiId": "p-azurda",
+   "orden": 5,
+   "hoja": {
+    "cols": [
+     {
+      "id": "c1",
+      "n": "Valor"
+     },
+     {
+      "id": "c2",
+      "n": "Bonus"
+     },
+     {
+      "id": "c3",
+      "n": "Total"
+     }
+    ],
+    "filas": [
+     {
+      "id": "f1",
+      "n": "Vida"
+     },
+     {
+      "id": "f2",
+      "n": "Daño"
+     },
+     {
+      "id": "f3",
+      "n": "Evasión"
+     },
+     {
+      "id": "f4",
+      "n": "Iniciativa"
+     }
+    ],
+    "celdas": {}
+   },
+   "notas": ""
+  },
+  "ini-jassy-jassy": {
+   "crew": "jassy",
+   "nombre": "Jassy",
+   "wikiId": "p-jassy",
+   "orden": 1,
+   "hoja": {
+    "cols": [
+     {
+      "id": "c1",
+      "n": "Valor"
+     },
+     {
+      "id": "c2",
+      "n": "Bonus"
+     },
+     {
+      "id": "c3",
+      "n": "Total"
+     }
+    ],
+    "filas": [
+     {
+      "id": "f1",
+      "n": "Vida"
+     },
+     {
+      "id": "f2",
+      "n": "Daño"
+     },
+     {
+      "id": "f3",
+      "n": "Evasión"
+     },
+     {
+      "id": "f4",
+      "n": "Iniciativa"
+     }
+    ],
+    "celdas": {}
+   },
+   "notas": ""
+  },
+  "ini-jassy-linfan": {
+   "crew": "jassy",
+   "nombre": "Linfan",
+   "wikiId": "p-linfan",
+   "orden": 2,
+   "hoja": {
+    "cols": [
+     {
+      "id": "c1",
+      "n": "Valor"
+     },
+     {
+      "id": "c2",
+      "n": "Bonus"
+     },
+     {
+      "id": "c3",
+      "n": "Total"
+     }
+    ],
+    "filas": [
+     {
+      "id": "f1",
+      "n": "Vida"
+     },
+     {
+      "id": "f2",
+      "n": "Daño"
+     },
+     {
+      "id": "f3",
+      "n": "Evasión"
+     },
+     {
+      "id": "f4",
+      "n": "Iniciativa"
+     }
+    ],
+    "celdas": {}
+   },
+   "notas": ""
+  },
+  "ini-jassy-juniper": {
+   "crew": "jassy",
+   "nombre": "Juniper",
+   "wikiId": "p-juniper",
+   "orden": 3,
+   "hoja": {
+    "cols": [
+     {
+      "id": "c1",
+      "n": "Valor"
+     },
+     {
+      "id": "c2",
+      "n": "Bonus"
+     },
+     {
+      "id": "c3",
+      "n": "Total"
+     }
+    ],
+    "filas": [
+     {
+      "id": "f1",
+      "n": "Vida"
+     },
+     {
+      "id": "f2",
+      "n": "Daño"
+     },
+     {
+      "id": "f3",
+      "n": "Evasión"
+     },
+     {
+      "id": "f4",
+      "n": "Iniciativa"
+     }
+    ],
+    "celdas": {}
+   },
+   "notas": ""
+  },
+  "ini-jassy-drake": {
+   "crew": "jassy",
+   "nombre": "Drake",
+   "wikiId": "p-drake",
+   "orden": 4,
+   "hoja": {
+    "cols": [
+     {
+      "id": "c1",
+      "n": "Valor"
+     },
+     {
+      "id": "c2",
+      "n": "Bonus"
+     },
+     {
+      "id": "c3",
+      "n": "Total"
+     }
+    ],
+    "filas": [
+     {
+      "id": "f1",
+      "n": "Vida"
+     },
+     {
+      "id": "f2",
+      "n": "Daño"
+     },
+     {
+      "id": "f3",
+      "n": "Evasión"
+     },
+     {
+      "id": "f4",
+      "n": "Iniciativa"
+     }
+    ],
+    "celdas": {}
+   },
+   "notas": ""
+  }
+ }
+}
