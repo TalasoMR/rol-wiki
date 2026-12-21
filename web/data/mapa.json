@@ -1,0 +1,437 @@
+{
+ "paises": [
+  {
+   "nombre": "Nohr",
+   "ciudades": [
+    {
+     "nombre": "Capital",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Elusia",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Valsena",
+     "descripcion": ""
+    }
+   ]
+  },
+  {
+   "nombre": "Faerghus",
+   "ciudades": [
+    {
+     "nombre": "Fraguahelada",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Frihiad",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Kaeldstron",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Lumenwald",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Tantalia",
+     "descripcion": ""
+    }
+   ]
+  },
+  {
+   "nombre": "Altena",
+   "ciudades": [
+    {
+     "nombre": "Ástladam",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Capital",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Petalogélido",
+     "descripcion": ""
+    }
+   ]
+  },
+  {
+   "nombre": "Valentia",
+   "ciudades": [
+    {
+     "nombre": "Iglesia Portuaria",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Rigel",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Riviera",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Solalulu",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Zofía",
+     "descripcion": ""
+    }
+   ]
+  },
+  {
+   "nombre": "Mekhonis",
+   "ciudades": [
+    {
+     "nombre": "Agniratha",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Barrio Secreto",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Huevo Blanco",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Resistencia Huma",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Valle de la Espada",
+     "descripcion": ""
+    }
+   ]
+  },
+  {
+   "nombre": "Leicester",
+   "ciudades": [
+    {
+     "nombre": "Derdriu",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Mercantia",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Myrdinn",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Nobiliaria",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Nueva Delsta",
+     "descripcion": ""
+    }
+   ]
+  },
+  {
+   "nombre": "Heliodor",
+   "ciudades": [
+    {
+     "nombre": "Bastión del Vencedor",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Capital",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Glaucoburgo",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Pueblo Peña Labria",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Puerto Valor",
+     "descripcion": ""
+    }
+   ]
+  },
+  {
+   "nombre": "Adrestia",
+   "ciudades": [
+    {
+     "nombre": "Canalsobre",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Enbarr",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Pueblo de Paso",
+     "descripcion": ""
+    }
+   ]
+  },
+  {
+   "nombre": "Brodia",
+   "ciudades": [
+    {
+     "nombre": "Arcadia",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Brisia",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Octagonia",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Petroglifo",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Wendel",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Nuevo Cuernoburgo",
+     "descripcion": "",
+     "dentro": [
+      {
+       "nombre": "Adoquinia",
+       "descripcion": ""
+      },
+      {
+       "nombre": "Antiguo Cuernoburgo",
+       "descripcion": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "Galópolis",
+   "ciudades": [
+    {
+     "nombre": "Megalópolis",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Nebal",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Poblado Gerudo",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Termalia",
+     "descripcion": ""
+    }
+   ]
+  },
+  {
+   "nombre": "Ígnea",
+   "ciudades": [
+    {
+     "nombre": "Awasaki",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Capital",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Iglesia del Fuego",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Mineralia",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Poblado Goron",
+     "descripcion": ""
+    }
+   ]
+  },
+  {
+   "nombre": "Plegia",
+   "ciudades": [
+    {
+     "nombre": "Capital",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Cumbrecantal",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Rocaudaz",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Saramis",
+     "descripcion": ""
+    }
+   ]
+  },
+  {
+   "nombre": "Ylisse",
+   "ciudades": [
+    {
+     "nombre": "Capital",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Pueblitos",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Puerto Santo",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Regna Ferox",
+     "descripcion": ""
+    }
+   ]
+  },
+  {
+   "nombre": "Valla",
+   "ciudades": []
+  },
+  {
+   "nombre": "Hoshido",
+   "ciudades": [
+    {
+     "nombre": "Capital",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Ku",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Ren",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Sheika",
+     "descripcion": ""
+    }
+   ]
+  },
+  {
+   "nombre": "Garreg March",
+   "ciudades": []
+  },
+  {
+   "nombre": "Fierolia",
+   "ciudades": [
+    {
+     "nombre": "Fierolia Norte",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Fierolia Sur",
+     "descripcion": ""
+    },
+    {
+     "nombre": "S'wakii",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Trophop",
+     "descripcion": ""
+    }
+   ]
+  },
+  {
+   "nombre": "Faerindel",
+   "ciudades": [
+    {
+     "nombre": "Arbolia",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Florem",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Gestralia",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Poblado Druida",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Poblado Goblin",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Tradia",
+     "descripcion": ""
+    }
+   ]
+  },
+  {
+   "nombre": "Uraya",
+   "ciudades": [
+    {
+     "nombre": "Capital",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Náutica (pueblo Zora)",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Royaume",
+     "descripcion": ""
+    }
+   ]
+  },
+  {
+   "nombre": "Éntida",
+   "ciudades": [
+    {
+     "nombre": "Alcamoth",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Gormott",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Poblado Orni",
+     "descripcion": ""
+    }
+   ]
+  },
+  {
+   "nombre": "Mor Ardain",
+   "ciudades": [
+    {
+     "nombre": "Ardania",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Libertos",
+     "descripcion": ""
+    },
+    {
+     "nombre": "Rocadragón",
+     "descripcion": ""
+    }
+   ]
+  }
+ ]
+}

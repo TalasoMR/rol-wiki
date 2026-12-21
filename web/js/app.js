@@ -317,26 +317,78 @@ function vistaHistoria() {
   $app.innerHTML = h;
 }
 
-function vistaMapa() {
-  $app.innerHTML = '<h1 class="titulo-pag">Mapa del mundo</h1><p class="sub">Arrastra para moverte; rueda, pellizco o botones para ampliar.</p>' +
-    '<div class="mapa-wrap" id="mw"><div class="mapa-ctl"><button id="zi" title="Acercar">＋</button><button id="zo" title="Alejar">－</button><button id="zr" title="Ver entero">⤢</button></div>' +
-    '<img id="mi" src="img/mapa.webp" alt="Mapa del mundo"></div>';
-  const img = document.getElementById('mi'), wrap = document.getElementById('mw');
-  img.onerror = () => { wrap.outerHTML = '<div class="perg"><p class="vacio">El mapa aún no está disponible.</p></div>'; };
-  const iniciar = () => {
-    const pz = panzoom(img, {maxZoom: 10, minZoom: 0.1, bounds: false, zoomDoubleClickSpeed: 1.8});
-    const ajustar = () => {
-      const k = Math.min(wrap.clientWidth / img.naturalWidth, wrap.clientHeight / img.naturalHeight);
-      pz.zoomAbs(0, 0, k);
-      pz.moveTo((wrap.clientWidth - img.naturalWidth * k) / 2, (wrap.clientHeight - img.naturalHeight * k) / 2);
-    };
-    ajustar();
-    const centro = f => pz.zoomTo(wrap.clientWidth / 2, wrap.clientHeight / 2, f);
-    document.getElementById('zi').onclick = () => centro(1.5);
-    document.getElementById('zo').onclick = () => centro(1 / 1.5);
-    document.getElementById('zr').onclick = ajustar;
+async function vistaMapa() {
+  $app.innerHTML = '<p class="cargando">Desplegando el mapa…</p>';
+  let zonas, mapa;
+  try { [zonas, mapa] = await Promise.all([cargar('mapa_zonas.json'), cargar('mapa.json')]); }
+  catch (e) { $app.innerHTML = '<div class="perg"><p class="vacio">El mapa aún no está disponible.</p></div>'; return; }
+  if (!location.hash.startsWith('#/mapa')) return;
+  const W = zonas.ancho, H = zonas.alto;
+  const datos = Object.fromEntries(mapa.paises.map(p => [p.nombre, p]));
+  $app.innerHTML = '<h1 class="titulo-pag">Mapa del mundo</h1><p class="sub">Toca un país para ver sus ciudades. Arrastra para moverte y usa la rueda, el pellizco o los botones para ampliar.</p>' +
+    '<div class="mapa-zona"><div class="mapa-wrap interactivo" id="mw"><div class="mapa-ctl"><button id="zi" title="Acercar">＋</button><button id="zo" title="Alejar">－</button><button id="zr" title="Ver entero">⤢</button></div>' +
+    '<div id="mc" style="width:' + W + 'px;height:' + H + 'px"><img id="mi" src="img/mapa.webp" alt="Mapa del mundo" width="' + W + '" height="' + H + '">' +
+    '<svg id="ms" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '">' +
+    zonas.zonas.map(z => '<polygon points="' + z.puntos.map(q => Number(q[0]) + ',' + Number(q[1])).join(' ') + '" data-pais="' + esc(z.nombre) + '" tabindex="0" role="button" aria-label="' + esc(z.nombre) + '"></polygon>').join('') +
+    '</svg></div><div class="mapa-nombre" id="mn" hidden></div></div><aside class="perg panel-pais" id="pp"></aside></div>';
+  const wrap = document.getElementById('mw'), capa = document.getElementById('mc'), svg = document.getElementById('ms');
+  const etiqueta = document.getElementById('mn'), panel = document.getElementById('pp');
+  let elegido = null;
+  const pista = '<p class="apagado">Toca un país para ver sus ciudades.</p>';
+  panel.innerHTML = pista;
+
+  const pz = panzoom(capa, {maxZoom: 8, minZoom: 0.2, bounds: true, boundsPadding: 0.3, zoomDoubleClickSpeed: 1, smoothScroll: false, filterKey: () => true});
+  const ajustar = () => {
+    const k = Math.min(wrap.clientWidth / W, wrap.clientHeight / H);
+    pz.zoomAbs(0, 0, k);
+    pz.moveTo((wrap.clientWidth - W * k) / 2, (wrap.clientHeight - H * k) / 2);
   };
-  if (img.complete && img.naturalWidth) iniciar(); else img.onload = iniciar;
+  ajustar();
+  let ancho = wrap.clientWidth;      // al girar el móvil o cambiar la ventana se vuelve a encajar
+  new ResizeObserver(() => { if (wrap.isConnected && Math.abs(wrap.clientWidth - ancho) > 2) { ancho = wrap.clientWidth; ajustar(); } }).observe(wrap);
+  const centro = f => pz.zoomTo(wrap.clientWidth / 2, wrap.clientHeight / 2, f);
+  document.getElementById('zi').onclick = () => centro(1.5);
+  document.getElementById('zo').onclick = () => centro(1 / 1.5);
+  document.getElementById('zr').onclick = ajustar;
+
+  function nombrar(nombre, ev) {
+    if (!nombre) { etiqueta.hidden = true; return; }
+    const r = wrap.getBoundingClientRect();
+    etiqueta.textContent = nombre; etiqueta.hidden = false;
+    const x = Math.max(4, Math.min(ev.clientX - r.left - etiqueta.offsetWidth / 2, r.width - etiqueta.offsetWidth - 4));
+    etiqueta.style.left = x + 'px';
+    etiqueta.style.top = Math.max(4, ev.clientY - r.top - etiqueta.offsetHeight - 14) + 'px';
+  }
+  const fila = c => '<li><b>' + esc(c.nombre) + '</b>' + (c.descripcion ? '<br><span>' + esc(c.descripcion) + '</span>' : '') +
+    (c.dentro ? (c.dentro.length ? '<ul>' + c.dentro.map(fila).join('') + '</ul>' : '') : '') + '</li>';
+  function abrir(poligono) {
+    const nombre = poligono.dataset.pais, pais = datos[nombre] || {ciudades: []};
+    if (elegido) elegido.classList.remove('elegido');
+    elegido = poligono; poligono.classList.add('elegido');
+    panel.innerHTML = '<div class="pp-cab"><h2>' + esc(nombre) + '</h2><button type="button" aria-label="Cerrar">✕</button></div>' +
+      (pais.ciudades.length ? '<ul class="ciudades">' + pais.ciudades.map(fila).join('') + '</ul>' : '<p class="apagado">El Drive no tiene ciudades de este país.</p>');
+    panel.querySelector('button').onclick = () => { panel.innerHTML = pista; etiqueta.hidden = true; poligono.classList.remove('elegido'); };
+    if (window.innerWidth < 900) panel.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  }
+
+  /* un toque o clic sin arrastrar elige el país; arrastrar mueve el mapa */
+  let inicio = null;
+  const dedos = new Set();
+  wrap.addEventListener('pointerdown', ev => {
+    if (ev.isPrimary) dedos.clear();
+    dedos.add(ev.pointerId);
+    inicio = dedos.size === 1 ? {x: ev.clientX, y: ev.clientY, z: ev.target.closest('polygon')} : null;
+  }, true);
+  const soltar = ev => {
+    dedos.delete(ev.pointerId);
+    if (inicio && ev.type === 'pointerup' && Math.hypot(ev.clientX - inicio.x, ev.clientY - inicio.y) < 8 && inicio.z) { nombrar(inicio.z.dataset.pais, ev); abrir(inicio.z); }
+    inicio = null;
+  };
+  wrap.addEventListener('pointerup', soltar, true);
+  wrap.addEventListener('pointercancel', soltar, true);
+  svg.addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse') { const z = ev.target.closest('polygon'); nombrar(z && z.dataset.pais, ev); } });
+  svg.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse') etiqueta.hidden = true; });
+  svg.addEventListener('keydown', ev => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches('polygon')) { ev.preventDefault(); abrir(ev.target); } });
 }
 
 async function vistaArboles(sel) {
@@ -468,7 +520,7 @@ function ruta() {
   const activo = document.querySelector('#menu a.activo');
   if (activo) activo.parentNode.scrollLeft = activo.offsetLeft - activo.parentNode.offsetLeft - 40;
   Editables.salir();
-  $app.classList.toggle('ancho', r === 'inventarios' || r === 'tripulaciones');
+  $app.classList.toggle('ancho', r === 'inventarios' || r === 'tripulaciones' || r === 'mapa');
   switch (r) {
     case '': case 'buscar': return vistaBuscar(arg);
     case 'ficha': return vistaFicha(arg);
