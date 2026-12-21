@@ -4,6 +4,8 @@
 const $app = document.getElementById('app');
 const D = {};          // datos cargados
 let FUSE = null, LINKRE = null, LINKMAP = null;
+let CRUDO = null;      // lo generado, sin las correcciones hechas desde la web
+const lap = m => Correcciones.lapiz(m);
 
 /* ---------- utilidades ---------- */
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -27,7 +29,7 @@ function prepararEnlaces() {
   const MAL = new Set(['padre','madre','rey','reina','dios','diosa','ana','sol','luz','tala']);
   for (const e of Object.values(D.ent)) {
     if (e.tipo === 'grupo' && e.origen === 'apuntes' && e.ruta && e.ruta[0] === 'Otros' && e.nombre.length < 5) continue;
-    for (const n of [e.nombre.replace(/\s*\(\?\)\s*$/, ''), ...(e.alias || [])]) {
+    for (const n of [e.nombre.replace(/\s*\(\?\)\s*$/, ''), ...(e.alias || []), ...(e.otros || [])]) {
       const k = norm(n);
       if (k.length < 3 || MAL.has(k)) continue;
       if (m.has(k) && m.get(k) !== e.id) dup.add(k); else m.set(k, e.id);
@@ -195,7 +197,7 @@ function vistaBuscar(q0) {
 }
 const q_hash = v => v.trim() ? '#/buscar/' + encodeURIComponent(v.trim()) : '#/';
 
-function filaDatos(k, v, id) { return '<tr><th>' + esc(k) + '</th><td>' + enlazar(v, id) + '</td></tr>'; }
+function filaDatos(k, v, id, m) { return '<tr><th>' + esc(k) + '</th><td>' + enlazar(v, id) + ' ' + lap(m) + '</td></tr>'; }
 
 function miembrosGrupo(g, profundidad) {
   let html = '';
@@ -217,8 +219,9 @@ function vistaFicha(id) {
   let h = '<div class="perg"><div class="ficha-cab">';
   if (esPers) h += e.retrato ? '<img class="retrato" src="' + esc(e.retrato) + '" alt="' + esc(nom(e)) + '">' : '<div class="retrato-vacio" title="Sin retrato en el Drive">' + (ICONO[e.tipo]) + '</div>';
   if (e.tipo === 'arma') h += Iconos.casilla(e.icono, null, 'ico-grande');
-  h += '<div class="info"><h1>' + esc(nom(e)) + '</h1>' + chipTipo(e.tipo);
-  if (e.alias && e.alias.length) h += '<p class="migas"><b>También:</b> ' + e.alias.map(esc).join(', ') + '</p>';
+  h += '<div class="info"><h1>' + esc(nom(e)) + ' ' + lap(e.m.nom) + '</h1>' + chipTipo(e.tipo) +
+    (Correcciones.esEditor() ? ' <span class="quitar-ficha">Ficha entera ' + lap(e.m.ficha) + '</span>' : '');
+  if (e.alias && e.alias.length) h += '<p class="migas"><b>También:</b> ' + e.alias.map(esc).join(', ') + ' ' + lap(e.m.alias) + '</p>';
   if (e.tipo === 'grupo') h += '<p class="migas">' + (e.ruta || []).map(esc).join(' › ') + '</p>';
   if (e.clasificacion && e.clasificacion.length) {
     h += '<p class="migas"><b>Clasificación:</b> ' + e.clasificacion.map(c => {
@@ -229,16 +232,16 @@ function vistaFicha(id) {
     }).join(' &nbsp;|&nbsp; ') + '</p>';
   }
   if (e.fecha) h += '<p class="migas"><b>Cuándo:</b> ' + esc(e.fecha) + '</p>';
-  if (e.tipo === 'arma') h += '<p>' + (e.portador ? '<b>Portador actual:</b> ' + portadorHtml(e.portador) : '<b>Portador actual desconocido</b>') + '</p>';
-  else if (e.resumen) h += '<p>' + enlazar(e.resumen, id) + '</p>';
-  if (e.muerte) h += '<p class="migas"><b>' + (e.estado.endsWith('?') ? 'Muerte dudosa:' : 'Muerte:') + '</b> ' + enlazar(e.muerte.detalle, id) + ' ' + etqFuente(e.muerte.fuente) + '</p>';
+  if (e.tipo === 'arma') h += '<p>' + (e.portador ? '<b>Portador actual:</b> ' + portadorHtml(e.portador) + ' ' + lap(e.m.portador) : '<b>Portador actual desconocido</b>') + '</p>';
+  else if (e.resumen) h += '<p>' + enlazar(e.resumen, id) + ' ' + lap(e.m.res) + '</p>';
+  if (e.muerte) h += '<p class="migas"><b>' + (e.estado.endsWith('?') ? 'Muerte dudosa:' : 'Muerte:') + '</b> ' + enlazar(e.muerte.detalle, id) + ' ' + etqFuente(e.muerte.fuente) + ' ' + lap(e.m.muerte) + '</p>';
   if (e.armas && e.armas.length) h += '<p class="migas"><b>Armas legendarias:</b> ' + e.armas.map(i => D.ent[i]).filter(Boolean).map(a => '<a href="#/ficha/' + a.id + '">' + esc(a.nombre) + '</a>').join(', ') + '</p>';
   h += '</div></div>';
   if (e.duda && e.tipo === 'arma') h += '<div class="aviso"><b>(?)</b> Los apuntes no se ponen de acuerdo sobre este arma. Mira «Por revisar».</div>';
   else if (e.duda) h += '<div class="aviso"><b>(?)</b> Dato dudoso' + (e.duda_drive ? ': el retrato del Drive («' + esc(e.duda_drive) + '») se ha emparejado por parecido de nombre. Mira «Por revisar».' : '. Mira las etiquetas (?) de la ficha.') + '</div>';
   if (e.datos_compartidos) h += '<div class="nota">Algunos datos vienen de una fila compartida con otros personajes en los apuntes.</div>';
   const dk = Object.keys(e.datos || {});
-  if (dk.length) h += '<h2>Datos</h2><table class="datos">' + dk.map(k => filaDatos(k, e.datos[k], id)).join('') + '</table>';
+  if (dk.length) h += '<h2>Datos</h2><table class="datos">' + dk.map(k => filaDatos(k, e.datos[k], id, e.m.datos[k])).join('') + '</table>';
   if (e.fuente) h += '<p class="migas"><b>Fuente:</b> ' + esc(e.fuente) + '</p>';
   if (e.secciones_apuntes && e.secciones_apuntes.length) h += '<p class="migas"><b>Aparece en los apartados:</b> ' + e.secciones_apuntes.map(esc).join(' · ') + '</p>';
   if (e.tipo === 'arma') h += detalleArma(e, id);
@@ -258,7 +261,7 @@ function vistaFicha(id) {
   if (e.apariciones && e.apariciones.length) {
     const resto = e.n_apariciones - e.apariciones.length;
     h += '<div class="perg"><h2>Apariciones en los apuntes <span class="cnt">(' + e.n_apariciones + ')</span></h2><ul class="apar">' +
-      e.apariciones.map(a => '<li><span class="meta"><span class="etq ' + a.f + '">' + (a.f === 'yo' ? 'YO' : 'AMIGO') + '</span>' + esc(a.sec) + '</span>' + enlazar(a.t, id) + '</li>').join('') + '</ul>' +
+      e.apariciones.map((a, i) => '<li><span class="meta"><span class="etq ' + a.f + '">' + (a.f === 'yo' ? 'YO' : 'AMIGO') + '</span>' + esc(a.sec) + '</span>' + enlazar(a.t, id) + ' ' + lap(e.m.apar[i]) + '</li>').join('') + '</ul>' +
       (resto > 0 ? '<p class="migas">…y ' + resto + ' aparición(es) más en los apuntes.</p>' : '') + '</div>';
   }
   $app.innerHTML = h;
@@ -268,11 +271,11 @@ function vistaFicha(id) {
 function vistaPersonajes() {
   function nodo(n, nivel) {
     if (n.tipo === 'persona') {
-      return '<a class="persona" href="#/ficha/' + n.id + '">' + avatar(D.ent[n.id], 'sm') + '<span>' + esc(nom(n)) + '</span></a>';
+      return '<div class="persona"><a href="#/ficha/' + n.id + '">' + avatar(D.ent[n.id], 'sm') + '<span>' + esc(nom(n)) + '</span></a>' + lap(n.m) + '</div>';
     }
     const personas = contar(n);
     const cab = n.id ? '<a class="ver" href="#/ficha/' + n.id + '">ver ficha</a>' : '';
-    return '<details' + (nivel === 0 ? '' : '') + ' data-n="' + esc(norm(n.nombre)) + '"><summary>' + esc(n.nombre) + ' <span class="cnt">(' + personas + ')</span>' + cab + '</summary>' +
+    return '<details' + (nivel === 0 ? '' : '') + ' data-n="' + esc(norm(n.nombre)) + '"><summary>' + esc(n.nombre) + ' <span class="cnt">(' + personas + ')</span>' + cab + ' ' + lap(n.m) + '</summary>' +
       n.hijos.map(h => nodo(h, nivel + 1)).join('') + '</details>';
   }
   function contar(n) { return n.tipo === 'persona' ? 1 : n.hijos.reduce((a, h) => a + contar(h), 0); }
@@ -300,20 +303,21 @@ function vistaHistoria() {
   let h = '<h1 class="titulo-pag">La historia hasta ahora</h1>';
   if (H.ultimo) {
     h += '<section class="perg ultimo"><h2>⚓ Lo último que ha pasado' + (H.ultimo.fecha ? ' <span class="cnt">(' + esc(H.ultimo.fecha) + ')</span>' : '') + '</h2>' +
-      (H.ultimo.titulo ? '<p><b>' + esc(H.ultimo.titulo) + '</b></p>' : '') +
-      '<ul>' + (H.ultimo.resumen || []).map(x => '<li>' + enlazar(x) + '</li>').join('') + '</ul></section>';
+      (H.ultimo.titulo ? '<p><b>' + esc(H.ultimo.titulo) + '</b> ' + lap(H.ultimo.m) + '</p>' : '') +
+      '<ul>' + (H.ultimo.resumen || []).map((x, i) => '<li>' + enlazar(x) + ' ' + lap(H.ultimo.mr[i]) + '</li>').join('') + '</ul></section>';
   }
-  if (H.introduccion) h += '<div class="perg"><p>' + enlazar(H.introduccion) + '</p></div>';
+  if (H.introduccion) h += '<div class="perg"><p>' + enlazar(H.introduccion) + ' ' + lap(H.m.intro) + '</p></div>';
   h += '<div class="cronologia">';
   let grupoAnt = null;
   for (const a of H.arcos || []) {
     if (a.grupo && a.grupo !== grupoAnt) { h += '</div><h2 class="arco-grupo">' + esc(a.grupo) + '</h2><div class="cronologia">'; grupoAnt = a.grupo; }
     h += '<article class="perg"><details' + (a.abierto ? ' open' : '') + '><summary><span class="fecha">' + esc(a.fecha || '—') + '</span><h3>' + esc(a.titulo) + '</h3>' +
       (a.fuente ? ' <span class="etq ' + (a.fuente === 'yo' ? 'yo' : 'amigo') + '">' + (a.fuente === 'yo' ? 'YO' : a.fuente === 'amigo' ? 'AMIGO' : esc(a.fuente)) + '</span>' : '') + '</summary>' +
-      '<ul>' + (a.resumen || []).map(x => '<li>' + enlazar(x) + '</li>').join('') + '</ul></details></article>';
+      (Correcciones.esEditor() ? '<p class="editar-arco">Título ' + lap(a.mt) + ' · Capítulo entero ' + lap(a.m) + '</p>' : '') +
+      '<ul>' + (a.resumen || []).map((x, i) => '<li>' + enlazar(x) + ' ' + lap(a.mr[i]) + '</li>').join('') + '</ul></details></article>';
   }
   h += '</div>';
-  if (D.meta && D.meta.recompensas) h += '<div class="perg"><h2>Recompensas (evolución)</h2><p>' + enlazar(D.meta.recompensas.replace(/\*\*/g, '')) + '</p></div>';
+  if (D.meta && D.meta.recompensas) h += '<div class="perg"><h2>Recompensas (evolución)</h2><p>' + enlazar(D.meta.recompensas.replace(/\*\*/g, '')) + ' ' + lap(D.meta.m) + '</p></div>';
   $app.innerHTML = h;
 }
 
@@ -458,13 +462,17 @@ function vistaContradicciones() {
   const items = C.items || [];
   const apuntes = items.filter(x => x.origen === 'apuntes'), muertes = items.filter(x => x.origen === 'muerte');
   const armas = items.filter(x => x.origen === 'arma'), drive = items.filter(x => !['apuntes', 'muerte', 'arma'].includes(x.origen));
-  const listaRev = (titulo, l) => '<div class="perg"><h2>' + titulo + '</h2>' + (l.length ? '<ul>' + l.map(c => '<li><b>' + enlazar(c.dato) + '.</b> ' + enlazar(c.detalle || '') + '</li>').join('') + '</ul>' : '<p class="vacio">Ninguna.</p>') + '</div>';
+  const campoRev = (c, f) => enlazar(c[f] || '') + (c.campos[f] ? ' ' + lap(Object.assign({}, c.campos[f], {e: c.m.e + ' › ' + f})) : '');
+  const listaRev = (titulo, l) => '<div class="perg"><h2>' + titulo + '</h2>' + (l.length ? '<ul>' + l.map(c => '<li><b>' + enlazar(c.dato) + '.</b> ' + campoRev(c, 'detalle') + ' <span class="estado-rev">' + lap(c.m) + '</span></li>').join('') + '</ul>' : '<p class="vacio">Ninguna.</p>') + '</div>';
   let h = '<h1 class="titulo-pag">Contradicciones por revisar</h1>' +
     '<p class="sub">Cuando mis apuntes y los de mi amigo (o el Drive) no coinciden, no se elige: se anotan aquí.</p>';
   h += '<div class="perg"><h2>Entre apuntes</h2>' + (apuntes.length ? '<div class="tabla-scroll"><table class="contr"><thead><tr><th>#</th><th>Dato</th><th>Yo</th><th>Amigo</th></tr></thead><tbody>' +
-    apuntes.map(c => '<tr><td>' + esc(c.n) + '</td><td>' + enlazar(c.dato) + '</td><td>' + enlazar(c.yo) + '</td><td>' + enlazar(c.amigo) + '</td></tr>').join('') +
+    apuntes.map(c => '<tr><td>' + esc(c.n) + ' ' + lap(c.m) + '</td><td>' + campoRev(c, 'dato') + '</td><td>' + campoRev(c, 'yo') + '</td><td>' + campoRev(c, 'amigo') + '</td></tr>').join('') +
     '</tbody></table></div>' : '<p class="vacio">Ninguna.</p>') + (C.nota ? '<p class="migas">' + esc(C.nota.replace(/\*\*/g, '')) + '</p>' : '') + '</div>';
   h += listaRev('Muertes dudosas', muertes) + listaRev('Armas legendarias', armas) + listaRev('Emparejamientos y clasificación (Drive frente a apuntes)', drive);
+  if (D.avisos.length) h = h.replace('</p>', '</p><div class="perg aviso-corr"><h2>Los apuntes han cambiado algo que corregisteis</h2><p>Se muestra lo nuevo. Revisadlo y, si hace falta, volved a corregirlo.</p><ul>' +
+    D.avisos.map(a => '<li><b>' + esc(a.etiqueta) + '</b>: ' + (a.op === 'ocultar' ? 'lo teníais oculto' : 'lo habíais corregido a «' + esc(a.nuevo) + '»') + (a.ahora ? '. Ahora dice: «' + esc(a.ahora) + '»' : '') + '.</li>').join('') + '</ul></div>');
+  if (D.resueltas.length) h += '<div class="perg"><details><summary><b>Resueltas (' + D.resueltas.length + ')</b></summary><ul>' + D.resueltas.map(c => '<li><b>' + esc(c.dato) + '</b>' + (c.nota ? ' — ' + esc(c.nota) : '') + '</li>').join('') + '</ul></details></div>';
   $app.innerHTML = h;
 }
 
@@ -476,11 +484,11 @@ function portadorHtml(p) {
   return (e ? '<a href="#/ficha/' + e.id + '">' + esc(nom(e)) + '</a>' : esc(p.nombre)) + (p.duda ? ' <span class="duda">(?)</span>' : '') + ' ' + etqFuente(p.fuente);
 }
 function detalleArma(a, id) {
-  const lista = (titulo, l) => l && l.length ? '<h2>' + titulo + '</h2><ul class="apar">' + l.map(x => '<li>' + enlazar(x.texto, id) + ' ' + etqFuente(x.fuente) + '</li>').join('') + '</ul>' : '';
-  const antes = a.anteriores.length ? '<ol>' + a.anteriores.map(p => '<li>' + portadorHtml(p) + '</li>').join('') + '</ol>' : '<p>desconocido</p>';
+  const lista = (titulo, l, m) => l && l.length ? '<h2>' + titulo + '</h2><ul class="apar">' + l.map((x, i) => '<li>' + enlazar(x.texto, id) + ' ' + etqFuente(x.fuente) + ' ' + lap(m[i]) + '</li>').join('') + '</ul>' : '';
+  const antes = a.anteriores.length ? '<ol>' + a.anteriores.map((p, i) => '<li>' + portadorHtml(p) + ' ' + lap(a.m.anteriores[i]) + '</li>').join('') + '</ol>' : '<p>desconocido</p>';
   return '<h2>Portadores anteriores</h2>' + antes +
-    (a.historia.length ? lista('Cómo cambió de manos', a.historia) : '<h2>Cómo cambió de manos</h2><p>desconocido</p>') +
-    lista('Poderes y datos conocidos', a.poderes);
+    (a.historia.length ? lista('Cómo cambió de manos', a.historia, a.m.historia) : '<h2>Cómo cambió de manos</h2><p>desconocido</p>') +
+    lista('Poderes y datos conocidos', a.poderes, a.m.poderes);
 }
 function vistaArmas() {
   const armas = Object.values(D.ent).filter(e => e.tipo === 'arma');
@@ -520,6 +528,7 @@ function ruta() {
   const activo = document.querySelector('#menu a.activo');
   if (activo) activo.parentNode.scrollLeft = activo.offsetLeft - activo.parentNode.offsetLeft - 40;
   Editables.salir();
+  Correcciones.limpiarLapices();
   $app.classList.toggle('ancho', ['inventarios', 'tripulaciones', 'mapa', 'casino', 'tablero'].includes(r));
   switch (r) {
     case '': case 'buscar': return vistaBuscar(arg);
@@ -527,7 +536,7 @@ function ruta() {
     case 'historia': return vistaHistoria();
     case 'personajes': return vistaPersonajes();
     case 'armas': return vistaArmas();
-    case 'inventarios': case 'tripulaciones': case 'casino': case 'tablero': return Editables.abrir(r, arg);
+    case 'inventarios': case 'tripulaciones': case 'casino': case 'tablero': case 'correcciones': return Editables.abrir(r, arg);
     case 'creditos': return vistaCreditos();
     case 'mapa': return vistaMapa();
     case 'arboles': return vistaArboles(arg);
@@ -536,37 +545,56 @@ function ruta() {
   }
 }
 
+/* aplica las correcciones sobre lo generado y rehace el buscador y los enlaces */
+function montar() {
+  const C = Correcciones.aplicar(CRUDO);
+  Object.assign(D, C);
+  const docs = Object.values(D.ent).map(e => ({
+    id: e.id, nombre: e.nombre, alias: e.alias || [], tipo: e.tipo, resumen: e.resumen, retrato: e.retrato,
+    clasificacion: e.clasificacion, ruta: e.ruta, origen: e.origen, fecha: e.fecha,
+    _n: norm(e.nombre.replace(/\(\?\)/, '')), _a: (e.alias || []).map(norm).join(' '),
+    _l: norm(lugarTxt(e)), _r: norm(e.resumen || ''), _d: norm(Object.values(e.datos || {}).join(' ')).slice(0, 1500)
+  }));
+  const fuse = new Fuse(docs, {keys: [{name: '_n', weight: 5}, {name: '_a', weight: 3}, {name: '_l', weight: 1.2}, {name: '_r', weight: 1}, {name: '_d', weight: 0.6}],
+    threshold: 0.32, ignoreLocation: true, minMatchCharLength: 2, includeScore: true});
+  // los resultados se devuelven como entidades completas
+  FUSE = {search: (q, o) => fuse.search(q, o).map(r => ({item: D.ent[r.item.id], score: r.score}))};
+  D.docs = docs;
+  prepararEnlaces();
+}
+const DE_EDITABLES = /^#\/(inventarios|tripulaciones|casino|tablero|correcciones)/;
+/* tras un cambio (propio o de otra persona) o al iniciar sesión: repintar sin perder el sitio */
+function refrescar() {
+  if (!CRUDO) return;
+  montar();
+  if (DE_EDITABLES.test(location.hash)) return;
+  const y = window.scrollY;
+  const abiertos = [...document.querySelectorAll('#app details[open] > summary')].map(x => x.textContent);
+  ruta();
+  document.querySelectorAll('#app details > summary').forEach(x => { if (abiertos.includes(x.textContent)) x.parentNode.open = true; });
+  window.scrollTo(0, y);
+}
 async function inicio() {
   try {
     D.meta = await cargar('meta.json');
-    const [ent, menu, arb, contr] = await Promise.all([cargar('entities.json'), cargar('menu.json'), cargar('arboles.json'), cargar('contradicciones.json')]);
-    D.ent = ent.entidades; D.menu = menu; D.arboles = arb; D.contr = contr;
-    try { D.historia = await cargar('historia.json'); } catch (e) { D.historia = null; }
+    const [ent, menu, arb, contr] = await Promise.all([cargar('entities.json'), cargar('menu.json'), cargar('arboles.json'), cargar('contradicciones.json'), Correcciones.cargar()]);
+    let historia = null;
+    try { historia = await cargar('historia.json'); } catch (e) { /* sin historia */ }
+    CRUDO = {ent: ent.entidades, menu, arboles: arb, contr, historia, meta: D.meta};
     const f = D.meta.actualizado ? new Date(D.meta.actualizado + 'T12:00:00').toLocaleDateString('es-ES', {day: 'numeric', month: 'long', year: 'numeric'}) : '—';
     document.getElementById('actualizado').innerHTML = 'Última actualización: <b>' + esc(f) + '</b>';
     document.getElementById('pie-fecha').textContent = 'Última actualización: ' + f;
-    const docs = Object.values(D.ent).map(e => ({
-      id: e.id, nombre: e.nombre, alias: e.alias || [], tipo: e.tipo, resumen: e.resumen, retrato: e.retrato,
-      clasificacion: e.clasificacion, ruta: e.ruta, origen: e.origen, fecha: e.fecha,
-      _n: norm(e.nombre.replace(/\(\?\)/, '')), _a: (e.alias || []).map(norm).join(' '),
-      _l: norm(lugarTxt(e)), _r: norm(e.resumen || ''), _d: norm(Object.values(e.datos || {}).join(' ')).slice(0, 1500)
-    }));
-    FUSE = new Fuse(docs, {keys: [{name: '_n', weight: 5}, {name: '_a', weight: 3}, {name: '_l', weight: 1.2}, {name: '_r', weight: 1}, {name: '_d', weight: 0.6}],
-      threshold: 0.32, ignoreLocation: true, minMatchCharLength: 2, includeScore: true});
-    const orig = FUSE.search.bind(FUSE);
-    FUSE.search = (q, o) => orig(q, o);
-    D.docs = docs;
-    // los resultados se devuelven como entidades completas
-    const porId = new Map(Object.entries(D.ent));
-    const buscar0 = FUSE.search;
-    FUSE.search = (q, o) => buscar0(q, o).map(r => ({item: porId.get(r.item.id), score: r.score}));
-    prepararEnlaces();
+    montar();
     ruta();
+    // solo quien ya ha entrado como editor carga Firebase en las páginas de la wiki
+    let editor = false;
+    try { editor = !!localStorage.getItem('editor'); } catch (e) { /* sin almacenamiento */ }
+    if (editor) Editables.conectar().catch(e => console.warn(e));
   } catch (e) {
     $app.innerHTML = '<div class="perg"><h2>No se han podido cargar los datos</h2><p>' + esc(e.message || e) + '</p><p>Si abres el archivo directamente desde el disco, el navegador lo bloquea: usa la dirección publicada de la web.</p></div>';
   }
 }
-window.Wiki = {D, esc, norm, nom, avatar};
+window.Wiki = {D, esc, norm, nom, avatar, refrescar};
 window.addEventListener('hashchange', () => { if (D.ent) ruta(); });
 inicio();
 })();

@@ -494,3 +494,20 @@ dialog.form input[type=color]{height:2.6rem;padding:.2rem;cursor:pointer}
   .lat-t{max-height:72vh;overflow-y:auto}
 }
 .visor{scroll-margin:10rem 0 1rem}
+
+/* correcciones desde la web */
+.lapiz{cursor:pointer;border:1px solid #8a744288;background:#fff8e6;color:var(--tinta);border-radius:6px;min-width:1.7rem;height:1.7rem;padding:0;font-size:.85rem;line-height:1;vertical-align:middle;opacity:.65;font-family:var(--sans)}
+.lapiz:hover,.lapiz:focus-visible{opacity:1;background:var(--oro)}
+.lapiz.corregido{opacity:1;border-color:#6b2f9a;color:#6b2f9a}
+.quitar-ficha,.editar-arco{font-size:.78rem;color:var(--tinta2)}
+.editar-arco{margin:.4rem 0 0}
+.arbol-menu .persona a{display:flex;align-items:center;gap:.5rem;flex:1;min-width:0;border:0;color:var(--tinta)}
+.arbol-menu .persona{padding-right:.3rem}
+.aviso-corr{border:2px solid var(--rojo)}
+ul.papelera{list-style:none;margin:0;padding:0}
+ul.papelera li{display:flex;gap:.6rem;align-items:center;padding:.45rem 0;border-bottom:1px solid #8a744255}
+ul.papelera li>div{flex:1;min-width:0;overflow-wrap:anywhere}
+ul.papelera span,ul.papelera small{display:block;font-size:.85rem}
+ul.papelera small{color:var(--tinta2)}
+.perg ul.papelera .btn{flex:none}
+@media(pointer:coarse){.lapiz{min-width:2.1rem;height:2.1rem}}

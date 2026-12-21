@@ -6,7 +6,7 @@ const VER = '13.5.1', CDN = 'https://www.gstatic.com/firebasejs/' + VER + '/';
 const INVENTARIOS = [['talaso', 'Talaso'], ['dasu', 'Dasu'], ['dago', 'Dago'], ['jassy', 'Jassy']];
 const TRIPULACIONES = [['talaso', 'Revolucionarios de las Sombras'], ['dasu', 'Reino de Cuernoburgo'],
   ['dago', 'Sonrisa Dorada'], ['jassy', 'Tripulación del Sol']];
-const COLECCIONES = ['inventarios', 'objetos', 'tripulaciones', 'personajes', 'tablero', 'fichas'];
+const COLECCIONES = ['inventarios', 'objetos', 'tripulaciones', 'personajes', 'tablero', 'fichas', 'correcciones'];
 const BASICAS = ['inventarios', 'objetos', 'tripulaciones', 'personajes'];   // las que traen las copias antiguas
 const PLANTILLA = () => ({
   cols: [{id: 'c1', n: 'Valor'}, {id: 'c2', n: 'Bonus'}, {id: 'c3', n: 'Total'}],
@@ -44,6 +44,8 @@ function conectar() {
       F.onSnapshot(F.collection(db, c), snap => {
         S.datos[c] = new Map(snap.docs.map(d => [d.id, d.data()]));
         S.listas.add(c);
+        // las correcciones cambian lo que se ve en la wiki
+        if (c === 'correcciones') { window.Correcciones.poner([...S.datos[c].values()]); window.Wiki.refrescar(); }
         if (vista) vista.actualizar();
       }, e => fallo(e));
     }
@@ -60,10 +62,23 @@ function conectar() {
         catch (e) { if (e.code !== 'permission-denied') fallo(e); }
       }
       if (S.editor) cargaInicial().then(repartoInicial).catch(fallo);
-      if (vista) vista.pintar();
+      try { if (S.editor) localStorage.setItem('editor', '1'); else localStorage.removeItem('editor'); } catch (e) { /* sin almacenamiento */ }
+      escucharRegistro();
+      if (vista) vista.pintar(); else window.Wiki.refrescar();
     });
   })().catch(e => { conectando = null; throw e; });
   return conectando;
+}
+/* el registro de cambios (con quién lo hizo) solo lo pueden leer los editores */
+let dejarRegistro = null;
+function escucharRegistro() {
+  if (dejarRegistro) { dejarRegistro(); dejarRegistro = null; }
+  S.datos.registro = new Map();
+  if (!S.editor) return;
+  dejarRegistro = F.onSnapshot(F.query(F.collection(db, 'registro'), F.orderBy('fecha', 'desc'), F.limit(200)), snap => {
+    S.datos.registro = new Map(snap.docs.map(d => [d.id, d.data()]));
+    if (vista) vista.actualizar();
+  }, e => fallo(e));
 }
 function fallo(e) {
   console.warn(e);
@@ -148,7 +163,7 @@ async function exportar() {
   const copia = {version: 1, fecha: new Date().toISOString()};
   for (const c of COLECCIONES) copia[c] = Object.fromEntries(S.datos[c]);
   try {       // el historial de apuestas va entero, no solo las 50 que se ven
-    copia.apuestas = Object.fromEntries((await F.getDocs(F.collection(db, 'apuestas'))).docs.map(d => [d.id, d.data()]));
+    for (const c of S.editor ? ['apuestas', 'registro'] : ['apuestas']) copia[c] = Object.fromEntries((await F.getDocs(F.collection(db, c))).docs.map(d => [d.id, d.data()]));
   } catch (e) { return fallo(e); }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(copia, null, 1)], {type: 'application/json'}));
@@ -160,13 +175,13 @@ async function importar(archivo) {
   try {
     const copia = JSON.parse(await archivo.text());
     const esObjeto = x => x && typeof x === 'object' && !Array.isArray(x);
-    const incluidas = COLECCIONES.concat('apuestas').filter(c => c in copia);
+    const incluidas = COLECCIONES.concat('apuestas', 'registro').filter(c => c in copia);
     if (copia.version !== 1 || !BASICAS.every(c => c in copia) || !incluidas.every(c => esObjeto(copia[c]) && Object.entries(copia[c]).every(([id, d]) => esObjeto(d) && !id.includes('/'))))
       return aviso('Ese archivo no es una copia de seguridad de esta web.');
-    if (!confirm('Importar la copia del ' + String(copia.fecha || '?').slice(0, 10) + ' SUSTITUYE todos los inventarios, tripulaciones y tablero actuales, también para los demás. ¿Seguro?')) return;
+    if (!confirm('Importar la copia del ' + String(copia.fecha || '?').slice(0, 10) + ' SUSTITUYE todos los inventarios, tripulaciones, tablero y correcciones actuales, también para los demás. ¿Seguro?')) return;
     const ops = [];
     for (const c of incluidas) {       // lo que la copia no trae (copias antiguas) se deja como está
-      const actuales = c === 'apuestas' ? (await F.getDocs(F.collection(db, c))).docs.map(d => d.id) : [...S.datos[c].keys()];
+      const actuales = c === 'apuestas' || c === 'registro' ? (await F.getDocs(F.collection(db, c))).docs.map(d => d.id) : [...S.datos[c].keys()];
       for (const [id, d] of Object.entries(copia[c])) ops.push(b => b.set(ref(c, id), d));
       for (const id of actuales) if (!(id in copia[c])) ops.push(b => b.delete(ref(c, id)));
     }
@@ -860,10 +875,10 @@ async function abrir(tipo, arg) {
   }
   if (location.hash !== hash) return;      // se ha cambiado de página mientras conectaba
   vista = tipo === 'inventarios' ? vistaInventarios($app, arg) : tipo === 'casino' ? window.Casino.vista($app, nucleo)
-    : tipo === 'tablero' ? window.Tablero.vista($app, nucleo) : vistaTripulaciones($app, arg);
+    : tipo === 'tablero' ? window.Tablero.vista($app, nucleo) : tipo === 'correcciones' ? window.Correcciones.vista($app, nucleo) : vistaTripulaciones($app, arg);
   vista.pintar();
 }
 window.addEventListener('pagehide', () => pendientes.forEach(f => f()));
 
-return {abrir, salir, _formulas: {aGuardado, aVisible, mostrarCelda}};
+return {abrir, salir, conectar, nucleo, _formulas: {aGuardado, aVisible, mostrarCelda}};
 })();
