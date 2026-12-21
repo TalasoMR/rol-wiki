@@ -252,3 +252,27 @@ table.hoja input:focus{outline:2px solid var(--oro);background:#fff;text-align:l
 .texto-notas.editable:focus{border-color:var(--oro);box-shadow:0 0 0 3px #f0c96b55}
 #toast{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);background:#0b1e2d;color:var(--oro2);border:1px solid var(--oro);border-radius:10px;padding:.5rem 1rem;max-width:92vw;z-index:100;display:none}
 #toast.on{display:block}
+
+/* inventarios y tripulaciones a todo el ancho */
+.contenido.ancho{max-width:none}
+.panel-doble>*,.principal>*,.dos-mitades>*,.bloque{min-width:0}
+.lateral{display:flex;flex-wrap:wrap;gap:.3rem;padding:.6rem}
+.lat{display:flex;align-items:center;gap:.45rem;padding:.3rem .55rem;border:1px solid #b99a5a;border-radius:10px;color:var(--tinta);font-size:.88rem;font-weight:600;background:#fff8e688}
+.lat.on{background:var(--oro);border-color:var(--tinta)}
+.lat small{margin-left:auto;color:var(--tinta2);font-weight:400}
+.solo-pc{display:none}
+.bloques{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:0 1.5rem;align-items:start}
+.toda{display:block;font-size:.85rem;color:var(--tinta2)}
+.slot.puesto .ico{box-shadow:0 0 0 3px var(--verde)}
+.slot .marca-eq{position:absolute;top:0;left:calc(50% - 40px);background:var(--verde);color:#fff;border-radius:50%;width:1.25rem;height:1.25rem;font-size:.75rem;display:flex;align-items:center;justify-content:center}
+.slot .donde{font-size:.68rem;color:var(--tinta2);text-align:center;line-height:1.1}
+.pie-form.columna{flex-direction:column}
+.pie-form.columna .btn{margin:0}
+a.btn{display:inline-block;border-bottom:1px solid var(--oro);color:#2a1d10}
+@media(min-width:900px){
+  .panel-doble{display:grid;grid-template-columns:16rem minmax(0,1fr);gap:1.1rem;align-items:start}
+  .lateral{display:flex;flex-direction:column;flex-wrap:nowrap;position:sticky;top:7rem;max-height:calc(100vh - 8rem);overflow-y:auto}
+}
+@media(min-width:1300px){
+  .dos-mitades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;align-items:start}
+}

@@ -52,7 +52,7 @@ function conectar() {
         try { await F.getDocFromServer(F.doc(db, 'permisos', 'yo')); S.editor = true; }
         catch (e) { if (e.code !== 'permission-denied') fallo(e); }
       }
-      if (S.editor) cargaInicial().catch(fallo);
+      if (S.editor) cargaInicial().then(repartoInicial).catch(fallo);
       if (vista) vista.pintar();
     });
   })().catch(e => { conectando = null; throw e; });
@@ -86,6 +86,30 @@ async function cargaInicial() {
     return true;
   });
   if (hecho) aviso('Datos iniciales cargados desde los apuntes.');
+}
+
+/* reparto de objetos a cada personaje según los apuntes: también una única vez, sin pisar lo ya movido a mano */
+async function repartoInicial() {
+  const marca = ref('meta', 'reparto');
+  if ((await F.getDocFromServer(marca)).exists()) return;
+  const r = await fetch('data/reparto.json', {cache: 'no-cache'});
+  if (!r.ok) return;
+  const plan = await r.json();
+  const hecho = await F.runTransaction(db, async t => {
+    if ((await t.get(marca)).exists() || !(await t.get(ref('meta', 'carga'))).exists()) return false;
+    const pjs = {}, mov = [], nuevos = [];
+    for (const id of new Set(plan.mover.map(m => m.pj).concat(plan.crear.map(c => c.datos.pj)))) pjs[id] = (await t.get(ref('personajes', id))).data();
+    for (const m of plan.mover) mov.push([m, await t.get(ref('objetos', m.id))]);
+    for (const c of plan.crear) nuevos.push([c, await t.get(ref('objetos', c.id))]);
+    for (const [m, snap] of mov) {
+      const o = snap.data(), pj = pjs[m.pj];
+      if (o && pj && !o.pj && o.inv === pj.crew) t.update(ref('objetos', m.id), {pj: m.pj, equipado: m.equipado, descripcion: (o.descripcion || '') + m.nota});
+    }
+    for (const [c, snap] of nuevos) if (!snap.exists() && pjs[c.datos.pj]) t.set(ref('objetos', c.id), c.datos);
+    t.set(marca, {hecha: new Date().toISOString()});
+    return true;
+  });
+  if (hecho) aviso('Objetos repartidos entre los personajes según los apuntes.');
 }
 
 /* ================= piezas comunes ================= */
@@ -213,41 +237,99 @@ function notas(caja, leer, guardar) {
   return poner;
 }
 
-/* ================= inventarios ================= */
+/* ================= inventarios =================
+   Cada objeto es un documento: inv = tripulación; pj = personaje dueño (sin pj, inventario general). */
 const apartadoDe = o => Iconos.APARTADOS.some(a => a.clave === o.apartado) ? o.apartado : 'objetos';
 const cantidadTxt = o => o.infinito ? '∞' : String(o.cantidad == null ? 1 : o.cantidad);
+const capitan = k => INVENTARIOS.find(x => x[0] === k)[1];
+const tituloCrew = k => TRIPULACIONES.find(x => x[0] === k)[1] + ' (' + capitan(k) + ')';
+/* dueño real: si el personaje ya no existe, el objeto se ve en el inventario general */
+const duenoDe = o => { const p = o.pj && S.datos.personajes.get(o.pj); return p && p.crew === o.inv ? o.pj : ''; };
+const lugarTexto = (crew, pj) => pj && S.datos.personajes.has(pj) ? nombreDe(S.datos.personajes.get(pj)) : 'Inventario general';
+const objetosDe = (crew, pj) => [...S.datos.objetos].filter(([, o]) => o.inv === crew && (pj === undefined || duenoDe(o) === pj))
+  .sort((a, b) => String(a[1].nombre).localeCompare(b[1].nombre, 'es'));
+const opcionesLugar = (selCrew, selPj) => TRIPULACIONES.map(([k]) => '<optgroup label="' + esc(tituloCrew(k)) + '">' +
+  [['', 'Inventario general']].concat(miembros(k).map(([id, p]) => [id, nombreDe(p)])).map(([id, n]) =>
+    '<option value="' + k + '|' + esc(id) + '"' + (k === selCrew && id === selPj ? ' selected' : '') + '>' + esc(n) + '</option>').join('') + '</optgroup>').join('');
 
-function editarObjeto(id, inv, apartado) {
-  const o = id ? S.datos.objetos.get(id) : {inv, apartado: apartado || 'objetos', nombre: '', icono: '', descripcion: '', cantidad: 1, infinito: false};
+/* mover todo (cuantos = null) o parte de un montón; se junta con uno idéntico del destino */
+async function mover(id, crew, pj, cuantos) {
+  const gemelo = o => [...S.datos.objetos].find(([k, x]) => k !== id && x.inv === crew && duenoDe(x) === pj && !x.equipado && !x.infinito &&
+    x.nombre === o.nombre && x.apartado === o.apartado && x.icono === o.icono && x.descripcion === o.descripcion);
+  await F.runTransaction(db, async t => {
+    const origen = ref('objetos', id), snap = await t.get(origen);
+    if (!snap.exists()) throw new Error('el objeto ya no está');
+    const o = snap.data(), tiene = o.cantidad == null ? 1 : o.cantidad;
+    const todo = cuantos === null || (!o.infinito && cuantos >= tiene);
+    const par = todo && o.infinito ? null : gemelo(o);
+    const parSnap = par ? await t.get(ref('objetos', par[0])) : null;
+    const n = todo ? tiene : cuantos;
+    if (parSnap && parSnap.exists()) {
+      t.update(ref('objetos', par[0]), {cantidad: (parSnap.data().cantidad || 0) + n});
+      if (todo) t.delete(origen);
+      else if (!o.infinito) t.update(origen, {cantidad: tiene - n});
+    } else if (todo) t.update(origen, {inv: crew, pj, equipado: false});
+    else {
+      t.set(ref('objetos', nuevoId()), Object.assign({}, o, {inv: crew, pj, equipado: false, cantidad: n, infinito: false, creado: Date.now()}));
+      if (!o.infinito) t.update(origen, {cantidad: tiene - n});
+    }
+  });
+}
+
+function dialogoMover(id) {
+  const o = S.datos.objetos.get(id); if (!o) return;
+  const tiene = o.cantidad == null ? 1 : o.cantidad, parcial = o.infinito || tiene > 1;
+  dialogo('<h2>Mover «' + esc(o.nombre) + '»</h2><p class="apagado">Ahora en: ' + esc(lugarTexto(o.inv, duenoDe(o))) + ' · ' + esc(tituloCrew(o.inv)) + '</p>' +
+    '<label>Destino<select name="destino">' + opcionesLugar(o.inv, duenoDe(o)) + '</select></label>' +
+    (parcial ? '<label>¿Cuántos?' + (o.infinito ? '' : ' (de ' + esc(tiene) + ')') + '<input name="cuantos" type="number" min="0" step="any"' + (o.infinito ? ' value="1"' : ' value="' + esc(tiene) + '" max="' + esc(tiene) + '"') + '></label>' : '') +
+    (o.infinito ? '<label class="check"><input name="entero" type="checkbox"> Mover el montón infinito entero</label>' : '') +
+    '<div class="pie-form"><button data-cerrar class="btn sec">Cancelar</button><button class="btn">Mover</button></div>',
+    f => {
+      const [crew, pj] = f.destino.value.split('|');
+      if (crew === o.inv && pj === duenoDe(o)) { aviso('Ya está ahí.'); return false; }
+      let n = null;
+      if (parcial && !(f.entero && f.entero.checked)) {
+        n = Number(f.cuantos.value);
+        if (!(n > 0) || (!o.infinito && n > tiene)) { aviso('Cantidad no válida.'); return false; }
+      }
+      mover(id, crew, pj, n).then(() => aviso('Movido a ' + lugarTexto(crew, pj) + '.'), fallo);
+    });
+}
+
+function editarObjeto(id, crew, pj, apartado) {
+  const o = id ? S.datos.objetos.get(id) : {inv: crew, pj, apartado: apartado || 'objetos', nombre: '', icono: '', descripcion: '', cantidad: 1, infinito: false};
   if (!o) return;
+  const dueno = duenoDe(o);
+  const donde = '<p class="apagado">En: ' + esc(lugarTexto(o.inv, dueno)) + ' · ' + esc(tituloCrew(o.inv)) + '</p>';
   if (!S.editor) {
     const a = Iconos.APARTADOS.find(x => x.clave === apartadoDe(o));
-    dialogo('<div class="ver-obj">' + Iconos.casilla(o.icono, a.clave, 'ico-grande') + '<h2>' + esc(o.nombre) + '</h2><p>' + esc(a.nombre) + ' · cantidad ' + esc(cantidadTxt(o)) + '</p>' +
+    dialogo('<div class="ver-obj">' + Iconos.casilla(o.icono, a.clave, 'ico-grande') + '<h2>' + esc(o.nombre) + '</h2><p>' + esc(a.nombre) + ' · cantidad ' + esc(cantidadTxt(o)) + (dueno && o.equipado ? ' · <b>Equipado</b>' : '') + '</p>' + donde +
       '<p class="desc">' + esc(o.descripcion || 'Sin descripción.') + '</p></div><div class="pie-form"><button data-cerrar class="btn">Cerrar</button></div>');
     return;
   }
   let icono = o.icono, tocado = !!o.icono;
   const grupos = [...new Set(Iconos.APARTADOS.map(a => a.grupo))];
   const d = dialogo(
-    '<h2>' + (id ? 'Editar objeto' : 'Nuevo objeto') + '</h2>' +
+    '<h2>' + (id ? 'Editar objeto' : 'Nuevo objeto') + '</h2>' + donde +
     '<div class="fila-icono"><button type="button" class="elegir-icono" title="Cambiar icono"></button><span>Toca el icono para cambiarlo</span></div>' +
     '<label>Nombre<input name="nombre" required maxlength="80" value="' + esc(o.nombre) + '"></label>' +
     '<label>Apartado<select name="apartado">' + grupos.map(g => '<optgroup label="' + esc(g) + '">' + Iconos.APARTADOS.filter(a => a.grupo === g)
       .map(a => '<option value="' + a.clave + '"' + (a.clave === apartadoDe(o) ? ' selected' : '') + '>' + esc(a.nombre) + '</option>').join('') + '</optgroup>').join('') + '</select></label>' +
     '<div class="dos"><label>Cantidad<input name="cantidad" type="number" min="0" step="any" value="' + esc(o.cantidad == null ? 1 : o.cantidad) + '"></label>' +
     '<label class="check"><input name="infinito" type="checkbox"' + (o.infinito ? ' checked' : '') + '> ∞ (infinito)</label></div>' +
+    (dueno ? '<label class="check"><input name="equipado" type="checkbox"' + (o.equipado ? ' checked' : '') + '> ✔ Equipado</label>' : '') +
     '<label>Descripción<textarea name="descripcion" rows="3" maxlength="2000">' + esc(o.descripcion || '') + '</textarea></label>' +
-    '<label>Inventario<select name="inv">' + INVENTARIOS.map(([k, n]) => '<option value="' + k + '"' + (k === o.inv ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></label>' +
-    '<div class="pie-form">' + (id ? '<button type="button" class="btn peligro" data-borrar>Eliminar</button>' : '') +
+    '<div class="pie-form">' + (id ? '<button type="button" class="btn peligro" data-borrar>Eliminar</button><button type="button" class="btn sec" data-mover>⇄ Mover</button>' : '') +
     '<button data-cerrar class="btn sec">Cancelar</button><button class="btn">Guardar</button></div>',
     f => {
       const nombre = f.nombre.value.trim();
       if (!nombre) return false;
       const n = Number(f.cantidad.value);
-      const datos = {inv: f.inv.value, apartado: f.apartado.value, nombre, icono: icono || defecto(f.apartado.value),
-        descripcion: f.descripcion.value.trim(), cantidad: f.cantidad.value === '' || !isFinite(n) ? 1 : n, infinito: f.infinito.checked, creado: o.creado || Date.now()};
-      escribir(F.setDoc(ref('objetos', id || nuevoId()), datos));
-      if (datos.inv !== inv) aviso('Pasado al inventario de ' + INVENTARIOS.find(x => x[0] === datos.inv)[1] + '.');
+      const datos = {nombre, apartado: f.apartado.value, icono: icono || defecto(f.apartado.value), descripcion: f.descripcion.value.trim(),
+        cantidad: f.cantidad.value === '' || !isFinite(n) ? 1 : n, infinito: f.infinito.checked, equipado: !!(dueno && f.equipado.checked)};
+      /* al editar no se toca dónde está: así no se deshace un traspaso hecho por otra persona mientras tanto */
+      if (id) escribir(F.updateDoc(ref('objetos', id), datos));
+      else escribir(F.setDoc(ref('objetos', nuevoId()), Object.assign(datos, {inv: crew, pj, creado: Date.now()})));
     });
   const f = $('form', d), boton = $('.elegir-icono', d);
   const defecto = a => Iconos.APARTADOS.find(x => x.clave === a).sugeridos[0];
@@ -260,46 +342,83 @@ function editarObjeto(id, inv, apartado) {
       if (v) { icono = v; tocado = true; pintar(); }
     } catch (e) { aviso(e.message); }
   };
-  const borrar = $('[data-borrar]', d);
+  const borrar = $('[data-borrar]', d), bMover = $('[data-mover]', d);
   if (borrar) borrar.onclick = () => {
     if (confirm('¿Eliminar «' + o.nombre + '»? No se puede deshacer.')) { escribir(F.deleteDoc(ref('objetos', id))); d.close(); }
   };
+  if (bMover) bMover.onclick = () => { d.close(); dialogoMover(id); };
 }
 
-function vistaInventarios($app, inv) {
-  inv = INVENTARIOS.some(x => x[0] === inv) ? inv : 'talaso';
-  let q = '', filtro = '';
+function casillaObjeto([id, o], donde) {
+  const puesto = !!(duenoDe(o) && o.equipado);
+  return '<button type="button" class="slot' + (puesto ? ' puesto' : '') + '" data-obj="' + esc(id) + '">' + Iconos.casilla(o.icono, apartadoDe(o)) +
+    '<span class="cant">' + esc(cantidadTxt(o)) + '</span>' + (puesto ? '<span class="marca-eq" title="Equipado">✔</span>' : '') +
+    '<span class="nom">' + esc(o.nombre) + '</span>' + (donde ? '<span class="donde">' + esc(donde) + '</span>' : '') + '</button>';
+}
+
+function vistaInventarios($app, arg) {
+  const [c0, p0] = String(arg || '').split('/');
+  const crew = INVENTARIOS.some(x => x[0] === c0) ? c0 : 'talaso', pj = p0 || '';
+  let q = '', filtro = '', toda = true, estabaCargado = false;
+  const cargado = () => COLECCIONES.every(c => S.listas.has(c));
+  const falta = () => pj && !S.datos.personajes.has(pj);
   function pintar() {
+    estabaCargado = cargado();
+    const cuerpo = !estabaCargado ? '<p class="vacio">Cargando…</p>'
+      : falta() ? '<p class="vacio">Ese personaje ya no está. <a class="volver" href="#/inventarios/' + crew + '">Volver al inventario general</a></p>'
+      : '<div class="panel-doble"><aside class="perg lateral"></aside><div class="principal">' +
+        '<div class="perg cab-inv"></div>' + (pj ? '<div class="perg franja"></div>' : '<div class="perg monedas"></div>') +
+        '<div class="perg"><div class="mapa-barra"><input type="search" class="bq" placeholder="Buscar objetos…" value="' + esc(q) + '">' +
+        '<select class="fa"><option value="">Todos los apartados</option>' + [...new Set(Iconos.APARTADOS.map(a => a.grupo))].map(g => {
+          const subs = Iconos.APARTADOS.filter(a => a.grupo === g);
+          return (subs.length > 1 ? '<option value="g:' + esc(g) + '">' + esc(g) + ' (todo)</option>' : '') + subs.map(a => '<option value="' + a.clave + '">' + (subs.length > 1 ? '— ' : '') + esc(a.nombre) + '</option>').join('');
+        }).join('') + '</select>' + (S.editor ? '<button class="btn nuevo">＋ Objeto</button>' : '') + '</div>' +
+        '<label class="toda"><input type="checkbox" class="tc"' + (toda ? ' checked' : '') + '> Buscar en toda la tripulación</label>' +
+        '<div class="casillas-inv"></div></div></div></div>';
     $app.innerHTML = '<h1 class="titulo-pag">Inventarios</h1><div class="raiz">' + barraSesion() +
-      '<div class="tabs">' + INVENTARIOS.map(([k, n]) => '<a href="#/inventarios/' + k + '" class="' + (k === inv ? 'on' : '') + '">' + n + '</a>').join('') + '</div>' +
-      '<div class="perg monedas"></div>' +
-      '<div class="perg"><div class="mapa-barra"><input type="search" class="bq" placeholder="Buscar en este inventario…" value="' + esc(q) + '">' +
-      '<select class="fa"><option value="">Todos los apartados</option>' + [...new Set(Iconos.APARTADOS.map(a => a.grupo))].map(g => {
-        const subs = Iconos.APARTADOS.filter(a => a.grupo === g);
-        return (subs.length > 1 ? '<option value="g:' + esc(g) + '">' + esc(g) + ' (todo)</option>' : '') + subs.map(a => '<option value="' + a.clave + '">' + (subs.length > 1 ? '— ' : '') + esc(a.nombre) + '</option>').join('');
-      }).join('') + '</select>' + (S.editor ? '<button class="btn nuevo">＋ Objeto</button>' : '') + '</div><div class="casillas-inv"></div></div></div>';
+      '<div class="tabs">' + INVENTARIOS.map(([k]) => '<a href="#/inventarios/' + k + '" class="' + (k === crew ? 'on' : '') + '">' + esc(tituloCrew(k)) + '</a>').join('') + '</div>' + cuerpo + '</div>';
     const raiz = $('.raiz', $app);
     accionesSesion(raiz);
+    if (!$('.panel-doble', raiz)) return;
     $('.fa', raiz).value = filtro;
     $('.bq', raiz).oninput = ev => { q = ev.target.value; rejilla(); };
     $('.fa', raiz).onchange = ev => { filtro = ev.target.value; rejilla(); };
+    $('.tc', raiz).onchange = ev => { toda = ev.target.checked; rejilla(); };
     raiz.addEventListener('click', ev => {
       const o = ev.target.closest('[data-obj]'), mas = ev.target.closest('[data-mas]');
-      if (o) editarObjeto(o.dataset.obj, inv);
-      else if (mas) editarObjeto(null, inv, mas.dataset.mas);
-      else if (ev.target.closest('.nuevo')) editarObjeto(null, inv, filtro && !filtro.startsWith('g:') ? filtro : 'objetos');
+      if (o) editarObjeto(o.dataset.obj);
+      else if (mas) editarObjeto(null, crew, pj, mas.dataset.mas);
+      else if (ev.target.closest('.nuevo')) editarObjeto(null, crew, pj, filtro && !filtro.startsWith('g:') ? filtro : 'objetos');
     });
-    monedas(true); rejilla();
+    lateral(); cabecera(); if (pj) franja(); else monedas(true); rejilla();
+  }
+  function lateral() {
+    const caja = $('.lateral', $app); if (!caja) return;
+    const n = id => objetosDe(crew, id).length;
+    caja.innerHTML = '<a class="lat' + (pj ? '' : ' on') + '" href="#/inventarios/' + crew + '"><span class="avatar sm">🎒</span><span>Inventario general</span><small>' + n('') + '</small></a>' +
+      miembros(crew).map(([id, p]) => '<a class="lat' + (id === pj ? ' on' : '') + '" href="#/inventarios/' + crew + '/' + esc(id) + '">' + retratoDe(p, 'sm') + '<span>' + esc(nombreDe(p)) + '</span><small>' + n(id) + '</small></a>').join('');
+  }
+  function cabecera() {
+    const caja = $('.cab-inv', $app); if (!caja) return;
+    const p = pj && S.datos.personajes.get(pj);
+    caja.innerHTML = p ? '<div class="pj-cab">' + retratoDe(p, 'md') + '<div><h2>Inventario de ' + esc(nombreDe(p)) + '</h2><a href="#/tripulaciones/' + crew + '/' + esc(pj) + '">📋 Ver su hoja en la tripulación</a></div></div>'
+      : '<h2>Inventario general · ' + esc(tituloCrew(crew)) + '</h2>';
+  }
+  function franja() {
+    const caja = $('.franja', $app); if (!caja) return;
+    const orden = o => Iconos.APARTADOS.findIndex(a => a.clave === apartadoDe(o));
+    const l = objetosDe(crew, pj).filter(([, o]) => o.equipado).sort((a, b) => orden(a[1]) - orden(b[1]));
+    caja.innerHTML = '<h2>Equipado</h2>' + (l.length ? '<div class="slots">' + l.map(x => casillaObjeto(x)).join('') + '</div>' : '<p class="apagado">No lleva nada puesto.</p>');
   }
   function monedas(forzar) {
     const caja = $('.monedas', $app); if (!caja) return;
     if (!forzar && caja.contains(document.activeElement)) return;
-    const m = (S.datos.inventarios.get(inv) || {}).monedas || {};
+    const m = (S.datos.inventarios.get(crew) || {}).monedas || {};
     caja.innerHTML = '<h2>Monedas</h2><div class="lista-monedas">' + (Object.keys(m).sort().map(k => '<div class="moneda">' + Iconos.casilla('two-coins', 'dinero', 'sm') + '<b>' + esc(k) + '</b>' +
       (S.editor ? '<input type="number" step="any" data-m="' + esc(k) + '" value="' + esc(m[k]) + '" aria-label="' + esc(k) + '"><button type="button" data-qm="' + esc(k) + '" title="Quitar moneda">✕</button>'
         : '<span>' + esc(Number(m[k]).toLocaleString('es-ES')) + '</span>') + '</div>').join('') || '<span class="apagado">Sin monedas.</span>') + '</div>' +
       (S.editor ? '<button type="button" class="btn sec nueva-moneda">＋ Tipo de moneda</button>' : '');
-    const poner = (k, v) => escribir(F.setDoc(ref('inventarios', inv), {monedas: {[k]: v}}, {merge: true}));
+    const poner = (k, v) => escribir(F.setDoc(ref('inventarios', crew), {monedas: {[k]: v}}, {merge: true}));
     caja.querySelectorAll('[data-m]').forEach(i => { i.onchange = () => { if (i.value !== '' && isFinite(Number(i.value))) poner(i.dataset.m, Number(i.value)); }; });
     caja.querySelectorAll('[data-qm]').forEach(b => { b.onclick = () => { if (confirm('¿Quitar la moneda «' + b.dataset.qm + '» de este inventario?')) poner(b.dataset.qm, F.deleteField()); }; });
     const nueva = $('.nueva-moneda', caja);
@@ -312,25 +431,30 @@ function vistaInventarios($app, inv) {
   }
   function rejilla() {
     const caja = $('.casillas-inv', $app); if (!caja) return;
-    if (!S.listas.has('objetos')) { caja.innerHTML = '<p class="apagado">Cargando…</p>'; return; }
-    const nq = norm(q);
-    const objetos = [...S.datos.objetos].filter(([, o]) => o.inv === inv && (!nq || norm(o.nombre + ' ' + o.descripcion).includes(nq)))
-      .sort((a, b) => String(a[1].nombre).localeCompare(b[1].nombre, 'es'));
-    let h = '', grupo = '';
+    const nq = norm(q), global = !!nq && toda;
+    const objetos = objetosDe(crew, global ? undefined : pj).filter(([, o]) => !nq || norm(o.nombre + ' ' + o.descripcion).includes(nq));
+    let grupo = '', bloque = '';
+    const bloques = [];
+    const cerrar = () => { if (bloque) bloques.push('<section class="bloque"><h2 class="apartado">' + esc(grupo) + '</h2>' + bloque + '</section>'); bloque = ''; };
     for (const a of Iconos.APARTADOS) {
       if (filtro && (filtro.startsWith('g:') ? a.grupo !== filtro.slice(2) : a.clave !== filtro)) continue;
       const suyos = objetos.filter(([, o]) => apartadoDe(o) === a.clave);
       if (nq && !suyos.length) continue;
-      if (a.grupo !== grupo) { grupo = a.grupo; h += '<h2 class="apartado">' + esc(grupo) + '</h2>'; }
-      if (a.nombre !== a.grupo) h += '<h3 class="subapartado">' + esc(a.nombre) + '</h3>';
-      h += '<div class="slots">' + suyos.map(([id, o]) => '<button type="button" class="slot" data-obj="' + esc(id) + '">' + Iconos.casilla(o.icono, a.clave) +
-        '<span class="cant">' + esc(cantidadTxt(o)) + '</span><span class="nom">' + esc(o.nombre) + '</span></button>').join('') +
+      if (a.grupo !== grupo) { cerrar(); grupo = a.grupo; }
+      bloque += (a.nombre !== a.grupo ? '<h3 class="subapartado">' + esc(a.nombre) + '</h3>' : '') +
+        '<div class="slots">' + suyos.map(x => casillaObjeto(x, global ? lugarTexto(crew, duenoDe(x[1])) : '')).join('') +
         (S.editor && !nq ? '<button type="button" class="slot mas" data-mas="' + a.clave + '" title="Añadir a ' + esc(a.nombre) + '"><span class="hueco">＋</span></button>' : '') +
         (!suyos.length && !S.editor ? '<span class="apagado">Vacío</span>' : '') + '</div>';
     }
-    caja.innerHTML = h || '<p class="apagado">Nada con esa búsqueda.</p>';
+    cerrar();
+    caja.innerHTML = bloques.length ? '<div class="bloques">' + bloques.join('') + '</div>' : '<p class="apagado">Nada con esa búsqueda.</p>';
   }
-  return {pintar, actualizar: () => { monedas(); rejilla(); }};
+  function actualizar() {
+    if (cargado() !== estabaCargado || (estabaCargado && falta() && $('.panel-doble', $app))) return pintar();
+    if (!estabaCargado || falta()) return;
+    lateral(); cabecera(); if (pj) franja(); else monedas(); rejilla();
+  }
+  return {pintar, actualizar};
 }
 
 /* ================= hoja de stats ================= */
@@ -518,6 +642,27 @@ function editarPersonaje(crew, pid) {
       else escribir(F.setDoc(ref('personajes', nuevoId()), Object.assign(base, {crew, orden: miembros(crew).reduce((m, x) => Math.max(m, x[1].orden || 0), 0) + 1, hoja: PLANTILLA(), notas: ''})));
     });
 }
+/* al eliminar un personaje se pregunta qué hacer con sus objetos */
+function eliminarPersonaje(pid, despues) {
+  const p = S.datos.personajes.get(pid); if (!p) return;
+  if (!S.listas.has('objetos')) return aviso('Aún se están cargando los objetos.');
+  const suyos = () => [...S.datos.objetos].filter(([, o]) => o.pj === pid);
+  const n = suyos().length;
+  const borrar = queHacer => {
+    const lote = F.writeBatch(db);
+    for (const [id] of suyos()) {
+      if (queHacer === 'general') lote.update(ref('objetos', id), {pj: '', equipado: false});
+      else lote.delete(ref('objetos', id));
+    }
+    lote.delete(ref('personajes', pid));
+    escribir(lote.commit());
+    if (despues) despues();
+  };
+  if (!n) { if (confirm('¿Eliminar a «' + p.nombre + '» de la tripulación, con su hoja y sus notas?')) borrar('general'); return; }
+  const d = dialogo('<h2>Eliminar a ' + esc(p.nombre) + '</h2><p>Se borran su hoja y sus notas. Tiene <b>' + n + '</b> objeto' + (n > 1 ? 's' : '') + ' en su inventario. ¿Qué hacemos con ellos?</p>' +
+    '<div class="pie-form columna"><button type="button" class="btn" data-q="general">Pasarlos al inventario general</button><button type="button" class="btn peligro" data-q="borrar">Borrarlos también</button><button data-cerrar class="btn sec">Cancelar</button></div>');
+  d.querySelectorAll('[data-q]').forEach(b => { b.onclick = () => { d.close(); borrar(b.dataset.q); }; });
+}
 function reordenar(crew, pid, paso) {
   const l = miembros(crew).map(x => x[0]), i = l.indexOf(pid), j = i + paso;
   if (i < 0 || j < 0 || j >= l.length) return;
@@ -544,19 +689,14 @@ function vistaTripulaciones($app, arg) {
         '<button type="button" data-edita="' + esc(id) + '" title="Editar">✎</button><button type="button" data-borra="' + esc(id) + '" title="Eliminar">✕</button></div>' : '') + '</div>').join('')
       : '<p class="apagado">Todavía no hay personajes.</p>';
   }
-  function borrar(id) {
-    const p = S.datos.personajes.get(id);
-    if (p && confirm('¿Eliminar a «' + p.nombre + '» de la tripulación, con su hoja y sus notas?')) { escribir(F.deleteDoc(ref('personajes', id))); return true; }
-    return false;
-  }
   function pintar() {
     pendientes.forEach(f => f()); pendientes = []; parches = [];
     estabaCargado = cargado();
     if (!estabaCargado) { $app.innerHTML = cabecera() + '<p class="vacio">Cargando…</p></div>'; accionesSesion($('.raiz', $app)); return; }
     if (pid) return detalle();
-    $app.innerHTML = cabecera() + '<div class="perg"><h2>' + esc(nombreCrew) + '</h2><div class="miembros lista-pj"></div>' +
+    $app.innerHTML = cabecera() + '<div class="dos-mitades"><div class="perg"><h2>' + esc(nombreCrew) + '</h2><p><a href="#/inventarios/' + crew + '">🎒 Inventario de la tripulación</a></p><div class="miembros lista-pj"></div>' +
       (S.editor ? '<p><button type="button" class="btn nuevo-pj">＋ Personaje</button></p>' : '') + '</div>' +
-      '<div class="perg"><h2>Notas de la tripulación</h2><div class="caja-notas"></div></div></div>';
+      '<div class="perg"><h2>Notas de la tripulación</h2><div class="caja-notas"></div></div></div></div>';
     const raiz = $('.raiz', $app);
     accionesSesion(raiz);
     lista();
@@ -568,27 +708,32 @@ function vistaTripulaciones($app, arg) {
       else if (b.dataset.sube) reordenar(crew, b.dataset.sube, -1);
       else if (b.dataset.baja) reordenar(crew, b.dataset.baja, 1);
       else if (b.dataset.edita) editarPersonaje(crew, b.dataset.edita);
-      else if (b.dataset.borra) borrar(b.dataset.borra);
+      else if (b.dataset.borra) eliminarPersonaje(b.dataset.borra);
     });
   }
   function detalle() {
     const p = S.datos.personajes.get(pid);
     const volver = '<p><a class="volver" href="#/tripulaciones/' + crew + '">← ' + esc(nombreCrew) + '</a></p>';
     if (!p) { $app.innerHTML = cabecera() + volver + '<p class="vacio">Ese personaje ya no está.</p></div>'; accionesSesion($('.raiz', $app)); return; }
-    $app.innerHTML = cabecera() + volver + '<div class="perg"><div class="pj-cab"></div><h2>Hoja de stats</h2><div class="caja-hoja"></div></div>' +
-      '<div class="perg"><h2>Bloc de notas</h2><div class="caja-notas"></div></div></div>';
+    $app.innerHTML = cabecera() + '<div class="panel-doble"><aside class="perg lateral solo-pc"></aside><div class="principal">' + volver +
+      '<div class="perg"><div class="pj-cab"></div></div><div class="dos-mitades"><div class="perg"><h2>Hoja de stats</h2><div class="caja-hoja"></div></div>' +
+      '<div class="perg"><h2>Bloc de notas</h2><div class="caja-notas"></div></div></div></div></div></div>';
     const raiz = $('.raiz', $app);
     accionesSesion(raiz);
     const cab = () => {
       const q = S.datos.personajes.get(pid); if (!q) return;
       $('.pj-cab', raiz).innerHTML = retratoDe(q, 'md') + '<div><h2>' + esc(nombreDe(q)) + '</h2>' +
         (fichaWiki(q) ? '<a href="#/ficha/' + q.wikiId + '">Ver su ficha en la wiki</a>' : '<span class="apagado">Solo en esta tripulación</span>') +
+        '<p><a class="btn" href="#/inventarios/' + crew + '/' + esc(pid) + '">🎒 Su inventario</a></p>' +
         (S.editor ? '<div class="pj-ctl"><button type="button" data-edita>✎ Editar</button><button type="button" data-borra>✕ Eliminar</button></div>' : '') + '</div>';
     };
-    cab();
+    const lat = () => {
+      $('.lateral', raiz).innerHTML = miembros(crew).map(([id, m]) => '<a class="lat' + (id === pid ? ' on' : '') + '" href="#/tripulaciones/' + crew + '/' + esc(id) + '">' + retratoDe(m, 'sm') + '<span>' + esc(nombreDe(m)) + '</span></a>').join('');
+    };
+    cab(); lat(); parches.push(lat);
     $('.pj-cab', raiz).addEventListener('click', ev => {
       if (ev.target.closest('[data-edita]')) editarPersonaje(crew, pid);
-      if (ev.target.closest('[data-borra]') && borrar(pid)) location.hash = '#/tripulaciones/' + crew;
+      if (ev.target.closest('[data-borra]')) eliminarPersonaje(pid, () => { location.hash = '#/tripulaciones/' + crew; });
     });
     parches.push(cab, hojaStats($('.caja-hoja', raiz), pid), notas($('.caja-notas', raiz), () => (S.datos.personajes.get(pid) || {}).notas,
       v => { if (S.datos.personajes.has(pid)) escribir(F.updateDoc(ref('personajes', pid), {notas: v})); }));

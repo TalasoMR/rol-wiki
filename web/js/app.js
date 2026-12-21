@@ -468,6 +468,7 @@ function ruta() {
   const activo = document.querySelector('#menu a.activo');
   if (activo) activo.parentNode.scrollLeft = activo.offsetLeft - activo.parentNode.offsetLeft - 40;
   Editables.salir();
+  $app.classList.toggle('ancho', r === 'inventarios' || r === 'tripulaciones');
   switch (r) {
     case '': case 'buscar': return vistaBuscar(arg);
     case 'ficha': return vistaFicha(arg);

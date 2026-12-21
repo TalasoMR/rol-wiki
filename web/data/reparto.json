@@ -1,0 +1,345 @@
+{
+ "mover": [
+  {
+   "id": "ini-001",
+   "pj": "ini-talaso-talaso",
+   "equipado": true,
+   "nota": ""
+  },
+  {
+   "id": "ini-002",
+   "pj": "ini-talaso-talaso",
+   "equipado": true,
+   "nota": ""
+  },
+  {
+   "id": "ini-003",
+   "pj": "ini-talaso-talaso",
+   "equipado": true,
+   "nota": ""
+  },
+  {
+   "id": "ini-015",
+   "pj": "ini-talaso-talaso",
+   "equipado": false,
+   "nota": " (?)"
+  },
+  {
+   "id": "ini-006",
+   "pj": "ini-talaso-lirio",
+   "equipado": false,
+   "nota": ""
+  },
+  {
+   "id": "ini-008",
+   "pj": "ini-talaso-lirio",
+   "equipado": false,
+   "nota": ""
+  },
+  {
+   "id": "ini-007",
+   "pj": "ini-talaso-dorothea",
+   "equipado": false,
+   "nota": ""
+  },
+  {
+   "id": "ini-012",
+   "pj": "ini-talaso-zelkov",
+   "equipado": false,
+   "nota": ""
+  },
+  {
+   "id": "ini-013",
+   "pj": "ini-talaso-zelkov",
+   "equipado": false,
+   "nota": ""
+  },
+  {
+   "id": "mxwms0t3g58j6",
+   "pj": "ini-talaso-zelkov",
+   "equipado": true,
+   "nota": ""
+  },
+  {
+   "id": "ini-009",
+   "pj": "ini-talaso-zelkov",
+   "equipado": false,
+   "nota": " Zelkov lo lee (?)."
+  },
+  {
+   "id": "ini-010",
+   "pj": "ini-talaso-donnel",
+   "equipado": false,
+   "nota": " Deducido: Donnel consigue una habilidad al leer su libro (?)."
+  },
+  {
+   "id": "ini-020",
+   "pj": "ini-dasu-dasu",
+   "equipado": false,
+   "nota": " (?)"
+  },
+  {
+   "id": "ini-025",
+   "pj": "ini-jassy-jassy",
+   "equipado": false,
+   "nota": " (?)"
+  }
+ ],
+ "crear": [
+  {
+   "id": "rep-zelkov-armadura",
+   "datos": {
+    "inv": "talaso",
+    "pj": "ini-talaso-zelkov",
+    "equipado": true,
+    "nombre": "Armadura ligera",
+    "apartado": "arm-ligeras",
+    "icono": "leather-armor",
+    "descripcion": "Según mis apuntes.",
+    "cantidad": 1,
+    "infinito": false,
+    "creado": 1800000000000
+   }
+  },
+  {
+   "id": "rep-zelkov-punal",
+   "datos": {
+    "inv": "talaso",
+    "pj": "ini-talaso-zelkov",
+    "equipado": true,
+    "nombre": "Puñal con empuñadura de serpiente",
+    "apartado": "espadas",
+    "icono": "plain-dagger",
+    "descripcion": "Según mis apuntes.",
+    "cantidad": 1,
+    "infinito": false,
+    "creado": 1800000000001
+   }
+  },
+  {
+   "id": "rep-lirio-armadura",
+   "datos": {
+    "inv": "talaso",
+    "pj": "ini-talaso-lirio",
+    "equipado": true,
+    "nombre": "Armadura de mago oscuro",
+    "apartado": "arm-normales",
+    "icono": "robe",
+    "descripcion": "Según mis apuntes. Si le matan de un golpe a vida completa, revive con 1 de vida.",
+    "cantidad": 1,
+    "infinito": false,
+    "creado": 1800000000002
+   }
+  },
+  {
+   "id": "rep-dorothea-armadura",
+   "datos": {
+    "inv": "talaso",
+    "pj": "ini-talaso-dorothea",
+    "equipado": true,
+    "nombre": "Armadura ligera mejorada",
+    "apartado": "arm-ligeras",
+    "icono": "leather-armor",
+    "descripcion": "Según mis apuntes.",
+    "cantidad": 1,
+    "infinito": false,
+    "creado": 1800000000003
+   }
+  },
+  {
+   "id": "rep-donnel-olla",
+   "datos": {
+    "inv": "talaso",
+    "pj": "ini-talaso-donnel",
+    "equipado": true,
+    "nombre": "Olla de oro",
+    "apartado": "objetos",
+    "icono": "cooking-pot",
+    "descripcion": "Según mis apuntes. Bonus al cocinar.",
+    "cantidad": 1,
+    "infinito": false,
+    "creado": 1800000000004
+   }
+  },
+  {
+   "id": "rep-adenine-armadura",
+   "datos": {
+    "inv": "talaso",
+    "pj": "ini-talaso-adenine",
+    "equipado": true,
+    "nombre": "Armadura normal",
+    "apartado": "arm-normales",
+    "icono": "mail-shirt",
+    "descripcion": "Según mis apuntes.",
+    "cantidad": 1,
+    "infinito": false,
+    "creado": 1800000000005
+   }
+  },
+  {
+   "id": "rep-revali-armadura",
+   "datos": {
+    "inv": "talaso",
+    "pj": "ini-talaso-revali",
+    "equipado": true,
+    "nombre": "Armadura normal",
+    "apartado": "arm-normales",
+    "icono": "mail-shirt",
+    "descripcion": "Según mis apuntes.",
+    "cantidad": 1,
+    "infinito": false,
+    "creado": 1800000000006
+   }
+  },
+  {
+   "id": "rep-revali-arco",
+   "datos": {
+    "inv": "talaso",
+    "pj": "ini-talaso-revali",
+    "equipado": true,
+    "nombre": "Arco Golondrina",
+    "apartado": "arcos",
+    "icono": "bow-arrow",
+    "descripcion": "Según mis apuntes.",
+    "cantidad": 1,
+    "infinito": false,
+    "creado": 1800000000007
+   }
+  },
+  {
+   "id": "rep-zenobia-armadura",
+   "datos": {
+    "inv": "talaso",
+    "pj": "ini-talaso-zenobia",
+    "equipado": true,
+    "nombre": "Armadura pesada",
+    "apartado": "arm-pesadas",
+    "icono": "breastplate",
+    "descripcion": "Según mis apuntes.",
+    "cantidad": 1,
+    "infinito": false,
+    "creado": 1800000000008
+   }
+  },
+  {
+   "id": "rep-zenobia-martillo",
+   "datos": {
+    "inv": "talaso",
+    "pj": "ini-talaso-zenobia",
+    "equipado": true,
+    "nombre": "Martillo de los cielos",
+    "apartado": "mandobles",
+    "icono": "warhammer",
+    "descripcion": "Según mis apuntes. 9 de daño; con +15 hace 4 de daño a otro enemigo. No hay apartado de martillos.",
+    "cantidad": 1,
+    "infinito": false,
+    "creado": 1800000000009
+   }
+  },
+  {
+   "id": "rep-hikari-lanza",
+   "datos": {
+    "inv": "dasu",
+    "pj": "ini-dasu-hikari",
+    "equipado": false,
+    "nombre": "Lanza",
+    "apartado": "lanzas",
+    "icono": "spears",
+    "descripcion": "Hikari consigue una lanza nueva. Según la crónica de mi amigo (?).",
+    "cantidad": 1,
+    "infinito": false,
+    "creado": 1800000000010
+   }
+  },
+  {
+   "id": "rep-drake-hacha",
+   "datos": {
+    "inv": "jassy",
+    "pj": "ini-jassy-drake",
+    "equipado": false,
+    "nombre": "Hacha",
+    "apartado": "hachas",
+    "icono": "battle-axe",
+    "descripcion": "La gana echando un pulso en Octagonia. Según la crónica de mi amigo (?).",
+    "cantidad": 1,
+    "infinito": false,
+    "creado": 1800000000011
+   }
+  },
+  {
+   "id": "rep-linfan-pendiente",
+   "datos": {
+    "inv": "jassy",
+    "pj": "ini-jassy-linfan",
+    "equipado": false,
+    "nombre": "Pendiente del fuego",
+    "apartado": "objetos",
+    "icono": "gem-pendant",
+    "descripcion": "Con la llama sagrada unida a él. Según la crónica de mi amigo (?).",
+    "cantidad": 1,
+    "infinito": false,
+    "creado": 1800000000012
+   }
+  },
+  {
+   "id": "rep-juniper-huevo",
+   "datos": {
+    "inv": "jassy",
+    "pj": "ini-jassy-juniper",
+    "equipado": false,
+    "nombre": "Huevo de Cateracta",
+    "apartado": "objetos",
+    "icono": "big-egg",
+    "descripcion": "Se lo queda Juniper. Según la crónica de mi amigo (?).",
+    "cantidad": 1,
+    "infinito": false,
+    "creado": 1800000000013
+   }
+  },
+  {
+   "id": "rep-alibaba-daga",
+   "datos": {
+    "inv": "dago",
+    "pj": "ini-dago-alibaba",
+    "equipado": false,
+    "nombre": "Daga de la infancia",
+    "apartado": "espadas",
+    "icono": "curvy-knife",
+    "descripcion": "Se la da Kasim. Según la crónica de mi amigo (?).",
+    "cantidad": 1,
+    "infinito": false,
+    "creado": 1800000000014
+   }
+  },
+  {
+   "id": "rep-tressa-diario",
+   "datos": {
+    "inv": "dago",
+    "pj": "ini-dago-tressa",
+    "equipado": false,
+    "nombre": "Diario de viaje",
+    "apartado": "objetos",
+    "icono": "book-cover",
+    "descripcion": "El diario que hablaba de Perder y que hay que continuar. Según la crónica de mi amigo (?).",
+    "cantidad": 1,
+    "infinito": false,
+    "creado": 1800000000015
+   }
+  },
+  {
+   "id": "rep-ringabel-diario",
+   "datos": {
+    "inv": "dago",
+    "pj": "ini-dago-ringabel",
+    "equipado": false,
+    "nombre": "Diario del futuro",
+    "apartado": "objetos",
+    "icono": "secret-book",
+    "descripcion": "Se escribe solo y predice el futuro. Según la crónica de mi amigo (?).",
+    "cantidad": 1,
+    "infinito": false,
+    "creado": 1800000000016
+   }
+  }
+ ]
+}
