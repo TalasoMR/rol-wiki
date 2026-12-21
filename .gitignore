@@ -1,0 +1,18 @@
+﻿# Solo se publica lo necesario para la web: web/ (con data/ e img/), .github/ y este .gitignore.
+# Todo lo demás de la carpeta del proyecto es privado y NO se sube nunca.
+/*
+!/web/
+!/.github/
+!/.gitignore
+
+# Explícitos (por si algún día se cambia la regla de arriba):
+/fuente/
+/correcciones.md
+/correcciones_web.json
+/personajes.md
+/personajes.pdf
+/CLAUDE.md
+/scripts/
+/.claude/
+/PLEI PLEI.md
+__pycache__/

@@ -1,0 +1,459 @@
+/* Crónicas de la partida — la web solo lee los JSON de data/. Nada se inventa aquí. */
+(function () {
+'use strict';
+const $app = document.getElementById('app');
+const D = {};          // datos cargados
+let FUSE = null, LINKRE = null, LINKMAP = null;
+
+/* ---------- utilidades ---------- */
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const TIPOS = {personaje:'Personaje', dios:'Dios', grupo:'Grupo', lugar:'Lugar', objeto:'Objeto', suceso:'Suceso'};
+const PLURAL = {personaje:'Personajes', dios:'Dioses', grupo:'Grupos', lugar:'Lugares', objeto:'Objetos', suceso:'Sucesos'};
+const ICONO = {personaje:'🧑', dios:'✨', grupo:'🏴‍☠️', lugar:'🏝️', objeto:'🗡️', suceso:'📜'};
+
+async function cargar(nombre) {
+  const r = await fetch('data/' + nombre + '?v=' + (D.meta ? D.meta.actualizado : ''), {cache: 'no-cache'});
+  if (!r.ok) throw new Error(nombre + ': ' + r.status);
+  return r.json();
+}
+
+/* texto con enlaces a fichas: busca nombres de entidades en el texto (sin tildes ni mayúsculas) */
+function prepararEnlaces() {
+  const m = new Map(), dup = new Set();
+  const MAL = new Set(['padre','madre','rey','reina','dios','diosa','ana','sol','luz','tala']);
+  for (const e of Object.values(D.ent)) {
+    if (e.tipo === 'grupo' && e.origen === 'apuntes' && e.ruta && e.ruta[0] === 'Otros' && e.nombre.length < 5) continue;
+    for (const n of [e.nombre.replace(/\s*\(\?\)\s*$/, ''), ...(e.alias || [])]) {
+      const k = norm(n);
+      if (k.length < 3 || MAL.has(k)) continue;
+      if (m.has(k) && m.get(k) !== e.id) dup.add(k); else m.set(k, e.id);
+    }
+  }
+  dup.forEach(k => m.delete(k));
+  LINKMAP = m;
+  const claves = [...m.keys()].sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  LINKRE = new RegExp('(?<= )(' + claves.join('|') + ')(?= )', 'g');
+}
+function normMapa(t) {
+  let out = '', idx = [], prev = true;
+  for (let i = 0; i < t.length; i++) {
+    const d = t[i].normalize('NFD');
+    for (const c0 of d) {
+      if (/[\u0300-\u036f]/.test(c0)) continue;
+      let c = c0.toLowerCase();
+      if (!/[a-z0-9]/.test(c)) c = ' ';
+      if (c === ' ') { if (prev) continue; prev = true; } else prev = false;
+      out += c; idx.push(i);
+    }
+  }
+  return [out, idx];
+}
+function enlazar(texto, propioId) {
+  texto = String(texto == null ? '' : texto);
+  if (!LINKRE || !texto) return esc(texto);
+  const [n, idx] = normMapa(texto);
+  const padded = ' ' + n + ' ';
+  const trozos = []; let ultimo = 0;
+  LINKRE.lastIndex = 0;
+  let m;
+  while ((m = LINKRE.exec(padded))) {
+    const id = LINKMAP.get(m[1]);
+    const ini = idx[m.index - 1], fin = idx[m.index - 1 + m[1].length - 1] + 1;
+    if (id === propioId || ini === undefined || ini < ultimo) continue;
+    trozos.push(esc(texto.slice(ultimo, ini)));
+    trozos.push('<a href="#/ficha/' + id + '">' + esc(texto.slice(ini, fin)) + '</a>');
+    ultimo = fin;
+  }
+  trozos.push(esc(texto.slice(ultimo)));
+  return trozos.join('');
+}
+function avatar(e, clase) {
+  if (e && e.retrato) return '<img class="avatar ' + (clase || '') + '" loading="lazy" src="' + esc(e.retrato) + '" alt="' + esc(e.nombre) + '">';
+  return '<span class="avatar ' + (clase || '') + '">' + (ICONO[e ? e.tipo : 'personaje'] || '•') + '</span>';
+}
+function chipTipo(t) { return '<span class="chip tipo-' + t + '">' + (TIPOS[t] || t) + '</span>'; }
+function lugarTxt(e) {
+  if (e.tipo === 'grupo') return (e.ruta || []).join(' › ');
+  return (e.clasificacion || []).map(c => [c.categoria, c.grupo, c.subgrupo].filter(Boolean).join(' › ')).join(' · ');
+}
+
+/* ---------- mini markdown (para "Cómo leer los árboles") ---------- */
+function md(src) {
+  const lin = src.split('\n'); let out = '', i = 0;
+  const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>');
+  while (i < lin.length) {
+    const l = lin[i];
+    if (l.startsWith('```mermaid')) {
+      let b = []; i++;
+      while (i < lin.length && !lin[i].startsWith('```')) b.push(lin[i++]);
+      i++;
+      out += '<div class="diagrama mm" data-mm="' + esc(b.join('\n')) + '"></div>';
+    } else if (l.startsWith('|')) {
+      const filas = [];
+      while (i < lin.length && lin[i].startsWith('|')) filas.push(lin[i++]);
+      const celdas = f => f.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+      out += '<div class="tabla-scroll"><table><thead><tr>' + celdas(filas[0]).map(c => '<th>' + inl(c) + '</th>').join('') + '</tr></thead><tbody>';
+      for (const f of filas.slice(2)) out += '<tr>' + celdas(f).map(c => '<td>' + inl(c) + '</td>').join('') + '</tr>';
+      out += '</tbody></table></div>';
+    } else if (/^[-*] /.test(l)) {
+      out += '<ul>';
+      while (i < lin.length && /^[-*] /.test(lin[i])) out += '<li>' + inl(lin[i++].slice(2)) + '</li>';
+      out += '</ul>';
+    } else if (l.trim()) {
+      out += '<p>' + inl(l) + '</p>'; i++;
+    } else i++;
+  }
+  return '<div class="md">' + out + '</div>';
+}
+
+/* ---------- mermaid ---------- */
+let mmListo = false, mmN = 0;
+function mmInit() {
+  if (mmListo) return;
+  mermaid.initialize({startOnLoad: false, securityLevel: 'loose', maxTextSize: 10000000, maxEdges: 20000,
+    theme: 'default', flowchart: {useMaxWidth: false, htmlLabels: true, curve: 'basis'}});
+  mmListo = true;
+}
+async function dibujar(div, codigo, opciones) {
+  mmInit();
+  try {
+    const {svg} = await mermaid.render('mm' + (++mmN), codigo);
+    div.innerHTML = svg;
+    hacerClicables(div);
+    if (opciones && opciones.zoom) {
+      const s = div.querySelector('svg');
+      s.removeAttribute('style');
+      s.style.maxWidth = 'none';
+      const pz = panzoom(s, {maxZoom: 6, minZoom: 0.03, bounds: false, zoomDoubleClickSpeed: 1});
+      const caja = div.getBoundingClientRect(), sb = s.getBoundingClientRect();
+      const fit = Math.min(1, caja.width / Math.max(sb.width, 1), caja.height / Math.max(sb.height, 1));
+      div._pz = pz; div._fit = fit; div._svg = s;
+      pz.zoomAbs(0, 0, Math.max(fit, 0.5)); pz.moveTo(10, 10);
+    }
+  } catch (e) {
+    div.innerHTML = '<p class="aviso">No se pudo dibujar este árbol: ' + esc(e.message || e) + '</p>';
+  }
+}
+function hacerClicables(div) {
+  const et = (D.arboles && D.arboles.etiquetas) || {};
+  div.querySelectorAll('g.node').forEach(g => {
+    const t = (g.textContent || '').replace(/†/g, '').replace(/\(.*?\)/g, '').trim();
+    const id = et[norm(t)];
+    if (id && D.ent[id]) {
+      g.addEventListener('click', ev => { ev.stopPropagation(); location.hash = '#/ficha/' + id; });
+      g.setAttribute('title', 'Abrir la ficha de ' + D.ent[id].nombre);
+    }
+  });
+}
+
+/* ---------- vistas ---------- */
+function vistaBuscar(q0) {
+  const total = Object.values(D.ent);
+  const conteo = t => total.filter(e => e.tipo === t).length;
+  $app.innerHTML =
+    '<section class="hero"><h1>Crónicas de la partida</h1>' +
+    '<p>Busca cualquier personaje, reino, tripulación, dios, lugar, objeto o suceso de nuestros apuntes. Admite nombres a medias y faltas de ortografía.</p>' +
+    '<div class="caja-busca"><input id="q" type="search" placeholder="Ej.: Talaso, Sierpe Negra, Octagonia…" autocomplete="off" autofocus></div>' +
+    '<div class="filtros" id="filtros"></div></section>' +
+    '<div id="res"></div>';
+  const inp = document.getElementById('q'); inp.value = q0 || '';
+  let filtro = 'todos';
+  const tiposDisp = ['todos', 'personaje', 'grupo', 'dios', 'lugar', 'objeto', 'suceso'].filter(t => t === 'todos' || conteo(t) > 0);
+  const fil = document.getElementById('filtros');
+  fil.innerHTML = tiposDisp.map(t => '<button data-t="' + t + '" class="' + (t === filtro ? 'on' : '') + '">' + (t === 'todos' ? 'Todo' : PLURAL[t]) + '</button>').join('');
+  fil.onclick = ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    filtro = b.dataset.t; fil.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); pintar();
+  };
+  function tarjeta(e) {
+    return '<a class="res" href="#/ficha/' + e.id + '">' + avatar(e) + '<div class="txt"><h3>' + esc(e.nombre) + '</h3>' +
+      chipTipo(e.tipo) + (lugarTxt(e) ? '<span class="chip">' + esc(lugarTxt(e).split(' · ')[0]) + '</span>' : '') +
+      (e.resumen ? '<p>' + esc(e.resumen) + '</p>' : '') + '</div></a>';
+  }
+  function pintar() {
+    const q = inp.value.trim();
+    const cont = document.getElementById('res');
+    if (!q) {
+      cont.innerHTML = '<div class="stats">' +
+        [['personaje', 'personajes'], ['grupo', 'grupos'], ['dios', 'dioses'], ['lugar', 'lugares'], ['objeto', 'objetos'], ['suceso', 'sucesos']]
+          .filter(([t]) => conteo(t)).map(([t, n]) => '<div class="stat"><b>' + conteo(t) + '</b>' + n + '</div>').join('') + '</div>' +
+        '<div class="perg"><h2>Por dónde empezar</h2><p><a href="#/historia">📖 La historia hasta ahora</a> · <a href="#/personajes">🧭 Menú de personajes y facciones</a> · <a href="#/mapa">🗺️ El mapa del mundo</a> · <a href="#/arboles">🌳 Árboles genealógicos</a></p></div>';
+      return;
+    }
+    let r = FUSE.search(norm(q), {limit: 80}).map(x => x.item);
+    if (filtro !== 'todos') r = r.filter(e => e.tipo === filtro);
+    cont.innerHTML = r.length ? '<div class="resultados">' + r.map(tarjeta).join('') + '</div>'
+      : '<p class="vacio">Nada con «' + esc(q) + '» en los apuntes. Prueba con otra grafía o con parte del nombre.</p>';
+  }
+  inp.addEventListener('input', () => { history.replaceState(null, '', q_hash(inp.value)); pintar(); });
+  pintar();
+}
+const q_hash = v => v.trim() ? '#/buscar/' + encodeURIComponent(v.trim()) : '#/';
+
+function filaDatos(k, v, id) { return '<tr><th>' + esc(k) + '</th><td>' + enlazar(v, id) + '</td></tr>'; }
+
+function miembrosGrupo(g, profundidad) {
+  let html = '';
+  if (g.miembros && g.miembros.length) {
+    html += '<div class="miembros">' + g.miembros.map(i => D.ent[i]).filter(Boolean).map(m =>
+      '<a class="mbr" href="#/ficha/' + m.id + '">' + avatar(m, 'md') + esc(m.nombre) + '</a>').join('') + '</div>';
+  }
+  for (const sid of g.subgrupos || []) {
+    const s = D.ent[sid]; if (!s) continue;
+    html += '<h3 style="margin-top:1rem"><a href="#/ficha/' + s.id + '">' + esc(s.nombre) + '</a></h3>' + miembrosGrupo(s, (profundidad || 0) + 1);
+  }
+  return html;
+}
+
+function vistaFicha(id) {
+  const e = D.ent[id];
+  if (!e) { $app.innerHTML = '<div class="perg"><h2>Ficha no encontrada</h2><p>No hay nada con ese enlace en los apuntes. <a href="#/">Volver al buscador</a></p></div>'; return; }
+  const esPers = e.tipo === 'personaje' || e.tipo === 'dios';
+  let h = '<div class="perg"><div class="ficha-cab">';
+  if (esPers) h += e.retrato ? '<img class="retrato" src="' + esc(e.retrato) + '" alt="' + esc(e.nombre) + '">' : '<div class="retrato-vacio" title="Sin retrato en el Drive">' + (ICONO[e.tipo]) + '</div>';
+  h += '<div class="info"><h1>' + esc(e.nombre) + '</h1>' + chipTipo(e.tipo);
+  if (e.alias && e.alias.length) h += '<p class="migas"><b>También:</b> ' + e.alias.map(esc).join(', ') + '</p>';
+  if (e.tipo === 'grupo') h += '<p class="migas">' + (e.ruta || []).map(esc).join(' › ') + '</p>';
+  if (e.clasificacion && e.clasificacion.length) {
+    h += '<p class="migas"><b>Clasificación:</b> ' + e.clasificacion.map(c => {
+      const partes = [esc(c.categoria)];
+      if (c.grupo) partes.push(c.grupo_id ? '<a href="#/ficha/' + c.grupo_id + '">' + esc(c.grupo) + '</a>' : esc(c.grupo));
+      if (c.subgrupo) partes.push(c.subgrupo_id ? '<a href="#/ficha/' + c.subgrupo_id + '">' + esc(c.subgrupo) + '</a>' : esc(c.subgrupo));
+      return partes.join(' › ');
+    }).join(' &nbsp;|&nbsp; ') + '</p>';
+  }
+  if (e.fecha) h += '<p class="migas"><b>Cuándo:</b> ' + esc(e.fecha) + '</p>';
+  if (e.resumen) h += '<p>' + enlazar(e.resumen, id) + '</p>';
+  h += '</div></div>';
+  if (e.duda) h += '<div class="aviso"><b>(?)</b> Dato dudoso' + (e.duda_drive ? ': el retrato del Drive («' + esc(e.duda_drive) + '») se ha emparejado por parecido de nombre. Mira «Por revisar».' : '. Mira las etiquetas (?) de la ficha.') + '</div>';
+  if (e.datos_compartidos) h += '<div class="nota">Algunos datos vienen de una fila compartida con otros personajes en los apuntes.</div>';
+  const dk = Object.keys(e.datos || {});
+  if (dk.length) h += '<h2>Datos</h2><table class="datos">' + dk.map(k => filaDatos(k, e.datos[k], id)).join('') + '</table>';
+  if (e.fuente) h += '<p class="migas"><b>Fuente:</b> ' + esc(e.fuente) + '</p>';
+  if (e.secciones_apuntes && e.secciones_apuntes.length) h += '<p class="migas"><b>Aparece en los apartados:</b> ' + e.secciones_apuntes.map(esc).join(' · ') + '</p>';
+  h += '</div>';
+  if (e.tipo === 'grupo') {
+    const mh = miembrosGrupo(e);
+    h += '<div class="perg"><h2>Miembros</h2>' + (mh || '<p class="vacio">No hay personajes de los apuntes en este grupo.</p>') + '</div>';
+  }
+  if (e.relacionados && e.relacionados.length) {
+    h += '<div class="perg"><h2>Relacionado con</h2>' + e.relacionados.map(i => D.ent[i]).filter(Boolean).map(r =>
+      '<a class="chip" href="#/ficha/' + r.id + '">' + esc(r.nombre) + '</a>').join(' ') + '</div>';
+  }
+  if (e.arboles && e.arboles.length) {
+    h += '<div class="perg"><h2>Árboles genealógicos</h2>' + e.arboles.map(a => '<a class="chip" href="#/arboles/' + a.id + '">🌳 ' + esc(a.titulo) + '</a>').join(' ') +
+      ' <a class="chip" href="#/arboles/general">🌳 Árbol general</a></div>';
+  }
+  if (e.apariciones && e.apariciones.length) {
+    const resto = e.n_apariciones - e.apariciones.length;
+    h += '<div class="perg"><h2>Apariciones en los apuntes <span class="cnt">(' + e.n_apariciones + ')</span></h2><ul class="apar">' +
+      e.apariciones.map(a => '<li><span class="meta"><span class="etq ' + a.f + '">' + (a.f === 'yo' ? 'YO' : 'AMIGO') + '</span>' + esc(a.sec) + '</span>' + enlazar(a.t, id) + '</li>').join('') + '</ul>' +
+      (resto > 0 ? '<p class="migas">…y ' + resto + ' aparición(es) más en los apuntes.</p>' : '') + '</div>';
+  }
+  $app.innerHTML = h;
+  window.scrollTo(0, 0);
+}
+
+function vistaPersonajes() {
+  function nodo(n, nivel) {
+    if (n.tipo === 'persona') {
+      return '<a class="persona" href="#/ficha/' + n.id + '">' + avatar(D.ent[n.id], 'sm') + '<span>' + esc(n.nombre) + '</span></a>';
+    }
+    const personas = contar(n);
+    const cab = n.id ? '<a class="ver" href="#/ficha/' + n.id + '">ver ficha</a>' : '';
+    return '<details' + (nivel === 0 ? '' : '') + ' data-n="' + esc(norm(n.nombre)) + '"><summary>' + esc(n.nombre) + ' <span class="cnt">(' + personas + ')</span>' + cab + '</summary>' +
+      n.hijos.map(h => nodo(h, nivel + 1)).join('') + '</details>';
+  }
+  function contar(n) { return n.tipo === 'persona' ? 1 : n.hijos.reduce((a, h) => a + contar(h), 0); }
+  $app.innerHTML = '<h1 class="titulo-pag">Personajes y facciones</h1><p class="sub">Pulsa para desplegar; cada nombre abre su ficha.</p>' +
+    '<div class="perg"><input class="filtro-menu" id="fm" type="search" placeholder="Filtrar el menú por nombre…">' +
+    '<div class="arbol-menu" id="am">' + D.menu.map(n => nodo(n, 0)).join('') + '</div></div>';
+  const fm = document.getElementById('fm');
+  fm.addEventListener('input', () => {
+    const q = norm(fm.value);
+    const am = document.getElementById('am');
+    am.querySelectorAll('.persona').forEach(p => { p.style.display = !q || norm(p.textContent).includes(q) ? '' : 'none'; });
+    am.querySelectorAll('details').forEach(d => {
+      const visibles = [...d.querySelectorAll('.persona')].some(p => p.style.display !== 'none');
+      const propio = d.dataset.n.includes(q);
+      d.style.display = !q || visibles || propio ? '' : 'none';
+      if (q && (visibles || propio)) d.open = true;
+      if (q && propio && !visibles) d.querySelectorAll('.persona').forEach(p => p.style.display = '');
+    });
+  });
+}
+
+function vistaHistoria() {
+  const H = D.historia;
+  if (!H) { $app.innerHTML = '<div class="perg"><h2>Historia</h2><p class="vacio">Aún no hay historia generada.</p></div>'; return; }
+  let h = '<h1 class="titulo-pag">La historia hasta ahora</h1>';
+  if (H.ultimo) {
+    h += '<section class="perg ultimo"><h2>⚓ Lo último que ha pasado' + (H.ultimo.fecha ? ' <span class="cnt">(' + esc(H.ultimo.fecha) + ')</span>' : '') + '</h2>' +
+      (H.ultimo.titulo ? '<p><b>' + esc(H.ultimo.titulo) + '</b></p>' : '') +
+      '<ul>' + (H.ultimo.resumen || []).map(x => '<li>' + enlazar(x) + '</li>').join('') + '</ul></section>';
+  }
+  if (H.introduccion) h += '<div class="perg"><p>' + enlazar(H.introduccion) + '</p></div>';
+  h += '<div class="cronologia">';
+  let grupoAnt = null;
+  for (const a of H.arcos || []) {
+    if (a.grupo && a.grupo !== grupoAnt) { h += '</div><h2 class="arco-grupo">' + esc(a.grupo) + '</h2><div class="cronologia">'; grupoAnt = a.grupo; }
+    h += '<article class="perg"><details' + (a.abierto ? ' open' : '') + '><summary><span class="fecha">' + esc(a.fecha || '—') + '</span><h3>' + esc(a.titulo) + '</h3>' +
+      (a.fuente ? ' <span class="etq ' + (a.fuente === 'yo' ? 'yo' : 'amigo') + '">' + (a.fuente === 'yo' ? 'YO' : a.fuente === 'amigo' ? 'AMIGO' : esc(a.fuente)) + '</span>' : '') + '</summary>' +
+      '<ul>' + (a.resumen || []).map(x => '<li>' + enlazar(x) + '</li>').join('') + '</ul></details></article>';
+  }
+  h += '</div>';
+  if (D.meta && D.meta.recompensas) h += '<div class="perg"><h2>Recompensas (evolución)</h2><p>' + enlazar(D.meta.recompensas.replace(/\*\*/g, '')) + '</p></div>';
+  $app.innerHTML = h;
+}
+
+function vistaMapa() {
+  $app.innerHTML = '<h1 class="titulo-pag">Mapa del mundo</h1><p class="sub">Arrastra para moverte; rueda, pellizco o botones para ampliar.</p>' +
+    '<div class="mapa-wrap" id="mw"><div class="mapa-ctl"><button id="zi" title="Acercar">＋</button><button id="zo" title="Alejar">－</button><button id="zr" title="Ver entero">⤢</button></div>' +
+    '<img id="mi" src="img/mapa.webp" alt="Mapa del mundo"></div>';
+  const img = document.getElementById('mi'), wrap = document.getElementById('mw');
+  img.onerror = () => { wrap.outerHTML = '<div class="perg"><p class="vacio">El mapa aún no está disponible.</p></div>'; };
+  const iniciar = () => {
+    const pz = panzoom(img, {maxZoom: 10, minZoom: 0.1, bounds: false, zoomDoubleClickSpeed: 1.8});
+    const ajustar = () => {
+      const k = Math.min(wrap.clientWidth / img.naturalWidth, wrap.clientHeight / img.naturalHeight);
+      pz.zoomAbs(0, 0, k);
+      pz.moveTo((wrap.clientWidth - img.naturalWidth * k) / 2, (wrap.clientHeight - img.naturalHeight * k) / 2);
+    };
+    ajustar();
+    const centro = f => pz.zoomTo(wrap.clientWidth / 2, wrap.clientHeight / 2, f);
+    document.getElementById('zi').onclick = () => centro(1.5);
+    document.getElementById('zo').onclick = () => centro(1 / 1.5);
+    document.getElementById('zr').onclick = ajustar;
+  };
+  if (img.complete && img.naturalWidth) iniciar(); else img.onload = iniciar;
+}
+
+async function vistaArboles(sel) {
+  const A = D.arboles;
+  const fams = A.familias || [];
+  let activa = sel || 'leer';
+  $app.innerHTML = '<h1 class="titulo-pag">Árboles genealógicos</h1>' +
+    '<div class="tabs" id="tabs"><button data-s="leer">📖 Cómo leer los árboles</button><button data-s="general">🌳 Árbol general</button><button data-s="familias">👪 Por familia</button></div>' +
+    '<div id="av"></div>';
+  const tabs = document.getElementById('tabs'), av = document.getElementById('av');
+  function marcar() {
+    const t = activa === 'leer' ? 'leer' : activa === 'general' ? 'general' : 'familias';
+    tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.s === t));
+  }
+  async function mostrar() {
+    marcar();
+    if (activa === 'leer') {
+      av.innerHTML = '<div class="perg"><h2>Cómo leer los árboles</h2>' + md(A.leer_md) + '</div>';
+      for (const d of av.querySelectorAll('.mm')) await dibujar(d, d.dataset.mm);
+    } else if (activa === 'general') {
+      const g = A.general;
+      av.innerHTML = '<div class="perg"><h2>' + esc(g.titulo) + '</h2><p>' + esc((g.intro || '').replace(/\*\*/g, '')) + '</p>' +
+        '<p class="migas">Arrastra y usa la rueda o el pellizco para moverte; toca un nombre para abrir su ficha.</p>' +
+        '<div class="mapa-barra"><input id="ira" list="lista-ira" placeholder="Ir a un personaje del árbol…" autocomplete="off">' +
+        '<datalist id="lista-ira"></datalist><button class="btn" id="ztodo">Ver todo</button><button class="btn" id="zmas">＋</button><button class="btn" id="zmenos">－</button></div>' +
+        '<div class="diagrama grande" id="dg"><p class="cargando">Dibujando el árbol general…</p></div></div>' +
+        '<div class="perg"><h3>Leyenda de colores</h3><div class="diagrama" id="dl"></div></div>';
+      const dg = document.getElementById('dg');
+      await dibujar(dg, g.mermaid, {zoom: true});
+      if (dg._pz) {
+        const nodos = [...dg.querySelectorAll('g.node')].map(n => ({n, t: (n.textContent || '').replace(/†/g, '').trim()})).filter(x => x.t && x.t.length > 1 && x.t !== '⚭' && x.t !== '·');
+        document.getElementById('lista-ira').innerHTML = [...new Set(nodos.map(x => x.t))].sort().map(t => '<option value="' + esc(t) + '">').join('');
+        const cx = () => dg.clientWidth / 2, cy = () => dg.clientHeight / 2;
+        document.getElementById('ira').addEventListener('change', ev => {
+          const q = norm(ev.target.value);
+          const x = nodos.find(o => norm(o.t) === q) || nodos.find(o => norm(o.t).includes(q));
+          if (!x) return;
+          dg._pz.zoomAbs(cx(), cy(), 0.9);
+          const r = x.n.getBoundingClientRect(), c = dg.getBoundingClientRect();
+          const tr = dg._pz.getTransform();
+          dg._pz.moveTo(tr.x + (c.left + c.width / 2 - (r.left + r.width / 2)), tr.y + (c.top + c.height / 2 - (r.top + r.height / 2)));
+        });
+        document.getElementById('ztodo').onclick = () => { dg._pz.zoomAbs(0, 0, dg._fit); dg._pz.moveTo(10, 10); };
+        document.getElementById('zmas').onclick = () => dg._pz.zoomTo(cx(), cy(), 1.5);
+        document.getElementById('zmenos').onclick = () => dg._pz.zoomTo(cx(), cy(), 1 / 1.5);
+      }
+      if (g.leyenda_mermaid) await dibujar(document.getElementById('dl'), g.leyenda_mermaid);
+    } else {
+      const f = fams.find(x => x.id === activa);
+      if (!f) {
+        av.innerHTML = '<div class="perg"><h2>Árboles por familia</h2><div class="lista-arboles">' +
+          fams.map(x => '<a href="#/arboles/' + x.id + '">🌳 ' + esc(x.titulo) + '</a>').join('') + '</div></div>';
+      } else {
+        av.innerHTML = '<p><a href="#/arboles/familias">← Todas las familias</a></p><div class="perg"><h2>' + esc(f.titulo) + '</h2>' +
+          '<div class="diagrama" id="df"><p class="cargando">Dibujando…</p></div>' +
+          (f.personajes && f.personajes.length ? '<p style="margin-top:.8rem">' + f.personajes.map(i => D.ent[i]).filter(Boolean).map(p => '<a class="chip" href="#/ficha/' + p.id + '">' + esc(p.nombre) + '</a>').join(' ') + '</p>' : '') + '</div>';
+        await dibujar(document.getElementById('df'), f.mermaid);
+      }
+    }
+  }
+  tabs.onclick = ev => { const b = ev.target.closest('button'); if (b) location.hash = '#/arboles/' + b.dataset.s; };
+  await mostrar();
+}
+
+function vistaContradicciones() {
+  const C = D.contr || {items: []};
+  const items = C.items || [];
+  const apuntes = items.filter(x => x.origen === 'apuntes'), drive = items.filter(x => x.origen !== 'apuntes');
+  let h = '<h1 class="titulo-pag">Contradicciones por revisar</h1>' +
+    '<p class="sub">Cuando mis apuntes y los de mi amigo (o el Drive) no coinciden, no se elige: se anotan aquí.</p>';
+  h += '<div class="perg"><h2>Entre apuntes</h2>' + (apuntes.length ? '<div class="tabla-scroll"><table class="contr"><thead><tr><th>#</th><th>Dato</th><th>Yo</th><th>Amigo</th></tr></thead><tbody>' +
+    apuntes.map(c => '<tr><td>' + esc(c.n) + '</td><td>' + enlazar(c.dato) + '</td><td>' + enlazar(c.yo) + '</td><td>' + enlazar(c.amigo) + '</td></tr>').join('') +
+    '</tbody></table></div>' : '<p class="vacio">Ninguna.</p>') + (C.nota ? '<p class="migas">' + esc(C.nota.replace(/\*\*/g, '')) + '</p>' : '') + '</div>';
+  h += '<div class="perg"><h2>Emparejamientos y clasificación (Drive frente a apuntes)</h2>' + (drive.length ? '<ul>' + drive.map(c => '<li><b>' + esc(c.dato) + '.</b> ' + enlazar(c.detalle || '') + '</li>').join('') + '</ul>' : '<p class="vacio">Ninguna.</p>') + '</div>';
+  $app.innerHTML = h;
+}
+
+/* ---------- enrutado ---------- */
+function ruta() {
+  const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+  const [r, ...resto] = h.split('/');
+  const arg = resto.join('/');
+  document.querySelectorAll('#menu a').forEach(a => a.classList.toggle('activo',
+    a.dataset.ruta === (r === '' || r === 'buscar' ? 'buscar' : r === 'ficha' ? '' : r)));
+  window.scrollTo(0, 0);
+  switch (r) {
+    case '': case 'buscar': return vistaBuscar(arg);
+    case 'ficha': return vistaFicha(arg);
+    case 'historia': return vistaHistoria();
+    case 'personajes': return vistaPersonajes();
+    case 'mapa': return vistaMapa();
+    case 'arboles': return vistaArboles(arg);
+    case 'contradicciones': return vistaContradicciones();
+    default: return vistaBuscar('');
+  }
+}
+
+async function inicio() {
+  try {
+    D.meta = await cargar('meta.json');
+    const [ent, menu, arb, contr] = await Promise.all([cargar('entities.json'), cargar('menu.json'), cargar('arboles.json'), cargar('contradicciones.json')]);
+    D.ent = ent.entidades; D.menu = menu; D.arboles = arb; D.contr = contr;
+    try { D.historia = await cargar('historia.json'); } catch (e) { D.historia = null; }
+    const f = D.meta.actualizado ? new Date(D.meta.actualizado + 'T12:00:00').toLocaleDateString('es-ES', {day: 'numeric', month: 'long', year: 'numeric'}) : '—';
+    document.getElementById('actualizado').innerHTML = 'Última actualización: <b>' + esc(f) + '</b>';
+    document.getElementById('pie-fecha').textContent = 'Última actualización: ' + f;
+    const docs = Object.values(D.ent).map(e => ({
+      id: e.id, nombre: e.nombre, alias: e.alias || [], tipo: e.tipo, resumen: e.resumen, retrato: e.retrato,
+      clasificacion: e.clasificacion, ruta: e.ruta, origen: e.origen, fecha: e.fecha,
+      _n: norm(e.nombre.replace(/\(\?\)/, '')), _a: (e.alias || []).map(norm).join(' '),
+      _l: norm(lugarTxt(e)), _r: norm(e.resumen || ''), _d: norm(Object.values(e.datos || {}).join(' ')).slice(0, 1500)
+    }));
+    FUSE = new Fuse(docs, {keys: [{name: '_n', weight: 5}, {name: '_a', weight: 3}, {name: '_l', weight: 1.2}, {name: '_r', weight: 1}, {name: '_d', weight: 0.6}],
+      threshold: 0.32, ignoreLocation: true, minMatchCharLength: 2, includeScore: true});
+    const orig = FUSE.search.bind(FUSE);
+    FUSE.search = (q, o) => orig(q, o);
+    D.docs = docs;
+    // los resultados se devuelven como entidades completas
+    const porId = new Map(Object.entries(D.ent));
+    const buscar0 = FUSE.search;
+    FUSE.search = (q, o) => buscar0(q, o).map(r => ({item: porId.get(r.item.id), score: r.score}));
+    prepararEnlaces();
+    ruta();
+  } catch (e) {
+    $app.innerHTML = '<div class="perg"><h2>No se han podido cargar los datos</h2><p>' + esc(e.message || e) + '</p><p>Si abres el archivo directamente desde el disco, el navegador lo bloquea: usa la dirección publicada de la web.</p></div>';
+  }
+}
+window.addEventListener('hashchange', () => { if (D.ent) ruta(); });
+inicio();
+})();

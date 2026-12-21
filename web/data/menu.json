@@ -1,0 +1,5164 @@
+[
+ {
+  "nombre": "Reinos",
+  "tipo": "categoria",
+  "hijos": [
+   {
+    "id": "g-adrestia",
+    "nombre": "Adrestia",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "g-adrestia-canalsobre",
+      "nombre": "Canalsobre",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-giovanna",
+        "nombre": "Giovanna",
+        "tipo": "persona",
+        "retrato": "img/p-giovanna.webp"
+       },
+       {
+        "id": "p-regal",
+        "nombre": "Regal",
+        "tipo": "persona",
+        "retrato": "img/p-regal.webp"
+       },
+       {
+        "id": "p-rubi",
+        "nombre": "Rubi",
+        "tipo": "persona",
+        "retrato": "img/p-rubi.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-adrestia-enbarr",
+      "nombre": "Enbarr",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-aedelgard",
+        "nombre": "Aedelgard",
+        "tipo": "persona",
+        "retrato": "img/p-aedelgard.webp"
+       },
+       {
+        "id": "p-arundel",
+        "nombre": "Arundel",
+        "tipo": "persona",
+        "retrato": "img/p-arundel.webp"
+       },
+       {
+        "id": "p-bernadetta",
+        "nombre": "Bernadetta",
+        "tipo": "persona",
+        "retrato": "img/p-bernadetta.webp"
+       },
+       {
+        "id": "p-caspar",
+        "nombre": "Caspar",
+        "tipo": "persona",
+        "retrato": "img/p-caspar.webp"
+       },
+       {
+        "id": "p-dorothea",
+        "nombre": "Dorothea",
+        "tipo": "persona",
+        "retrato": "img/p-dorothea.webp"
+       },
+       {
+        "id": "p-edelgard",
+        "nombre": "Edelgard",
+        "tipo": "persona",
+        "retrato": "img/p-edelgard.webp"
+       },
+       {
+        "id": "p-ferdinand",
+        "nombre": "Ferdinand",
+        "tipo": "persona",
+        "retrato": "img/p-ferdinand.webp"
+       },
+       {
+        "id": "p-hubert",
+        "nombre": "Hubert",
+        "tipo": "persona",
+        "retrato": "img/p-hubert.webp"
+       },
+       {
+        "id": "p-ionius",
+        "nombre": "Ionius",
+        "tipo": "persona",
+        "retrato": "img/p-ionius.webp"
+       },
+       {
+        "id": "p-linhart",
+        "nombre": "Linhart",
+        "tipo": "persona",
+        "retrato": "img/p-linhart.webp"
+       },
+       {
+        "id": "p-lunafreya",
+        "nombre": "Lunafreya",
+        "tipo": "persona",
+        "retrato": "img/p-lunafreya.webp"
+       },
+       {
+        "id": "p-monica",
+        "nombre": "Mónica",
+        "tipo": "persona",
+        "retrato": "img/p-monica.webp"
+       },
+       {
+        "id": "p-petra",
+        "nombre": "Petra",
+        "tipo": "persona",
+        "retrato": "img/p-petra.webp"
+       },
+       {
+        "id": "p-varley",
+        "nombre": "Varley",
+        "tipo": "persona",
+        "retrato": "img/p-varley.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-adrestia-pueblo-de-paso",
+      "nombre": "Pueblo de Paso",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-magilou",
+        "nombre": "Magilou",
+        "tipo": "persona",
+        "retrato": "img/p-magilou.webp"
+       },
+       {
+        "id": "p-ringabel",
+        "nombre": "Ringabel",
+        "tipo": "persona",
+        "retrato": "img/p-ringabel.webp"
+       },
+       {
+        "id": "p-solon",
+        "nombre": "Solón",
+        "tipo": "persona",
+        "retrato": "img/p-solon.webp"
+       }
+      ]
+     },
+     {
+      "id": "p-bergliez",
+      "nombre": "Bergliez",
+      "tipo": "persona",
+      "retrato": null
+     },
+     {
+      "id": "p-iorius",
+      "nombre": "Iorius",
+      "tipo": "persona",
+      "retrato": null
+     }
+    ]
+   },
+   {
+    "id": "g-altena",
+    "nombre": "Altena",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "g-altena-capital",
+      "nombre": "Capital",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-valda",
+        "nombre": "Valda",
+        "tipo": "persona",
+        "retrato": "img/p-valda.webp"
+       },
+       {
+        "id": "p-yamuraiha",
+        "nombre": "Yamuraiha",
+        "tipo": "persona",
+        "retrato": "img/p-yamuraiha.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-altena-astladam",
+      "nombre": "Ástladam",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-cyrus",
+        "nombre": "Cyrus",
+        "tipo": "persona",
+        "retrato": "img/p-cyrus.webp"
+       },
+       {
+        "id": "p-magilou",
+        "nombre": "Magilou",
+        "tipo": "persona",
+        "retrato": "img/p-magilou.webp"
+       },
+       {
+        "id": "p-waver-velvet",
+        "nombre": "Waver Velvet",
+        "tipo": "persona",
+        "retrato": "img/p-waver-velvet.webp"
+       },
+       {
+        "id": "p-yukiko",
+        "nombre": "Yukiko",
+        "tipo": "persona",
+        "retrato": "img/p-yukiko.webp"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "g-brodia",
+    "nombre": "Brodia",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "g-brodia-octagonia",
+      "nombre": "Octagonia",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-alcryst",
+        "nombre": "Alcryst",
+        "tipo": "persona",
+        "retrato": "img/p-alcryst.webp"
+       },
+       {
+        "id": "p-centurio",
+        "nombre": "Centurio",
+        "tipo": "persona",
+        "retrato": "img/p-centurio.webp"
+       },
+       {
+        "id": "p-creek",
+        "nombre": "Creek",
+        "tipo": "persona",
+        "retrato": "img/p-creek.webp"
+       },
+       {
+        "id": "p-diamant",
+        "nombre": "Diamant",
+        "tipo": "persona",
+        "retrato": "img/p-diamant.webp"
+       },
+       {
+        "id": "p-gilchris",
+        "nombre": "Gilchris",
+        "tipo": "persona",
+        "retrato": "img/p-gilchris.webp"
+       },
+       {
+        "id": "p-iskandar",
+        "nombre": "Iskandar",
+        "tipo": "persona",
+        "retrato": "img/p-iskandar.webp"
+       },
+       {
+        "id": "p-jade",
+        "nombre": "Jade",
+        "tipo": "persona",
+        "retrato": "img/p-jade.webp"
+       },
+       {
+        "id": "p-leoxes",
+        "nombre": "Leoxes",
+        "tipo": "persona",
+        "retrato": "img/p-leoxes.webp"
+       },
+       {
+        "id": "p-morion",
+        "nombre": "Morion",
+        "tipo": "persona",
+        "retrato": "img/p-morion.webp"
+       },
+       {
+        "id": "p-nathan",
+        "nombre": "Nathan",
+        "tipo": "persona",
+        "retrato": "img/p-nathan.webp"
+       },
+       {
+        "id": "p-spartos",
+        "nombre": "Spartos",
+        "tipo": "persona",
+        "retrato": "img/p-spartos.webp"
+       },
+       {
+        "id": "p-yusuke",
+        "nombre": "Yusuke",
+        "tipo": "persona",
+        "retrato": "img/p-yusuke.webp"
+       },
+       {
+        "id": "p-yuzu",
+        "nombre": "Yuzu",
+        "tipo": "persona",
+        "retrato": "img/p-yuzu.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-brodia-petroglifo",
+      "nombre": "Petroglifo",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-hammy",
+        "nombre": "Hammy",
+        "tipo": "persona",
+        "retrato": "img/p-hammy.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-brodia-wendel",
+      "nombre": "Wendel",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-charlotte",
+        "nombre": "Charlotte",
+        "tipo": "persona",
+        "retrato": "img/p-charlotte.webp"
+       },
+       {
+        "id": "p-heath",
+        "nombre": "Heath",
+        "tipo": "persona",
+        "retrato": "img/p-heath.webp"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "g-faerghus",
+    "nombre": "Faerghus",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "g-faerghus-fraguahelada",
+      "nombre": "Fraguahelada",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-cornelia",
+        "nombre": "Cornelia",
+        "tipo": "persona",
+        "retrato": "img/p-cornelia.webp"
+       },
+       {
+        "id": "p-gustadolph",
+        "nombre": "Gustadolph",
+        "tipo": "persona",
+        "retrato": "img/p-gustadolph.webp"
+       },
+       {
+        "id": "p-rufus",
+        "nombre": "Rufus",
+        "tipo": "persona",
+        "retrato": "img/p-rufus.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-faerghus-frihiad",
+      "nombre": "Frihiad",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-ashe",
+        "nombre": "Ashe",
+        "tipo": "persona",
+        "retrato": "img/p-ashe.webp"
+       },
+       {
+        "id": "p-dedu",
+        "nombre": "Dedu",
+        "tipo": "persona",
+        "retrato": "img/p-dedu.webp"
+       },
+       {
+        "id": "p-dimitri",
+        "nombre": "Dimitri",
+        "tipo": "persona",
+        "retrato": "img/p-dimitri.webp"
+       },
+       {
+        "id": "p-felix",
+        "nombre": "Felix",
+        "tipo": "persona",
+        "retrato": "img/p-felix.webp"
+       },
+       {
+        "id": "p-ingrid",
+        "nombre": "Ingrid",
+        "tipo": "persona",
+        "retrato": "img/p-ingrid.webp"
+       },
+       {
+        "id": "p-lambert",
+        "nombre": "Lambert",
+        "tipo": "persona",
+        "retrato": "img/p-lambert.webp"
+       },
+       {
+        "id": "p-lonato",
+        "nombre": "Lonato",
+        "tipo": "persona",
+        "retrato": "img/p-lonato.webp"
+       },
+       {
+        "id": "p-mercedes",
+        "nombre": "Mercedes",
+        "tipo": "persona",
+        "retrato": "img/p-mercedes.webp"
+       },
+       {
+        "id": "p-miklain",
+        "nombre": "Miklain",
+        "tipo": "persona",
+        "retrato": "img/p-miklain.webp"
+       },
+       {
+        "id": "p-rodrigue",
+        "nombre": "Rodrigue",
+        "tipo": "persona",
+        "retrato": "img/p-rodrigue.webp"
+       },
+       {
+        "id": "p-sylvain",
+        "nombre": "Sylvain",
+        "tipo": "persona",
+        "retrato": "img/p-sylvain.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-faerghus-kaeldstron",
+      "nombre": "Kaeldstron",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-kalderasha",
+        "nombre": "Kalderasha",
+        "tipo": "persona",
+        "retrato": "img/p-kalderasha.webp"
+       },
+       {
+        "id": "p-mia",
+        "nombre": "Mia",
+        "tipo": "persona",
+        "retrato": "img/p-mia.webp"
+       },
+       {
+        "id": "p-montario",
+        "nombre": "Montario",
+        "tipo": "persona",
+        "retrato": "img/p-montario.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-faerghus-lumenwald",
+      "nombre": "Lumenwald",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-abad-francisco",
+        "nombre": "Abad Francisco",
+        "tipo": "persona",
+        "retrato": "img/p-abad-francisco.webp"
+       },
+       {
+        "id": "p-linfan",
+        "nombre": "Linfan",
+        "tipo": "persona",
+        "retrato": "img/p-linfan.webp"
+       },
+       {
+        "id": "p-marcelo",
+        "nombre": "Marcelo",
+        "tipo": "persona",
+        "retrato": "img/p-marcelo.webp"
+       },
+       {
+        "id": "p-ophilia",
+        "nombre": "Ophilia",
+        "tipo": "persona",
+        "retrato": "img/p-ophilia.webp"
+       },
+       {
+        "id": "p-pandreo",
+        "nombre": "Pandreo",
+        "tipo": "persona",
+        "retrato": "img/p-pandreo.webp"
+       },
+       {
+        "id": "p-temenos",
+        "nombre": "Témenos",
+        "tipo": "persona",
+        "retrato": "img/p-temenos.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-faerghus-tantalia",
+      "nombre": "Tantalia",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-rudolph",
+        "nombre": "Rudolph",
+        "tipo": "persona",
+        "retrato": "img/p-rudolph.webp"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "g-faerindell",
+    "nombre": "Faerindell",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "g-faerindell-arbolia",
+      "nombre": "Arbolia",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-serena",
+        "nombre": "Serena",
+        "tipo": "persona",
+        "retrato": "img/p-serena.webp"
+       },
+       {
+        "id": "p-veronica",
+        "nombre": "Verónica",
+        "tipo": "persona",
+        "retrato": "img/p-veronica.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-faerindell-florem",
+      "nombre": "Florem",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-adelle",
+        "nombre": "Adelle",
+        "tipo": "persona",
+        "retrato": "img/p-adelle.webp"
+       },
+       {
+        "id": "p-elvis",
+        "nombre": "Elvis",
+        "tipo": "persona",
+        "retrato": "img/p-elvis.webp"
+       },
+       {
+        "id": "p-jean",
+        "nombre": "Jean",
+        "tipo": "persona",
+        "retrato": "img/p-jean.webp"
+       },
+       {
+        "id": "p-yan-long",
+        "nombre": "Yan Long",
+        "tipo": "persona",
+        "retrato": "img/p-yan-long.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-faerindell-gestralia",
+      "nombre": "Gestralia",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-gestral",
+        "nombre": "Gestral",
+        "tipo": "persona",
+        "retrato": "img/p-gestral.webp"
+       },
+       {
+        "id": "p-monoco",
+        "nombre": "Monoco",
+        "tipo": "persona",
+        "retrato": "img/p-monoco.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-faerindell-poblado-druida",
+      "nombre": "Poblado Druida",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-ansia-oscura",
+        "nombre": "Ansia Oscura",
+        "tipo": "persona",
+        "retrato": "img/p-ansia-oscura.webp"
+       },
+       {
+        "id": "p-eraqus",
+        "nombre": "Eraqus",
+        "tipo": "persona",
+        "retrato": "img/p-eraqus.webp"
+       },
+       {
+        "id": "p-floren",
+        "nombre": "Floren",
+        "tipo": "persona",
+        "retrato": "img/p-floren.webp"
+       },
+       {
+        "id": "p-igor",
+        "nombre": "Igor",
+        "tipo": "persona",
+        "retrato": "img/p-igor.webp"
+       },
+       {
+        "id": "p-isurd",
+        "nombre": "Isurd",
+        "tipo": "persona",
+        "retrato": "img/p-isurd.webp"
+       },
+       {
+        "id": "p-karlach",
+        "nombre": "Karlach",
+        "tipo": "persona",
+        "retrato": "img/p-karlach.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-faerindell-poblado-goblin",
+      "nombre": "Poblado Goblin",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-gale",
+        "nombre": "Gale",
+        "tipo": "persona",
+        "retrato": "img/p-gale.webp"
+       },
+       {
+        "id": "p-lirio",
+        "nombre": "Lirio",
+        "tipo": "persona",
+        "retrato": "img/p-lirio.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-faerindell-tradia",
+      "nombre": "Tradia",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-bardon",
+        "nombre": "Bardon",
+        "tipo": "persona",
+        "retrato": "img/p-bardon.webp"
+       },
+       {
+        "id": "p-strohl",
+        "nombre": "Strohl",
+        "tipo": "persona",
+        "retrato": "img/p-strohl.webp"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "g-fierolia",
+    "nombre": "Fierolia",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "g-fierolia-fierolia-norte",
+      "nombre": "Fierolia Norte",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-gauser",
+        "nombre": "Gauser",
+        "tipo": "persona",
+        "retrato": "img/p-gauser.webp"
+       },
+       {
+        "id": "p-ruger",
+        "nombre": "Ruger",
+        "tipo": "persona",
+        "retrato": "img/p-ruger.webp"
+       },
+       {
+        "id": "p-yarne",
+        "nombre": "Yarne",
+        "tipo": "persona",
+        "retrato": "img/p-yarne.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-fierolia-fierolia-sur",
+      "nombre": "Fierolia Sur",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-fabienne",
+        "nombre": "Fabienne",
+        "tipo": "persona",
+        "retrato": "img/p-fabienne.webp"
+       },
+       {
+        "id": "p-gronzo",
+        "nombre": "Gronzo",
+        "tipo": "persona",
+        "retrato": "img/p-gronzo.webp"
+       },
+       {
+        "id": "p-katherine",
+        "nombre": "Katherine",
+        "tipo": "persona",
+        "retrato": "img/p-katherine.webp"
+       },
+       {
+        "id": "p-kevin",
+        "nombre": "Kevin",
+        "tipo": "persona",
+        "retrato": "img/p-kevin.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-fierolia-s-wakii",
+      "nombre": "S'wakii",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-inyoni",
+        "nombre": "Inyoni",
+        "tipo": "persona",
+        "retrato": "img/p-inyoni.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-fierolia-trophop",
+      "nombre": "Trophop",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-boreas",
+        "nombre": "Bóreas",
+        "tipo": "persona",
+        "retrato": "img/p-boreas.webp"
+       },
+       {
+        "id": "p-juniper",
+        "nombre": "Juniper",
+        "tipo": "persona",
+        "retrato": "img/p-juniper.webp"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "g-galopolis",
+    "nombre": "Galópolis",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "g-galopolis-megalopolis",
+      "nombre": "Megalópolis",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-alibaba",
+        "nombre": "Alibaba",
+        "tipo": "persona",
+        "retrato": "img/p-alibaba.webp"
+       },
+       {
+        "id": "p-anna",
+        "nombre": "Anna",
+        "tipo": "persona",
+        "retrato": "img/p-anna.webp"
+       },
+       {
+        "id": "p-faris",
+        "nombre": "Faris",
+        "tipo": "persona",
+        "retrato": "img/p-faris.webp"
+       },
+       {
+        "id": "p-fuga",
+        "nombre": "Fuga",
+        "tipo": "persona",
+        "retrato": "img/p-fuga.webp"
+       },
+       {
+        "id": "p-kassim",
+        "nombre": "Kassim",
+        "tipo": "persona",
+        "retrato": "img/p-kassim.webp"
+       },
+       {
+        "id": "p-orochi",
+        "nombre": "Orochi",
+        "tipo": "persona",
+        "retrato": "img/p-orochi.webp"
+       },
+       {
+        "id": "p-sephoria",
+        "nombre": "Sephoria",
+        "tipo": "persona",
+        "retrato": "img/p-sephoria.webp"
+       },
+       {
+        "id": "p-sharrkan",
+        "nombre": "Sharrkan",
+        "tipo": "persona",
+        "retrato": "img/p-sharrkan.webp"
+       },
+       {
+        "id": "p-sinbad",
+        "nombre": "Sinbad",
+        "tipo": "persona",
+        "retrato": "img/p-sinbad.webp"
+       },
+       {
+        "id": "p-sphintus",
+        "nombre": "Sphintus",
+        "tipo": "persona",
+        "retrato": "img/p-sphintus.webp"
+       },
+       {
+        "id": "p-sultan-de-galopolis",
+        "nombre": "Sultán De Galópolis",
+        "tipo": "persona",
+        "retrato": "img/p-sultan-de-galopolis.webp"
+       },
+       {
+        "id": "p-yeela",
+        "nombre": "Yeela",
+        "tipo": "persona",
+        "retrato": "img/p-yeela.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-galopolis-megalopolis-y-nebal",
+      "nombre": "Megalópolis y Nebal",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-bard",
+        "nombre": "Bard",
+        "tipo": "persona",
+        "retrato": null
+       },
+       {
+        "id": "p-eric",
+        "nombre": "Eric",
+        "tipo": "persona",
+        "retrato": null
+       },
+       {
+        "id": "p-madre-de-talaso",
+        "nombre": "Madre de Talaso",
+        "tipo": "persona",
+        "retrato": null
+       },
+       {
+        "id": "p-zainab",
+        "nombre": "Zainab",
+        "tipo": "persona",
+        "retrato": null
+       }
+      ]
+     },
+     {
+      "id": "g-galopolis-nebal",
+      "nombre": "Nebal",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-alibaba",
+        "nombre": "Alibaba",
+        "tipo": "persona",
+        "retrato": "img/p-alibaba.webp"
+       },
+       {
+        "id": "p-belladona",
+        "nombre": "Belladona",
+        "tipo": "persona",
+        "retrato": "img/p-belladona.webp"
+       },
+       {
+        "id": "p-falco",
+        "nombre": "Falco",
+        "tipo": "persona",
+        "retrato": "img/p-falco.webp"
+       },
+       {
+        "id": "p-gaius",
+        "nombre": "Gaius",
+        "tipo": "persona",
+        "retrato": "img/p-gaius.webp"
+       },
+       {
+        "id": "p-jessica",
+        "nombre": "Jessica",
+        "tipo": "persona",
+        "retrato": "img/p-jessica.webp"
+       },
+       {
+        "id": "p-kan-azor",
+        "nombre": "Kan Azor",
+        "tipo": "persona",
+        "retrato": "img/p-kan-azor.webp"
+       },
+       {
+        "id": "p-kassim",
+        "nombre": "Kassim",
+        "tipo": "persona",
+        "retrato": "img/p-kassim.webp"
+       },
+       {
+        "id": "p-quahag",
+        "nombre": "Quahag",
+        "tipo": "persona",
+        "retrato": "img/p-quahag.webp"
+       },
+       {
+        "id": "p-saber",
+        "nombre": "Saber",
+        "tipo": "persona",
+        "retrato": "img/p-saber.webp"
+       },
+       {
+        "id": "p-aguila",
+        "nombre": "Águila",
+        "tipo": "persona",
+        "retrato": "img/p-aguila.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-galopolis-termalia",
+      "nombre": "Termalia",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-tressa",
+        "nombre": "Tressa",
+        "tipo": "persona",
+        "retrato": "img/p-tressa.webp"
+       },
+       {
+        "id": "p-yugo",
+        "nombre": "Yugo",
+        "tipo": "persona",
+        "retrato": "img/p-yugo.webp"
+       }
+      ]
+     },
+     {
+      "id": "p-kasim",
+      "nombre": "Kasim",
+      "tipo": "persona",
+      "retrato": null
+     },
+     {
+      "id": "p-sultan",
+      "nombre": "Sultán",
+      "tipo": "persona",
+      "retrato": null
+     },
+     {
+      "id": "p-will",
+      "nombre": "Will",
+      "tipo": "persona",
+      "retrato": null
+     }
+    ]
+   },
+   {
+    "id": "g-garreg-march",
+    "nombre": "Garreg March",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-adenine",
+      "nombre": "Adenine",
+      "tipo": "persona",
+      "retrato": "img/p-adenine.webp"
+     },
+     {
+      "id": "d-byleth",
+      "nombre": "Byleth",
+      "tipo": "persona",
+      "retrato": "img/d-byleth.webp"
+     },
+     {
+      "id": "d-flayn",
+      "nombre": "Flayn",
+      "tipo": "persona",
+      "retrato": "img/d-flayn.webp"
+     },
+     {
+      "id": "p-kronya",
+      "nombre": "Kronya",
+      "tipo": "persona",
+      "retrato": "img/p-kronya.webp"
+     },
+     {
+      "id": "p-manuela",
+      "nombre": "Manuela",
+      "tipo": "persona",
+      "retrato": "img/p-manuela.webp"
+     },
+     {
+      "id": "d-nemesis",
+      "nombre": "Nemesis",
+      "tipo": "persona",
+      "retrato": "img/d-nemesis.webp"
+     },
+     {
+      "id": "p-nina",
+      "nombre": "Nina",
+      "tipo": "persona",
+      "retrato": "img/p-nina.webp"
+     },
+     {
+      "id": "d-rhea",
+      "nombre": "Rhea",
+      "tipo": "persona",
+      "retrato": "img/d-rhea.webp"
+     },
+     {
+      "id": "d-seteth",
+      "nombre": "Seteth",
+      "tipo": "persona",
+      "retrato": "img/d-seteth.webp"
+     },
+     {
+      "id": "p-sojiro",
+      "nombre": "Sojiro",
+      "tipo": "persona",
+      "retrato": "img/p-sojiro.webp"
+     },
+     {
+      "id": "p-thales",
+      "nombre": "Thales",
+      "tipo": "persona",
+      "retrato": "img/p-thales.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-heliodor",
+    "nombre": "Heliodor",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "g-heliodor-capital",
+      "nombre": "Capital",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-akechi",
+        "nombre": "Akechi",
+        "tipo": "persona",
+        "retrato": "img/p-akechi.webp"
+       },
+       {
+        "id": "p-cornalino",
+        "nombre": "Cornalino",
+        "tipo": "persona",
+        "retrato": "img/p-cornalino.webp"
+       },
+       {
+        "id": "p-jaspe",
+        "nombre": "Jaspe",
+        "tipo": "persona",
+        "retrato": "img/p-jaspe.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-heliodor-glaucoburgo",
+      "nombre": "Glaucoburgo",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-anna",
+        "nombre": "Anna",
+        "tipo": "persona",
+        "retrato": "img/p-anna.webp"
+       },
+       {
+        "id": "p-benedict",
+        "nombre": "Benedict",
+        "tipo": "persona",
+        "retrato": "img/p-benedict.webp"
+       },
+       {
+        "id": "p-cornelia",
+        "nombre": "Cornelia",
+        "tipo": "persona",
+        "retrato": "img/p-cornelia.webp"
+       },
+       {
+        "id": "p-dave",
+        "nombre": "Dave",
+        "tipo": "persona",
+        "retrato": "img/p-dave.webp"
+       },
+       {
+        "id": "p-erador",
+        "nombre": "Erador",
+        "tipo": "persona",
+        "retrato": "img/p-erador.webp"
+       },
+       {
+        "id": "p-saymon",
+        "nombre": "Saymon",
+        "tipo": "persona",
+        "retrato": "img/p-saymon.webp"
+       },
+       {
+        "id": "p-serinoa",
+        "nombre": "Serinoa",
+        "tipo": "persona",
+        "retrato": "img/p-serinoa.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-heliodor-pueblo-pena-labria",
+      "nombre": "Pueblo Peña Labria",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-dunban",
+        "nombre": "Dunban",
+        "tipo": "persona",
+        "retrato": "img/p-dunban.webp"
+       },
+       {
+        "id": "p-reyn",
+        "nombre": "Reyn",
+        "tipo": "persona",
+        "retrato": "img/p-reyn.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-heliodor-puerto-valor",
+      "nombre": "Puerto Valor",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-jade",
+        "nombre": "Jade",
+        "tipo": "persona",
+        "retrato": "img/p-jade.webp"
+       },
+       {
+        "id": "p-julio",
+        "nombre": "Julio",
+        "tipo": "persona",
+        "retrato": "img/p-julio.webp"
+       },
+       {
+        "id": "p-marcelo",
+        "nombre": "Marcelo",
+        "tipo": "persona",
+        "retrato": "img/p-marcelo.webp"
+       },
+       {
+        "id": "p-silvio",
+        "nombre": "Silvio",
+        "tipo": "persona",
+        "retrato": "img/p-silvio.webp"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "g-hoshido",
+    "nombre": "Hoshido",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "g-hoshido-capital",
+      "nombre": "Capital",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "d-mikoto",
+        "nombre": "Mikoto",
+        "tipo": "persona",
+        "retrato": "img/d-mikoto.webp"
+       },
+       {
+        "id": "p-ryoma",
+        "nombre": "Ryoma",
+        "tipo": "persona",
+        "retrato": "img/p-ryoma.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-hoshido-ku",
+      "nombre": "Ku",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-hikari",
+        "nombre": "Hikari",
+        "tipo": "persona",
+        "retrato": "img/p-hikari.webp"
+       },
+       {
+        "id": "p-hisame",
+        "nombre": "Hisame",
+        "tipo": "persona",
+        "retrato": "img/p-hisame.webp"
+       },
+       {
+        "id": "p-lora",
+        "nombre": "Lora",
+        "tipo": "persona",
+        "retrato": "img/p-lora.webp"
+       },
+       {
+        "id": "p-mugen",
+        "nombre": "Mugen",
+        "tipo": "persona",
+        "retrato": "img/p-mugen.webp"
+       },
+       {
+        "id": "p-shigure",
+        "nombre": "Shigure",
+        "tipo": "persona",
+        "retrato": "img/p-shigure.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-hoshido-ren",
+      "nombre": "Ren",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-hakuryuu",
+        "nombre": "Hakuryuu",
+        "tipo": "persona",
+        "retrato": "img/p-hakuryuu.webp"
+       },
+       {
+        "id": "p-kouen",
+        "nombre": "Kouen",
+        "tipo": "persona",
+        "retrato": "img/p-kouen.webp"
+       },
+       {
+        "id": "p-miyabi",
+        "nombre": "Miyabi",
+        "tipo": "persona",
+        "retrato": "img/p-miyabi.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-hoshido-sheika",
+      "nombre": "Sheika",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-tauro",
+        "nombre": "Tauro",
+        "tipo": "persona",
+        "retrato": "img/p-tauro.webp"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "g-imperio-mor-ardain",
+    "nombre": "Imperio Mor Ardain",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "g-imperio-mor-ardain-ardania",
+      "nombre": "Ardania",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-brigitta",
+        "nombre": "Brigitta",
+        "tipo": "persona",
+        "retrato": "img/p-brigitta.webp"
+       },
+       {
+        "id": "p-morag",
+        "nombre": "Morag",
+        "tipo": "persona",
+        "retrato": "img/p-morag.webp"
+       },
+       {
+        "id": "p-rinyuu",
+        "nombre": "Rinyuu",
+        "tipo": "persona",
+        "retrato": "img/p-rinyuu.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-imperio-mor-ardain-libertos",
+      "nombre": "Libertos",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-zoik",
+        "nombre": "Zoik",
+        "tipo": "persona",
+        "retrato": "img/p-zoik.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-imperio-mor-ardain-rocadragon",
+      "nombre": "Rocadragón",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-krauser",
+        "nombre": "Krauser",
+        "tipo": "persona",
+        "retrato": "img/p-krauser.webp"
+       },
+       {
+        "id": "p-mycen",
+        "nombre": "Mycen",
+        "tipo": "persona",
+        "retrato": "img/p-mycen.webp"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "g-leicester",
+    "nombre": "Leicester",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "g-leicester-derdriu",
+      "nombre": "Derdriu",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-claude",
+        "nombre": "Claude",
+        "tipo": "persona",
+        "retrato": "img/p-claude.webp"
+       },
+       {
+        "id": "p-hilda",
+        "nombre": "Hilda",
+        "tipo": "persona",
+        "retrato": "img/p-hilda.webp"
+       },
+       {
+        "id": "p-holst",
+        "nombre": "Holst",
+        "tipo": "persona",
+        "retrato": "img/p-holst.webp"
+       },
+       {
+        "id": "p-judith",
+        "nombre": "Judith",
+        "tipo": "persona",
+        "retrato": "img/p-judith.webp"
+       },
+       {
+        "id": "p-leonie",
+        "nombre": "Leonie",
+        "tipo": "persona",
+        "retrato": "img/p-leonie.webp"
+       },
+       {
+        "id": "p-lysithea",
+        "nombre": "Lysithea",
+        "tipo": "persona",
+        "retrato": "img/p-lysithea.webp"
+       },
+       {
+        "id": "p-owain",
+        "nombre": "Owain",
+        "tipo": "persona",
+        "retrato": "img/p-owain.webp"
+       },
+       {
+        "id": "p-raphael",
+        "nombre": "Raphael",
+        "tipo": "persona",
+        "retrato": "img/p-raphael.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-leicester-mercantia",
+      "nombre": "Mercantia",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-acheron",
+        "nombre": "Acheron",
+        "tipo": "persona",
+        "retrato": "img/p-acheron.webp"
+       },
+       {
+        "id": "p-marianne",
+        "nombre": "Marianne",
+        "tipo": "persona",
+        "retrato": "img/p-marianne.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-leicester-myrdinn",
+      "nombre": "Myrdinn",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-ignatz",
+        "nombre": "Ignatz",
+        "tipo": "persona",
+        "retrato": "img/p-ignatz.webp"
+       },
+       {
+        "id": "p-lorenz",
+        "nombre": "Lorenz",
+        "tipo": "persona",
+        "retrato": "img/p-lorenz.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-leicester-nobiliaria",
+      "nombre": "Nobiliaria",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-alonzo",
+        "nombre": "Alonzo",
+        "tipo": "persona",
+        "retrato": "img/p-alonzo.webp"
+       },
+       {
+        "id": "p-boucheron",
+        "nombre": "Boucheron",
+        "tipo": "persona",
+        "retrato": "img/p-boucheron.webp"
+       },
+       {
+        "id": "p-randall",
+        "nombre": "Randall",
+        "tipo": "persona",
+        "retrato": "img/p-randall.webp"
+       },
+       {
+        "id": "p-varkyn",
+        "nombre": "Varkyn",
+        "tipo": "persona",
+        "retrato": "img/p-varkyn.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-leicester-nueva-delsta",
+      "nombre": "Nueva Delsta",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-iris",
+        "nombre": "Iris",
+        "tipo": "persona",
+        "retrato": "img/p-iris.webp"
+       },
+       {
+        "id": "p-manuela",
+        "nombre": "Manuela",
+        "tipo": "persona",
+        "retrato": "img/p-manuela.webp"
+       },
+       {
+        "id": "p-throne",
+        "nombre": "Throne",
+        "tipo": "persona",
+        "retrato": "img/p-throne.webp"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "g-mekhonis",
+    "nombre": "Mekhonis",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "g-mekhonis-agniratha",
+      "nombre": "Agniratha",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-akira",
+        "nombre": "Akira",
+        "tipo": "persona",
+        "retrato": "img/p-akira.webp"
+       },
+       {
+        "id": "p-heralda",
+        "nombre": "Heralda",
+        "tipo": "persona",
+        "retrato": "img/p-heralda.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-mekhonis-barrio-secreto",
+      "nombre": "Barrio Secreto",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-aigis",
+        "nombre": "Aigis",
+        "tipo": "persona",
+        "retrato": "img/p-aigis.webp"
+       },
+       {
+        "id": "p-grey",
+        "nombre": "Grey",
+        "tipo": "persona",
+        "retrato": "img/p-grey.webp"
+       },
+       {
+        "id": "p-valdi",
+        "nombre": "Valdi",
+        "tipo": "persona",
+        "retrato": "img/p-valdi.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-mekhonis-huevo-blanco",
+      "nombre": "Huevo Blanco",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-long",
+        "nombre": "Long",
+        "tipo": "persona",
+        "retrato": "img/p-long.webp"
+       },
+       {
+        "id": "p-zeon",
+        "nombre": "Zeon",
+        "tipo": "persona",
+        "retrato": "img/p-zeon.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-mekhonis-resistencia-huma",
+      "nombre": "Resistencia Huma",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-dunban",
+        "nombre": "Dunban",
+        "tipo": "persona",
+        "retrato": "img/p-dunban.webp"
+       },
+       {
+        "id": "p-electra",
+        "nombre": "Electra",
+        "tipo": "persona",
+        "retrato": "img/p-electra.webp"
+       },
+       {
+        "id": "p-luis",
+        "nombre": "Luis",
+        "tipo": "persona",
+        "retrato": "img/p-luis.webp"
+       },
+       {
+        "id": "p-sharla",
+        "nombre": "Sharla",
+        "tipo": "persona",
+        "retrato": "img/p-sharla.webp"
+       },
+       {
+        "id": "p-xeno",
+        "nombre": "Xeno",
+        "tipo": "persona",
+        "retrato": "img/p-xeno.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-mekhonis-valle-de-la-espada",
+      "nombre": "Valle de la Espada",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-ashera",
+        "nombre": "Ashera",
+        "tipo": "persona",
+        "retrato": "img/p-ashera.webp"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "g-nohr",
+    "nombre": "Nohr",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "g-nohr-capital",
+      "nombre": "Capital",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-arthur",
+        "nombre": "Arthur",
+        "tipo": "persona",
+        "retrato": "img/p-arthur.webp"
+       },
+       {
+        "id": "p-lora",
+        "nombre": "Lora",
+        "tipo": "persona",
+        "retrato": "img/p-lora.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-nohr-elusia",
+      "nombre": "Elusia",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-anette",
+        "nombre": "Anette",
+        "tipo": "persona",
+        "retrato": "img/p-anette.webp"
+       },
+       {
+        "id": "p-brigitta",
+        "nombre": "Brigitta",
+        "tipo": "persona",
+        "retrato": "img/p-brigitta.webp"
+       },
+       {
+        "id": "p-hortensia",
+        "nombre": "Hortensia",
+        "tipo": "persona",
+        "retrato": "img/p-hortensia.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-nohr-valsena",
+      "nombre": "Valsena",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-alfred",
+        "nombre": "Alfred",
+        "tipo": "persona",
+        "retrato": "img/p-alfred.webp"
+       },
+       {
+        "id": "p-cloe",
+        "nombre": "Cloe",
+        "tipo": "persona",
+        "retrato": "img/p-cloe.webp"
+       },
+       {
+        "id": "p-duran",
+        "nombre": "Duran",
+        "tipo": "persona",
+        "retrato": "img/p-duran.webp"
+       },
+       {
+        "id": "p-eve",
+        "nombre": "Eve",
+        "tipo": "persona",
+        "retrato": "img/p-eve.webp"
+       },
+       {
+        "id": "p-fatuo",
+        "nombre": "Fatuo",
+        "tipo": "persona",
+        "retrato": "img/p-fatuo.webp"
+       },
+       {
+        "id": "p-peredir",
+        "nombre": "Peredir",
+        "tipo": "persona",
+        "retrato": "img/p-peredir.webp"
+       },
+       {
+        "id": "p-richard",
+        "nombre": "Richard",
+        "tipo": "persona",
+        "retrato": "img/p-richard.webp"
+       },
+       {
+        "id": "p-sheba",
+        "nombre": "Sheba",
+        "tipo": "persona",
+        "retrato": "img/p-sheba.webp"
+       },
+       {
+        "id": "p-silas",
+        "nombre": "Silas",
+        "tipo": "persona",
+        "retrato": "img/p-silas.webp"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "g-nuevo-cuernoburgo",
+    "nombre": "Nuevo Cuernoburgo",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "g-nuevo-cuernoburgo-antiguo-cuernoburgo",
+      "nombre": "Antiguo Cuernoburgo",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-cedric",
+        "nombre": "Cedric",
+        "tipo": "persona",
+        "retrato": "img/p-cedric.webp"
+       },
+       {
+        "id": "p-medea",
+        "nombre": "Medea",
+        "tipo": "persona",
+        "retrato": "img/p-medea.webp"
+       },
+       {
+        "id": "d-mineru",
+        "nombre": "Mineru",
+        "tipo": "persona",
+        "retrato": "img/d-mineru.webp"
+       },
+       {
+        "id": "p-olberic-heisenberg",
+        "nombre": "Olberic Heisenberg",
+        "tipo": "persona",
+        "retrato": "img/p-olberic-heisenberg.webp"
+       },
+       {
+        "id": "d-rauru",
+        "nombre": "Rauru",
+        "tipo": "persona",
+        "retrato": "img/d-rauru.webp"
+       },
+       {
+        "id": "p-sonia",
+        "nombre": "Sonia",
+        "tipo": "persona",
+        "retrato": "img/p-sonia.webp"
+       },
+       {
+        "id": "p-trode",
+        "nombre": "Trode",
+        "tipo": "persona",
+        "retrato": "img/p-trode.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-nuevo-cuernoburgo-elenco-dasu",
+      "nombre": "Elenco Dasu",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-benedict",
+        "nombre": "Benedict",
+        "tipo": "persona",
+        "retrato": "img/p-benedict.webp"
+       },
+       {
+        "id": "p-eraqus",
+        "nombre": "Eraqus",
+        "tipo": "persona",
+        "retrato": "img/p-eraqus.webp"
+       },
+       {
+        "id": "p-frederica",
+        "nombre": "Frederica",
+        "tipo": "persona",
+        "retrato": "img/p-frederica.webp"
+       },
+       {
+        "id": "p-heralda",
+        "nombre": "Heralda",
+        "tipo": "persona",
+        "retrato": "img/p-heralda.webp"
+       },
+       {
+        "id": "p-leon-bastralle",
+        "nombre": "León Bastralle",
+        "tipo": "persona",
+        "retrato": "img/p-leon-bastralle.webp"
+       },
+       {
+        "id": "p-nowi",
+        "nombre": "Nowi",
+        "tipo": "persona",
+        "retrato": "img/p-nowi.webp"
+       },
+       {
+        "id": "p-nyel",
+        "nombre": "Nyel",
+        "tipo": "persona",
+        "retrato": "img/p-nyel.webp"
+       },
+       {
+        "id": "p-valdi",
+        "nombre": "Valdi",
+        "tipo": "persona",
+        "retrato": "img/p-valdi.webp"
+       },
+       {
+        "id": "p-waver-velvet",
+        "nombre": "Waver Velvet",
+        "tipo": "persona",
+        "retrato": "img/p-waver-velvet.webp"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "g-plegia",
+    "nombre": "Plegia",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "g-plegia-capital",
+      "nombre": "Capital",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-fogado",
+        "nombre": "Fogado",
+        "tipo": "persona",
+        "retrato": "img/p-fogado.webp"
+       },
+       {
+        "id": "p-gangrell",
+        "nombre": "Gangrell",
+        "tipo": "persona",
+        "retrato": "img/p-gangrell.webp"
+       },
+       {
+        "id": "p-sho",
+        "nombre": "Sho",
+        "tipo": "persona",
+        "retrato": "img/p-sho.webp"
+       },
+       {
+        "id": "p-timerra",
+        "nombre": "Timerra",
+        "tipo": "persona",
+        "retrato": "img/p-timerra.webp"
+       },
+       {
+        "id": "p-zephia",
+        "nombre": "Zephia",
+        "tipo": "persona",
+        "retrato": "img/p-zephia.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-plegia-cumbrecantal",
+      "nombre": "Cumbrecantal",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-bargello",
+        "nombre": "Bargello",
+        "tipo": "persona",
+        "retrato": "img/p-bargello.webp"
+       },
+       {
+        "id": "p-devin",
+        "nombre": "Devin",
+        "tipo": "persona",
+        "retrato": "img/p-devin.webp"
+       },
+       {
+        "id": "p-gilderoy",
+        "nombre": "Gilderoy",
+        "tipo": "persona",
+        "retrato": "img/p-gilderoy.webp"
+       },
+       {
+        "id": "p-lionel",
+        "nombre": "Lionel",
+        "tipo": "persona",
+        "retrato": "img/p-lionel.webp"
+       },
+       {
+        "id": "p-partitio",
+        "nombre": "Partitio",
+        "tipo": "persona",
+        "retrato": "img/p-partitio.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-plegia-rocaudaz",
+      "nombre": "Rocaudaz",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-morffin",
+        "nombre": "Morffin",
+        "tipo": "persona",
+        "retrato": "img/p-morffin.webp"
+       },
+       {
+        "id": "p-richard",
+        "nombre": "Richard",
+        "tipo": "persona",
+        "retrato": "img/p-richard.webp"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "g-uraya",
+    "nombre": "Uraya",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "g-uraya-capital",
+      "nombre": "Capital",
+      "tipo": "grupo",
+      "hijos": []
+     },
+     {
+      "id": "g-uraya-nautica-pueblo-zora",
+      "nombre": "Náutica (pueblo Zora)",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-michelle",
+        "nombre": "Michelle",
+        "tipo": "persona",
+        "retrato": "img/p-michelle.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-uraya-royaume",
+      "nombre": "Royaume",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-roc",
+        "nombre": "Roc",
+        "tipo": "persona",
+        "retrato": "img/p-roc.webp"
+       },
+       {
+        "id": "p-vandham",
+        "nombre": "Vandham",
+        "tipo": "persona",
+        "retrato": "img/p-vandham.webp"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "g-valentia",
+    "nombre": "Valentia",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "g-valentia-rigel",
+      "nombre": "Rigel",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-desaix",
+        "nombre": "Desaix",
+        "tipo": "persona",
+        "retrato": "img/p-desaix.webp"
+       },
+       {
+        "id": "p-ferdinand",
+        "nombre": "Ferdinand",
+        "tipo": "persona",
+        "retrato": "img/p-ferdinand.webp"
+       },
+       {
+        "id": "p-rudolph",
+        "nombre": "Rudolph",
+        "tipo": "persona",
+        "retrato": "img/p-rudolph.webp"
+       },
+       {
+        "id": "p-tatiana",
+        "nombre": "Tatiana",
+        "tipo": "persona",
+        "retrato": "img/p-tatiana.webp"
+       },
+       {
+        "id": "p-zoik",
+        "nombre": "Zoik",
+        "tipo": "persona",
+        "retrato": "img/p-zoik.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-valentia-riviera",
+      "nombre": "Riviera",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-severa",
+        "nombre": "Severa",
+        "tipo": "persona",
+        "retrato": "img/p-severa.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-valentia-solalulu",
+      "nombre": "Solalulu",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-agnea",
+        "nombre": "Agnea",
+        "tipo": "persona",
+        "retrato": "img/p-agnea.webp"
+       },
+       {
+        "id": "p-gray",
+        "nombre": "Gray",
+        "tipo": "persona",
+        "retrato": "img/p-gray.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-valentia-zofia",
+      "nombre": "Zofía",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-cedric",
+        "nombre": "Cedric",
+        "tipo": "persona",
+        "retrato": "img/p-cedric.webp"
+       },
+       {
+        "id": "p-desaix",
+        "nombre": "Desaix",
+        "tipo": "persona",
+        "retrato": "img/p-desaix.webp"
+       },
+       {
+        "id": "p-gray",
+        "nombre": "Gray",
+        "tipo": "persona",
+        "retrato": "img/p-gray.webp"
+       },
+       {
+        "id": "p-lukas",
+        "nombre": "Lukas",
+        "tipo": "persona",
+        "retrato": "img/p-lukas.webp"
+       },
+       {
+        "id": "d-mila",
+        "nombre": "Mila",
+        "tipo": "persona",
+        "retrato": "img/d-mila.webp"
+       },
+       {
+        "id": "p-yuta",
+        "nombre": "Yuta",
+        "tipo": "persona",
+        "retrato": "img/p-yuta.webp"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "g-valla",
+    "nombre": "Valla",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-azurda",
+      "nombre": "Azurda",
+      "tipo": "persona",
+      "retrato": "img/p-azurda.webp"
+     },
+     {
+      "id": "p-dragris",
+      "nombre": "Dragris",
+      "tipo": "persona",
+      "retrato": "img/p-dragris.webp"
+     },
+     {
+      "id": "p-drakon",
+      "nombre": "Drakon",
+      "tipo": "persona",
+      "retrato": "img/p-drakon.webp"
+     },
+     {
+      "id": "p-dyle",
+      "nombre": "Dyle",
+      "tipo": "persona",
+      "retrato": "img/p-dyle.webp"
+     },
+     {
+      "id": "p-gunter",
+      "nombre": "Gunter",
+      "tipo": "persona",
+      "retrato": "img/p-gunter.webp"
+     },
+     {
+      "id": "p-nowi",
+      "nombre": "Nowi",
+      "tipo": "persona",
+      "retrato": "img/p-nowi.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-ylisse",
+    "nombre": "Ylisse",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "g-ylisse-capital",
+      "nombre": "Capital",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-chrome",
+        "nombre": "Chrome",
+        "tipo": "persona",
+        "retrato": "img/p-chrome.webp"
+       },
+       {
+        "id": "p-frederick",
+        "nombre": "Frederick",
+        "tipo": "persona",
+        "retrato": "img/p-frederick.webp"
+       },
+       {
+        "id": "p-kellam",
+        "nombre": "Kellam",
+        "tipo": "persona",
+        "retrato": "img/p-kellam.webp"
+       },
+       {
+        "id": "p-libra",
+        "nombre": "Libra",
+        "tipo": "persona",
+        "retrato": "img/p-libra.webp"
+       },
+       {
+        "id": "p-lisa",
+        "nombre": "Lisa",
+        "tipo": "persona",
+        "retrato": "img/p-lisa.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-ylisse-pueblitos",
+      "nombre": "Pueblitos",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-donnel",
+        "nombre": "Donnel",
+        "tipo": "persona",
+        "retrato": "img/p-donnel.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-ylisse-puerto-santo",
+      "nombre": "Puerto Santo",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-kasumi",
+        "nombre": "Kasumi",
+        "tipo": "persona",
+        "retrato": "img/p-kasumi.webp"
+       },
+       {
+        "id": "p-milo",
+        "nombre": "Milo",
+        "tipo": "persona",
+        "retrato": "img/p-milo.webp"
+       },
+       {
+        "id": "p-narr",
+        "nombre": "Narr",
+        "tipo": "persona",
+        "retrato": "img/p-narr.webp"
+       },
+       {
+        "id": "p-osvald",
+        "nombre": "Osvald",
+        "tipo": "persona",
+        "retrato": "img/p-osvald.webp"
+       },
+       {
+        "id": "p-wingate",
+        "nombre": "Wingate",
+        "tipo": "persona",
+        "retrato": "img/p-wingate.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-ylisse-regna-ferox",
+      "nombre": "Regna Ferox",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-virion",
+        "nombre": "Virion",
+        "tipo": "persona",
+        "retrato": "img/p-virion.webp"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "g-entida",
+    "nombre": "Éntida",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "g-entida-alcamoth",
+      "nombre": "Alcamoth",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-artemina",
+        "nombre": "Artemina",
+        "tipo": "persona",
+        "retrato": "img/p-artemina.webp"
+       },
+       {
+        "id": "p-benedikta",
+        "nombre": "Benedikta",
+        "tipo": "persona",
+        "retrato": "img/p-benedikta.webp"
+       },
+       {
+        "id": "p-cornelia",
+        "nombre": "Cornelia",
+        "tipo": "persona",
+        "retrato": "img/p-cornelia.webp"
+       },
+       {
+        "id": "p-eunie",
+        "nombre": "Eunie",
+        "tipo": "persona",
+        "retrato": "img/p-eunie.webp"
+       },
+       {
+        "id": "p-kallian",
+        "nombre": "Kallian",
+        "tipo": "persona",
+        "retrato": "img/p-kallian.webp"
+       },
+       {
+        "id": "p-melia",
+        "nombre": "Melia",
+        "tipo": "persona",
+        "retrato": "img/p-melia.webp"
+       },
+       {
+        "id": "p-sorean",
+        "nombre": "Sorean",
+        "tipo": "persona",
+        "retrato": "img/p-sorean.webp"
+       },
+       {
+        "id": "p-yumea",
+        "nombre": "Yumea",
+        "tipo": "persona",
+        "retrato": "img/p-yumea.webp"
+       },
+       {
+        "id": "p-zeon",
+        "nombre": "Zeon",
+        "tipo": "persona",
+        "retrato": "img/p-zeon.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-entida-gormott",
+      "nombre": "Gormott",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-tora",
+        "nombre": "Tora",
+        "tipo": "persona",
+        "retrato": "img/p-tora.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-entida-poblado-orni",
+      "nombre": "Poblado Orni",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-finch",
+        "nombre": "Finch",
+        "tipo": "persona",
+        "retrato": "img/p-finch.webp"
+       },
+       {
+        "id": "p-harth",
+        "nombre": "Harth",
+        "tipo": "persona",
+        "retrato": "img/p-harth.webp"
+       },
+       {
+        "id": "p-nyel",
+        "nombre": "Nyel",
+        "tipo": "persona",
+        "retrato": "img/p-nyel.webp"
+       },
+       {
+        "id": "p-revali",
+        "nombre": "Revali",
+        "tipo": "persona",
+        "retrato": "img/p-revali.webp"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "g-ignea",
+    "nombre": "Ígnea",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "g-ignea-awasaki",
+      "nombre": "Awasaki",
+      "tipo": "grupo",
+      "hijos": []
+     },
+     {
+      "id": "g-ignea-capital",
+      "nombre": "Capital",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "d-efreet",
+        "nombre": "Efreet",
+        "tipo": "persona",
+        "retrato": "img/d-efreet.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-ignea-poblado-goron",
+      "nombre": "Poblado Goron",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-darunia",
+        "nombre": "Darunia",
+        "tipo": "persona",
+        "retrato": "img/p-darunia.webp"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "Piratas",
+  "tipo": "categoria",
+  "hijos": [
+   {
+    "id": "g-casa-lamine",
+    "nombre": "Casa Lamine",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-fabio",
+      "nombre": "Fabio",
+      "tipo": "persona",
+      "retrato": "img/p-fabio.webp"
+     },
+     {
+      "id": "p-jeritza",
+      "nombre": "Jeritza",
+      "tipo": "persona",
+      "retrato": "img/p-jeritza.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-cofradia-de-las-sombras",
+    "nombre": "Cofradia de las Sombras",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-glodell",
+      "nombre": "Glodell",
+      "tipo": "persona",
+      "retrato": "img/p-glodell.webp"
+     },
+     {
+      "id": "p-louis",
+      "nombre": "Louis",
+      "tipo": "persona",
+      "retrato": "img/p-louis.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-lovelless",
+    "nombre": "Lovelless",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-loveless",
+      "nombre": "Loveless",
+      "tipo": "persona",
+      "retrato": "img/p-loveless.webp"
+     },
+     {
+      "id": "p-velvet",
+      "nombre": "Velvet",
+      "tipo": "persona",
+      "retrato": "img/p-velvet.webp"
+     },
+     {
+      "id": "p-zeon",
+      "nombre": "Zeon",
+      "tipo": "persona",
+      "retrato": "img/p-zeon.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-piratas-bastralle",
+    "nombre": "Piratas Bastralle",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-leon-bastralle",
+      "nombre": "León Bastralle",
+      "tipo": "persona",
+      "retrato": "img/p-leon-bastralle.webp"
+     },
+     {
+      "id": "p-maxwell",
+      "nombre": "Maxwell",
+      "tipo": "persona",
+      "retrato": "img/p-maxwell.webp"
+     },
+     {
+      "id": "p-richard",
+      "nombre": "Richard",
+      "tipo": "persona",
+      "retrato": "img/p-richard.webp"
+     },
+     {
+      "id": "p-sojiro",
+      "nombre": "Sojiro",
+      "tipo": "persona",
+      "retrato": "img/p-sojiro.webp"
+     },
+     {
+      "id": "p-tytos",
+      "nombre": "Tytos",
+      "tipo": "persona",
+      "retrato": "img/p-tytos.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-piratas-colmillo",
+    "nombre": "Piratas Colmillo",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-axel",
+      "nombre": "Axel",
+      "tipo": "persona",
+      "retrato": "img/p-axel.webp"
+     },
+     {
+      "id": "p-reyna",
+      "nombre": "Reyna",
+      "tipo": "persona",
+      "retrato": "img/p-reyna.webp"
+     },
+     {
+      "id": "p-travis",
+      "nombre": "Travis",
+      "tipo": "persona",
+      "retrato": "img/p-travis.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-piratas-enigma",
+    "nombre": "Piratas Enigma",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-nero",
+      "nombre": "Nero",
+      "tipo": "persona",
+      "retrato": "img/p-nero.webp"
+     },
+     {
+      "id": "p-zelkov",
+      "nombre": "Zelkov",
+      "tipo": "persona",
+      "retrato": "img/p-zelkov.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-piratas-espada",
+    "nombre": "Piratas Espada",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-barnabas",
+      "nombre": "Barnabas",
+      "tipo": "persona",
+      "retrato": "img/p-barnabas.webp"
+     },
+     {
+      "id": "p-grius",
+      "nombre": "Grius",
+      "tipo": "persona",
+      "retrato": "img/p-grius.webp"
+     },
+     {
+      "id": "p-kratos",
+      "nombre": "Kratos",
+      "tipo": "persona",
+      "retrato": "img/p-kratos.webp"
+     },
+     {
+      "id": "p-luna",
+      "nombre": "Luna",
+      "tipo": "persona",
+      "retrato": "img/p-luna.webp"
+     },
+     {
+      "id": "p-montario",
+      "nombre": "Montario",
+      "tipo": "persona",
+      "retrato": "img/p-montario.webp"
+     },
+     {
+      "id": "p-oceana",
+      "nombre": "Oceana",
+      "tipo": "persona",
+      "retrato": "img/p-oceana.webp"
+     },
+     {
+      "id": "p-origin",
+      "nombre": "Origin",
+      "tipo": "persona",
+      "retrato": "img/p-origin.webp"
+     },
+     {
+      "id": "p-tuno",
+      "nombre": "Tuno",
+      "tipo": "persona",
+      "retrato": "img/p-tuno.webp"
+     },
+     {
+      "id": "p-vandham",
+      "nombre": "Vandham",
+      "tipo": "persona",
+      "retrato": "img/p-vandham.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-piratas-joker",
+    "nombre": "Piratas Joker",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-futaba",
+      "nombre": "Futaba",
+      "tipo": "persona",
+      "retrato": "img/p-futaba.webp"
+     },
+     {
+      "id": "p-morgana",
+      "nombre": "Morgana",
+      "tipo": "persona",
+      "retrato": "img/p-morgana.webp"
+     },
+     {
+      "id": "p-motoha",
+      "nombre": "Motoha",
+      "tipo": "persona",
+      "retrato": "img/p-motoha.webp"
+     },
+     {
+      "id": "p-skull",
+      "nombre": "Skull",
+      "tipo": "persona",
+      "retrato": "img/p-skull.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-piratas-llave",
+    "nombre": "Piratas Llave",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-hammy",
+      "nombre": "Hammy",
+      "tipo": "persona",
+      "retrato": "img/p-hammy.webp"
+     },
+     {
+      "id": "p-hortensia",
+      "nombre": "Hortensia",
+      "tipo": "persona",
+      "retrato": "img/p-hortensia.webp"
+     },
+     {
+      "id": "p-lanz",
+      "nombre": "Lanz",
+      "tipo": "persona",
+      "retrato": "img/p-lanz.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-piratas-prosa",
+    "nombre": "Piratas Prosa",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-lorenz",
+      "nombre": "Lorenz",
+      "tipo": "persona",
+      "retrato": "img/p-lorenz.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-piratas-strega",
+    "nombre": "Piratas Strega",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-shinji",
+      "nombre": "Shinji",
+      "tipo": "persona",
+      "retrato": "img/p-shinji.webp"
+     },
+     {
+      "id": "p-takaya",
+      "nombre": "Takaya",
+      "tipo": "persona",
+      "retrato": "img/p-takaya.webp"
+     },
+     {
+      "id": "p-chidori",
+      "nombre": "chidori",
+      "tipo": "persona",
+      "retrato": "img/p-chidori.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-piratas-wonderland",
+    "nombre": "Piratas Wonderland",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-alice",
+      "nombre": "Alice",
+      "tipo": "persona",
+      "retrato": "img/p-alice.webp"
+     },
+     {
+      "id": "p-igor",
+      "nombre": "Igor",
+      "tipo": "persona",
+      "retrato": "img/p-igor.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-piratas-xandria",
+    "nombre": "Piratas Xandria",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-adenine",
+      "nombre": "Adenine",
+      "tipo": "persona",
+      "retrato": "img/p-adenine.webp"
+     },
+     {
+      "id": "p-aedelgard",
+      "nombre": "Aedelgard",
+      "tipo": "persona",
+      "retrato": "img/p-aedelgard.webp"
+     },
+     {
+      "id": "p-caspar",
+      "nombre": "Caspar",
+      "tipo": "persona",
+      "retrato": "img/p-caspar.webp"
+     },
+     {
+      "id": "p-falco",
+      "nombre": "Falco",
+      "tipo": "persona",
+      "retrato": "img/p-falco.webp"
+     },
+     {
+      "id": "p-magus",
+      "nombre": "Magus",
+      "tipo": "persona",
+      "retrato": "img/p-magus.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-piratas-yiga",
+    "nombre": "Piratas Yiga",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-aster",
+      "nombre": "Aster",
+      "tipo": "persona",
+      "retrato": "img/p-aster.webp"
+     },
+     {
+      "id": "p-duran",
+      "nombre": "Duran",
+      "tipo": "persona",
+      "retrato": "img/p-duran.webp"
+     },
+     {
+      "id": "p-nina",
+      "nombre": "Nina",
+      "tipo": "persona",
+      "retrato": "img/p-nina.webp"
+     },
+     {
+      "id": "p-yuga",
+      "nombre": "Yuga",
+      "tipo": "persona",
+      "retrato": "img/p-yuga.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-piratas-de-dagas",
+    "nombre": "Piratas de Dagas",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-dagas",
+      "nombre": "Dagas",
+      "tipo": "persona",
+      "retrato": "img/p-dagas.webp"
+     },
+     {
+      "id": "p-millard",
+      "nombre": "Millard",
+      "tipo": "persona",
+      "retrato": "img/p-millard.webp"
+     },
+     {
+      "id": "p-sharla",
+      "nombre": "Sharla",
+      "tipo": "persona",
+      "retrato": "img/p-sharla.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-piratas-de-lindoria",
+    "nombre": "Piratas de Lindoria",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-fabio",
+      "nombre": "Fabio",
+      "tipo": "persona",
+      "retrato": "img/p-fabio.webp"
+     },
+     {
+      "id": "p-finch",
+      "nombre": "Finch",
+      "tipo": "persona",
+      "retrato": "img/p-finch.webp"
+     },
+     {
+      "id": "p-kora",
+      "nombre": "Kora",
+      "tipo": "persona",
+      "retrato": "img/p-kora.webp"
+     },
+     {
+      "id": "p-newt",
+      "nombre": "Newt",
+      "tipo": "persona",
+      "retrato": "img/p-newt.webp"
+     },
+     {
+      "id": "p-vince",
+      "nombre": "Vince",
+      "tipo": "persona",
+      "retrato": "img/p-vince.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-piratas-de-luz",
+    "nombre": "Piratas de Luz",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-anna",
+      "nombre": "Anna",
+      "tipo": "persona",
+      "retrato": "img/p-anna.webp"
+     },
+     {
+      "id": "p-drake",
+      "nombre": "Drake",
+      "tipo": "persona",
+      "retrato": "img/p-drake.webp"
+     },
+     {
+      "id": "p-fogado",
+      "nombre": "Fogado",
+      "tipo": "persona",
+      "retrato": "img/p-fogado.webp"
+     },
+     {
+      "id": "p-juniper",
+      "nombre": "Juniper",
+      "tipo": "persona",
+      "retrato": "img/p-juniper.webp"
+     },
+     {
+      "id": "p-lanz",
+      "nombre": "Lanz",
+      "tipo": "persona",
+      "retrato": "img/p-lanz.webp"
+     },
+     {
+      "id": "p-linfan",
+      "nombre": "Linfan",
+      "tipo": "persona",
+      "retrato": "img/p-linfan.webp"
+     },
+     {
+      "id": "p-lirio",
+      "nombre": "Lirio",
+      "tipo": "persona",
+      "retrato": "img/p-lirio.webp"
+     },
+     {
+      "id": "p-pandreo",
+      "nombre": "Pandreo",
+      "tipo": "persona",
+      "retrato": "img/p-pandreo.webp"
+     },
+     {
+      "id": "p-sinbad",
+      "nombre": "Sinbad",
+      "tipo": "persona",
+      "retrato": "img/p-sinbad.webp"
+     },
+     {
+      "id": "p-zenobia",
+      "nombre": "Zenobia",
+      "tipo": "persona",
+      "retrato": "img/p-zenobia.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-piratas-de-mila",
+    "nombre": "Piratas de Mila",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-boey",
+      "nombre": "Boey",
+      "tipo": "persona",
+      "retrato": "img/p-boey.webp"
+     },
+     {
+      "id": "p-celica",
+      "nombre": "Celica",
+      "tipo": "persona",
+      "retrato": "img/p-celica.webp"
+     },
+     {
+      "id": "p-genny",
+      "nombre": "Genny",
+      "tipo": "persona",
+      "retrato": "img/p-genny.webp"
+     },
+     {
+      "id": "p-leon-bastralle",
+      "nombre": "León Bastralle",
+      "tipo": "persona",
+      "retrato": "img/p-leon-bastralle.webp"
+     },
+     {
+      "id": "p-saber",
+      "nombre": "Saber",
+      "tipo": "persona",
+      "retrato": "img/p-saber.webp"
+     },
+     {
+      "id": "p-nomah",
+      "nombre": "nomah",
+      "tipo": "persona",
+      "retrato": "img/p-nomah.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-piratas-de-nocturnia",
+    "nombre": "Piratas de Nocturnia",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-cindy",
+      "nombre": "Cindy",
+      "tipo": "persona",
+      "retrato": "img/p-cindy.webp"
+     },
+     {
+      "id": "p-ignis",
+      "nombre": "Ignis",
+      "tipo": "persona",
+      "retrato": "img/p-ignis.webp"
+     },
+     {
+      "id": "p-noctis",
+      "nombre": "Noctis",
+      "tipo": "persona",
+      "retrato": "img/p-noctis.webp"
+     },
+     {
+      "id": "p-prompto",
+      "nombre": "Prompto",
+      "tipo": "persona",
+      "retrato": "img/p-prompto.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-piratas-de-rrixxx",
+    "nombre": "Piratas de Rrixxx",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-alibaba",
+      "nombre": "Alibaba",
+      "tipo": "persona",
+      "retrato": "img/p-alibaba.webp"
+     },
+     {
+      "id": "p-azurda",
+      "nombre": "Azurda",
+      "tipo": "persona",
+      "retrato": "img/p-azurda.webp"
+     },
+     {
+      "id": "p-boreas",
+      "nombre": "Bóreas",
+      "tipo": "persona",
+      "retrato": "img/p-boreas.webp"
+     },
+     {
+      "id": "p-dave",
+      "nombre": "Dave",
+      "tipo": "persona",
+      "retrato": "img/p-dave.webp"
+     },
+     {
+      "id": "p-rex",
+      "nombre": "Rex",
+      "tipo": "persona",
+      "retrato": "img/p-rex.webp"
+     },
+     {
+      "id": "p-servando",
+      "nombre": "Servando",
+      "tipo": "persona",
+      "retrato": "img/p-servando.webp"
+     },
+     {
+      "id": "p-severa",
+      "nombre": "Severa",
+      "tipo": "persona",
+      "retrato": "img/p-severa.webp"
+     },
+     {
+      "id": "p-sphintus",
+      "nombre": "Sphintus",
+      "tipo": "persona",
+      "retrato": "img/p-sphintus.webp"
+     },
+     {
+      "id": "p-tressa",
+      "nombre": "Tressa",
+      "tipo": "persona",
+      "retrato": "img/p-tressa.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-piratas-de-torna",
+    "nombre": "Piratas de Torna",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-akhos",
+      "nombre": "Akhos",
+      "tipo": "persona",
+      "retrato": "img/p-akhos.webp"
+     },
+     {
+      "id": "p-dromarch",
+      "nombre": "Dromarch",
+      "tipo": "persona",
+      "retrato": "img/p-dromarch.webp"
+     },
+     {
+      "id": "p-herakles",
+      "nombre": "Herakles",
+      "tipo": "persona",
+      "retrato": "img/p-herakles.webp"
+     },
+     {
+      "id": "p-jin",
+      "nombre": "Jin",
+      "tipo": "persona",
+      "retrato": "img/p-jin.webp"
+     },
+     {
+      "id": "d-lumiere",
+      "nombre": "Lumiere",
+      "tipo": "persona",
+      "retrato": "img/d-lumiere.webp"
+     },
+     {
+      "id": "p-mahlos",
+      "nombre": "Mahlos",
+      "tipo": "persona",
+      "retrato": "img/p-mahlos.webp"
+     },
+     {
+      "id": "p-wingate",
+      "nombre": "Wingate",
+      "tipo": "persona",
+      "retrato": "img/p-wingate.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-piratas-de-la-rosa-rencorosa",
+    "nombre": "Piratas de la Rosa Rencorosa",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-akane",
+      "nombre": "Akane",
+      "tipo": "persona",
+      "retrato": "img/p-akane.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-piratas-del-sello",
+    "nombre": "Piratas del Sello",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-eraqus",
+      "nombre": "Eraqus",
+      "tipo": "persona",
+      "retrato": "img/p-eraqus.webp"
+     },
+     {
+      "id": "p-yan-long",
+      "nombre": "Yan Long",
+      "tipo": "persona",
+      "retrato": "img/p-yan-long.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-piratas-del-silencio-gris",
+    "nombre": "Piratas del Silencio Gris",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-tatiana",
+      "nombre": "Tatiana",
+      "tipo": "persona",
+      "retrato": "img/p-tatiana.webp"
+     },
+     {
+      "id": "p-wolf",
+      "nombre": "Wolf",
+      "tipo": "persona",
+      "retrato": "img/p-wolf.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-piratas-del-trueno",
+    "nombre": "Piratas del Trueno",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-caeldori",
+      "nombre": "Caeldori",
+      "tipo": "persona",
+      "retrato": "img/p-caeldori.webp"
+     },
+     {
+      "id": "p-harley",
+      "nombre": "Harley",
+      "tipo": "persona",
+      "retrato": "img/p-harley.webp"
+     },
+     {
+      "id": "p-olba",
+      "nombre": "Olba",
+      "tipo": "persona",
+      "retrato": "img/p-olba.webp"
+     },
+     {
+      "id": "p-pandoria",
+      "nombre": "Pandoria",
+      "tipo": "persona",
+      "retrato": "img/p-pandoria.webp"
+     },
+     {
+      "id": "p-riki",
+      "nombre": "Riki",
+      "tipo": "persona",
+      "retrato": "img/p-riki.webp"
+     },
+     {
+      "id": "p-soleil",
+      "nombre": "Soleil",
+      "tipo": "persona",
+      "retrato": "img/p-soleil.webp"
+     },
+     {
+      "id": "p-zeke",
+      "nombre": "Zeke",
+      "tipo": "persona",
+      "retrato": "img/p-zeke.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-sichibukai",
+    "nombre": "Sichibukai",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-akane",
+      "nombre": "Akane",
+      "tipo": "persona",
+      "retrato": "img/p-akane.webp"
+     },
+     {
+      "id": "p-akechi",
+      "nombre": "Akechi",
+      "tipo": "persona",
+      "retrato": "img/p-akechi.webp"
+     },
+     {
+      "id": "p-akira",
+      "nombre": "Akira",
+      "tipo": "persona",
+      "retrato": "img/p-akira.webp"
+     },
+     {
+      "id": "p-alice",
+      "nombre": "Alice",
+      "tipo": "persona",
+      "retrato": "img/p-alice.webp"
+     },
+     {
+      "id": "p-wolf",
+      "nombre": "Wolf",
+      "tipo": "persona",
+      "retrato": "img/p-wolf.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-tripulacion-de-dago-sonrisa-dorada",
+    "nombre": "Tripulación de Dago (Sonrisa Dorada)",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-alibaba",
+      "nombre": "Alibaba",
+      "tipo": "persona",
+      "retrato": "img/p-alibaba.webp"
+     },
+     {
+      "id": "p-azurda",
+      "nombre": "Azurda",
+      "tipo": "persona",
+      "retrato": "img/p-azurda.webp"
+     },
+     {
+      "id": "p-dago",
+      "nombre": "Dago",
+      "tipo": "persona",
+      "retrato": null
+     },
+     {
+      "id": "p-dave",
+      "nombre": "Dave",
+      "tipo": "persona",
+      "retrato": "img/p-dave.webp"
+     },
+     {
+      "id": "p-dromarch",
+      "nombre": "Dromarch",
+      "tipo": "persona",
+      "retrato": "img/p-dromarch.webp"
+     },
+     {
+      "id": "p-hilda",
+      "nombre": "Hilda",
+      "tipo": "persona",
+      "retrato": "img/p-hilda.webp"
+     },
+     {
+      "id": "p-lysithea",
+      "nombre": "Lysithea",
+      "tipo": "persona",
+      "retrato": "img/p-lysithea.webp"
+     },
+     {
+      "id": "p-marianne",
+      "nombre": "Marianne",
+      "tipo": "persona",
+      "retrato": "img/p-marianne.webp"
+     },
+     {
+      "id": "p-mia",
+      "nombre": "Mia",
+      "tipo": "persona",
+      "retrato": "img/p-mia.webp"
+     },
+     {
+      "id": "p-narr",
+      "nombre": "Narr",
+      "tipo": "persona",
+      "retrato": "img/p-narr.webp"
+     },
+     {
+      "id": "p-oceana",
+      "nombre": "Oceana",
+      "tipo": "persona",
+      "retrato": "img/p-oceana.webp"
+     },
+     {
+      "id": "p-owain",
+      "nombre": "Owain",
+      "tipo": "persona",
+      "retrato": "img/p-owain.webp"
+     },
+     {
+      "id": "p-raphael",
+      "nombre": "Raphael",
+      "tipo": "persona",
+      "retrato": "img/p-raphael.webp"
+     },
+     {
+      "id": "p-rex",
+      "nombre": "Rex",
+      "tipo": "persona",
+      "retrato": "img/p-rex.webp"
+     },
+     {
+      "id": "p-ringabel",
+      "nombre": "Ringabel",
+      "tipo": "persona",
+      "retrato": "img/p-ringabel.webp"
+     },
+     {
+      "id": "p-roc",
+      "nombre": "Roc",
+      "tipo": "persona",
+      "retrato": "img/p-roc.webp"
+     },
+     {
+      "id": "p-servando",
+      "nombre": "Servando",
+      "tipo": "persona",
+      "retrato": "img/p-servando.webp"
+     },
+     {
+      "id": "p-tressa",
+      "nombre": "Tressa",
+      "tipo": "persona",
+      "retrato": "img/p-tressa.webp"
+     },
+     {
+      "id": "p-vandham",
+      "nombre": "Vandham",
+      "tipo": "persona",
+      "retrato": "img/p-vandham.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-tripulacion-de-dasu",
+    "nombre": "Tripulación de Dasu",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-agnea",
+      "nombre": "Agnea",
+      "tipo": "persona",
+      "retrato": "img/p-agnea.webp"
+     },
+     {
+      "id": "p-ansia-oscura",
+      "nombre": "Ansia Oscura",
+      "tipo": "persona",
+      "retrato": "img/p-ansia-oscura.webp"
+     },
+     {
+      "id": "p-ashera",
+      "nombre": "Ashera",
+      "tipo": "persona",
+      "retrato": "img/p-ashera.webp"
+     },
+     {
+      "id": "p-charlotte",
+      "nombre": "Charlotte",
+      "tipo": "persona",
+      "retrato": "img/p-charlotte.webp"
+     },
+     {
+      "id": "p-dasu",
+      "nombre": "Dasu",
+      "tipo": "persona",
+      "retrato": null
+     },
+     {
+      "id": "p-dedu",
+      "nombre": "Dedu",
+      "tipo": "persona",
+      "retrato": "img/p-dedu.webp"
+     },
+     {
+      "id": "p-elvis",
+      "nombre": "Elvis",
+      "tipo": "persona",
+      "retrato": "img/p-elvis.webp"
+     },
+     {
+      "id": "p-erdhart",
+      "nombre": "Erdhart",
+      "tipo": "persona",
+      "retrato": null
+     },
+     {
+      "id": "p-hikari",
+      "nombre": "Hikari",
+      "tipo": "persona",
+      "retrato": "img/p-hikari.webp"
+     },
+     {
+      "id": "p-karlach",
+      "nombre": "Karlach",
+      "tipo": "persona",
+      "retrato": "img/p-karlach.webp"
+     },
+     {
+      "id": "p-klife",
+      "nombre": "Klife",
+      "tipo": "persona",
+      "retrato": "img/p-klife.webp"
+     },
+     {
+      "id": "p-lon-ku",
+      "nombre": "Lon Ku",
+      "tipo": "persona",
+      "retrato": null
+     },
+     {
+      "id": "p-noctis",
+      "nombre": "Noctis",
+      "tipo": "persona",
+      "retrato": "img/p-noctis.webp"
+     },
+     {
+      "id": "p-olberic-heisenberg",
+      "nombre": "Olberic Heisenberg",
+      "tipo": "persona",
+      "retrato": "img/p-olberic-heisenberg.webp"
+     },
+     {
+      "id": "p-partitio",
+      "nombre": "Partitio",
+      "tipo": "persona",
+      "retrato": "img/p-partitio.webp"
+     },
+     {
+      "id": "p-skull",
+      "nombre": "Skull",
+      "tipo": "persona",
+      "retrato": "img/p-skull.webp"
+     },
+     {
+      "id": "p-trode",
+      "nombre": "Trode",
+      "tipo": "persona",
+      "retrato": "img/p-trode.webp"
+     },
+     {
+      "id": "p-temenos",
+      "nombre": "Témenos",
+      "tipo": "persona",
+      "retrato": "img/p-temenos.webp"
+     },
+     {
+      "id": "p-waver-velvet",
+      "nombre": "Waver Velvet",
+      "tipo": "persona",
+      "retrato": "img/p-waver-velvet.webp"
+     },
+     {
+      "id": "p-yusuke",
+      "nombre": "Yusuke",
+      "tipo": "persona",
+      "retrato": "img/p-yusuke.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-tripulacion-de-jassy",
+    "nombre": "Tripulación de Jassy",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-diamant",
+      "nombre": "Diamant",
+      "tipo": "persona",
+      "retrato": "img/p-diamant.webp"
+     },
+     {
+      "id": "p-drake",
+      "nombre": "Drake",
+      "tipo": "persona",
+      "retrato": "img/p-drake.webp"
+     },
+     {
+      "id": "p-hays",
+      "nombre": "Hays",
+      "tipo": "persona",
+      "retrato": "img/p-hays.webp"
+     },
+     {
+      "id": "p-jade",
+      "nombre": "Jade",
+      "tipo": "persona",
+      "retrato": "img/p-jade.webp"
+     },
+     {
+      "id": "p-jassy",
+      "nombre": "Jassy",
+      "tipo": "persona",
+      "retrato": null
+     },
+     {
+      "id": "p-juniper",
+      "nombre": "Juniper",
+      "tipo": "persona",
+      "retrato": "img/p-juniper.webp"
+     },
+     {
+      "id": "p-kisara",
+      "nombre": "Kisara",
+      "tipo": "persona",
+      "retrato": "img/p-kisara.webp"
+     },
+     {
+      "id": "p-linfan",
+      "nombre": "Linfan",
+      "tipo": "persona",
+      "retrato": "img/p-linfan.webp"
+     },
+     {
+      "id": "p-pandreo",
+      "nombre": "Pandreo",
+      "tipo": "persona",
+      "retrato": "img/p-pandreo.webp"
+     },
+     {
+      "id": "p-rob",
+      "nombre": "Rob",
+      "tipo": "persona",
+      "retrato": null
+     },
+     {
+      "id": "p-sinbad",
+      "nombre": "Sinbad",
+      "tipo": "persona",
+      "retrato": "img/p-sinbad.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-tripulacion-de-talaso",
+    "nombre": "Tripulación de Talaso",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-adenine",
+      "nombre": "Adenine",
+      "tipo": "persona",
+      "retrato": "img/p-adenine.webp"
+     },
+     {
+      "id": "p-boreas",
+      "nombre": "Bóreas",
+      "tipo": "persona",
+      "retrato": "img/p-boreas.webp"
+     },
+     {
+      "id": "p-capitan-sanada",
+      "nombre": "Capitán Sanada",
+      "tipo": "persona",
+      "retrato": null
+     },
+     {
+      "id": "p-donnel",
+      "nombre": "Donnel",
+      "tipo": "persona",
+      "retrato": "img/p-donnel.webp"
+     },
+     {
+      "id": "p-dorothea",
+      "nombre": "Dorothea",
+      "tipo": "persona",
+      "retrato": "img/p-dorothea.webp"
+     },
+     {
+      "id": "p-gronzo",
+      "nombre": "Gronzo",
+      "tipo": "persona",
+      "retrato": "img/p-gronzo.webp"
+     },
+     {
+      "id": "p-juanito",
+      "nombre": "Juanito",
+      "tipo": "persona",
+      "retrato": null
+     },
+     {
+      "id": "p-lirio",
+      "nombre": "Lirio",
+      "tipo": "persona",
+      "retrato": "img/p-lirio.webp"
+     },
+     {
+      "id": "p-revali",
+      "nombre": "Revali",
+      "tipo": "persona",
+      "retrato": "img/p-revali.webp"
+     },
+     {
+      "id": "p-shez",
+      "nombre": "Shez",
+      "tipo": "persona",
+      "retrato": null
+     },
+     {
+      "id": "p-shindria",
+      "nombre": "Shindria",
+      "tipo": "persona",
+      "retrato": null
+     },
+     {
+      "id": "p-talaso",
+      "nombre": "Talaso",
+      "tipo": "persona",
+      "retrato": null
+     },
+     {
+      "id": "p-tauro",
+      "nombre": "Tauro",
+      "tipo": "persona",
+      "retrato": "img/p-tauro.webp"
+     },
+     {
+      "id": "p-zelkov",
+      "nombre": "Zelkov",
+      "tipo": "persona",
+      "retrato": "img/p-zelkov.webp"
+     },
+     {
+      "id": "p-zenobia",
+      "nombre": "Zenobia",
+      "tipo": "persona",
+      "retrato": "img/p-zenobia.webp"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "Organizaciones",
+  "tipo": "categoria",
+  "hijos": [
+   {
+    "id": "g-academia-de-garreg-march",
+    "nombre": "Academia de Garreg March",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-alois",
+      "nombre": "Alois",
+      "tipo": "persona",
+      "retrato": null
+     },
+     {
+      "id": "p-elion",
+      "nombre": "Elion",
+      "tipo": "persona",
+      "retrato": null
+     },
+     {
+      "id": "p-gustave",
+      "nombre": "Gustave",
+      "tipo": "persona",
+      "retrato": null
+     },
+     {
+      "id": "p-thomas",
+      "nombre": "Thomas",
+      "tipo": "persona",
+      "retrato": null
+     }
+    ]
+   },
+   {
+    "id": "g-cazarrecompensas",
+    "nombre": "Cazarrecompensas",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-anette",
+      "nombre": "Anette",
+      "tipo": "persona",
+      "retrato": "img/p-anette.webp"
+     },
+     {
+      "id": "p-jorn",
+      "nombre": "Jorn",
+      "tipo": "persona",
+      "retrato": "img/p-jorn.webp"
+     },
+     {
+      "id": "p-narr",
+      "nombre": "Narr",
+      "tipo": "persona",
+      "retrato": "img/p-narr.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-compania-artistica",
+    "nombre": "Compañía Artística",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-fabio",
+      "nombre": "Fabio",
+      "tipo": "persona",
+      "retrato": "img/p-fabio.webp"
+     },
+     {
+      "id": "p-goremand",
+      "nombre": "Goremand",
+      "tipo": "persona",
+      "retrato": "img/p-goremand.webp"
+     },
+     {
+      "id": "p-harley",
+      "nombre": "Harley",
+      "tipo": "persona",
+      "retrato": "img/p-harley.webp"
+     },
+     {
+      "id": "p-servando",
+      "nombre": "Servando",
+      "tipo": "persona",
+      "retrato": "img/p-servando.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-gremio-de-bana",
+    "nombre": "Gremio de Bana",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-bana",
+      "nombre": "Bana",
+      "tipo": "persona",
+      "retrato": "img/p-bana.webp"
+     },
+     {
+      "id": "p-poppi",
+      "nombre": "Poppi",
+      "tipo": "persona",
+      "retrato": "img/p-poppi.webp"
+     },
+     {
+      "id": "p-tora",
+      "nombre": "Tora",
+      "tipo": "persona",
+      "retrato": "img/p-tora.webp"
+     },
+     {
+      "id": "p-virion",
+      "nombre": "Virion",
+      "tipo": "persona",
+      "retrato": "img/p-virion.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-iglesia",
+    "nombre": "Iglesia",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "g-iglesia-dunalgida",
+      "nombre": "Dunálgida",
+      "tipo": "grupo",
+      "hijos": []
+     },
+     {
+      "id": "g-iglesia-garreg-march",
+      "nombre": "Garreg March",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "g-iglesia-garreg-march-iglesia",
+        "nombre": "Iglesia",
+        "tipo": "grupo",
+        "hijos": []
+       },
+       {
+        "id": "p-adenine",
+        "nombre": "Adenine",
+        "tipo": "persona",
+        "retrato": "img/p-adenine.webp"
+       },
+       {
+        "id": "d-byleth",
+        "nombre": "Byleth",
+        "tipo": "persona",
+        "retrato": "img/d-byleth.webp"
+       },
+       {
+        "id": "d-flayn",
+        "nombre": "Flayn",
+        "tipo": "persona",
+        "retrato": "img/d-flayn.webp"
+       },
+       {
+        "id": "p-kronya",
+        "nombre": "Kronya",
+        "tipo": "persona",
+        "retrato": "img/p-kronya.webp"
+       },
+       {
+        "id": "p-manuela",
+        "nombre": "Manuela",
+        "tipo": "persona",
+        "retrato": "img/p-manuela.webp"
+       },
+       {
+        "id": "d-nemesis",
+        "nombre": "Nemesis",
+        "tipo": "persona",
+        "retrato": "img/d-nemesis.webp"
+       },
+       {
+        "id": "d-rhea",
+        "nombre": "Rhea",
+        "tipo": "persona",
+        "retrato": "img/d-rhea.webp"
+       },
+       {
+        "id": "d-seteth",
+        "nombre": "Seteth",
+        "tipo": "persona",
+        "retrato": "img/d-seteth.webp"
+       },
+       {
+        "id": "p-thales",
+        "nombre": "Thales",
+        "tipo": "persona",
+        "retrato": "img/p-thales.webp"
+       },
+       {
+        "id": "p-yamuraiha",
+        "nombre": "Yamuraiha",
+        "tipo": "persona",
+        "retrato": "img/p-yamuraiha.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-iglesia-lumenwald",
+      "nombre": "Lumenwald",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-abad-francisco",
+        "nombre": "Abad Francisco",
+        "tipo": "persona",
+        "retrato": "img/p-abad-francisco.webp"
+       },
+       {
+        "id": "p-linfan",
+        "nombre": "Linfan",
+        "tipo": "persona",
+        "retrato": "img/p-linfan.webp"
+       },
+       {
+        "id": "p-pandreo",
+        "nombre": "Pandreo",
+        "tipo": "persona",
+        "retrato": "img/p-pandreo.webp"
+       },
+       {
+        "id": "p-temenos",
+        "nombre": "Témenos",
+        "tipo": "persona",
+        "retrato": "img/p-temenos.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-iglesia-pretorio-indolino",
+      "nombre": "Pretorio Indolino",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-addam",
+        "nombre": "Addam",
+        "tipo": "persona",
+        "retrato": "img/p-addam.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-iglesia-santa-curia",
+      "nombre": "Santa Curia",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-catherine",
+        "nombre": "Catherine",
+        "tipo": "persona",
+        "retrato": "img/p-catherine.webp"
+       },
+       {
+        "id": "p-efrain",
+        "nombre": "Efrain",
+        "tipo": "persona",
+        "retrato": "img/p-efrain.webp"
+       },
+       {
+        "id": "p-jeritza",
+        "nombre": "Jeritza",
+        "tipo": "persona",
+        "retrato": "img/p-jeritza.webp"
+       },
+       {
+        "id": "p-lars",
+        "nombre": "Lars",
+        "tipo": "persona",
+        "retrato": "img/p-lars.webp"
+       },
+       {
+        "id": "p-shamir",
+        "nombre": "Shamir",
+        "tipo": "persona",
+        "retrato": "img/p-shamir.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-iglesia-santismo",
+      "nombre": "Santismo",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-batlin",
+        "nombre": "Batlin",
+        "tipo": "persona",
+        "retrato": "img/p-batlin.webp"
+       },
+       {
+        "id": "p-forden",
+        "nombre": "Forden",
+        "tipo": "persona",
+        "retrato": "img/p-forden.webp"
+       }
+      ]
+     },
+     {
+      "id": "g-iglesia-wendel",
+      "nombre": "Wendel",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-charlotte",
+        "nombre": "Charlotte",
+        "tipo": "persona",
+        "retrato": "img/p-charlotte.webp"
+       },
+       {
+        "id": "p-heath",
+        "nombre": "Heath",
+        "tipo": "persona",
+        "retrato": "img/p-heath.webp"
+       },
+       {
+        "id": "p-shigure",
+        "nombre": "Shigure",
+        "tipo": "persona",
+        "retrato": "img/p-shigure.webp"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "g-imperio-von-krieg",
+    "nombre": "Imperio Von Krieg",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "d-edea",
+      "nombre": "Edea",
+      "tipo": "persona",
+      "retrato": "img/d-edea.webp"
+     },
+     {
+      "id": "p-fafnir",
+      "nombre": "Fafnir",
+      "tipo": "persona",
+      "retrato": "img/p-fafnir.webp"
+     },
+     {
+      "id": "p-magus",
+      "nombre": "Magus",
+      "tipo": "persona",
+      "retrato": "img/p-magus.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-legion-de-piedranegra",
+    "nombre": "Legión de Piedranegra",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-drakon",
+      "nombre": "Drakon",
+      "tipo": "persona",
+      "retrato": "img/p-drakon.webp"
+     },
+     {
+      "id": "p-gaius",
+      "nombre": "Gaius",
+      "tipo": "persona",
+      "retrato": "img/p-gaius.webp"
+     },
+     {
+      "id": "p-hays",
+      "nombre": "Hays",
+      "tipo": "persona",
+      "retrato": "img/p-hays.webp"
+     },
+     {
+      "id": "p-minthara",
+      "nombre": "Minthara",
+      "tipo": "persona",
+      "retrato": "img/p-minthara.webp"
+     },
+     {
+      "id": "p-monica",
+      "nombre": "Mónica",
+      "tipo": "persona",
+      "retrato": "img/p-monica.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-mafia-de-jamil",
+    "nombre": "Mafia de Jamil",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-fuga",
+      "nombre": "Fuga",
+      "tipo": "persona",
+      "retrato": "img/p-fuga.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-prensa",
+    "nombre": "Prensa",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-penn",
+      "nombre": "Penn",
+      "tipo": "persona",
+      "retrato": "img/p-penn.webp"
+     },
+     {
+      "id": "p-vence",
+      "nombre": "Vence",
+      "tipo": "persona",
+      "retrato": "img/p-vence.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-prision",
+    "nombre": "Prisión",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-cless",
+      "nombre": "Cless",
+      "tipo": "persona",
+      "retrato": "img/p-cless.webp"
+     },
+     {
+      "id": "p-gilderoy",
+      "nombre": "Gilderoy",
+      "tipo": "persona",
+      "retrato": "img/p-gilderoy.webp"
+     },
+     {
+      "id": "p-levan",
+      "nombre": "Levan",
+      "tipo": "persona",
+      "retrato": "img/p-levan.webp"
+     },
+     {
+      "id": "p-osvald",
+      "nombre": "Osvald",
+      "tipo": "persona",
+      "retrato": "img/p-osvald.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-rosa-de-caelus",
+    "nombre": "Rosa de Caelus",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-faris",
+      "nombre": "Faris",
+      "tipo": "persona",
+      "retrato": "img/p-faris.webp"
+     },
+     {
+      "id": "p-floren",
+      "nombre": "Floren",
+      "tipo": "persona",
+      "retrato": "img/p-floren.webp"
+     },
+     {
+      "id": "p-leda",
+      "nombre": "Leda",
+      "tipo": "persona",
+      "retrato": "img/p-leda.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-secta-oscura",
+    "nombre": "Secta Oscura",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-aster",
+      "nombre": "Aster",
+      "tipo": "persona",
+      "retrato": "img/p-aster.webp"
+     },
+     {
+      "id": "p-belladona",
+      "nombre": "Belladona",
+      "tipo": "persona",
+      "retrato": "img/p-belladona.webp"
+     },
+     {
+      "id": "p-dhoulmagus",
+      "nombre": "Dhoulmagus",
+      "tipo": "persona",
+      "retrato": "img/p-dhoulmagus.webp"
+     },
+     {
+      "id": "p-goremand",
+      "nombre": "Goremand",
+      "tipo": "persona",
+      "retrato": "img/p-goremand.webp"
+     },
+     {
+      "id": "p-yuga",
+      "nombre": "Yuga",
+      "tipo": "persona",
+      "retrato": "img/p-yuga.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-sierpe-negra",
+    "nombre": "Sierpe Negra",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-cless",
+      "nombre": "Cless",
+      "tipo": "persona",
+      "retrato": "img/p-cless.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-sierpe-negra-y-secta-oscura",
+    "nombre": "Sierpe Negra y Secta Oscura",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-apollyon",
+      "nombre": "Apollyon",
+      "tipo": "persona",
+      "retrato": null
+     },
+     {
+      "id": "p-hamil",
+      "nombre": "Hamil",
+      "tipo": "persona",
+      "retrato": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "Marina",
+  "tipo": "categoria",
+  "hijos": [
+   {
+    "id": "p-aigis",
+    "nombre": "Aigis",
+    "tipo": "persona",
+    "retrato": "img/p-aigis.webp"
+   },
+   {
+    "id": "p-artoria",
+    "nombre": "Artoria",
+    "tipo": "persona",
+    "retrato": "img/p-artoria.webp"
+   },
+   {
+    "id": "p-claive",
+    "nombre": "Claive",
+    "tipo": "persona",
+    "retrato": "img/p-claive.webp"
+   },
+   {
+    "id": "p-dohalim",
+    "nombre": "Dohalim",
+    "tipo": "persona",
+    "retrato": "img/p-dohalim.webp"
+   },
+   {
+    "id": "p-ganabelt",
+    "nombre": "Ganabelt",
+    "tipo": "persona",
+    "retrato": "img/p-ganabelt.webp"
+   },
+   {
+    "id": "p-ken",
+    "nombre": "Ken",
+    "tipo": "persona",
+    "retrato": "img/p-ken.webp"
+   },
+   {
+    "id": "p-kisara",
+    "nombre": "Kisara",
+    "tipo": "persona",
+    "retrato": "img/p-kisara.webp"
+   },
+   {
+    "id": "p-klife",
+    "nombre": "Klife",
+    "tipo": "persona",
+    "retrato": "img/p-klife.webp"
+   },
+   {
+    "id": "p-mathilda",
+    "nombre": "Mathilda",
+    "tipo": "persona",
+    "retrato": "img/p-mathilda.webp"
+   },
+   {
+    "id": "p-mitsuru",
+    "nombre": "Mitsuru",
+    "tipo": "persona",
+    "retrato": "img/p-mitsuru.webp"
+   },
+   {
+    "id": "p-mascara-de-hierro",
+    "nombre": "Máscara de Hierro",
+    "tipo": "persona",
+    "retrato": "img/p-mascara-de-hierro.webp"
+   },
+   {
+    "id": "p-nelucce",
+    "nombre": "Nelucce",
+    "tipo": "persona",
+    "retrato": "img/p-nelucce.webp"
+   },
+   {
+    "id": "p-rinwell",
+    "nombre": "Rinwell",
+    "tipo": "persona",
+    "retrato": "img/p-rinwell.webp"
+   },
+   {
+    "id": "p-sanada",
+    "nombre": "Sanada",
+    "tipo": "persona",
+    "retrato": "img/p-sanada.webp"
+   },
+   {
+    "id": "p-teddie",
+    "nombre": "Teddie",
+    "tipo": "persona",
+    "retrato": "img/p-teddie.webp"
+   },
+   {
+    "id": "p-yuan",
+    "nombre": "Yuan",
+    "tipo": "persona",
+    "retrato": null
+   },
+   {
+    "id": "p-zephyr",
+    "nombre": "Zephyr",
+    "tipo": "persona",
+    "retrato": "img/p-zephyr.webp"
+   }
+  ]
+ },
+ {
+  "nombre": "Dioses",
+  "tipo": "categoria",
+  "hijos": [
+   {
+    "id": "d-aladdin",
+    "nombre": "Aladdin",
+    "tipo": "persona",
+    "retrato": "img/d-aladdin.webp"
+   },
+   {
+    "id": "d-arsene",
+    "nombre": "Arsene",
+    "tipo": "persona",
+    "retrato": "img/d-arsene.webp"
+   },
+   {
+    "id": "d-byleth",
+    "nombre": "Byleth",
+    "tipo": "persona",
+    "retrato": "img/d-byleth.webp"
+   },
+   {
+    "id": "d-edea",
+    "nombre": "Edea",
+    "tipo": "persona",
+    "retrato": "img/d-edea.webp"
+   },
+   {
+    "id": "d-efreet",
+    "nombre": "Efreet",
+    "tipo": "persona",
+    "retrato": "img/d-efreet.webp"
+   },
+   {
+    "id": "d-flayn",
+    "nombre": "Flayn",
+    "tipo": "persona",
+    "retrato": "img/d-flayn.webp"
+   },
+   {
+    "id": "d-izanagi",
+    "nombre": "Izanagi",
+    "tipo": "persona",
+    "retrato": "img/d-izanagi.webp"
+   },
+   {
+    "id": "d-jill",
+    "nombre": "Jill",
+    "tipo": "persona",
+    "retrato": "img/d-jill.webp"
+   },
+   {
+    "id": "d-judal",
+    "nombre": "Judal",
+    "tipo": "persona",
+    "retrato": "img/d-judal.webp"
+   },
+   {
+    "id": "d-klaus",
+    "nombre": "Klaus",
+    "tipo": "persona",
+    "retrato": "img/d-klaus.webp"
+   },
+   {
+    "id": "d-lumiere",
+    "nombre": "Lumiere",
+    "tipo": "persona",
+    "retrato": "img/d-lumiere.webp"
+   },
+   {
+    "id": "d-mikoto",
+    "nombre": "Mikoto",
+    "tipo": "persona",
+    "retrato": "img/d-mikoto.webp"
+   },
+   {
+    "id": "d-mila",
+    "nombre": "Mila",
+    "tipo": "persona",
+    "retrato": "img/d-mila.webp"
+   },
+   {
+    "id": "d-mineru",
+    "nombre": "Mineru",
+    "tipo": "persona",
+    "retrato": "img/d-mineru.webp"
+   },
+   {
+    "id": "d-nemesis",
+    "nombre": "Nemesis",
+    "tipo": "persona",
+    "retrato": "img/d-nemesis.webp"
+   },
+   {
+    "id": "d-rauru",
+    "nombre": "Rauru",
+    "tipo": "persona",
+    "retrato": "img/d-rauru.webp"
+   },
+   {
+    "id": "d-rhea",
+    "nombre": "Rhea",
+    "tipo": "persona",
+    "retrato": "img/d-rhea.webp"
+   },
+   {
+    "id": "d-seteth",
+    "nombre": "Seteth",
+    "tipo": "persona",
+    "retrato": "img/d-seteth.webp"
+   },
+   {
+    "id": "p-sonia",
+    "nombre": "Sonia",
+    "tipo": "persona",
+    "retrato": "img/p-sonia.webp"
+   },
+   {
+    "id": "d-sothis",
+    "nombre": "Sothis",
+    "tipo": "persona",
+    "retrato": "img/d-sothis.webp"
+   },
+   {
+    "id": "p-termi",
+    "nombre": "Termi",
+    "tipo": "persona",
+    "retrato": null
+   },
+   {
+    "id": "d-vetustel",
+    "nombre": "Vetustel",
+    "tipo": "persona",
+    "retrato": "img/d-vetustel.webp"
+   },
+   {
+    "id": "p-zenobia",
+    "nombre": "Zenobia",
+    "tipo": "persona",
+    "retrato": "img/p-zenobia.webp"
+   }
+  ]
+ },
+ {
+  "nombre": "Otros",
+  "tipo": "categoria",
+  "hijos": [
+   {
+    "id": "g-ciervos-dorados",
+    "nombre": "Ciervos Dorados",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-claude",
+      "nombre": "Claude",
+      "tipo": "persona",
+      "retrato": "img/p-claude.webp"
+     },
+     {
+      "id": "p-dago",
+      "nombre": "Dago",
+      "tipo": "persona",
+      "retrato": null
+     },
+     {
+      "id": "p-elion",
+      "nombre": "Elion",
+      "tipo": "persona",
+      "retrato": null
+     },
+     {
+      "id": "p-hilda",
+      "nombre": "Hilda",
+      "tipo": "persona",
+      "retrato": "img/p-hilda.webp"
+     },
+     {
+      "id": "p-ignatz",
+      "nombre": "Ignatz",
+      "tipo": "persona",
+      "retrato": "img/p-ignatz.webp"
+     },
+     {
+      "id": "p-juniper",
+      "nombre": "Juniper",
+      "tipo": "persona",
+      "retrato": "img/p-juniper.webp"
+     },
+     {
+      "id": "p-leonie",
+      "nombre": "Leonie",
+      "tipo": "persona",
+      "retrato": "img/p-leonie.webp"
+     },
+     {
+      "id": "p-lorenz",
+      "nombre": "Lorenz",
+      "tipo": "persona",
+      "retrato": "img/p-lorenz.webp"
+     },
+     {
+      "id": "p-lysithea",
+      "nombre": "Lysithea",
+      "tipo": "persona",
+      "retrato": "img/p-lysithea.webp"
+     },
+     {
+      "id": "p-marianne",
+      "nombre": "Marianne",
+      "tipo": "persona",
+      "retrato": "img/p-marianne.webp"
+     },
+     {
+      "id": "p-raphael",
+      "nombre": "Raphael",
+      "tipo": "persona",
+      "retrato": "img/p-raphael.webp"
+     },
+     {
+      "id": "p-ringabel",
+      "nombre": "Ringabel",
+      "tipo": "persona",
+      "retrato": "img/p-ringabel.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-cuernoburgo",
+    "nombre": "Cuernoburgo",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-ashera",
+      "nombre": "Ashera",
+      "tipo": "persona",
+      "retrato": "img/p-ashera.webp"
+     },
+     {
+      "id": "p-erdhart",
+      "nombre": "Erdhart",
+      "tipo": "persona",
+      "retrato": null
+     },
+     {
+      "id": "p-klife",
+      "nombre": "Klife",
+      "tipo": "persona",
+      "retrato": "img/p-klife.webp"
+     },
+     {
+      "id": "p-lon-ku",
+      "nombre": "Lon Ku",
+      "tipo": "persona",
+      "retrato": null
+     },
+     {
+      "id": "p-noctis",
+      "nombre": "Noctis",
+      "tipo": "persona",
+      "retrato": "img/p-noctis.webp"
+     },
+     {
+      "id": "p-olberic-heisenberg",
+      "nombre": "Olberic Heisenberg",
+      "tipo": "persona",
+      "retrato": "img/p-olberic-heisenberg.webp"
+     },
+     {
+      "id": "p-trode",
+      "nombre": "Trode",
+      "tipo": "persona",
+      "retrato": "img/p-trode.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-leones-azules",
+    "nombre": "Leones Azules",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-alibaba",
+      "nombre": "Alibaba",
+      "tipo": "persona",
+      "retrato": "img/p-alibaba.webp"
+     },
+     {
+      "id": "p-anette",
+      "nombre": "Anette",
+      "tipo": "persona",
+      "retrato": "img/p-anette.webp"
+     },
+     {
+      "id": "p-ashe",
+      "nombre": "Ashe",
+      "tipo": "persona",
+      "retrato": "img/p-ashe.webp"
+     },
+     {
+      "id": "p-dasu",
+      "nombre": "Dasu",
+      "tipo": "persona",
+      "retrato": null
+     },
+     {
+      "id": "p-dedu",
+      "nombre": "Dedu",
+      "tipo": "persona",
+      "retrato": "img/p-dedu.webp"
+     },
+     {
+      "id": "p-dimitri",
+      "nombre": "Dimitri",
+      "tipo": "persona",
+      "retrato": "img/p-dimitri.webp"
+     },
+     {
+      "id": "p-drake",
+      "nombre": "Drake",
+      "tipo": "persona",
+      "retrato": "img/p-drake.webp"
+     },
+     {
+      "id": "p-felix",
+      "nombre": "Felix",
+      "tipo": "persona",
+      "retrato": "img/p-felix.webp"
+     },
+     {
+      "id": "p-ingrid",
+      "nombre": "Ingrid",
+      "tipo": "persona",
+      "retrato": "img/p-ingrid.webp"
+     },
+     {
+      "id": "p-mercedes",
+      "nombre": "Mercedes",
+      "tipo": "persona",
+      "retrato": "img/p-mercedes.webp"
+     },
+     {
+      "id": "p-sylvain",
+      "nombre": "Sylvain",
+      "tipo": "persona",
+      "retrato": "img/p-sylvain.webp"
+     },
+     {
+      "id": "p-zelkov",
+      "nombre": "Zelkov",
+      "tipo": "persona",
+      "retrato": "img/p-zelkov.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-piratas",
+    "nombre": "Piratas",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-bana",
+      "nombre": "Bana",
+      "tipo": "persona",
+      "retrato": "img/p-bana.webp"
+     },
+     {
+      "id": "p-dagas",
+      "nombre": "Dagas",
+      "tipo": "persona",
+      "retrato": "img/p-dagas.webp"
+     },
+     {
+      "id": "p-falco",
+      "nombre": "Falco",
+      "tipo": "persona",
+      "retrato": "img/p-falco.webp"
+     },
+     {
+      "id": "p-finch",
+      "nombre": "Finch",
+      "tipo": "persona",
+      "retrato": "img/p-finch.webp"
+     },
+     {
+      "id": "p-jin",
+      "nombre": "Jin",
+      "tipo": "persona",
+      "retrato": "img/p-jin.webp"
+     },
+     {
+      "id": "p-kora",
+      "nombre": "Kora",
+      "tipo": "persona",
+      "retrato": "img/p-kora.webp"
+     },
+     {
+      "id": "p-leon-bastralle",
+      "nombre": "León Bastralle",
+      "tipo": "persona",
+      "retrato": "img/p-leon-bastralle.webp"
+     },
+     {
+      "id": "p-mahlos",
+      "nombre": "Mahlos",
+      "tipo": "persona",
+      "retrato": "img/p-mahlos.webp"
+     },
+     {
+      "id": "p-newt",
+      "nombre": "Newt",
+      "tipo": "persona",
+      "retrato": "img/p-newt.webp"
+     },
+     {
+      "id": "p-reyna",
+      "nombre": "Reyna",
+      "tipo": "persona",
+      "retrato": "img/p-reyna.webp"
+     },
+     {
+      "id": "p-sojiro",
+      "nombre": "Sojiro",
+      "tipo": "persona",
+      "retrato": "img/p-sojiro.webp"
+     },
+     {
+      "id": "p-tytos",
+      "nombre": "Tytos",
+      "tipo": "persona",
+      "retrato": "img/p-tytos.webp"
+     },
+     {
+      "id": "p-zeke",
+      "nombre": "Zeke",
+      "tipo": "persona",
+      "retrato": "img/p-zeke.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-profesorado-iglesia",
+    "nombre": "Profesorado/Iglesia",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-alois",
+      "nombre": "Alois",
+      "tipo": "persona",
+      "retrato": null
+     },
+     {
+      "id": "d-byleth",
+      "nombre": "Byleth",
+      "tipo": "persona",
+      "retrato": "img/d-byleth.webp"
+     },
+     {
+      "id": "p-catherine",
+      "nombre": "Catherine",
+      "tipo": "persona",
+      "retrato": "img/p-catherine.webp"
+     },
+     {
+      "id": "d-flayn",
+      "nombre": "Flayn",
+      "tipo": "persona",
+      "retrato": "img/d-flayn.webp"
+     },
+     {
+      "id": "p-gustave",
+      "nombre": "Gustave",
+      "tipo": "persona",
+      "retrato": null
+     },
+     {
+      "id": "p-jeritza",
+      "nombre": "Jeritza",
+      "tipo": "persona",
+      "retrato": "img/p-jeritza.webp"
+     },
+     {
+      "id": "p-manuela",
+      "nombre": "Manuela",
+      "tipo": "persona",
+      "retrato": "img/p-manuela.webp"
+     },
+     {
+      "id": "p-monica",
+      "nombre": "Mónica",
+      "tipo": "persona",
+      "retrato": "img/p-monica.webp"
+     },
+     {
+      "id": "d-seteth",
+      "nombre": "Seteth",
+      "tipo": "persona",
+      "retrato": "img/d-seteth.webp"
+     },
+     {
+      "id": "p-yamuraiha",
+      "nombre": "Yamuraiha",
+      "tipo": "persona",
+      "retrato": "img/p-yamuraiha.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-resistencia-huma-mekonis",
+    "nombre": "Resistencia Huma/Mekonis",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-akira",
+      "nombre": "Akira",
+      "tipo": "persona",
+      "retrato": "img/p-akira.webp"
+     },
+     {
+      "id": "p-dunban",
+      "nombre": "Dunban",
+      "tipo": "persona",
+      "retrato": "img/p-dunban.webp"
+     },
+     {
+      "id": "p-electra",
+      "nombre": "Electra",
+      "tipo": "persona",
+      "retrato": "img/p-electra.webp"
+     },
+     {
+      "id": "p-heralda",
+      "nombre": "Heralda",
+      "tipo": "persona",
+      "retrato": "img/p-heralda.webp"
+     },
+     {
+      "id": "p-luis",
+      "nombre": "Luis",
+      "tipo": "persona",
+      "retrato": "img/p-luis.webp"
+     },
+     {
+      "id": "p-sharla",
+      "nombre": "Sharla",
+      "tipo": "persona",
+      "retrato": "img/p-sharla.webp"
+     },
+     {
+      "id": "p-valdi",
+      "nombre": "Valdi",
+      "tipo": "persona",
+      "retrato": "img/p-valdi.webp"
+     },
+     {
+      "id": "p-xeno",
+      "nombre": "Xeno",
+      "tipo": "persona",
+      "retrato": "img/p-xeno.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-secundaria-de-partitio",
+    "nombre": "Secundaria de Partitio",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-barnabas",
+      "nombre": "Barnabas",
+      "tipo": "persona",
+      "retrato": "img/p-barnabas.webp"
+     },
+     {
+      "id": "p-dyle",
+      "nombre": "Dyle",
+      "tipo": "persona",
+      "retrato": "img/p-dyle.webp"
+     },
+     {
+      "id": "p-kratos",
+      "nombre": "Kratos",
+      "tipo": "persona",
+      "retrato": "img/p-kratos.webp"
+     },
+     {
+      "id": "p-montario",
+      "nombre": "Montario",
+      "tipo": "persona",
+      "retrato": "img/p-montario.webp"
+     },
+     {
+      "id": "p-origin",
+      "nombre": "Origin",
+      "tipo": "persona",
+      "retrato": "img/p-origin.webp"
+     },
+     {
+      "id": "p-tuno",
+      "nombre": "Tuno",
+      "tipo": "persona",
+      "retrato": "img/p-tuno.webp"
+     },
+     {
+      "id": "p-vandham",
+      "nombre": "Vandham",
+      "tipo": "persona",
+      "retrato": "img/p-vandham.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-wolfort-glaucoburgo",
+    "nombre": "Wolfort (Glaucoburgo)",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-anna",
+      "nombre": "Anna",
+      "tipo": "persona",
+      "retrato": "img/p-anna.webp"
+     },
+     {
+      "id": "p-benedict",
+      "nombre": "Benedict",
+      "tipo": "persona",
+      "retrato": "img/p-benedict.webp"
+     },
+     {
+      "id": "p-dasu",
+      "nombre": "Dasu",
+      "tipo": "persona",
+      "retrato": null
+     },
+     {
+      "id": "p-erador",
+      "nombre": "Erador",
+      "tipo": "persona",
+      "retrato": "img/p-erador.webp"
+     },
+     {
+      "id": "p-frederica",
+      "nombre": "Frederica",
+      "tipo": "persona",
+      "retrato": "img/p-frederica.webp"
+     },
+     {
+      "id": "p-reyn",
+      "nombre": "Reyn",
+      "tipo": "persona",
+      "retrato": "img/p-reyn.webp"
+     },
+     {
+      "id": "p-ronald",
+      "nombre": "Ronald",
+      "tipo": "persona",
+      "retrato": null
+     },
+     {
+      "id": "p-saymon",
+      "nombre": "Saymon",
+      "tipo": "persona",
+      "retrato": "img/p-saymon.webp"
+     },
+     {
+      "id": "p-serinoa",
+      "nombre": "Serinoa",
+      "tipo": "persona",
+      "retrato": "img/p-serinoa.webp"
+     }
+    ]
+   },
+   {
+    "id": "g-aguilas-negras",
+    "nombre": "Águilas Negras",
+    "tipo": "grupo",
+    "hijos": [
+     {
+      "id": "p-bernadetta",
+      "nombre": "Bernadetta",
+      "tipo": "persona",
+      "retrato": "img/p-bernadetta.webp"
+     },
+     {
+      "id": "p-caspar",
+      "nombre": "Caspar",
+      "tipo": "persona",
+      "retrato": "img/p-caspar.webp"
+     },
+     {
+      "id": "p-dorothea",
+      "nombre": "Dorothea",
+      "tipo": "persona",
+      "retrato": "img/p-dorothea.webp"
+     },
+     {
+      "id": "p-edelgard",
+      "nombre": "Edelgard",
+      "tipo": "persona",
+      "retrato": "img/p-edelgard.webp"
+     },
+     {
+      "id": "p-ferdinand",
+      "nombre": "Ferdinand",
+      "tipo": "persona",
+      "retrato": "img/p-ferdinand.webp"
+     },
+     {
+      "id": "p-hikari",
+      "nombre": "Hikari",
+      "tipo": "persona",
+      "retrato": "img/p-hikari.webp"
+     },
+     {
+      "id": "p-hubert",
+      "nombre": "Hubert",
+      "tipo": "persona",
+      "retrato": "img/p-hubert.webp"
+     },
+     {
+      "id": "p-linhart",
+      "nombre": "Linhart",
+      "tipo": "persona",
+      "retrato": "img/p-linhart.webp"
+     },
+     {
+      "id": "p-lirio",
+      "nombre": "Lirio",
+      "tipo": "persona",
+      "retrato": "img/p-lirio.webp"
+     },
+     {
+      "id": "p-petra",
+      "nombre": "Petra",
+      "tipo": "persona",
+      "retrato": "img/p-petra.webp"
+     },
+     {
+      "id": "p-talaso",
+      "nombre": "Talaso",
+      "tipo": "persona",
+      "retrato": null
+     }
+    ]
+   },
+   {
+    "id": "p-alfin",
+    "nombre": "Alfin",
+    "tipo": "persona",
+    "retrato": null
+   },
+   {
+    "id": "p-el-sepulturero",
+    "nombre": "El Sepulturero",
+    "tipo": "persona",
+    "retrato": null
+   },
+   {
+    "id": "p-emmeryne",
+    "nombre": "Emmeryne",
+    "tipo": "persona",
+    "retrato": null
+   },
+   {
+    "id": "p-lima-iv",
+    "nombre": "Lima IV",
+    "tipo": "persona",
+    "retrato": null
+   },
+   {
+    "id": "p-sophie",
+    "nombre": "Sophie",
+    "tipo": "persona",
+    "retrato": null
+   },
+   {
+    "id": "p-termi",
+    "nombre": "Termi",
+    "tipo": "persona",
+    "retrato": null
+   },
+   {
+    "id": "p-vyke",
+    "nombre": "Vyke",
+    "tipo": "persona",
+    "retrato": null
+   },
+   {
+    "id": "p-yukumi",
+    "nombre": "Yukumi",
+    "tipo": "persona",
+    "retrato": null
+   }
+  ]
+ }
+]

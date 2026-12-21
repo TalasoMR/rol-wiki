@@ -1,0 +1,330 @@
+{
+ "items": [
+  {
+   "id": "c1",
+   "n": "1",
+   "dato": "Quién es Sephoria",
+   "yo": "Consejera (del Sultán)",
+   "amigo": "Reina de Galópolis (Cap 0, hace ~7 años); \"consejera del Sultán\" en Cap 1 (el propio amigo se contradice según el momento)",
+   "origen": "apuntes"
+  },
+  {
+   "id": "c2",
+   "n": "2",
+   "dato": "Recompensa de Jin y Mahlos",
+   "yo": "Jin 8B, Mahlos 7B",
+   "amigo": "\"9B y 8B\" (en ese orden: Jin 9B, Mahlos 8B). Dagas 9B coincide en ambos, así que 9B queda repetido",
+   "origen": "apuntes"
+  },
+  {
+   "id": "c3",
+   "n": "3",
+   "dato": "Recompensa de Tytos",
+   "yo": "1.6M",
+   "amigo": "800M (cartel de Lumenwald) y 1.600.000 (cartel de Enbarr)",
+   "origen": "apuntes"
+  },
+  {
+   "id": "c4",
+   "n": "4",
+   "dato": "En qué se convierte Zelkov (prueba de los cerdos/comida maldita)",
+   "yo": "Carnero",
+   "amigo": "Cabra",
+   "origen": "apuntes"
+  },
+  {
+   "id": "c5",
+   "n": "5",
+   "dato": "Lirio en la ejecución de Talaso",
+   "yo": "Ya estaba capturado antes (por generar una explosión) y Talaso lo libera",
+   "amigo": "Lo capturan durante la huida (\"pillan a Lirio\")",
+   "origen": "apuntes"
+  },
+  {
+   "id": "c6",
+   "n": "6",
+   "dato": "Hermano rosé del general de Leicester",
+   "yo": "\"Hermano de Gilda\"",
+   "amigo": "\"Hermano de Hilda\"",
+   "origen": "apuntes"
+  },
+  {
+   "id": "c7",
+   "n": "7",
+   "dato": "Gauser (Fierolia)",
+   "yo": "\"El rey Gauser\" (sexo no indicado)",
+   "amigo": "\"su madre Gauser el rey\" (a Kevin se le llama su hijo/a; sexo de Gauser dudoso)",
+   "origen": "apuntes"
+  },
+  {
+   "id": "c8",
+   "n": "8",
+   "dato": "Jessica (hermana de Águila, Nebal) y Jess (Cumbrecantal)",
+   "yo": "Solo aparece \"Jess\" (Cumbrecantal)",
+   "amigo": "\"Jessica\" en Nebal y \"Jess\" en Cumbrecantal; ¿misma persona? (?)",
+   "origen": "apuntes"
+  },
+  {
+   "id": "cd1",
+   "n": "D1",
+   "dato": "Unión de «Waver» y «Waver Velvet»",
+   "yo": "",
+   "amigo": "",
+   "detalle": "En los apuntes aparecen «Waver» y «Waver Velvet»; se han tratado como la misma persona (?). Confírmalo.",
+   "origen": "Drive vs apuntes"
+  },
+  {
+   "id": "cd2",
+   "n": "D2",
+   "dato": "Clasificación de Artoria",
+   "yo": "",
+   "amigo": "",
+   "detalle": "Los apuntes lo sitúan en la Marina, pero el Drive lo clasifica en Reinos/Heliodor/Capital. Manda lo que dicen los apuntes (Marina).",
+   "origen": "Drive vs apuntes"
+  },
+  {
+   "id": "cd3",
+   "n": "D3",
+   "dato": "Clasificación de Mathilda",
+   "yo": "",
+   "amigo": "",
+   "detalle": "Los apuntes lo sitúan en la Marina, pero el Drive lo clasifica en Reinos/Valentia/Zofía. Manda lo que dicen los apuntes (Marina).",
+   "origen": "Drive vs apuntes"
+  },
+  {
+   "id": "cd4",
+   "n": "D4",
+   "dato": "Clasificación de Claive",
+   "yo": "",
+   "amigo": "",
+   "detalle": "Los apuntes lo sitúan en la Marina, pero el Drive lo clasifica en Reinos/Valentia/Zofía. Manda lo que dicen los apuntes (Marina).",
+   "origen": "Drive vs apuntes"
+  },
+  {
+   "id": "cd5",
+   "n": "D5",
+   "dato": "Clasificación de Nelucce",
+   "yo": "",
+   "amigo": "",
+   "detalle": "Los apuntes lo sitúan en la Marina, pero el Drive lo clasifica en Organizaciones/Cazarrecompensas, Organizaciones/Prisión. Manda lo que dicen los apuntes (Marina).",
+   "origen": "Drive vs apuntes"
+  },
+  {
+   "id": "cd6",
+   "n": "D6",
+   "dato": "Emparejamiento del retrato del Drive «Panette»",
+   "yo": "",
+   "amigo": "",
+   "detalle": "El archivo del Drive se llama «Panette» y se ha emparejado con «Anette» de los apuntes (?). Confirma si es el mismo personaje.",
+   "origen": "Drive vs apuntes"
+  },
+  {
+   "id": "cd7",
+   "n": "D7",
+   "dato": "Emparejamiento del retrato del Drive «Zelon»",
+   "yo": "",
+   "amigo": "",
+   "detalle": "El archivo del Drive se llama «Zelon» y se ha emparejado con «Zeon» de los apuntes (?). Confirma si es el mismo personaje.",
+   "origen": "Drive vs apuntes"
+  },
+  {
+   "id": "cd8",
+   "n": "D8",
+   "dato": "Emparejamiento del retrato del Drive «Leon»",
+   "yo": "",
+   "amigo": "",
+   "detalle": "El archivo del Drive se llama «Leon» y se ha emparejado con «León Bastralle» de los apuntes (?). Confirma si es el mismo personaje.",
+   "origen": "Drive vs apuntes"
+  },
+  {
+   "id": "cd9",
+   "n": "D9",
+   "dato": "Emparejamiento del retrato del Drive «Durand»",
+   "yo": "",
+   "amigo": "",
+   "detalle": "El archivo del Drive se llama «Durand» y se ha emparejado con «Duran» de los apuntes (?). Confirma si es el mismo personaje.",
+   "origen": "Drive vs apuntes"
+  },
+  {
+   "id": "cd10",
+   "n": "D10",
+   "dato": "Emparejamiento del retrato del Drive «Miklan»",
+   "yo": "",
+   "amigo": "",
+   "detalle": "El archivo del Drive se llama «Miklan» y se ha emparejado con «Miklain» de los apuntes (?). Confirma si es el mismo personaje.",
+   "origen": "Drive vs apuntes"
+  },
+  {
+   "id": "cd11",
+   "n": "D11",
+   "dato": "Emparejamiento del retrato del Drive «Marcello»",
+   "yo": "",
+   "amigo": "",
+   "detalle": "El archivo del Drive se llama «Marcello» y se ha emparejado con «Marcelo» de los apuntes (?). Confirma si es el mismo personaje.",
+   "origen": "Drive vs apuntes"
+  },
+  {
+   "id": "cd12",
+   "n": "D12",
+   "dato": "Emparejamiento del retrato del Drive «Sérénica»",
+   "yo": "",
+   "amigo": "",
+   "detalle": "El archivo del Drive se llama «Sérénica» y se ha emparejado con «Serena» de los apuntes (?). Confirma si es el mismo personaje.",
+   "origen": "Drive vs apuntes"
+  },
+  {
+   "id": "cd13",
+   "n": "D13",
+   "dato": "Emparejamiento del retrato del Drive «Ansia Ocura»",
+   "yo": "",
+   "amigo": "",
+   "detalle": "El archivo del Drive se llama «Ansia Ocura» y se ha emparejado con «Ansia Oscura» de los apuntes (?). Confirma si es el mismo personaje.",
+   "origen": "Drive vs apuntes"
+  },
+  {
+   "id": "cd14",
+   "n": "D14",
+   "dato": "Emparejamiento del retrato del Drive «Quahuag»",
+   "yo": "",
+   "amigo": "",
+   "detalle": "El archivo del Drive se llama «Quahuag» y se ha emparejado con «Quahag» de los apuntes (?). Confirma si es el mismo personaje.",
+   "origen": "Drive vs apuntes"
+  },
+  {
+   "id": "cd15",
+   "n": "D15",
+   "dato": "Emparejamiento del retrato del Drive «Ninae»",
+   "yo": "",
+   "amigo": "",
+   "detalle": "El archivo del Drive se llama «Ninae» y se ha emparejado con «Nina» de los apuntes (?). Confirma si es el mismo personaje.",
+   "origen": "Drive vs apuntes"
+  },
+  {
+   "id": "cd16",
+   "n": "D16",
+   "dato": "Emparejamiento del retrato del Drive «Cordelia»",
+   "yo": "",
+   "amigo": "",
+   "detalle": "El archivo del Drive se llama «Cordelia» y se ha emparejado con «Cornelia» de los apuntes (?). Confirma si es el mismo personaje.",
+   "origen": "Drive vs apuntes"
+  },
+  {
+   "id": "cd17",
+   "n": "D17",
+   "dato": "Emparejamiento del retrato del Drive «Serinoa TS»",
+   "yo": "",
+   "amigo": "",
+   "detalle": "El archivo del Drive se llama «Serinoa TS» y se ha emparejado con «Serinoa» de los apuntes (?). Confirma si es el mismo personaje.",
+   "origen": "Drive vs apuntes"
+  },
+  {
+   "id": "cd18",
+   "n": "D18",
+   "dato": "Emparejamiento del retrato del Drive «Randal»",
+   "yo": "",
+   "amigo": "",
+   "detalle": "El archivo del Drive se llama «Randal» y se ha emparejado con «Randall» de los apuntes (?). Confirma si es el mismo personaje.",
+   "origen": "Drive vs apuntes"
+  },
+  {
+   "id": "cd19",
+   "n": "D19",
+   "dato": "Emparejamiento del retrato del Drive «Manuel»",
+   "yo": "",
+   "amigo": "",
+   "detalle": "El archivo del Drive se llama «Manuel» y se ha emparejado con «Manuela» de los apuntes (?). Confirma si es el mismo personaje.",
+   "origen": "Drive vs apuntes"
+  },
+  {
+   "id": "cd20",
+   "n": "D20",
+   "dato": "Emparejamiento del retrato del Drive «Zenon»",
+   "yo": "",
+   "amigo": "",
+   "detalle": "El archivo del Drive se llama «Zenon» y se ha emparejado con «Zeon» de los apuntes (?). Confirma si es el mismo personaje.",
+   "origen": "Drive vs apuntes"
+  },
+  {
+   "id": "cd21",
+   "n": "D21",
+   "dato": "Emparejamiento del retrato del Drive «Flora»",
+   "yo": "",
+   "amigo": "",
+   "detalle": "El archivo del Drive se llama «Flora» y se ha emparejado con «Lora» de los apuntes (?). Confirma si es el mismo personaje.",
+   "origen": "Drive vs apuntes"
+  },
+  {
+   "id": "cd22",
+   "n": "D22",
+   "dato": "Emparejamiento del retrato del Drive «Brigitte»",
+   "yo": "",
+   "amigo": "",
+   "detalle": "El archivo del Drive se llama «Brigitte» y se ha emparejado con «Brigitta» de los apuntes (?). Confirma si es el mismo personaje.",
+   "origen": "Drive vs apuntes"
+  },
+  {
+   "id": "cd23",
+   "n": "D23",
+   "dato": "Emparejamiento del retrato del Drive «Olberic»",
+   "yo": "",
+   "amigo": "",
+   "detalle": "El archivo del Drive se llama «Olberic» y se ha emparejado con «Olberic Heisenberg» de los apuntes (?). Confirma si es el mismo personaje.",
+   "origen": "Drive vs apuntes"
+  },
+  {
+   "id": "cd24",
+   "n": "D24",
+   "dato": "Emparejamiento del retrato del Drive «Gangrel»",
+   "yo": "",
+   "amigo": "",
+   "detalle": "El archivo del Drive se llama «Gangrel» y se ha emparejado con «Gangrell» de los apuntes (?). Confirma si es el mismo personaje.",
+   "origen": "Drive vs apuntes"
+  },
+  {
+   "id": "cd25",
+   "n": "D25",
+   "dato": "Emparejamiento del retrato del Drive «Fernand»",
+   "yo": "",
+   "amigo": "",
+   "detalle": "El archivo del Drive se llama «Fernand» y se ha emparejado con «Ferdinand» de los apuntes (?). Confirma si es el mismo personaje.",
+   "origen": "Drive vs apuntes"
+  },
+  {
+   "id": "cd26",
+   "n": "D26",
+   "dato": "Emparejamiento del retrato del Drive «rodolph»",
+   "yo": "",
+   "amigo": "",
+   "detalle": "El archivo del Drive se llama «rodolph» y se ha emparejado con «Rudolph» de los apuntes (?). Confirma si es el mismo personaje.",
+   "origen": "Drive vs apuntes"
+  },
+  {
+   "id": "cd27",
+   "n": "D27",
+   "dato": "Emparejamiento del retrato del Drive «Azura»",
+   "yo": "",
+   "amigo": "",
+   "detalle": "El archivo del Drive se llama «Azura» y se ha emparejado con «Azurda» de los apuntes (?). Confirma si es el mismo personaje.",
+   "origen": "Drive vs apuntes"
+  },
+  {
+   "id": "cd28",
+   "n": "D28",
+   "dato": "Emparejamiento del retrato del Drive «Chrom»",
+   "yo": "",
+   "amigo": "",
+   "detalle": "El archivo del Drive se llama «Chrom» y se ha emparejado con «Chrome» de los apuntes (?). Confirma si es el mismo personaje.",
+   "origen": "Drive vs apuntes"
+  },
+  {
+   "id": "cd29",
+   "n": "D29",
+   "dato": "Emparejamiento del retrato del Drive «Lissa»",
+   "yo": "",
+   "amigo": "",
+   "detalle": "El archivo del Drive se llama «Lissa» y se ha emparejado con «Lisa» de los apuntes (?). Confirma si es el mismo personaje.",
+   "origen": "Drive vs apuntes"
+  }
+ ],
+ "nota": "Los carteles de recompensa que cambian entre apuntes (Takaya, Reyna, Lirio, Donnel, Dago…) no son contradicciones: son subidas con el tiempo (ver sección 3.17)."
+}
