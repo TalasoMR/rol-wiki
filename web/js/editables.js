@@ -620,6 +620,91 @@ function hojaStats(caja, pid) {
   return actualizar;
 }
 
+/* ================= atributos y habilidades =================
+   Se guarda en el campo «ficha» del personaje y solo lo que se escribe: puntos, competencias y celdas sobrescritas.
+   Las fórmulas se calculan al vuelo, así que todos los personajes (también los nuevos) tienen las tablas. */
+const ATRIBUTOS = [['fue', 'Fuerza', 'FUE'], ['con', 'Constitución', 'CON'], ['des', 'Destreza', 'DES'], ['int', 'Inteligencia', 'INT'], ['sab', 'Sabiduría', 'SAB'], ['car', 'Carisma', 'CAR']];
+const HABILIDADES = [['acrobacias', 'Acrobacias', 'des'], ['arcanos', 'Arcanos', 'int'], ['atletismo', 'Atletismo', 'fue'], ['enganar', 'Engañar', 'car'], ['historia', 'Historia', 'int'],
+  ['interpretacion', 'Interpretación', 'car'], ['intimidar', 'Intimidar', 'car'], ['investigacion', 'Investigación', 'int'], ['manos', 'Juego de manos', 'des'], ['medicina', 'Medicina', 'sab'],
+  ['naturaleza', 'Naturaleza', 'int'], ['percepcion', 'Percepción', 'sab'], ['persuasion', 'Persuasión', 'car'], ['sigilo', 'Sigilo', 'des'], ['supervivencia', 'Supervivencia', 'sab'],
+  ['animales', 'Trato con animales', 'sab'], ['religion', 'Religión', 'int']];
+const conSigno = n => n === null ? '' : (n < 0 ? '−' + Math.abs(n) : '+' + n);
+const leerNumero = v => v === undefined || v === null ? null : numero(String(v).replace('−', '-'));
+const escrito = v => v !== undefined && v !== null && v !== '';
+
+/* calcula lo que se ve en cada celda; una celda sobrescrita manda sobre la fórmula */
+function calcularFicha(ficha) {
+  const g = k => ficha[k] || {};
+  const bc = escrito(ficha.bc) ? (leerNumero(ficha.bc) || 0) : 2;
+  const r = {bc, atr: {}, hab: {}};
+  for (const [k] of ATRIBUTOS) {
+    const p = leerNumero(g('puntos')[k]);
+    const formula = p === null ? null : Math.floor((p - 10) / 2);
+    const modM = g('mod')[k], mod = escrito(modM) ? leerNumero(modM) : formula;
+    const comp = !!g('salv')[k];
+    const salvF = mod === null ? null : mod + (comp ? bc : 0);
+    r.atr[k] = {mod, comp,
+      modTxt: escrito(modM) ? String(modM) : conSigno(formula), modManual: escrito(modM),
+      salvTxt: escrito(g('salvTotal')[k]) ? String(g('salvTotal')[k]) : conSigno(salvF), salvManual: escrito(g('salvTotal')[k])};
+  }
+  for (const [k, , base] of HABILIDADES) {
+    const atr = r.atr[g('habAtr')[k]] ? g('habAtr')[k] : base;
+    const nivel = [1, 2].includes(g('hab')[k]) ? g('hab')[k] : 0;
+    const mod = r.atr[atr].mod, manual = g('habTotal')[k];
+    r.hab[k] = {atr, atrManual: atr !== base, nivel, txt: escrito(manual) ? String(manual) : conSigno(mod === null ? null : mod + nivel * bc), manual: escrito(manual)};
+  }
+  return r;
+}
+
+function fichaAtributos(caja, pid) {
+  const ro = S.editor ? '' : ' readonly', dis = S.editor ? '' : ' disabled';
+  const celda = (g, k, etq, extra) => '<input data-g="' + g + '" data-k="' + k + '" aria-label="' + esc(etq) + '" inputmode="' + (extra || 'text') + '" autocomplete="off"' + ro + '>';
+  caja.innerHTML = '<label class="bono">Bonificador de competencia <input data-g="bc" data-k="" inputmode="numeric" autocomplete="off"' + ro + '></label>' +
+    '<h3>Atributos</h3><table class="ficha-tabla atributos"><thead><tr><th>Atributo</th><th>Puntuación</th><th>Modificador</th><th>Salvación</th></tr></thead><tbody>' +
+    ATRIBUTOS.map(([k, n]) => '<tr><th>' + n + '</th><td>' + celda('puntos', k, 'Puntuación de ' + n, 'numeric') + '</td><td>' + celda('mod', k, 'Modificador de ' + n) + '</td>' +
+      '<td><span class="salv"><input type="checkbox" data-g="salv" data-k="' + k + '" aria-label="Competencia en salvación de ' + n + '"' + dis + '>' + celda('salvTotal', k, 'Salvación de ' + n) + '</span></td></tr>').join('') +
+    '</tbody></table><h3>Habilidades</h3><table class="ficha-tabla habilidades"><thead><tr><th>Habilidad</th><th>Atributo</th><th>Competencia</th><th>Total</th></tr></thead><tbody>' +
+    HABILIDADES.map(([k, n]) => '<tr><th>' + n + '</th><td><select data-g="habAtr" data-k="' + k + '" aria-label="Atributo de ' + n + '"' + dis + '>' + ATRIBUTOS.map(([a, , c]) => '<option value="' + a + '">' + c + '</option>').join('') + '</select></td>' +
+      '<td><select data-g="hab" data-k="' + k + '" aria-label="Competencia en ' + n + '"' + dis + '><option value="0">No</option><option value="1">Competente</option><option value="2">Pericia</option></select></td>' +
+      '<td>' + celda('habTotal', k, 'Total de ' + n) + '</td></tr>').join('') +
+    '</tbody></table><p class="apagado ayuda">Las casillas en morado están escritas a mano: bórralas para volver a la fórmula.</p>';
+
+  const ficha = () => (S.datos.personajes.get(pid) || {}).ficha || {};
+  const poner = (el, valor, manual) => {
+    el.classList.toggle('manual', !!manual);
+    if (el === document.activeElement && el.tagName === 'INPUT' && el.type !== 'checkbox' && S.editor) return;
+    if (el.type === 'checkbox') el.checked = valor; else el.value = valor;
+  };
+  function actualizar() {
+    const f = ficha(), r = calcularFicha(f);
+    caja.querySelectorAll('[data-g]').forEach(el => {
+      const g = el.dataset.g, k = el.dataset.k;
+      if (g === 'bc') poner(el, escrito(f.bc) ? String(f.bc) : '+2');
+      else if (g === 'puntos') { const v = (f.puntos || {})[k]; poner(el, escrito(v) ? String(v) : ''); }
+      else if (g === 'mod') poner(el, r.atr[k].modTxt, r.atr[k].modManual);
+      else if (g === 'salv') poner(el, r.atr[k].comp);
+      else if (g === 'salvTotal') poner(el, r.atr[k].salvTxt, r.atr[k].salvManual);
+      else if (g === 'habAtr') poner(el, r.hab[k].atr, r.hab[k].atrManual);
+      else if (g === 'hab') poner(el, String(r.hab[k].nivel));
+      else poner(el, r.hab[k].txt, r.hab[k].manual);
+    });
+  }
+  caja.addEventListener('change', ev => {
+    const el = ev.target.closest('[data-g]'); if (!el || !S.editor) return;
+    const g = el.dataset.g, k = el.dataset.k;
+    let v = el.type === 'checkbox' ? el.checked : el.value.trim();
+    if (g === 'hab') v = Number(v);
+    const borrar = v === '' || v === false || v === 0 || (g === 'habAtr' && v === HABILIDADES.find(h => h[0] === k)[2]);
+    const ruta = g === 'bc' ? new F.FieldPath('ficha', 'bc') : new F.FieldPath('ficha', g, k);
+    escribir(F.updateDoc(ref('personajes', pid), ruta, borrar ? F.deleteField() : v));
+    setTimeout(actualizar, 0);
+  });
+  caja.addEventListener('focusout', () => setTimeout(actualizar, 0));
+  caja.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.matches('input')) ev.target.blur(); });
+  actualizar();
+  return actualizar;
+}
+
 /* ================= tripulaciones ================= */
 const fichaWiki = p => p.wikiId && W().D.ent[p.wikiId];
 const nombreDe = p => fichaWiki(p) ? W().nom(fichaWiki(p)) : p.nombre;
@@ -716,7 +801,7 @@ function vistaTripulaciones($app, arg) {
     const volver = '<p><a class="volver" href="#/tripulaciones/' + crew + '">← ' + esc(nombreCrew) + '</a></p>';
     if (!p) { $app.innerHTML = cabecera() + volver + '<p class="vacio">Ese personaje ya no está.</p></div>'; accionesSesion($('.raiz', $app)); return; }
     $app.innerHTML = cabecera() + '<div class="panel-doble"><aside class="perg lateral solo-pc"></aside><div class="principal">' + volver +
-      '<div class="perg"><div class="pj-cab"></div></div><div class="dos-mitades"><div class="perg"><h2>Hoja de stats</h2><div class="caja-hoja"></div></div>' +
+      '<div class="perg"><div class="pj-cab"></div></div><div class="dos-mitades"><div class="perg"><h2>Hoja de stats</h2><div class="caja-hoja"></div><div class="caja-ficha"></div></div>' +
       '<div class="perg"><h2>Bloc de notas</h2><div class="caja-notas"></div></div></div></div></div></div>';
     const raiz = $('.raiz', $app);
     accionesSesion(raiz);
@@ -735,7 +820,7 @@ function vistaTripulaciones($app, arg) {
       if (ev.target.closest('[data-edita]')) editarPersonaje(crew, pid);
       if (ev.target.closest('[data-borra]')) eliminarPersonaje(pid, () => { location.hash = '#/tripulaciones/' + crew; });
     });
-    parches.push(cab, hojaStats($('.caja-hoja', raiz), pid), notas($('.caja-notas', raiz), () => (S.datos.personajes.get(pid) || {}).notas,
+    parches.push(cab, hojaStats($('.caja-hoja', raiz), pid), fichaAtributos($('.caja-ficha', raiz), pid), notas($('.caja-notas', raiz), () => (S.datos.personajes.get(pid) || {}).notas,
       v => { if (S.datos.personajes.has(pid)) escribir(F.updateDoc(ref('personajes', pid), {notas: v})); }));
   }
   function actualizar() {
@@ -765,5 +850,5 @@ async function abrir(tipo, arg) {
 }
 window.addEventListener('pagehide', () => pendientes.forEach(f => f()));
 
-return {abrir, salir, _formulas: {aGuardado, aVisible, mostrarCelda}};
+return {abrir, salir, _formulas: {aGuardado, aVisible, mostrarCelda, calcularFicha}};
 })();
