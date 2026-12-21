@@ -278,19 +278,10 @@ a.btn{display:inline-block;border-bottom:1px solid var(--oro);color:#2a1d10}
 }
 
 /* atributos y habilidades */
-.bono{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-weight:700;margin:1.2rem 0 .4rem;border-top:2px solid #8a744266;padding-top:.8rem}
-.bono input{width:4rem;text-align:center;font-size:16px;padding:.35rem;border:1px solid #8a7442;border-radius:8px;background:#fff8e6;color:var(--tinta)}
-table.ficha-tabla{width:100%;max-width:34rem;border-collapse:collapse;table-layout:fixed;margin-bottom:.6rem}
-table.ficha-tabla th,table.ficha-tabla td{border:1px solid #8a7442aa;padding:.1rem;background:#fff8e688;text-align:center;vertical-align:middle}
-table.ficha-tabla thead th{background:#d9a44133;font-size:.72rem;padding:.3rem .1rem}
-table.ficha-tabla tbody th{text-align:left;padding:.25rem .35rem;font-size:.82rem;background:#ecd9a9;overflow-wrap:anywhere}
-table.ficha-tabla input:not([type=checkbox]),table.ficha-tabla select{width:100%;min-width:0;border:0;background:transparent;font:16px var(--sans);color:var(--tinta);text-align:center;padding:.3rem 0}
-table.ficha-tabla select{font-size:.85rem}
-table.ficha-tabla input:focus,table.ficha-tabla select:focus{outline:2px solid var(--oro);background:#fff}
-table.ficha-tabla .manual{color:#6b2f9a;font-weight:700;background:#6b2f9a14}
-table.atributos th:first-child{width:36%}
-.salv{display:flex;align-items:center;gap:.2rem}
-.salv input[type=checkbox]{flex:0 0 1.15rem;width:1.15rem;height:1.15rem;margin:0 0 0 .2rem}
-table.habilidades th:first-child{width:34%}
-table.habilidades th:nth-child(2){width:18%}
-table.habilidades th:nth-child(4){width:16%}
+.dos-tablas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:0 1.2rem;align-items:start;margin-top:1.2rem;border-top:2px solid #8a744266;padding-top:.4rem}
+table.ficha-tabla{width:100%;border-collapse:collapse;margin-bottom:.6rem}
+table.ficha-tabla th,table.ficha-tabla td{border:1px solid #8a7442aa;background:#fff8e688}
+table.ficha-tabla th{text-align:left;padding:.25rem .5rem;font-size:.9rem;background:#ecd9a9}
+table.ficha-tabla td{width:5rem;padding:0}
+table.ficha-tabla input{width:100%;border:0;background:transparent;font:16px var(--sans);color:var(--tinta);text-align:center;padding:.35rem 0}
+table.ficha-tabla input:focus{outline:2px solid var(--oro);background:#fff}

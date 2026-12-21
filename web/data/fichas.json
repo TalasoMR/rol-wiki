@@ -1,0 +1,31 @@
+{
+ "ini-talaso-talaso": {
+  "atributos": {
+   "fue": 1,
+   "con": -1,
+   "des": 4,
+   "int": 0,
+   "sab": 3,
+   "car": 2
+  },
+  "habilidades": {
+   "acrobacias": 5,
+   "arcanos": 2,
+   "atletismo": 3,
+   "enganar": 3,
+   "historia": 0,
+   "interpretacion": 0,
+   "intimidar": 1,
+   "investigacion": 1,
+   "manos": 5,
+   "medicina": -1,
+   "naturaleza": -1,
+   "percepcion": 3,
+   "persuasion": 4,
+   "sigilo": 4,
+   "supervivencia": 1,
+   "animales": 0,
+   "religion": -1
+  }
+ }
+}

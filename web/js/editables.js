@@ -621,87 +621,43 @@ function hojaStats(caja, pid) {
 }
 
 /* ================= atributos y habilidades =================
-   Se guarda en el campo «ficha» del personaje y solo lo que se escribe: puntos, competencias y celdas sobrescritas.
-   Las fórmulas se calculan al vuelo, así que todos los personajes (también los nuevos) tienen las tablas. */
-const ATRIBUTOS = [['fue', 'Fuerza', 'FUE'], ['con', 'Constitución', 'CON'], ['des', 'Destreza', 'DES'], ['int', 'Inteligencia', 'INT'], ['sab', 'Sabiduría', 'SAB'], ['car', 'Carisma', 'CAR']];
-const HABILIDADES = [['acrobacias', 'Acrobacias', 'des'], ['arcanos', 'Arcanos', 'int'], ['atletismo', 'Atletismo', 'fue'], ['enganar', 'Engañar', 'car'], ['historia', 'Historia', 'int'],
-  ['interpretacion', 'Interpretación', 'car'], ['intimidar', 'Intimidar', 'car'], ['investigacion', 'Investigación', 'int'], ['manos', 'Juego de manos', 'des'], ['medicina', 'Medicina', 'sab'],
-  ['naturaleza', 'Naturaleza', 'int'], ['percepcion', 'Percepción', 'sab'], ['persuasion', 'Persuasión', 'car'], ['sigilo', 'Sigilo', 'des'], ['supervivencia', 'Supervivencia', 'sab'],
-  ['animales', 'Trato con animales', 'sab'], ['religion', 'Religión', 'int']];
-const conSigno = n => n === null ? '' : (n < 0 ? '−' + Math.abs(n) : '+' + n);
-const leerNumero = v => v === undefined || v === null ? null : numero(String(v).replace('−', '-'));
-const escrito = v => v !== undefined && v !== null && v !== '';
+   Dos tablas sencillas: nombre y número entero. Se guardan en los campos «atributos» y «habilidades» del personaje.
+   Lo que no se haya guardado vale lo que diga data/fichas.json (valores de partida) o 0. */
+const ATRIBUTOS = [['fue', 'Fuerza'], ['con', 'Constitución'], ['des', 'Destreza'], ['int', 'Inteligencia'], ['sab', 'Sabiduría'], ['car', 'Carisma']];
+const HABILIDADES = [['acrobacias', 'Acrobacias'], ['arcanos', 'Arcanos'], ['atletismo', 'Atletismo'], ['enganar', 'Engañar'], ['historia', 'Historia'],
+  ['interpretacion', 'Interpretación'], ['intimidar', 'Intimidar'], ['investigacion', 'Investigación'], ['manos', 'Juego de manos'], ['medicina', 'Medicina'],
+  ['naturaleza', 'Naturaleza'], ['percepcion', 'Percepción'], ['persuasion', 'Persuasión'], ['sigilo', 'Sigilo'], ['supervivencia', 'Supervivencia'],
+  ['animales', 'Trato de animales'], ['religion', 'Religión']];
+let partida = null;
+const cargarPartida = () => partida || (partida = fetch('data/fichas.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => { partida = null; return {}; }));
 
-/* calcula lo que se ve en cada celda; una celda sobrescrita manda sobre la fórmula */
-function calcularFicha(ficha) {
-  const g = k => ficha[k] || {};
-  const bc = escrito(ficha.bc) ? (leerNumero(ficha.bc) || 0) : 2;
-  const r = {bc, atr: {}, hab: {}};
-  for (const [k] of ATRIBUTOS) {
-    const p = leerNumero(g('puntos')[k]);
-    const formula = p === null ? null : Math.floor((p - 10) / 2);
-    const modM = g('mod')[k], mod = escrito(modM) ? leerNumero(modM) : formula;
-    const comp = !!g('salv')[k];
-    const salvF = mod === null ? null : mod + (comp ? bc : 0);
-    r.atr[k] = {mod, comp,
-      modTxt: escrito(modM) ? String(modM) : conSigno(formula), modManual: escrito(modM),
-      salvTxt: escrito(g('salvTotal')[k]) ? String(g('salvTotal')[k]) : conSigno(salvF), salvManual: escrito(g('salvTotal')[k])};
-  }
-  for (const [k, , base] of HABILIDADES) {
-    const atr = r.atr[g('habAtr')[k]] ? g('habAtr')[k] : base;
-    const nivel = [1, 2].includes(g('hab')[k]) ? g('hab')[k] : 0;
-    const mod = r.atr[atr].mod, manual = g('habTotal')[k];
-    r.hab[k] = {atr, atrManual: atr !== base, nivel, txt: escrito(manual) ? String(manual) : conSigno(mod === null ? null : mod + nivel * bc), manual: escrito(manual)};
-  }
-  return r;
-}
-
-function fichaAtributos(caja, pid) {
-  const ro = S.editor ? '' : ' readonly', dis = S.editor ? '' : ' disabled';
-  const celda = (g, k, etq, extra) => '<input data-g="' + g + '" data-k="' + k + '" aria-label="' + esc(etq) + '" inputmode="' + (extra || 'text') + '" autocomplete="off"' + ro + '>';
-  caja.innerHTML = '<label class="bono">Bonificador de competencia <input data-g="bc" data-k="" inputmode="numeric" autocomplete="off"' + ro + '></label>' +
-    '<h3>Atributos</h3><table class="ficha-tabla atributos"><thead><tr><th>Atributo</th><th>Puntuación</th><th>Modificador</th><th>Salvación</th></tr></thead><tbody>' +
-    ATRIBUTOS.map(([k, n]) => '<tr><th>' + n + '</th><td>' + celda('puntos', k, 'Puntuación de ' + n, 'numeric') + '</td><td>' + celda('mod', k, 'Modificador de ' + n) + '</td>' +
-      '<td><span class="salv"><input type="checkbox" data-g="salv" data-k="' + k + '" aria-label="Competencia en salvación de ' + n + '"' + dis + '>' + celda('salvTotal', k, 'Salvación de ' + n) + '</span></td></tr>').join('') +
-    '</tbody></table><h3>Habilidades</h3><table class="ficha-tabla habilidades"><thead><tr><th>Habilidad</th><th>Atributo</th><th>Competencia</th><th>Total</th></tr></thead><tbody>' +
-    HABILIDADES.map(([k, n]) => '<tr><th>' + n + '</th><td><select data-g="habAtr" data-k="' + k + '" aria-label="Atributo de ' + n + '"' + dis + '>' + ATRIBUTOS.map(([a, , c]) => '<option value="' + a + '">' + c + '</option>').join('') + '</select></td>' +
-      '<td><select data-g="hab" data-k="' + k + '" aria-label="Competencia en ' + n + '"' + dis + '><option value="0">No</option><option value="1">Competente</option><option value="2">Pericia</option></select></td>' +
-      '<td>' + celda('habTotal', k, 'Total de ' + n) + '</td></tr>').join('') +
-    '</tbody></table><p class="apagado ayuda">Las casillas en morado están escritas a mano: bórralas para volver a la fórmula.</p>';
-
-  const ficha = () => (S.datos.personajes.get(pid) || {}).ficha || {};
-  const poner = (el, valor, manual) => {
-    el.classList.toggle('manual', !!manual);
-    if (el === document.activeElement && el.tagName === 'INPUT' && el.type !== 'checkbox' && S.editor) return;
-    if (el.type === 'checkbox') el.checked = valor; else el.value = valor;
+function tablasStats(caja, pid) {
+  let base = null;                 // hasta tener los valores de partida no se muestra ni se deja escribir
+  const tabla = (campo, titulo, filas) => '<div><h3>' + titulo + '</h3><table class="ficha-tabla"><tbody>' + filas.map(([k, n]) =>
+    '<tr><th>' + n + '</th><td><input type="number" step="1" data-g="' + campo + '" data-k="' + k + '" aria-label="' + esc(n) + '" autocomplete="off" readonly></td></tr>').join('') + '</tbody></table></div>';
+  caja.innerHTML = '<div class="dos-tablas">' + tabla('atributos', 'Atributos', ATRIBUTOS) + tabla('habilidades', 'Habilidades', HABILIDADES) + '</div>';
+  const valor = (campo, k) => {
+    const guardado = ((S.datos.personajes.get(pid) || {})[campo] || {})[k];
+    if (Number.isInteger(guardado)) return guardado;
+    return ((base[pid] || {})[campo] || {})[k] || 0;
   };
   function actualizar() {
-    const f = ficha(), r = calcularFicha(f);
-    caja.querySelectorAll('[data-g]').forEach(el => {
-      const g = el.dataset.g, k = el.dataset.k;
-      if (g === 'bc') poner(el, escrito(f.bc) ? String(f.bc) : '+2');
-      else if (g === 'puntos') { const v = (f.puntos || {})[k]; poner(el, escrito(v) ? String(v) : ''); }
-      else if (g === 'mod') poner(el, r.atr[k].modTxt, r.atr[k].modManual);
-      else if (g === 'salv') poner(el, r.atr[k].comp);
-      else if (g === 'salvTotal') poner(el, r.atr[k].salvTxt, r.atr[k].salvManual);
-      else if (g === 'habAtr') poner(el, r.hab[k].atr, r.hab[k].atrManual);
-      else if (g === 'hab') poner(el, String(r.hab[k].nivel));
-      else poner(el, r.hab[k].txt, r.hab[k].manual);
+    if (!base) return;
+    caja.querySelectorAll('input[data-g]').forEach(i => {
+      i.readOnly = !S.editor;
+      if (i !== document.activeElement || !S.editor) i.value = valor(i.dataset.g, i.dataset.k);
     });
   }
   caja.addEventListener('change', ev => {
-    const el = ev.target.closest('[data-g]'); if (!el || !S.editor) return;
-    const g = el.dataset.g, k = el.dataset.k;
-    let v = el.type === 'checkbox' ? el.checked : el.value.trim();
-    if (g === 'hab') v = Number(v);
-    const borrar = v === '' || v === false || v === 0 || (g === 'habAtr' && v === HABILIDADES.find(h => h[0] === k)[2]);
-    const ruta = g === 'bc' ? new F.FieldPath('ficha', 'bc') : new F.FieldPath('ficha', g, k);
-    escribir(F.updateDoc(ref('personajes', pid), ruta, borrar ? F.deleteField() : v));
-    setTimeout(actualizar, 0);
+    const i = ev.target.closest('input[data-g]'); if (!i || !S.editor || !base) return;
+    const n = i.value === '' ? 0 : Number(i.value);
+    if (!Number.isInteger(n) || i.validity.badInput) { aviso('Solo números enteros.'); i.value = valor(i.dataset.g, i.dataset.k); return; }
+    i.value = n;
+    escribir(F.updateDoc(ref('personajes', pid), new F.FieldPath(i.dataset.g, i.dataset.k), n));
   });
   caja.addEventListener('focusout', () => setTimeout(actualizar, 0));
   caja.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.matches('input')) ev.target.blur(); });
-  actualizar();
+  cargarPartida().then(v => { base = v; actualizar(); });
   return actualizar;
 }
 
@@ -820,7 +776,7 @@ function vistaTripulaciones($app, arg) {
       if (ev.target.closest('[data-edita]')) editarPersonaje(crew, pid);
       if (ev.target.closest('[data-borra]')) eliminarPersonaje(pid, () => { location.hash = '#/tripulaciones/' + crew; });
     });
-    parches.push(cab, hojaStats($('.caja-hoja', raiz), pid), fichaAtributos($('.caja-ficha', raiz), pid), notas($('.caja-notas', raiz), () => (S.datos.personajes.get(pid) || {}).notas,
+    parches.push(cab, hojaStats($('.caja-hoja', raiz), pid), tablasStats($('.caja-ficha', raiz), pid), notas($('.caja-notas', raiz), () => (S.datos.personajes.get(pid) || {}).notas,
       v => { if (S.datos.personajes.has(pid)) escribir(F.updateDoc(ref('personajes', pid), {notas: v})); }));
   }
   function actualizar() {
@@ -850,5 +806,5 @@ async function abrir(tipo, arg) {
 }
 window.addEventListener('pagehide', () => pendientes.forEach(f => f()));
 
-return {abrir, salir, _formulas: {aGuardado, aVisible, mostrarCelda, calcularFicha}};
+return {abrir, salir, _formulas: {aGuardado, aVisible, mostrarCelda}};
 })();
