@@ -6,7 +6,8 @@ const VER = '13.5.1', CDN = 'https://www.gstatic.com/firebasejs/' + VER + '/';
 const INVENTARIOS = [['talaso', 'Talaso'], ['dasu', 'Dasu'], ['dago', 'Dago'], ['jassy', 'Jassy']];
 const TRIPULACIONES = [['talaso', 'Revolucionarios de las Sombras'], ['dasu', 'Reino de Cuernoburgo'],
   ['dago', 'Sonrisa Dorada'], ['jassy', 'Tripulación del Sol']];
-const COLECCIONES = ['inventarios', 'objetos', 'tripulaciones', 'personajes'];
+const COLECCIONES = ['inventarios', 'objetos', 'tripulaciones', 'personajes', 'tablero', 'fichas'];
+const BASICAS = ['inventarios', 'objetos', 'tripulaciones', 'personajes'];   // las que traen las copias antiguas
 const PLANTILLA = () => ({
   cols: [{id: 'c1', n: 'Valor'}, {id: 'c2', n: 'Bonus'}, {id: 'c3', n: 'Total'}],
   filas: ['Vida', 'Daño', 'Evasión', 'Iniciativa'].map((n, i) => ({id: 'f' + (i + 1), n})),
@@ -46,6 +47,12 @@ function conectar() {
         if (vista) vista.actualizar();
       }, e => fallo(e));
     }
+    S.datos.apuestas = new Map();
+    F.onSnapshot(F.query(F.collection(db, 'apuestas'), F.orderBy('fecha', 'desc'), F.limit(50)), snap => {
+      S.datos.apuestas = new Map(snap.docs.map(d => [d.id, d.data()]));
+      S.listas.add('apuestas');
+      if (vista) vista.actualizar();
+    }, e => fallo(e));
     F.onAuthStateChanged(auth, async u => {
       S.usuario = u; S.editor = false;
       if (u) {
@@ -113,12 +120,13 @@ async function repartoInicial() {
 }
 
 /* ================= piezas comunes ================= */
-function barraSesion() {
+function barraSesion(sinCopia) {
   let h = '<div class="sesion">';
   if (!S.usuario) h += '<span>Solo lectura.</span> <button class="btn" data-a="entrar">Iniciar sesión con Google</button>';
   else h += '<span>' + esc(S.usuario.email || '') + (S.editor ? ' · <b>puedes editar</b>' : ' · <b>esta cuenta no está en la lista</b>, solo lectura') + '</span> <button class="btn sec" data-a="salir">Salir</button>';
-  h += '<span class="copia"><button class="btn sec" data-a="exportar">⬇ Copia de seguridad</button>' +
-    (S.editor ? '<label class="btn sec">⬆ Importar<input type="file" accept="application/json,.json" data-a="importar" hidden></label>' : '') + '</span></div>';
+  if (!sinCopia) h += '<span class="copia"><button class="btn sec" data-a="exportar">⬇ Copia de seguridad</button>' +
+    (S.editor ? '<label class="btn sec">⬆ Importar<input type="file" accept="application/json,.json" data-a="importar" hidden></label>' : '') + '</span>';
+  h += '</div>';
   return h;
 }
 function accionesSesion(raiz) {
@@ -135,10 +143,13 @@ function accionesSesion(raiz) {
   });
 }
 
-function exportar() {
-  if (S.listas.size < COLECCIONES.length) return aviso('Aún se están cargando los datos.');
+async function exportar() {
+  if (!COLECCIONES.every(c => S.listas.has(c))) return aviso('Aún se están cargando los datos.');
   const copia = {version: 1, fecha: new Date().toISOString()};
   for (const c of COLECCIONES) copia[c] = Object.fromEntries(S.datos[c]);
+  try {       // el historial de apuestas va entero, no solo las 50 que se ven
+    copia.apuestas = Object.fromEntries((await F.getDocs(F.collection(db, 'apuestas'))).docs.map(d => [d.id, d.data()]));
+  } catch (e) { return fallo(e); }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(copia, null, 1)], {type: 'application/json'}));
   a.download = 'copia-rol-' + copia.fecha.slice(0, 10) + '.json';
@@ -149,13 +160,15 @@ async function importar(archivo) {
   try {
     const copia = JSON.parse(await archivo.text());
     const esObjeto = x => x && typeof x === 'object' && !Array.isArray(x);
-    if (copia.version !== 1 || !COLECCIONES.every(c => esObjeto(copia[c]) && Object.entries(copia[c]).every(([id, d]) => esObjeto(d) && !id.includes('/'))))
+    const incluidas = COLECCIONES.concat('apuestas').filter(c => c in copia);
+    if (copia.version !== 1 || !BASICAS.every(c => c in copia) || !incluidas.every(c => esObjeto(copia[c]) && Object.entries(copia[c]).every(([id, d]) => esObjeto(d) && !id.includes('/'))))
       return aviso('Ese archivo no es una copia de seguridad de esta web.');
-    if (!confirm('Importar la copia del ' + String(copia.fecha || '?').slice(0, 10) + ' SUSTITUYE todos los inventarios y tripulaciones actuales, también para los demás. ¿Seguro?')) return;
+    if (!confirm('Importar la copia del ' + String(copia.fecha || '?').slice(0, 10) + ' SUSTITUYE todos los inventarios, tripulaciones y tablero actuales, también para los demás. ¿Seguro?')) return;
     const ops = [];
-    for (const c of COLECCIONES) {
+    for (const c of incluidas) {       // lo que la copia no trae (copias antiguas) se deja como está
+      const actuales = c === 'apuestas' ? (await F.getDocs(F.collection(db, c))).docs.map(d => d.id) : [...S.datos[c].keys()];
       for (const [id, d] of Object.entries(copia[c])) ops.push(b => b.set(ref(c, id), d));
-      for (const id of S.datos[c].keys()) if (!(id in copia[c])) ops.push(b => b.delete(ref(c, id)));
+      for (const id of actuales) if (!(id in copia[c])) ops.push(b => b.delete(ref(c, id)));
     }
     for (let i = 0; i < ops.length; i += 400) {
       const lote = F.writeBatch(db);
@@ -356,6 +369,24 @@ function casillaObjeto([id, o], donde) {
     '<span class="nom">' + esc(o.nombre) + '</span>' + (donde ? '<span class="donde">' + esc(donde) + '</span>' : '') + '</button>';
 }
 
+/* pasar oro entre el inventario general y un personaje, en una sola transacción */
+function dialogoOro(crew, pj, coger) {
+  dialogo('<h2>' + (coger ? 'Coger oro del general' : 'Devolver oro al general') + '</h2><label>Cantidad<input name="cantidad" type="number" min="1" step="1" required></label>' +
+    '<div class="pie-form"><button data-cerrar class="btn sec">Cancelar</button><button class="btn">Pasar</button></div>', f => {
+      const n = Number(f.cantidad.value);
+      if (!Number.isInteger(n) || n < 1) { aviso('Cantidad no válida.'); return false; }
+      const general = ref('inventarios', crew), suyo = ref('personajes', pj);
+      F.runTransaction(db, async t => {
+        const g = await t.get(general), p = await t.get(suyo);
+        if (!p.exists()) throw new Error('ese personaje ya no está');
+        const og = (((g.data() || {}).monedas) || {}).Oro || 0, op = ((p.data().monedas) || {}).Oro || 0;
+        if ((coger ? og : op) < n) throw new Error('no hay tanto oro');
+        t.set(general, {monedas: {Oro: coger ? og - n : og + n}}, {merge: true});
+        t.set(suyo, {monedas: {Oro: coger ? op + n : op - n}}, {merge: true});
+      }).then(() => aviso('Oro pasado.'), e => aviso('No se ha pasado: ' + e.message));
+    });
+}
+
 function vistaInventarios($app, arg) {
   const [c0, p0] = String(arg || '').split('/');
   const crew = INVENTARIOS.some(x => x[0] === c0) ? c0 : 'talaso', pj = p0 || '';
@@ -367,7 +398,7 @@ function vistaInventarios($app, arg) {
     const cuerpo = !estabaCargado ? '<p class="vacio">Cargando…</p>'
       : falta() ? '<p class="vacio">Ese personaje ya no está. <a class="volver" href="#/inventarios/' + crew + '">Volver al inventario general</a></p>'
       : '<div class="panel-doble"><aside class="perg lateral"></aside><div class="principal">' +
-        '<div class="perg cab-inv"></div>' + (pj ? '<div class="perg franja"></div>' : '<div class="perg monedas"></div>') +
+        '<div class="perg cab-inv"></div>' + (pj ? '<div class="perg oro-pj"></div><div class="perg franja"></div>' : '<div class="perg monedas"></div>') +
         '<div class="perg"><div class="mapa-barra"><input type="search" class="bq" placeholder="Buscar objetos…" value="' + esc(q) + '">' +
         '<select class="fa"><option value="">Todos los apartados</option>' + [...new Set(Iconos.APARTADOS.map(a => a.grupo))].map(g => {
           const subs = Iconos.APARTADOS.filter(a => a.grupo === g);
@@ -390,7 +421,19 @@ function vistaInventarios($app, arg) {
       else if (mas) editarObjeto(null, crew, pj, mas.dataset.mas);
       else if (ev.target.closest('.nuevo')) editarObjeto(null, crew, pj, filtro && !filtro.startsWith('g:') ? filtro : 'objetos');
     });
-    lateral(); cabecera(); if (pj) franja(); else monedas(true); rejilla();
+    lateral(); cabecera(); if (pj) { oroPersonaje(); franja(); } else monedas(true); rejilla();
+  }
+  function oroPersonaje() {
+    const caja = $('.oro-pj', $app); if (!caja || caja.contains(document.activeElement)) return;
+    const oro = (((S.datos.personajes.get(pj) || {}).monedas) || {}).Oro || 0;
+    const general = (((S.datos.inventarios.get(crew) || {}).monedas) || {}).Oro || 0;
+    caja.innerHTML = '<h2>Oro</h2><div class="lista-monedas"><div class="moneda">' + Iconos.casilla('two-coins', 'dinero', 'sm') + '<b>Oro</b>' +
+      (S.editor ? '<input type="number" min="0" step="1" value="' + esc(oro) + '" aria-label="Oro">' : '<span>' + esc(Number(oro).toLocaleString('es-ES')) + '</span>') + '</div></div>' +
+      (S.editor ? '<button type="button" class="btn sec" data-pasar="coger">⬇ Coger del general</button> <button type="button" class="btn sec" data-pasar="devolver">⬆ Devolver al general</button> ' : '') +
+      '<span class="apagado">En el general hay ' + esc(Number(general).toLocaleString('es-ES')) + '.</span>';
+    const i = $('input', caja);
+    if (i) i.onchange = () => { const v = Number(i.value); if (i.value !== '' && Number.isInteger(v) && v >= 0) escribir(F.setDoc(ref('personajes', pj), {monedas: {Oro: v}}, {merge: true})); };
+    caja.querySelectorAll('[data-pasar]').forEach(b => { b.onclick = () => dialogoOro(crew, pj, b.dataset.pasar === 'coger'); });
   }
   function lateral() {
     const caja = $('.lateral', $app); if (!caja) return;
@@ -452,7 +495,7 @@ function vistaInventarios($app, arg) {
   function actualizar() {
     if (cargado() !== estabaCargado || (estabaCargado && falta() && $('.panel-doble', $app))) return pintar();
     if (!estabaCargado || falta()) return;
-    lateral(); cabecera(); if (pj) franja(); else monedas(); rejilla();
+    lateral(); cabecera(); if (pj) { oroPersonaje(); franja(); } else monedas(); rejilla();
   }
   return {pintar, actualizar};
 }
@@ -701,6 +744,8 @@ function eliminarPersonaje(pid, despues) {
       if (queHacer === 'general') lote.update(ref('objetos', id), {pj: '', equipado: false});
       else lote.delete(ref('objetos', id));
     }
+    const oro = ((((S.datos.personajes.get(pid) || {}).monedas) || {}).Oro) || 0;
+    if (oro) lote.set(ref('inventarios', p.crew), {monedas: {Oro: F.increment(oro)}}, {merge: true});
     lote.delete(ref('personajes', pid));
     escribir(lote.commit());
     if (despues) despues();
@@ -793,8 +838,15 @@ function vistaTripulaciones($app, arg) {
 }
 
 /* ================= entrada ================= */
+/* lo que necesitan el casino y el tablero para usar la conexión */
+const nucleo = {
+  S, get F() { return F; }, get db() { return db; }, W, TRIPULACIONES,
+  ref: (c, id) => ref(c, id), nuevoId, esc: s => esc(s), escribir: p => escribir(p), aviso, dialogo,
+  barraSesion, accionesSesion, miembros: k => miembros(k), nombreDe: p => nombreDe(p), fichaWiki: p => fichaWiki(p), tituloCrew: k => tituloCrew(k)
+};
 function salir() {
   pendientes.forEach(f => f()); pendientes = [];
+  if (vista && vista.salir) vista.salir();
   vista = null;
   document.querySelectorAll('dialog.form, dialog.selector').forEach(d => d.remove());
 }
@@ -807,7 +859,8 @@ async function abrir(tipo, arg) {
     return console.warn(e);
   }
   if (location.hash !== hash) return;      // se ha cambiado de página mientras conectaba
-  vista = tipo === 'inventarios' ? vistaInventarios($app, arg) : vistaTripulaciones($app, arg);
+  vista = tipo === 'inventarios' ? vistaInventarios($app, arg) : tipo === 'casino' ? window.Casino.vista($app, nucleo)
+    : tipo === 'tablero' ? window.Tablero.vista($app, nucleo) : vistaTripulaciones($app, arg);
   vista.pintar();
 }
 window.addEventListener('pagehide', () => pendientes.forEach(f => f()));

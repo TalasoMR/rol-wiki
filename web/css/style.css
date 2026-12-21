@@ -360,3 +360,137 @@ ul.ciudades span{font-size:.88rem;color:var(--tinta2)}
 .tirar-stat:hover{color:var(--rojo)}
 .tirar-stat:hover span{opacity:1}
 @media(prefers-reduced-motion:reduce){.dado-figura.girando svg,.dado-resultado .grande.critico{animation:none}.dado-boton:hover{transform:none}}
+
+/* casino */
+.casino .perg h2{margin-top:0}
+.cas-barra{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.8rem;color:#e9dcc0;font-size:.88rem}
+.cas-modo{display:inline-flex;border:1px solid var(--oro);border-radius:999px;overflow:hidden}
+.cas-modo button{cursor:pointer;border:0;background:#ffffff10;color:#e9dcc0;padding:.45rem 1rem;font-weight:700}
+.cas-modo button.on{background:var(--oro);color:#2a1d10}
+.cas-modo button:disabled:not(.on){opacity:.45;cursor:not-allowed}
+.cas-der{margin-left:auto;display:flex;gap:.4rem}
+.cas-b,.casino .allin,.casino .rebuy{cursor:pointer;border:1px solid #8a7442;background:#fff8e6;color:var(--tinta);border-radius:999px;padding:.4rem .9rem;font-weight:600;font-size:.88rem}
+.cas-b:disabled,.casino .btn:disabled{opacity:.45;cursor:not-allowed}
+.cas-top,.cas-juegos{display:grid;grid-template-columns:minmax(0,1fr);gap:0 1.1rem;align-items:start}
+.cas-top>*,.cas-juegos>*{min-width:0}
+@media(min-width:900px){.cas-top{grid-template-columns:minmax(300px,420px) minmax(0,1fr)}}
+@media(min-width:1100px){.cas-juegos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wheelwrap{display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.casino canvas#wheel{width:100%;max-width:400px;aspect-ratio:1;filter:drop-shadow(0 8px 14px #0007)}
+.casino .result{min-height:62px;display:flex;align-items:center;gap:.7rem;text-align:center}
+.casino .badge{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.5rem;color:#fff;border:3px solid var(--oro)}
+.casino .red{background:#c8202f}.casino .black{background:#14141a}.casino .green{background:#0f8a52}
+.casino .hist{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;min-height:30px}
+.casino .hist span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:700;color:#fff}
+.casino .spinbtn{width:100%;max-width:400px;padding:.8rem;font:700 1.15rem var(--serif);letter-spacing:3px;text-transform:uppercase}
+.players{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,11.5rem),1fr));gap:.6rem}
+.pl{border:2px solid #8a744266;border-radius:12px;padding:.6rem;background:#fff8e6aa;cursor:pointer;position:relative;min-width:0}
+.pl.active{border-color:var(--tinta);box-shadow:0 0 0 3px var(--c)}
+.pl .row{display:flex;align-items:center;gap:.45rem;padding-right:1.4rem;overflow-wrap:anywhere}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none;border:1px solid #0006}
+.pl input{background:transparent;border:0;border-bottom:1px dashed #8a7442;color:var(--tinta);font:700 16px var(--sans);width:100%;min-width:0}
+.pl .bal{font:700 1.45rem var(--serif);margin-top:.3rem}
+.pl .balin{width:7rem;font:700 1.3rem var(--serif)}
+.pl .bal small,.pl .sub{font:400 .78rem var(--sans);color:var(--tinta2)}
+.pl .x{position:absolute;top:4px;right:4px;border:0;background:none;color:var(--tinta2);cursor:pointer;font-size:1rem}
+.casino .rebuy{margin-top:.4rem;width:100%}
+.addp{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+.addp input,.addp select,.amtin{border:1px solid #8a7442;border-radius:8px;background:#fff8e6;color:var(--tinta);padding:.45rem .6rem;font:400 16px var(--sans);min-width:0}
+.addp input:first-child,.addp select{flex:1 1 9rem}
+.addp #newChips{width:6.5rem}
+#log{margin-top:.8rem;font-size:.82rem}
+#log>div{margin:.3rem 0}
+.casino .tag{display:inline-block;padding:.05rem .55rem;border-radius:999px;border:2px solid;background:#fff8e6}
+.casino .pos{color:#1d6b42;font-weight:700}.casino .neg{color:var(--rojo);font-weight:700}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem .9rem;margin-bottom:.8rem}
+.chipsel{display:flex;gap:.5rem}
+.cs{width:46px;height:46px;border-radius:50%;padding:0;font-weight:800;border:4px dashed #fffd;color:#111;cursor:pointer;box-shadow:0 3px 6px #0006}
+.cs.sel{transform:translateY(-4px) scale(1.1);box-shadow:0 0 0 3px var(--tinta),0 8px 12px #0006}
+.cs[data-v="1"]{background:#f2f2f2}.cs[data-v="5"]{background:#e0434f;color:#fff}.cs[data-v="25"]{background:#2fb36b}
+.cs[data-v="100"]{background:#1b1b22;color:#fff}.cs[data-v="500"]{background:#8b5cf6;color:#fff}
+.who{font-size:.9rem}
+.amtl{display:inline-flex;align-items:center;gap:.4rem}
+.amtin{width:6.5rem;font-weight:700}
+.casino .note{font-size:.8rem;color:var(--tinta2);margin-top:.6rem}
+.tablewrap{overflow-x:auto;padding-bottom:4px}
+.casino .board{position:relative;display:grid;grid-template-columns:1.1fr repeat(12,1fr) 1.1fr;grid-auto-rows:minmax(50px,auto);gap:3px;
+  background:#0b4a36;color:#fff;padding:10px;border-radius:12px;border:4px solid var(--oro);box-shadow:inset 0 0 40px #0006}
+.casino .board.vertical{grid-template-columns:.9fr .9fr repeat(3,minmax(0,1.2fr));grid-auto-rows:minmax(44px,auto);max-width:420px;margin:0 auto}
+.cell{position:relative;display:grid;place-items:center;border:2px solid #ffffffb0;border-radius:6px;font:700 1.05rem var(--serif);cursor:pointer;user-select:none;text-align:center;line-height:1.1;padding:2px;min-width:0}
+.cell:hover{filter:brightness(1.25)}
+.cell.out{font-size:.85rem}
+.cell.giro{writing-mode:vertical-rl}
+.cell .diamond{width:28px;height:18px;transform:skew(-20deg);display:block;border:1px solid #fff8;border-radius:3px}
+.hot{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;cursor:pointer;z-index:3}
+.hot:hover{background:#ffe27a99;box-shadow:0 0 0 2px #ffe27a}
+.hot.win,.cell.win,.sc.w{animation:gana .8s ease-in-out infinite alternate;z-index:2}
+@keyframes gana{from{box-shadow:0 0 0 0 #ffe27a}to{box-shadow:0 0 16px 5px #ffe27a;filter:brightness(1.3)}}
+.cell .chips,.hot .chips{position:absolute;inset:0;display:flex;flex-wrap:wrap;gap:2px;align-items:center;justify-content:center;pointer-events:none;writing-mode:horizontal-tb;margin:0}
+.hot .chips{overflow:visible}
+.chip-f{display:inline-grid;place-items:center;min-width:23px;height:23px;padding:0 4px;border-radius:12px;font:800 11px var(--sans);background:var(--c);color:#111;border:2px dashed #fffc;box-shadow:0 2px 4px #0008}
+.coinbox{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;justify-content:center}
+.stage{width:150px;height:190px;perspective:700px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;cursor:pointer}
+.jump{width:130px;height:130px;margin-bottom:6px}
+.coin{width:130px;height:130px;position:relative;transform-style:preserve-3d}
+.face{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;display:grid;place-items:center;text-align:center;
+  background:radial-gradient(circle at 35% 30%,#fff1b0,#e6c36a 45%,#a8801f 100%);border:6px solid #c9a03c;box-shadow:inset 0 0 0 4px #f6dc8a,inset 0 0 18px #7a5a10aa;color:#6b4a06;font-weight:900}
+.face .big{font-size:50px;line-height:1}.face .txt{font-size:15px;letter-spacing:3px}
+.face.back{transform:rotateY(180deg)}
+.shadow{width:90px;height:12px;border-radius:50%;background:#0007;filter:blur(4px);margin-top:4px}
+.coininfo{min-width:min(100%,220px);flex:1;text-align:center}
+#coinRes,#scrMsg{font:700 1.4rem var(--serif);min-height:2rem;color:#7a3b12}
+.cbets{display:flex;gap:.6rem;justify-content:center;margin:.4rem 0}
+.cbets .side{flex:1;min-width:0;background:#fff8e688;border:1px solid #8a744266;border-radius:10px;padding:.4rem}
+.cbets button{width:100%}
+.cbets .tot{font-size:.78rem;color:var(--tinta2);margin:.25rem 0}
+.cbets .cc{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;min-height:26px}
+#coinBtn{margin:.5rem 0}
+#coinLog,#coinCnt,#scrStats,#scrPrizes{font-size:.8rem;color:var(--tinta2)}
+#coinHist{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;min-height:28px;margin:.3rem 0}
+#coinHist span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:800;background:#e6c36a;color:#4a3304}
+#coinHist span.x{background:#9aa6b2;color:#1b232b}
+.scr{display:flex;gap:1.2rem;flex-wrap:wrap;align-items:flex-start;justify-content:center}
+.scrcard{background:linear-gradient(160deg,var(--mar3),var(--mar2) 60%,var(--mar));padding:12px;border-radius:16px;width:100%;max-width:392px;border:3px solid var(--oro)}
+.scrhead{text-align:center;font:900 1rem var(--serif);letter-spacing:4px;color:var(--oro2);margin-bottom:8px}
+.scrarea{position:relative;width:100%;aspect-ratio:360/200;border-radius:10px;overflow:hidden;background:#fff8dc}
+.scrgrid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:6px;padding:8px}
+.sc{display:grid;place-items:center;background:#fff;border-radius:8px;font:900 clamp(20px,6vw,30px) var(--serif);color:var(--tinta);border:2px solid #e0c36a}
+.sc.w{background:#ffe27a;color:#7a1b00}
+#scrcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.scrinfo{width:100%;max-width:300px;display:flex;flex-direction:column;gap:.5rem;text-align:center}
+#scrPrizes table{border-collapse:collapse;margin:.3rem 0;width:100%}
+#scrPrizes td{padding:.15rem .3rem;border-bottom:1px solid #8a744255}
+table.apuestas{width:100%;border-collapse:collapse;font-size:.85rem}
+table.apuestas th,table.apuestas td{border-bottom:1px solid #8a744266;padding:.3rem .4rem;text-align:left;vertical-align:top}
+table.apuestas small{display:block;color:var(--tinta2);overflow-wrap:anywhere}
+
+/* tablero */
+.barra-t{display:flex;flex-wrap:wrap;gap:.6rem .9rem;align-items:center;font-weight:700;font-size:.9rem}
+.barra-t input[type=number]{width:4.5rem;padding:.35rem;border:1px solid #8a7442;border-radius:8px;background:#fff8e6;font:400 16px var(--sans);color:var(--tinta)}
+.panel-tablero{display:grid;grid-template-columns:minmax(0,1fr);gap:1.1rem;align-items:start}
+.visor{position:relative;height:66vh;height:66dvh;min-height:320px;overflow:hidden;background:#0a1824;border:3px solid var(--oro);border-radius:14px;touch-action:none;user-select:none;cursor:grab}
+.mundo{position:absolute;left:0;top:0;transform-origin:0 0;background:#e9dbb4}
+.fondo-t{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.rejilla-t{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,#2a1d1088 1px,transparent 1px),linear-gradient(to bottom,#2a1d1088 1px,transparent 1px);background-size:48px 48px;box-shadow:inset -1px -1px 0 #2a1d1088}
+.capa-fichas{position:absolute;inset:0}
+.ficha{position:absolute;width:48px;height:48px;padding:3px;cursor:grab;z-index:1}
+.ficha.arrastrando{z-index:5;cursor:grabbing;filter:drop-shadow(0 6px 6px #000a)}
+.ficha.resaltada{animation:gana .6s ease-in-out infinite alternate;border-radius:50%;z-index:4}
+.disco{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:4px solid;overflow:hidden;font:800 14px var(--sans);flex:none;box-sizing:border-box}
+.disco img{width:100%;height:100%;object-fit:cover;pointer-events:none;background:#fff8e6}
+.disco.sm{width:34px;height:34px;border-width:3px;font-size:12px}
+.rotulo{position:absolute;left:50%;top:calc(100% - 9px);transform:translateX(-50%);max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font:700 10px/1.4 var(--sans);color:#fff;background:#0b1e2de6;border-radius:6px;padding:0 4px;pointer-events:none}
+.lat-t{margin:0}
+.lista-fichas{list-style:none;margin:0;padding:0}
+.lista-fichas li{display:flex;align-items:center;gap:.3rem;padding:.2rem 0;border-bottom:1px solid #8a744244}
+.lista-fichas .ir{flex:1;min-width:0;display:flex;align-items:center;gap:.5rem;border:0;background:none;cursor:pointer;text-align:left;color:var(--tinta);font:inherit;padding:.2rem 0}
+.lista-fichas small{display:block;font-size:.75rem;color:var(--tinta2)}
+.lista-fichas .ed{cursor:pointer;border:1px solid #8a7442;background:#fff8e6;border-radius:6px;color:var(--tinta);min-width:2rem;min-height:2rem}
+dialog.form input[type=color]{height:2.6rem;padding:.2rem;cursor:pointer}
+@media(min-width:900px){
+  .panel-tablero{grid-template-columns:minmax(0,1fr) 19rem}
+  .visor{height:72vh}
+  .lat-t{max-height:72vh;overflow-y:auto}
+}
+.visor{scroll-margin:10rem 0 1rem}
