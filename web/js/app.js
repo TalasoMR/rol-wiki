@@ -502,7 +502,9 @@ async function vistaCreditos() {
   $app.innerHTML = '<h1 class="titulo-pag">Créditos</h1><div class="perg"><h2>Iconos</h2>' +
     '<p>Los iconos son de <a href="https://game-icons.net" rel="noopener">game-icons.net</a>, con licencia ' +
     '<a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener">CC BY 3.0</a> (algunos, CC0). Se les ha quitado el fondo y se colorean en la web.</p>' +
-    '<div id="autores"><p>Cargando autores…</p></div><p><button class="btn" id="probar">Explorar los iconos</button> <span id="elegido"></span></p></div>';
+    '<div id="autores"><p>Cargando autores…</p></div><p><button class="btn" id="probar">Explorar los iconos</button> <span id="elegido"></span></p></div>' +
+    '<div class="perg"><h2>Astillero 3D</h2><p>Los barcos en 3D se dibujan con <a href="https://threejs.org" rel="noopener">three.js</a> (licencia MIT). ' +
+    'Los barcos, mascarones y muebles son modelos hechos por código para esta web.</p></div>';
   const autores = document.getElementById('autores');
   document.getElementById('probar').onclick = async () => {
     const v = await Iconos.elegir({apartado: 'katanas'});

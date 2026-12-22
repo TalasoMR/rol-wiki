@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Astillero · Crónicas de la partida</title>
+<base href="../">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚓</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="astillero/css/astillero.css">
+<script type="importmap">{"imports":{"three":"./astillero/vendor/three/three.module.js","three/addons/":"./astillero/vendor/three/"}}</script>
+</head>
+<body class="ast">
+<header class="cabecera ast-cab">
+  <a class="marca" href="./"><span class="ancla">⚓</span><span class="marca-txt">Crónicas de la partida</span></a>
+  <span class="ast-titulo">Astillero</span>
+  <nav class="ast-tripus" id="tripus" aria-label="Tripulación"></nav>
+  <div class="ast-sesion" id="sesion"></div>
+</header>
+<main class="ast-main">
+  <section class="ast-escena" id="escena">
+    <canvas id="lienzo"></canvas>
+    <div class="ast-barra" id="barra">
+      <div class="grupo" role="group" aria-label="Vistas">
+        <button type="button" data-vista="exterior" class="on">Exterior</button>
+        <button type="button" data-vista="cubierta">Cubierta</button>
+        <button type="button" data-vista="interior" disabled title="Llega en la fase 3">Interior</button>
+      </div>
+      <div class="grupo">
+        <button type="button" id="deshacer" title="Deshacer" aria-label="Deshacer" disabled>↶</button>
+        <button type="button" id="rehacer" title="Rehacer" aria-label="Rehacer" disabled>↷</button>
+        <button type="button" id="captura" title="Guardar captura del barco">📷 Captura</button>
+      </div>
+    </div>
+    <div class="ast-estado" id="estado"></div>
+  </section>
+  <aside class="ast-panel" id="panel"></aside>
+</main>
+<script src="js/iconos.js"></script>
+<script src="js/firebase-config.js"></script>
+<script type="module" src="astillero/js/main.js"></script>
+</body>
+</html>

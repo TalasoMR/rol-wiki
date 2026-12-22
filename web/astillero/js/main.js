@@ -1,0 +1,296 @@
+/* Astillero 3D: escena, panel de edición, deshacer/rehacer y guardado en Firebase. */
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/OrbitControls.js';
+import {construir, liberar, normalizar, medidas, POR_DEFECTO, LIMITES, COLORES, CLAVES} from './barco.js';
+import {FORMAS, cuandoCargue} from './banderas.js';
+import {CATALOGO} from './mascarones.js';
+import * as datos from './datos.js';
+
+const TRIPULACIONES = [['talaso', 'Revolucionarios de las Sombras'], ['dasu', 'Reino de Cuernoburgo'], ['dago', 'Sonrisa Dorada'], ['jassy', 'Tripulación del Sol']];
+/* colores de partida de cada tripulación, solo si no hay nada guardado ni en el editor antiguo */
+const PALETAS = {
+  talaso: {casco: '#3f3552', franjas: '#a98ad6', velas: '#d8d0e6'}, dasu: {casco: '#6b2a2a', franjas: '#d9a441', velas: '#efe3c2'},
+  dago: {casco: '#7a5418', franjas: '#f0c040', velas: '#fff1c4'}, jassy: {casco: '#8a4a1e', franjas: '#f2a93b', velas: '#fbe8c0'}
+};
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+
+let crew = TRIPULACIONES.some(t => t[0] === location.hash.slice(1)) ? location.hash.slice(1) : 'talaso';
+let est = normalizar(null);            // el barco que se ve y se edita
+let base = null;                       // foto antes del gesto en curso
+let deshacer = [], rehacer = [], temporizador = null, sinGuardar = false, existe = false, baja = null;
+const editor = () => datos.sesion.editor;
+const foto = () => JSON.stringify(Object.fromEntries(CLAVES.map(k => [k, est[k]])));
+
+/* ================= escena ================= */
+const lienzo = $('#lienzo');
+const renderer = new THREE.WebGLRenderer({canvas: lienzo, antialias: true, alpha: false, powerPreference: 'high-performance'});
+const movil = matchMedia('(pointer: coarse)').matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, movil ? 1.5 : 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+const escena = new THREE.Scene();
+escena.background = new THREE.Color('#bfe0ea');
+escena.fog = new THREE.Fog('#bfe0ea', 90, 320);
+const camara = new THREE.PerspectiveCamera(45, 1, 0.5, 600);
+const control = new OrbitControls(camara, lienzo);
+control.enableDamping = true; control.dampingFactor = 0.09; control.maxPolarAngle = Math.PI * 0.495; control.minDistance = 4; control.maxDistance = 120;
+control.screenSpacePanning = true;
+
+escena.add(new THREE.HemisphereLight('#ffffff', '#5b8f99', 1.7));
+const sol = new THREE.DirectionalLight('#fff0d4', 2.3);
+sol.position.set(30, 50, 22); sol.castShadow = true; sol.shadow.mapSize.set(movil ? 1024 : 2048, movil ? 1024 : 2048);
+sol.shadow.bias = -0.0006; sol.shadow.normalBias = 0.06;
+escena.add(sol, sol.target);
+
+/* mar facetado */
+{
+  const g = new THREE.PlaneGeometry(700, 700, 70, 70); g.rotateX(-Math.PI / 2);
+  const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) p.setY(i, -0.04 + (Math.sin(i * 12.9898) * 43758.5453 % 1) * 0.28 - 0.14);
+  const m = new THREE.Mesh(g.toNonIndexed(), new THREE.MeshLambertMaterial({color: '#2c7f9a', flatShading: true}));
+  m.geometry.computeVertexNormals(); m.position.y = -0.1; m.receiveShadow = true;
+  escena.add(m);
+}
+
+let barco = null, banderas = [];
+function reconstruir() {
+  if (barco) { escena.remove(barco); liberar(barco); }
+  barco = construir(est);
+  banderas = barco.userData.banderas;
+  escena.add(barco);
+  const d = barco.userData.medidas, r = d.L * 0.85;
+  sol.shadow.camera.left = -r; sol.shadow.camera.right = r; sol.shadow.camera.top = r; sol.shadow.camera.bottom = -r;
+  sol.shadow.camera.near = 1; sol.shadow.camera.far = 160; sol.shadow.camera.updateProjectionMatrix();
+}
+cuandoCargue(() => { sucio = true; });
+let sucio = false;
+
+function ajustar() {
+  const c = $('#escena'), w = c.clientWidth, h = c.clientHeight;
+  if (!w || !h) return;
+  renderer.setSize(w, h, false); camara.aspect = w / h; camara.updateProjectionMatrix();
+}
+new ResizeObserver(ajustar).observe($('#escena'));
+
+/* ---- vistas rápidas ---- */
+function posicionesVista(nombre) {
+  const d = medidas(est), alto = barco ? barco.userData.altura : d.mastil;
+  if (nombre === 'cubierta') return {p: [-d.L * 0.5, d.deckY + 2.6, d.B * 0.25], t: [d.L * 0.25, d.deckY + 1, 0]};
+  if (nombre === 'proa') return {p: [d.L * 0.75, d.deckY + 2, d.B * 1.6], t: [d.L * 0.45, d.deckY, 0]};
+  return {p: [d.L * 1.05, d.deckY + d.L * 0.5, d.L * 1.35], t: [0, d.deckY + alto * 0.28, 0]};
+}
+let vistaActual = 'exterior';
+function irA(nombre, rapido) {
+  vistaActual = nombre;
+  const v = posicionesVista(nombre);
+  baja = {ini: [camara.position.clone(), control.target.clone()], fin: [new THREE.Vector3(...v.p), new THREE.Vector3(...v.t)], t0: performance.now(), dur: rapido ? 1 : 700};
+  document.querySelectorAll('[data-vista]').forEach(b => b.classList.toggle('on', b.dataset.vista === nombre));
+}
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-vista]');
+  if (b && !b.disabled) irA(b.dataset.vista);
+});
+control.addEventListener('start', () => { baja = null; });
+
+/* ---- bucle ---- */
+const reloj = new THREE.Clock();
+function bucle() {
+  requestAnimationFrame(bucle);
+  if (document.hidden) return;
+  const t = reloj.getElapsedTime();
+  if (baja) {
+    const k = Math.min(1, (performance.now() - baja.t0) / baja.dur), e = k * k * (3 - 2 * k);
+    camara.position.lerpVectors(baja.ini[0], baja.fin[0], e); control.target.lerpVectors(baja.ini[1], baja.fin[1], e);
+    if (k >= 1) baja = null;
+  }
+  if (sucio) { sucio = false; reconstruir(); }
+  if (barco) {
+    barco.position.y = Math.sin(t * 1.1) * 0.05; barco.rotation.x = Math.sin(t * 0.7) * 0.012; barco.rotation.z = Math.sin(t * 0.9) * 0.008;
+    for (const b of banderas) b.actualizar(t);
+  }
+  control.update();
+  renderer.render(escena, camara);
+}
+
+/* ================= guardado, deshacer y rehacer ================= */
+function estadoGuardado(txt, clase) { const e = $('#estado'); e.textContent = txt; e.className = 'ast-estado ' + (clase || ''); }
+function programarGuardado() {
+  sinGuardar = true; estadoGuardado('Guardando…');
+  clearTimeout(temporizador);
+  temporizador = setTimeout(async () => {
+    temporizador = null;
+    try { await datos.guardar(crew, Object.fromEntries(CLAVES.map(k => [k, est[k]]))); existe = true; sinGuardar = false; estadoGuardado('Guardado ✔', 'ok'); }
+    catch (e) { estadoGuardado(e.code === 'permission-denied' ? 'Tu cuenta no puede guardar.' : 'No se pudo guardar: ' + (e.code || e.message), 'mal'); }
+  }, 350);
+}
+/* un gesto = varios cambios seguidos (arrastrar un deslizador o un selector de color) que cuentan como uno al deshacer */
+function tocar(fn) {
+  if (!editor()) return;
+  if (!base) base = foto();
+  fn(est); sucio = true;
+}
+function confirmar() {
+  if (base == null) return;
+  const ahora = foto();
+  if (ahora !== base) {
+    const t = k => JSON.parse(base)[k] !== est[k];
+    if (['eslora', 'manga', 'cubiertas', 'mastiles'].some(t)) setTimeout(() => irA(vistaActual), 0);   // el barco ha cambiado de tamaño: reencuadrar
+    deshacer.push(base); if (deshacer.length > 100) deshacer.shift(); rehacer = []; programarGuardado(); }
+  base = null; botones();
+}
+function restaurar(f) {
+  Object.assign(est, normalizar(JSON.parse(f)));
+  sucio = true; programarGuardado(); pintarPanel(); botones();
+}
+$('#deshacer').onclick = () => { if (!deshacer.length || !editor()) return; rehacer.push(foto()); restaurar(deshacer.pop()); };
+$('#rehacer').onclick = () => { if (!rehacer.length || !editor()) return; deshacer.push(foto()); restaurar(rehacer.pop()); };
+function botones() {
+  $('#deshacer').disabled = !editor() || !deshacer.length; $('#rehacer').disabled = !editor() || !rehacer.length;
+}
+document.addEventListener('keydown', ev => {
+  if (!(ev.ctrlKey || ev.metaKey) || /INPUT|TEXTAREA/.test(document.activeElement.tagName) && document.activeElement.type === 'text') return;
+  if (ev.key === 'z' && !ev.shiftKey) { ev.preventDefault(); $('#deshacer').click(); }
+  else if (ev.key === 'y' || (ev.key === 'z' && ev.shiftKey)) { ev.preventDefault(); $('#rehacer').click(); }
+});
+
+/* ---- captura ---- */
+$('#captura').onclick = () => {
+  renderer.render(escena, camara);
+  const w = lienzo.width, h = lienzo.height, c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d'); x.drawImage(lienzo, 0, 0);
+  const alto = Math.max(28, Math.round(h * 0.06));
+  x.fillStyle = 'rgba(11,30,45,.72)'; x.fillRect(0, h - alto, w, alto);
+  x.fillStyle = '#f0c96b'; x.font = 'bold ' + Math.round(alto * 0.55) + 'px Georgia, serif'; x.textBaseline = 'middle';
+  x.fillText((est.nombre || 'Barco') + ' · ' + TRIPULACIONES.find(t => t[0] === crew)[1], alto * 0.4, h - alto / 2);
+  c.toBlob(b => {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b);
+    a.download = (est.nombre || 'barco').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.png';
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  });
+};
+
+/* ================= panel ================= */
+function pintarPanel() {
+  const p = $('#panel'), ed = editor();
+  if (!p.dataset.crew || p.dataset.crew !== crew + (ed ? 1 : 0)) {
+    p.dataset.crew = crew + (ed ? 1 : 0);
+    const ctl = (k, nombre, extra) => '<label class="fila"><span>' + nombre + '</span><input type="range" data-n="' + k + '" min="' + LIMITES[k][0] + '" max="' + LIMITES[k][1] + '" step="1"><output data-o="' + k + '"></output></label>';
+    p.innerHTML = (ed ? '' : '<p class="ast-nota">Solo lectura: puedes girar la cámara, pero para cambiar el barco hay que iniciar sesión con una cuenta de editor.</p>') +
+      '<fieldset ' + (ed ? '' : 'disabled') + '>' +
+      '<details open><summary>Barco</summary><label class="fila"><span>Nombre</span><input type="text" data-n="nombre" maxlength="60" placeholder="Nombre del barco"></label></details>' +
+      '<details open><summary>Tamaño</summary>' + ctl('eslora', 'Eslora (largo)') + ctl('manga', 'Manga (ancho)') + ctl('cubiertas', 'Cubiertas interiores') + ctl('mastiles', 'Mástiles') + '</details>' +
+      '<details open><summary>Colores</summary><div class="colores">' + COLORES.map(([k, n]) => '<label><input type="color" data-c="' + k + '"><span>' + n + '</span></label>').join('') + '</div></details>' +
+      '<details open><summary>Bandera</summary><div class="bandera"><button type="button" class="simbolo" data-a="simbolo" title="Elegir símbolo"></button>' +
+      '<label><input type="color" data-b="color"><span>Símbolo</span></label><label><input type="color" data-b="fondo"><span>Fondo</span></label>' +
+      '<label class="forma"><span>Forma</span><select data-b="forma">' + FORMAS.map(f => '<option value="' + f[0] + '">' + f[1] + '</option>').join('') + '</select></label></div></details>' +
+      '<details open><summary>Mascarón de proa</summary><div class="mascarones">' + CATALOGO.map(([k, n]) => '<button type="button" data-m="' + k + '">' + n + '</button>').join('') +
+      '</div><label class="colores solo"><input type="color" data-mc="color"><span>Color del mascarón</span></label></details>' +
+      '</fieldset>' +
+      '<p class="ast-pie">Fase 1 de 3 · exterior. La cubierta superior y el interior llegan en las siguientes fases.</p>';
+  }
+  p.querySelectorAll('input[data-n]').forEach(i => { if (document.activeElement !== i) i.value = est[i.dataset.n]; });
+  p.querySelectorAll('[data-o]').forEach(o => { o.textContent = est[o.dataset.o]; });
+  p.querySelectorAll('input[data-c]').forEach(i => { i.value = est.colores[i.dataset.c]; });
+  p.querySelectorAll('[data-b]').forEach(i => { i.value = est.bandera[i.dataset.b]; });
+  p.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', b.dataset.m === est.mascaron.tipo));
+  p.querySelector('[data-mc]').value = est.mascaron.color;
+  p.querySelector('.simbolo').innerHTML = window.Iconos ? Iconos.casilla(est.bandera.icono, 'tropas', 'ico-grande') : '';
+}
+const panel = $('#panel');
+panel.addEventListener('input', ev => {
+  const i = ev.target;
+  if (i.dataset.n) tocar(e => { e[i.dataset.n] = i.type === 'range' ? +i.value : i.value; });
+  else if (i.dataset.c) tocar(e => { e.colores[i.dataset.c] = i.value; });
+  else if (i.dataset.b) tocar(e => { e.bandera[i.dataset.b] = i.value; });
+  else if (i.dataset.mc) tocar(e => { e.mascaron.color = i.value; });
+  else return;
+  panel.querySelectorAll('[data-o]').forEach(o => { o.textContent = est[o.dataset.o]; });
+});
+panel.addEventListener('change', ev => { if (ev.target.dataset.n || ev.target.dataset.c || ev.target.dataset.b || ev.target.dataset.mc) { confirmar(); pintarPanel(); } });
+panel.addEventListener('click', async ev => {
+  const m = ev.target.closest('[data-m]');
+  if (m && editor()) { tocar(e => { e.mascaron.tipo = m.dataset.m; }); confirmar(); pintarPanel(); return; }
+  if (ev.target.closest('[data-a="simbolo"]') && editor()) {
+    const v = await Iconos.elegir({apartado: 'tropas', actual: est.bandera.icono});
+    if (v) { tocar(e => { e.bandera.icono = v; }); confirmar(); pintarPanel(); }
+  }
+});
+/* deshacer también al soltar un deslizador fuera del panel */
+addEventListener('pointerup', () => setTimeout(confirmar, 0));
+
+/* ================= tripulaciones, sesión y datos ================= */
+function pintarTripus() {
+  $('#tripus').innerHTML = TRIPULACIONES.map(([k, n]) => '<button type="button" data-crew="' + k + '" class="' + (k === crew ? 'on' : '') + '" title="' + esc(n) + '">' + esc(n) + '</button>').join('');
+}
+$('#tripus').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-crew]');
+  if (b && b.dataset.crew !== crew) { location.hash = b.dataset.crew; cambiarCrew(b.dataset.crew); }
+});
+addEventListener('hashchange', () => { const k = location.hash.slice(1); if (TRIPULACIONES.some(t => t[0] === k) && k !== crew) cambiarCrew(k); });
+function pintarSesion() {
+  const s = datos.sesion, e = $('#sesion');
+  e.innerHTML = !s.listo ? '' : s.usuario
+    ? '<span class="quien">' + esc(s.usuario.displayName || s.usuario.email || '') + (s.editor ? ' · editor' : ' · solo lectura') + '</span><button type="button" class="btn sec" data-s="salir">Salir</button>'
+    : '<button type="button" class="btn" data-s="entrar">Iniciar sesión con Google</button>';
+}
+$('#sesion').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-s]'); if (!b) return;
+  if (b.dataset.s === 'entrar') datos.entrar().catch(e => { if (e.code !== 'auth/popup-closed-by-user') estadoGuardado('No se pudo iniciar sesión: ' + (e.code || e.message), 'mal'); });
+  else datos.salir();
+});
+
+let dejar = null;
+function cambiarCrew(k) {
+  confirmar(); clearTimeout(temporizador);
+  crew = k; deshacer = []; rehacer = []; base = null; existe = false; sinGuardar = false;
+  est = porDefecto(k); sucio = true; pintarTripus(); $('#panel').dataset.crew = ''; pintarPanel(); botones(); estadoGuardado('');
+  if (dejar) dejar();
+  dejar = datos.escuchar(k, async (d, local, error) => {
+    if (k !== crew) return;
+    if (error) { estadoGuardado(error.code === 'permission-denied' ? 'Aún no se pueden leer los barcos (faltan las reglas de Firebase).' : 'Sin conexión con la base de datos.', 'mal'); return; }
+    if (d) {
+      existe = true;
+      if (!local && !base && !temporizador) {
+        Object.assign(est, normalizar(d)); if (d.nombre == null) est.nombre = porDefecto(k).nombre;
+        sucio = true; pintarPanel();
+      }
+      return;
+    }
+    if (editor()) await migrar(k);
+  });
+  irA(new URLSearchParams(location.search).get('vista') || 'exterior', true);
+}
+const porDefecto = k => {
+  const e = POR_DEFECTO(), p = PALETAS[k] || {};
+  Object.assign(e.colores, p);
+  const q = new URLSearchParams(location.search);     // solo para probar el aspecto: ?m=dragon&mastiles=2&eslora=26
+  if (q.get('m')) e.mascaron.tipo = q.get('m');
+  for (const n of ['eslora', 'manga', 'cubiertas', 'mastiles']) if (q.get(n)) e[n] = +q.get(n);
+  e.nombre = 'Barco de ' + TRIPULACIONES.find(t => t[0] === k)[1];
+  return e;
+};
+/* primera vez: el barco nuevo se crea a partir del que había en el editor 2D antiguo */
+async function migrar(k) {
+  try {
+    const antiguos = await datos.barcosAntiguos(k), e = porDefecto(k), a = antiguos[0];
+    const ex = {};
+    if (a) {
+      e.nombre = a.nombre || e.nombre;
+      const c = a.colores || {};
+      if (c.casco) e.colores.casco = c.casco; if (c.velas) e.colores.velas = c.velas; if (c.madera) e.colores.madera = c.madera; if (c.detalles) e.colores.franjas = c.detalles;
+      if (a.bandera) e.bandera = Object.assign(e.bandera, a.bandera);
+      const salas = Object.values(a.salas || {}), huecos = salas.reduce((m, s) => Math.max(m, (s.x || 0) + (s.w || 1)), 0);
+      e.cubiertas = Math.max(0, Math.min(4, (a.cubiertas || []).length || 2));
+      e.eslora = Math.max(12, Math.min(28, 10 + huecos));
+      Object.assign(ex, {estado: a.estado || '', descripcion: a.descripcion || '', notas: a.notas || '',
+        heredado: {id: a.id, cubiertas: a.cubiertas || [], salas: a.salas || {}, otros: antiguos.slice(1).map(o => ({id: o.id, nombre: o.nombre || ''}))}});
+    }
+    if (await datos.crearSiFalta(k, Object.assign(normalizar(e), {nombre: e.nombre}, ex))) estadoGuardado('Barco creado' + (a ? ' a partir del editor 2D antiguo.' : '.'), 'ok');
+  } catch (er) { estadoGuardado('No se pudo crear el barco: ' + (er.code || er.message), 'mal'); }
+}
+
+/* ================= arranque ================= */
+pintarTripus(); pintarPanel(); botones(); ajustar(); reconstruir(); irA(new URLSearchParams(location.search).get('vista') || 'exterior', true); bucle();
+datos.iniciar(() => { pintarSesion(); cambiarCrew(crew); })
+  .catch(e => estadoGuardado('No se pudo conectar con Firebase: ' + (e.message || e), 'mal'));
+addEventListener('beforeunload', ev => { if (temporizador) { ev.preventDefault(); ev.returnValue = ''; } });

@@ -153,7 +153,8 @@ function seccion(caja, nucleo, crew) {
     const l = barcosDe(crew);
     caja.innerHTML = '<div class="cab-barcos"><h2>⛵ Barcos</h2><span class="tiene-barco ' + (l.length ? 'si' : 'no') + '">' +
       (l.length ? '✔ Tiene ' + l.length + (l.length > 1 ? ' barcos' : ' barco') : '✖ Sin barco') + '</span>' +
-      (l.length && N.S.editor ? '<button type="button" class="btn sec nuevo-barco">＋ Añadir barco</button>' : '') + '</div>' +
+      (l.length && N.S.editor ? '<button type="button" class="btn sec nuevo-barco">＋ Añadir barco</button>' : '') +
+      '<a class="btn" href="astillero/#' + crew + '">🛠 Astillero 3D</a></div>' +
       (l.length ? '<div class="lista-barcos">' + l.map(([id, b]) => '<a class="tarjeta-barco" href="#/tripulaciones/' + crew + '/barco/' + esc(id) + '">' + miniatura(b) +
         '<span class="tb-pie">' + bandera(b, 'chica') + '<b>' + esc(b.nombre) + '</b>' + chipEstado(b.estado) + '</span></a>').join('') + '</div>'
         : '<p>Esta tripulación no tiene barco</p>' + (N.S.editor ? '<p><button type="button" class="btn nuevo-barco">Añadir barco</button></p>' : ''));
