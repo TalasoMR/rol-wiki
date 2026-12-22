@@ -52,8 +52,8 @@ function elementosValidos(m) {
 
 /* medidas derivadas, también las usan la cámara y las fases siguientes */
 export function medidas(e) {
-  /* alturas en proporción a la eslora: los barcos cortos no son cajas altas. k = cuán ancho es el barco para su largo (0 esbelto, 1 muy ancho) */
-  const L = e.eslora, B = e.manga, deckY = 1.0 + 0.04 * L + 0.6 * e.cubiertas, keelY = -(0.8 + 0.03 * L + 0.9 * e.cubiertas);
+  /* cada cubierta interior mide 1,7 m de suelo a suelo (0,6 sobre el agua y 1,1 bajo ella); bajo la más baja queda la bodega, de 1,8 + 0,07·eslora. Alturas en proporción a la eslora: los barcos cortos no son cajas altas. k = cuán ancho es el barco para su largo (0 esbelto, 1 muy ancho) */
+  const L = e.eslora, B = e.manga, deckY = 1.0 + 0.04 * L + 0.6 * e.cubiertas, keelY = -(0.8 + 0.03 * L + 1.1 * e.cubiertas);
   return {L, B, k: mate((B / L - 0.3) / 0.4, 0, 1), borda: 0.7 + 0.02 * L, H: deckY - keelY, keelY, deckY, mastil: 4 + 0.36 * L + 0.2 * B,
     hp: 1.7 + 0.02 * L, hf: 1.3 + 0.015 * L,           // alturas del alcázar de popa y del castillo de proa sobre la cubierta principal
     ...zonasDe(L)};
