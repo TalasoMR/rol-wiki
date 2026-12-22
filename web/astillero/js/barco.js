@@ -5,7 +5,7 @@ import {Sopa, color, prisma, caja, G} from './sopa.js';
 import {mascaron} from './mascarones.js';
 import {anadirElementos, TIPOS_CUBIERTA} from './cubierta.js';
 import {crearBandera} from './banderas.js';
-import {hayModelo, instancia, peanaDe, altoDe, cargar as cargarModelo} from './modelos.js';
+import {hayModelo, instancia, peanaDe, altoDe, propioDe, cargar as cargarModelo} from './modelos.js';
 
 export const LIMITES = {eslora: [12, 30], manga: [5, 13], cubiertas: [0, 4], mastiles: [1, 4]};
 export const COLORES = [['casco', 'Casco'], ['franjas', 'Franjas y detalles'], ['madera', 'Madera de cubierta'],
@@ -264,8 +264,9 @@ export function construir(est, opc = {}) {
       }
       return tp.x;
     };
-    const xs = xAt(y);
-    const modelo = hayModelo(e.mascaron.tipo) ? instancia(e.mascaron.tipo, e.mascaron.color, esc, [xs - 0.1 * esc, y, 0]) : null;
+    /* los modelos propios tienen la espalda recta: se apoyan en el tajamar a media altura de la pieza */
+    const xs = propioDe(e.mascaron.tipo) ? xAt(y + altoDe(e.mascaron.tipo) * esc * 0.5) : xAt(y);
+    const modelo = hayModelo(e.mascaron.tipo) ? instancia(e.mascaron.tipo, e.mascaron.color, esc, [xs - 0.1 * esc, y, 0], null, e.colores) : null;
     if (modelo) {
       grupo.add(modelo);
       const pe = peanaDe(e.mascaron.tipo);

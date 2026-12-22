@@ -345,6 +345,7 @@ function cambiarCrew(k) {
 function sobrescribir(e) {
   const q = new URLSearchParams(location.search);
   if (q.get('m')) e.mascaron.tipo = q.get('m');
+  if (q.get('mc')) e.mascaron.color = '#' + q.get('mc');
   for (const n of ['eslora', 'manga', 'cubiertas', 'mastiles']) if (q.get(n)) e[n] = +q.get(n);
   return e;
 }
