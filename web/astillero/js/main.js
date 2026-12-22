@@ -4,6 +4,7 @@ import {OrbitControls} from 'three/addons/OrbitControls.js';
 import {construir, liberar, normalizar, medidas, POR_DEFECTO, LIMITES, COLORES, CLAVES} from './barco.js';
 import {FORMAS, cuandoCargue} from './banderas.js';
 import {CATALOGO} from './mascarones.js';
+import {cuandoLleguen} from './modelos.js';
 import * as datos from './datos.js';
 
 const TRIPULACIONES = [['talaso', 'Revolucionarios de las Sombras'], ['dasu', 'Reino de Cuernoburgo'], ['dago', 'Sonrisa Dorada'], ['jassy', 'Tripulación del Sol']];
@@ -31,9 +32,9 @@ renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
 const escena = new THREE.Scene();
 escena.background = new THREE.Color('#bfe0ea');
 escena.fog = new THREE.Fog('#bfe0ea', 90, 320);
-const camara = new THREE.PerspectiveCamera(45, 1, 0.5, 600);
+const camara = new THREE.PerspectiveCamera(40, 1, 0.5, 1200);
 const control = new OrbitControls(camara, lienzo);
-control.enableDamping = true; control.dampingFactor = 0.09; control.maxPolarAngle = Math.PI * 0.495; control.minDistance = 4; control.maxDistance = 120;
+control.enableDamping = true; control.dampingFactor = 0.09; control.maxPolarAngle = Math.PI * 0.495; control.minDistance = 4; control.maxDistance = 400;
 control.screenSpacePanning = true;
 
 escena.add(new THREE.HemisphereLight('#ffffff', '#5b8f99', 1.7));
@@ -52,45 +53,88 @@ escena.add(sol, sol.target);
   escena.add(m);
 }
 
-let barco = null, banderas = [];
+let barco = null, banderas = [], claveTamano = '', autoVista = true;
 function reconstruir() {
   if (barco) { escena.remove(barco); liberar(barco); }
   barco = construir(est);
   banderas = barco.userData.banderas;
   escena.add(barco);
+  velasFantasma();
+  const clave = JSON.stringify([est.eslora, est.manga, est.cubiertas, est.mastiles]);
+  if (clave !== claveTamano) { claveTamano = clave; if (autoVista) irA(vistaActual, true); }
   const d = barco.userData.medidas, r = d.L * 0.85;
   sol.shadow.camera.left = -r; sol.shadow.camera.right = r; sol.shadow.camera.top = r; sol.shadow.camera.bottom = -r;
   sol.shadow.camera.near = 1; sol.shadow.camera.far = 160; sol.shadow.camera.updateProjectionMatrix();
 }
 cuandoCargue(() => { sucio = true; });
+cuandoLleguen(() => { sucio = true; });
 let sucio = false;
 
 function ajustar() {
   const c = $('#escena'), w = c.clientWidth, h = c.clientHeight;
   if (!w || !h) return;
   renderer.setSize(w, h, false); camara.aspect = w / h; camara.updateProjectionMatrix();
+  if (autoVista && barco) irA(vistaActual, true);
 }
 new ResizeObserver(ajustar).observe($('#escena'));
 
-/* ---- vistas rápidas ---- */
+/* ---- vistas rápidas: se encuadra siempre el barco entero ---- */
+const DIR = {exterior: [0.8, 0.42, 0.75], cubierta: [-0.5, 0.95, 0.62], proa: [0.9, 0.2, 1.0]};
+/* distancia mínima a la que todas las esquinas de la caja caben en pantalla, mirando desde la dirección dada */
+function encuadrar(caja, dir, margen, puntos) {
+  const c = caja.getCenter(new THREE.Vector3()), v = new THREE.Vector3(...dir).normalize();
+  const esq = puntos || [];
+  if (!puntos) for (const x of [caja.min.x, caja.max.x]) for (const y of [caja.min.y, caja.max.y]) for (const z of [caja.min.z, caja.max.z]) esq.push(new THREE.Vector3(x, y, z));
+  const cam = camara.clone(); cam.aspect = camara.aspect; cam.updateProjectionMatrix();
+  const cabe = dist => {
+    cam.position.copy(c).addScaledVector(v, dist); cam.lookAt(c); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+    return esq.every(p => { const q = p.clone().project(cam); return q.z < 1 && Math.abs(q.x) <= margen && Math.abs(q.y) <= margen; });
+  };
+  let lo = 2, hi = 600;
+  for (let i = 0; i < 28; i++) { const m = (lo + hi) / 2; if (cabe(m)) hi = m; else lo = m; }
+  return {p: c.clone().addScaledVector(v, hi), t: c};
+}
 function posicionesVista(nombre) {
-  const d = medidas(est), alto = barco ? barco.userData.altura : d.mastil;
-  if (nombre === 'cubierta') return {p: [-d.L * 0.5, d.deckY + 2.6, d.B * 0.25], t: [d.L * 0.25, d.deckY + 1, 0]};
-  if (nombre === 'proa') return {p: [d.L * 0.75, d.deckY + 2, d.B * 1.6], t: [d.L * 0.45, d.deckY, 0]};
-  return {p: [d.L * 1.05, d.deckY + d.L * 0.5, d.L * 1.35], t: [0, d.deckY + alto * 0.28, 0]};
+  const d = medidas(est), m = camara.aspect < 1 ? 0.8 : 0.88;
+  if (nombre === 'cubierta') {
+    const caja = new THREE.Box3(new THREE.Vector3(-d.L / 2 - 1.5, d.deckY - 0.3, -d.B / 2 - 0.5), new THREE.Vector3(d.L / 2 + d.B * 0.5 + 2, d.deckY + d.hp + 1.4, d.B / 2 + 0.5));
+    return encuadrar(caja, DIR.cubierta, m);
+  }
+  if (nombre === 'proa') {
+    const pr = new THREE.Box3(new THREE.Vector3(d.L / 2 - 2, 0.3, -d.B * 0.35), new THREE.Vector3(d.L / 2 + d.B * 0.4 + d.L * 0.08 + 1, d.deckY + d.hf + 3, d.B * 0.35));
+    return encuadrar(pr, [0.55, 0.15, 1.0], m);
+  }
+  /* se usan los vértices reales (no la caja) para que el barco llene la pantalla; el centro es el de la caja sobre el agua */
+  const pts = [], caja = new THREE.Box3();
+  barco.updateMatrixWorld(true);
+  barco.traverse(o => {
+    if (!o.isMesh) return;
+    const a = o.geometry.attributes.position, paso = Math.max(1, Math.floor(a.count / 1500));
+    for (let i = 0; i < a.count; i += paso) { const q = new THREE.Vector3().fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld); if (q.y > -0.3) { pts.push(q); caja.expandByPoint(q); } }
+  });
+  return encuadrar(caja, DIR[nombre] || DIR.exterior, m, pts);
 }
 let vistaActual = 'exterior';
 function irA(nombre, rapido) {
-  vistaActual = nombre;
+  vistaActual = nombre; autoVista = true;
+  if (!barco) return;
   const v = posicionesVista(nombre);
-  baja = {ini: [camara.position.clone(), control.target.clone()], fin: [new THREE.Vector3(...v.p), new THREE.Vector3(...v.t)], t0: performance.now(), dur: rapido ? 1 : 700};
+  baja = {ini: [camara.position.clone(), control.target.clone()], fin: [v.p, v.t], t0: performance.now(), dur: rapido ? 1 : 700};
   document.querySelectorAll('[data-vista]').forEach(b => b.classList.toggle('on', b.dataset.vista === nombre));
+  velasFantasma();
+}
+/* desde arriba las velas taparían la cubierta: en la vista «Cubierta» se vuelven casi transparentes */
+function velasFantasma() {
+  if (!barco) return;
+  const m = barco.userData.velas.material, f = vistaActual === 'cubierta';
+  m.transparent = f; m.opacity = f ? 0.14 : 1; m.depthWrite = !f; m.needsUpdate = true;
+  barco.userData.velas.castShadow = !f;
 }
 document.addEventListener('click', ev => {
   const b = ev.target.closest('[data-vista]');
   if (b && !b.disabled) irA(b.dataset.vista);
 });
-control.addEventListener('start', () => { baja = null; });
+control.addEventListener('start', () => { baja = null; autoVista = false; });
 
 /* ---- bucle ---- */
 const reloj = new THREE.Clock();
@@ -133,8 +177,6 @@ function confirmar() {
   if (base == null) return;
   const ahora = foto();
   if (ahora !== base) {
-    const t = k => JSON.parse(base)[k] !== est[k];
-    if (['eslora', 'manga', 'cubiertas', 'mastiles'].some(t)) setTimeout(() => irA(vistaActual), 0);   // el barco ha cambiado de tamaño: reencuadrar
     deshacer.push(base); if (deshacer.length > 100) deshacer.shift(); rehacer = []; programarGuardado(); }
   base = null; botones();
 }
@@ -153,6 +195,11 @@ document.addEventListener('keydown', ev => {
   else if (ev.key === 'y' || (ev.key === 'z' && ev.shiftKey)) { ev.preventDefault(); $('#rehacer').click(); }
 });
 
+/* panel plegable (en el móvil deja todo el sitio al barco) */
+$('#alterna').onclick = () => {
+  const c = $('#caja'), cerrado = c.classList.toggle('cerrado');
+  $('#alterna').setAttribute('aria-expanded', String(!cerrado)); $('#alterna span').textContent = cerrado ? '▴' : '▾';
+};
 /* ---- captura ---- */
 $('#captura').onclick = () => {
   renderer.render(escena, camara);
@@ -221,6 +268,7 @@ addEventListener('pointerup', () => setTimeout(confirmar, 0));
 /* ================= tripulaciones, sesión y datos ================= */
 function pintarTripus() {
   $('#tripus').innerHTML = TRIPULACIONES.map(([k, n]) => '<button type="button" data-crew="' + k + '" class="' + (k === crew ? 'on' : '') + '" title="' + esc(n) + '">' + esc(n) + '</button>').join('');
+  const on = $('#tripus .on'); if (on) on.scrollIntoView({inline: 'center', block: 'nearest'});
 }
 $('#tripus').addEventListener('click', ev => {
   const b = ev.target.closest('[data-crew]');
@@ -252,6 +300,7 @@ function cambiarCrew(k) {
       existe = true;
       if (!local && !base && !temporizador) {
         Object.assign(est, normalizar(d)); if (d.nombre == null) est.nombre = porDefecto(k).nombre;
+        sobrescribir(est);
         sucio = true; pintarPanel();
       }
       return;
@@ -260,14 +309,18 @@ function cambiarCrew(k) {
   });
   irA(new URLSearchParams(location.search).get('vista') || 'exterior', true);
 }
+/* solo para probar el aspecto: ?m=dragon&mastiles=2&eslora=26 (no se guarda nada) */
+function sobrescribir(e) {
+  const q = new URLSearchParams(location.search);
+  if (q.get('m')) e.mascaron.tipo = q.get('m');
+  for (const n of ['eslora', 'manga', 'cubiertas', 'mastiles']) if (q.get(n)) e[n] = +q.get(n);
+  return e;
+}
 const porDefecto = k => {
   const e = POR_DEFECTO(), p = PALETAS[k] || {};
   Object.assign(e.colores, p);
-  const q = new URLSearchParams(location.search);     // solo para probar el aspecto: ?m=dragon&mastiles=2&eslora=26
-  if (q.get('m')) e.mascaron.tipo = q.get('m');
-  for (const n of ['eslora', 'manga', 'cubiertas', 'mastiles']) if (q.get(n)) e[n] = +q.get(n);
   e.nombre = 'Barco de ' + TRIPULACIONES.find(t => t[0] === k)[1];
-  return e;
+  return sobrescribir(e);
 };
 /* primera vez: el barco nuevo se crea a partir del que había en el editor 2D antiguo */
 async function migrar(k) {

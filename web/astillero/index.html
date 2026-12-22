@@ -29,12 +29,15 @@
       <div class="grupo">
         <button type="button" id="deshacer" title="Deshacer" aria-label="Deshacer" disabled>↶</button>
         <button type="button" id="rehacer" title="Rehacer" aria-label="Rehacer" disabled>↷</button>
-        <button type="button" id="captura" title="Guardar captura del barco">📷 Captura</button>
+        <button type="button" id="captura" title="Guardar captura del barco" aria-label="Guardar captura">📷<span class="txt"> Captura</span></button>
       </div>
     </div>
     <div class="ast-estado" id="estado"></div>
   </section>
-  <aside class="ast-panel" id="panel"></aside>
+  <aside class="ast-caja" id="caja">
+    <button type="button" class="ast-alterna" id="alterna" aria-expanded="true">Ajustes del barco <span>▾</span></button>
+    <div class="ast-panel" id="panel"></div>
+  </aside>
 </main>
 <script src="js/iconos.js"></script>
 <script src="js/firebase-config.js"></script>

@@ -504,7 +504,12 @@ async function vistaCreditos() {
     '<a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener">CC BY 3.0</a> (algunos, CC0). Se les ha quitado el fondo y se colorean en la web.</p>' +
     '<div id="autores"><p>Cargando autores…</p></div><p><button class="btn" id="probar">Explorar los iconos</button> <span id="elegido"></span></p></div>' +
     '<div class="perg"><h2>Astillero 3D</h2><p>Los barcos en 3D se dibujan con <a href="https://threejs.org" rel="noopener">three.js</a> (licencia MIT). ' +
-    'Los barcos, mascarones y muebles son modelos hechos por código para esta web.</p></div>';
+    'Los barcos y la mayoría de mascarones y muebles están hechos por código para esta web.</p>' +
+    '<p><b>Modelos 3D de terceros (mascarones de proa):</b></p><ul>' +
+    '<li>«Lion», de <a href="https://poly.pizza/u/Poly%20by%20Google" rel="noopener">Poly by Google</a>, <a href="https://poly.pizza/m/daMBBUnd9c9" rel="noopener">vía Poly Pizza</a>, licencia <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener">CC BY 3.0</a>.</li>' +
+    '<li>«Eagle», de <a href="https://poly.pizza/u/Poly%20by%20Google" rel="noopener">Poly by Google</a>, <a href="https://poly.pizza/m/d7CSLvsHULY" rel="noopener">vía Poly Pizza</a>, licencia <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener">CC BY 3.0</a>.</li>' +
+    '<li>«Woman in Dress», de <a href="https://poly.pizza/u/Quaternius" rel="noopener">Quaternius</a>, <a href="https://poly.pizza/m/zMyPlQXBzq" rel="noopener">vía Poly Pizza</a>, dominio público (CC0).</li></ul>' +
+    '<p>Los modelos se han recolocado, escalado y teñido para la web.</p></div>';
   const autores = document.getElementById('autores');
   document.getElementById('probar').onclick = async () => {
     const v = await Iconos.elegir({apartado: 'katanas'});
