@@ -2,7 +2,7 @@
    devuelve un grupo de three.js. Unidad = una casilla de la cuadrícula. Proa hacia +X, agua en y = 0. */
 import * as THREE from 'three';
 import {Sopa, color, prisma, caja, G} from './sopa.js';
-import {mascaron} from './mascarones.js';
+import {mascaron, ORIGINAL, AJUSTE} from './mascarones.js';
 import {anadirElementos, TIPOS_CUBIERTA} from './cubierta.js';
 import {crearBandera} from './banderas.js';
 import {hayModelo, instancia, peanaDe, altoDe, propioDe, cargar as cargarModelo} from './modelos.js';
@@ -14,7 +14,7 @@ export const POR_DEFECTO = () => ({
   nombre: '', eslora: 20, manga: 8, cubiertas: 2, mastiles: 3,
   colores: {casco: '#6b3f22', franjas: '#d9a441', madera: '#c69a62', velas: '#efe3c2', barandillas: '#4a2c17', adornos: '#d9a441'},
   bandera: {icono: 'pirate-skull', color: '#f3e6c8', fondo: '#1b1b22', forma: 'rect'},
-  mascaron: {tipo: 'sirena', color: '#d9a441'}, elementos: {}
+  mascaron: {tipo: 'sirena', color: ''}, elementos: {}
 });
 export const CLAVES = ['nombre', 'eslora', 'manga', 'cubiertas', 'mastiles', 'colores', 'bandera', 'mascaron', 'elementos'];
 
@@ -34,7 +34,7 @@ export function normalizar(d) {
   e.bandera = {icono: typeof b.icono === 'string' && b.icono ? b.icono : e.bandera.icono, color: hex(b.color) || e.bandera.color,
     fondo: hex(b.fondo) || e.bandera.fondo, forma: b.forma || e.bandera.forma};
   const m = d.mascaron || {};
-  e.mascaron = {tipo: typeof m.tipo === 'string' ? m.tipo : e.mascaron.tipo, color: hex(m.color) || e.mascaron.color};
+  e.mascaron = {tipo: typeof m.tipo === 'string' ? m.tipo : e.mascaron.tipo, color: (hex(m.color) || '').toLowerCase() === '#d9a441' ? '' : (hex(m.color) || '')};   // el dorado era el valor por defecto antiguo: no cuenta como elegido
   e.elementos = elementosValidos(d.elementos);
   return e;
 }
@@ -52,8 +52,9 @@ function elementosValidos(m) {
 
 /* medidas derivadas, también las usan la cámara y las fases siguientes */
 export function medidas(e) {
-  const L = e.eslora, B = e.manga, deckY = 2 + 0.9 * e.cubiertas, keelY = -(1.3 + e.cubiertas);
-  return {L, B, H: deckY - keelY, keelY, deckY, mastil: 4 + 0.36 * L + 0.2 * B,
+  /* alturas en proporción a la eslora: los barcos cortos no son cajas altas. k = cuán ancho es el barco para su largo (0 esbelto, 1 muy ancho) */
+  const L = e.eslora, B = e.manga, deckY = 1.0 + 0.04 * L + 0.6 * e.cubiertas, keelY = -(0.8 + 0.03 * L + 0.9 * e.cubiertas);
+  return {L, B, k: mate((B / L - 0.3) / 0.4, 0, 1), borda: 0.7 + 0.02 * L, H: deckY - keelY, keelY, deckY, mastil: 4 + 0.36 * L + 0.2 * B,
     hp: 1.7 + 0.02 * L, hf: 1.3 + 0.015 * L,           // alturas del alcázar de popa y del castillo de proa sobre la cubierta principal
     ...zonasDe(L)};
 }
@@ -62,23 +63,24 @@ function zonasDe(L) {
   const lP = 4, lF = 6, nW = Math.max(2, Math.round((L - 10) / 1.5));
   return {lP, lF, nW, iP: 6, iF: 6 + nW, N: 6 + nW + 8, xP: -L / 2 + lP, xF: L / 2 - lF};
 }
-export function semiancho(e, x) { const d = medidas(normalizar(e)); return d.B / 2 * perfil((x + d.L / 2) / d.L); }
+export function semiancho(e, x) { const d = medidas(normalizar(e)); return d.B / 2 * perfil((x + d.L / 2) / d.L, d.k); }
 
-const BORDA = 1.1;
-function perfil(t) {
+/* planta del casco: cuanto más ancho es el barco para su largo (k), antes empieza a cerrarse la proa y más afilada sale */
+function perfil(t, k = 0) {
+  const t0 = 0.5 - 0.12 * k;
   if (t < 0.14) return 0.74 + 0.26 * suave(t / 0.14);
-  if (t < 0.5) return 1;
-  return Math.max(0.03, 1 - Math.pow((t - 0.5) / 0.5, 1.7) * 0.97);
+  if (t < t0) return 1;
+  return Math.max(0.03, 1 - Math.pow((t - t0) / (1 - t0), 1.7 - 0.4 * k) * 0.97);
 }
 /* sección t (0 = popa, 1 = proa) */
 function anillo(t, d) {
-  const w = d.B / 2 * perfil(t), x = (t - 0.5) * d.L, dk = d.deckY, tP = d.lP / d.L, tF = 1 - d.lF / d.L;
+  const w = d.B / 2 * perfil(t, d.k), x = (t - 0.5) * d.L, dk = d.deckY, tP = d.lP / d.L, tF = 1 - d.lF / d.L;
   const alza = d.hp * (1 - suave((t - tP) / 0.07)) + d.hf * suave((t - tF + 0.07) / 0.07) + 1.0 * suave((t - 0.86) / 0.14) + 0.3 * suave((0.1 - t) / 0.1);
-  const R = dk + BORDA + alza;
+  const R = dk + d.borda + alza;
   const keel = d.keelY + d.H * 0.55 * Math.pow(Math.max(0, (t - 0.5) / 0.5), 1.7) + 0.1 * d.H * suave((0.2 - t) / 0.2);
   const vuelo = y => {
     const f = Math.pow(mate((y - d.keelY) / d.H, 0, 1.7), 1.5);
-    return d.L * 0.085 * suave((t - 0.55) / 0.45) * f - d.L * 0.035 * suave((0.15 - t) / 0.15) * f;
+    return d.L * (0.085 + 0.035 * d.k) * suave((t - 0.55) / 0.45) * f - d.L * 0.035 * suave((0.15 - t) / 0.15) * f;
   };
   const yy = [keel, keel + (dk - keel) * 0.2, keel + (dk - keel) * 0.55, R - 1.65, R - 1.1, R];
   const zz = [0, 0.5, 0.92, 1, 1.04, 1.04];
@@ -265,8 +267,11 @@ export function construir(est, opc = {}) {
       return tp.x;
     };
     /* los modelos propios tienen la espalda recta: se apoyan en el tajamar a media altura de la pieza */
-    const xs = propioDe(e.mascaron.tipo) ? xAt(y + altoDe(e.mascaron.tipo) * esc * 0.5) : xAt(y);
-    const modelo = hayModelo(e.mascaron.tipo) ? instancia(e.mascaron.tipo, e.mascaron.color, esc, [xs - 0.1 * esc, y, 0], null, e.colores) : null;
+    const propio = propioDe(e.mascaron.tipo), h = altoDe(e.mascaron.tipo) * esc;
+    const xs = propio ? xAt(y) : xAt(y + h * 0.5);
+    /* modelos propios: se inclinan hasta seguir la pendiente del tajamar, para que queden siempre apoyados */
+    const incl = propio ? mate(Math.atan2(xAt(y + h * 0.8) - xs, h * 0.8), 0, 0.6) : null;
+    const modelo = hayModelo(e.mascaron.tipo) ? instancia(e.mascaron.tipo, e.mascaron.color, esc, [xs - 0.1 * esc, y, 0], incl, e.colores) : null;
     if (modelo) {
       grupo.add(modelo);
       const pe = peanaDe(e.mascaron.tipo);
@@ -274,7 +279,12 @@ export function construir(est, opc = {}) {
         caja(S, [xs + pe * esc / 2 - 0.1 * esc, y - 0.1, 0], [pe * esc + 0.3 * esc, 0.2, 0.9 * esc], C.barandillas);
         prisma(S, [xs + pe * esc * 0.45, y - 0.2, 0], [xAt(y - 1.3 * esc) - 0.1, y - 1.3 * esc, 0], 0.13, 0.13, 4, C.barandillas);
       }
-    } else { if (hayModelo(e.mascaron.tipo)) cargarModelo(e.mascaron.tipo); mascaron(S, e.mascaron.tipo, e.mascaron.color, [xs - 0.1 * esc, y, 0], esc, -0.3); }
+    } else {
+      if (hayModelo(e.mascaron.tipo)) cargarModelo(e.mascaron.tipo);
+      const aj = AJUSTE[e.mascaron.tipo] || {esc: 1, alto: 2, dx: 0, giro: -0.3}, ep = esc * aj.esc;
+      const yp = Math.max(proa.R - 0.7 - aj.alto * ep, 1.0 + 0.2 * esc), xp = xAt(yp + aj.alto * ep * 0.4);
+      mascaron(S, e.mascaron.tipo, e.mascaron.color || ORIGINAL[e.mascaron.tipo] || '#d9a441', [xp - 0.1 * esc + aj.dx * ep, yp, 0], ep, aj.giro);
+    }
   }
 
   const mat = {vertexColors: true, flatShading: true, side: THREE.DoubleSide};

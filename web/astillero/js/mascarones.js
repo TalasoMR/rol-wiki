@@ -11,6 +11,11 @@ export const CATALOGO = [
   ['aguila', 'Águila'], ['calavera', 'Calavera'], ['kraken', 'Kraken'], ['doncella', 'Doncella']
 ];
 
+/* color con el que se ve cada mascarón hecho por código si nadie elige otro («colores originales») */
+export const ORIGINAL = {sirena: '#3aa6a0', dragon: '#4a9a50', leon: '#d9a441', serpiente: '#2f8f78', aguila: '#8a5a2b', calavera: '#b9b6a4', kraken: '#7a4a9a', doncella: '#c9a07a'};
+/* ajuste de tamaño y apoyo de los mascarones hechos por código: esc = tamaño relativo, alto = altura en unidades,
+   dx = avance (en unidades ya escaladas) para que la espalda toque el tajamar, giro = inclinación hacia delante */
+export const AJUSTE = {calavera: {esc: 1.5, alto: 2.0, dx: 0.35, giro: -0.12}};
 const c = (S, geo, p, e, r, col) => S.forma(geo, p, e, r, col);
 const esfera = (S, p, r, col, e = [1, 1, 1]) => c(S, G.ico1(), p, [r * e[0], r * e[1], r * e[2]], [0.3, 0.5, 0], col);
 const ojos = (S, x, y, z, r) => { c(S, G.ico(), [x, y, z], [r, r, r], [0, 0, 0], OJO); c(S, G.ico(), [x, y, -z], [r, r, r], [0, 0, 0], OJO); };

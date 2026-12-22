@@ -47,14 +47,14 @@ export function cargar(tipo) {
 export function instancia(tipo, hex, escala, pos, incl, colores) {
   const m = cargados.get(tipo), conf = MODELOS[tipo];
   if (!m || m instanceof Promise) { cargar(tipo); return null; }
-  const o = clone(m), tinte = new THREE.Color(hex);
-  if (conf.propio) return instanciaPropia(o, hex, colores || {}, escala, pos);
+  const o = clone(m), tinte = new THREE.Color(hex || '#ffffff');
+  if (conf.propio) return instanciaPropia(o, hex, colores || {}, escala, pos, incl || 0);
   o.traverse(n => {
     if (!n.isMesh && !n.isSkinnedMesh) return;
     const orig = Array.isArray(n.material) ? n.material[0] : n.material;
     const base = orig.color ? orig.color.clone() : new THREE.Color('#999999');
     const lum = base.r * 0.3 + base.g * 0.59 + base.b * 0.11;
-    const col = tinte.clone().multiplyScalar(0.2 + 1.0 * lum).lerp(base, 0.2);
+    const col = hex ? tinte.clone().multiplyScalar(0.2 + 1.0 * lum).lerp(base, 0.2) : base;
     n.material = new THREE.MeshLambertMaterial({color: col, flatShading: true, vertexColors: !!n.geometry.attributes.color});
     n.castShadow = true; n.frustumCulled = false;
   });
@@ -68,8 +68,8 @@ export const peanaDe = tipo => (MODELOS[tipo] || {}).peana || 0;
 export const altoDe = tipo => (MODELOS[tipo] || {}).alto || 2;
 
 /* modelo propio: los materiales se recolorean por su nombre (Mascaron, Casco, Madera... y sufijos _claro/_oscuro); Fijo_* y desconocidos conservan su color */
-function instanciaPropia(o, hex, colores, escala, pos) {
-  const tabla = {mascaron: hex};
+function instanciaPropia(o, hex, colores, escala, pos, incl) {
+  const tabla = hex ? {mascaron: hex} : {};   // sin color elegido, el mascarón conserva los colores del modelo
   for (const k in COLOR_DE) if (colores[k]) tabla[k] = colores[k];
   const cache = new Map();
   const mat = orig => {
@@ -93,7 +93,7 @@ function instanciaPropia(o, hex, colores, escala, pos) {
     n.castShadow = true; n.frustumCulled = false;
   });
   const g = new THREE.Group();
-  g.add(o); g.position.set(...pos); g.scale.setScalar(escala / ESC_BASE);
+  g.add(o); g.position.set(...pos); g.scale.setScalar(escala / ESC_BASE); g.rotation.z = -incl;
   g.userData.modelo = true;
   return g;
 }

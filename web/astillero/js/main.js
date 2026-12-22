@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/OrbitControls.js';
 import {construir, liberar, normalizar, medidas, POR_DEFECTO, LIMITES, COLORES, CLAVES} from './barco.js';
 import {FORMAS, cuandoCargue} from './banderas.js';
-import {CATALOGO} from './mascarones.js';
+import {CATALOGO, ORIGINAL} from './mascarones.js';
 import {cuandoLleguen} from './modelos.js';
 import {CATALOGO as CAT_CUB} from './cubierta.js';
 import {iniciarEdicion} from './edicion.js';
@@ -250,7 +250,7 @@ function pintarPanel() {
       '<label><input type="color" data-b="color"><span>Símbolo</span></label><label><input type="color" data-b="fondo"><span>Fondo</span></label>' +
       '<label class="forma"><span>Forma</span><select data-b="forma">' + FORMAS.map(f => '<option value="' + f[0] + '">' + f[1] + '</option>').join('') + '</select></label></div></details>' +
       '<details open><summary>Mascarón de proa</summary><div class="mascarones">' + CATALOGO.map(([k, n]) => '<button type="button" data-m="' + k + '">' + n + '</button>').join('') +
-      '</div><label class="colores solo"><input type="color" data-mc="color"><span>Color del mascarón</span></label></details>' +
+      '</div><label class="colores solo"><input type="color" data-mc="color"><span>Color del mascarón</span></label><p><button type="button" class="btn sec" data-a="mc-orig">Colores originales</button></p></details>' +
       '<details open><summary>Cubierta superior</summary><div class="cub-barra"><button type="button" class="btn" data-a="editar-cub">✏ Editar cubierta</button><span class="cub-n"></span></div>' +
       '<p class="ast-nota">Elige un elemento y toca la cubierta para colocarlo. Arrastra para moverlo; ↻ gira y 🗑 lo quita. Se ve mejor en la vista «Planta».</p>' +
       '<div class="cat-cub">' + CAT_CUB.map(c => '<button type="button" data-el="' + c.tipo + '" title="' + esc(c.nombre) + ' (' + c.fx + '×' + c.fz + ' casillas)">' + Iconos.casilla(c.icono, 'tropas', 'sm') + '<span>' + esc(c.nombre) + '</span></button>').join('') + '</div>' +
@@ -263,7 +263,8 @@ function pintarPanel() {
   p.querySelectorAll('input[data-c]').forEach(i => { i.value = est.colores[i.dataset.c]; });
   p.querySelectorAll('[data-b]').forEach(i => { i.value = est.bandera[i.dataset.b]; });
   p.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', b.dataset.m === est.mascaron.tipo));
-  p.querySelector('[data-mc]').value = est.mascaron.color;
+  p.querySelector('[data-mc]').value = est.mascaron.color || ORIGINAL[est.mascaron.tipo] || '#d9a441';
+  const bo = p.querySelector('[data-a=mc-orig]'); bo.disabled = !est.mascaron.color; bo.style.opacity = est.mascaron.color ? 1 : 0.5;
   if (edic) edic.ui();
   p.querySelector('.simbolo').innerHTML = window.Iconos ? Iconos.casilla(est.bandera.icono, 'tropas', 'ico-grande') : '';
 }
@@ -285,6 +286,7 @@ panel.addEventListener('click', async ev => {
   if (el && editor()) { edic.elegirTipo(el.dataset.el); return; }
   const ac = ev.target.closest('[data-a]');
   if (ac && ac.dataset.a === 'editar-cub' && editor()) { edic.activar(!edic.activo()); return; }
+  if (ac && ac.dataset.a === 'mc-orig' && editor()) { tocar(e => { e.mascaron.color = ''; }); confirmar(); pintarPanel(); return; }
   if (ac && ac.dataset.a === 'vaciar-cub') { edic.vaciar(); return; }
   if (ev.target.closest('[data-a="simbolo"]') && editor()) {
     const v = await Iconos.elegir({apartado: 'tropas', actual: est.bandera.icono});
