@@ -5,6 +5,8 @@ import {construir, liberar, normalizar, medidas, POR_DEFECTO, LIMITES, COLORES, 
 import {FORMAS, cuandoCargue} from './banderas.js';
 import {CATALOGO} from './mascarones.js';
 import {cuandoLleguen} from './modelos.js';
+import {CATALOGO as CAT_CUB} from './cubierta.js';
+import {iniciarEdicion} from './edicion.js';
 import * as datos from './datos.js';
 
 const TRIPULACIONES = [['talaso', 'Revolucionarios de las Sombras'], ['dasu', 'Reino de Cuernoburgo'], ['dago', 'Sonrisa Dorada'], ['jassy', 'Tripulación del Sol']];
@@ -19,6 +21,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&am
 let crew = TRIPULACIONES.some(t => t[0] === location.hash.slice(1)) ? location.hash.slice(1) : 'talaso';
 let est = normalizar(null);            // el barco que se ve y se edita
 let base = null;                       // foto antes del gesto en curso
+let edic = null, guardadoEl = {};
 let deshacer = [], rehacer = [], temporizador = null, sinGuardar = false, existe = false, baja = null;
 const editor = () => datos.sesion.editor;
 const foto = () => JSON.stringify(Object.fromEntries(CLAVES.map(k => [k, est[k]])));
@@ -56,10 +59,11 @@ escena.add(sol, sol.target);
 let barco = null, banderas = [], claveTamano = '', autoVista = true;
 function reconstruir() {
   if (barco) { escena.remove(barco); liberar(barco); }
-  barco = construir(est);
+  barco = construir(est, edic ? edic.opciones : {});
   banderas = barco.userData.banderas;
   escena.add(barco);
   velasFantasma();
+  if (edic) edic.alReconstruir();
   const clave = JSON.stringify([est.eslora, est.manga, est.cubiertas, est.mastiles]);
   if (clave !== claveTamano) { claveTamano = clave; if (autoVista) irA(vistaActual, true); }
   const d = barco.userData.medidas, r = d.L * 0.85;
@@ -79,7 +83,7 @@ function ajustar() {
 new ResizeObserver(ajustar).observe($('#escena'));
 
 /* ---- vistas rápidas: se encuadra siempre el barco entero ---- */
-const DIR = {exterior: [0.8, 0.42, 0.75], cubierta: [-0.5, 0.95, 0.62], proa: [0.9, 0.2, 1.0]};
+const DIR = {exterior: [0.8, 0.42, 0.75], cubierta: [-0.5, 0.95, 0.62], planta: [-0.1, 1, 0], proa: [0.9, 0.2, 1.0]};
 /* distancia mínima a la que todas las esquinas de la caja caben en pantalla, mirando desde la dirección dada */
 function encuadrar(caja, dir, margen, puntos) {
   const c = caja.getCenter(new THREE.Vector3()), v = new THREE.Vector3(...dir).normalize();
@@ -96,9 +100,9 @@ function encuadrar(caja, dir, margen, puntos) {
 }
 function posicionesVista(nombre) {
   const d = medidas(est), m = camara.aspect < 1 ? 0.8 : 0.88;
-  if (nombre === 'cubierta') {
+  if (nombre === 'cubierta' || nombre === 'planta') {
     const caja = new THREE.Box3(new THREE.Vector3(-d.L / 2 - 1.5, d.deckY - 0.3, -d.B / 2 - 0.5), new THREE.Vector3(d.L / 2 + d.B * 0.5 + 2, d.deckY + d.hp + 1.4, d.B / 2 + 0.5));
-    return encuadrar(caja, DIR.cubierta, m);
+    return encuadrar(caja, DIR[nombre], m);
   }
   if (nombre === 'proa') {
     const pr = new THREE.Box3(new THREE.Vector3(d.L / 2 - 2, 0.3, -d.B * 0.35), new THREE.Vector3(d.L / 2 + d.B * 0.4 + d.L * 0.08 + 1, d.deckY + d.hf + 3, d.B * 0.35));
@@ -126,7 +130,7 @@ function irA(nombre, rapido) {
 /* desde arriba las velas taparían la cubierta: en la vista «Cubierta» se vuelven casi transparentes */
 function velasFantasma() {
   if (!barco) return;
-  const m = barco.userData.velas.material, f = vistaActual === 'cubierta';
+  const m = barco.userData.velas.material, f = vistaActual === 'cubierta' || vistaActual === 'planta';
   m.transparent = f; m.opacity = f ? 0.14 : 1; m.depthWrite = !f; m.needsUpdate = true;
   barco.userData.velas.castShadow = !f;
 }
@@ -149,7 +153,8 @@ function bucle() {
   }
   if (sucio) { sucio = false; reconstruir(); }
   if (barco) {
-    barco.position.y = Math.sin(t * 1.1) * 0.05; barco.rotation.x = Math.sin(t * 0.7) * 0.012; barco.rotation.z = Math.sin(t * 0.9) * 0.008;
+    const k = edic && edic.activo() ? 0 : 1;      // al editar la cubierta el barco no se balancea
+    barco.position.y = Math.sin(t * 1.1) * 0.05 * k; barco.rotation.x = Math.sin(t * 0.7) * 0.012 * k; barco.rotation.z = Math.sin(t * 0.9) * 0.008 * k;
     for (const b of banderas) b.actualizar(t);
   }
   control.update();
@@ -158,14 +163,28 @@ function bucle() {
 
 /* ================= guardado, deshacer y rehacer ================= */
 function estadoGuardado(txt, clase) { const e = $('#estado'); e.textContent = txt; e.className = 'ast-estado ' + (clase || ''); }
+let avisoT = null;
+function aviso(txt) { estadoGuardado(txt); clearTimeout(avisoT); avisoT = setTimeout(() => { if (!sinGuardar) estadoGuardado(''); }, 3500); }
 function programarGuardado() {
   sinGuardar = true; estadoGuardado('Guardando…');
   clearTimeout(temporizador);
   temporizador = setTimeout(async () => {
     temporizador = null;
-    try { await datos.guardar(crew, Object.fromEntries(CLAVES.map(k => [k, est[k]]))); existe = true; sinGuardar = false; estadoGuardado('Guardado ✔', 'ok'); }
+    try {
+      const cambios = difElementos();
+      await datos.guardar(crew, Object.fromEntries(CLAVES.filter(k => k !== 'elementos').map(k => [k, est[k]])), cambios);
+      guardadoEl = mapaEl(est.elementos);
+      existe = true; sinGuardar = false; estadoGuardado('Guardado ✔', 'ok');
+    }
     catch (e) { estadoGuardado(e.code === 'permission-denied' ? 'Tu cuenta no puede guardar.' : 'No se pudo guardar: ' + (e.code || e.message), 'mal'); }
   }, 350);
+}
+const mapaEl = m => Object.fromEntries(Object.entries(m || {}).map(([id, v]) => [id, JSON.stringify(v)]));
+function difElementos() {
+  const c = {}, act = est.elementos || {};
+  for (const [id, v] of Object.entries(act)) if (JSON.stringify(v) !== guardadoEl[id]) c[id] = v;
+  for (const id of Object.keys(guardadoEl)) if (!(id in act)) c[id] = null;
+  return c;
 }
 /* un gesto = varios cambios seguidos (arrastrar un deslizador o un selector de color) que cuentan como uno al deshacer */
 function tocar(fn) {
@@ -232,8 +251,12 @@ function pintarPanel() {
       '<label class="forma"><span>Forma</span><select data-b="forma">' + FORMAS.map(f => '<option value="' + f[0] + '">' + f[1] + '</option>').join('') + '</select></label></div></details>' +
       '<details open><summary>Mascarón de proa</summary><div class="mascarones">' + CATALOGO.map(([k, n]) => '<button type="button" data-m="' + k + '">' + n + '</button>').join('') +
       '</div><label class="colores solo"><input type="color" data-mc="color"><span>Color del mascarón</span></label></details>' +
+      '<details open><summary>Cubierta superior</summary><div class="cub-barra"><button type="button" class="btn" data-a="editar-cub">✏ Editar cubierta</button><span class="cub-n"></span></div>' +
+      '<p class="ast-nota">Elige un elemento y toca la cubierta para colocarlo. Arrastra para moverlo; ↻ gira y 🗑 lo quita. Se ve mejor en la vista «Planta».</p>' +
+      '<div class="cat-cub">' + CAT_CUB.map(c => '<button type="button" data-el="' + c.tipo + '" title="' + esc(c.nombre) + ' (' + c.fx + '×' + c.fz + ' casillas)">' + Iconos.casilla(c.icono, 'tropas', 'sm') + '<span>' + esc(c.nombre) + '</span></button>').join('') + '</div>' +
+      '<p><button type="button" class="btn sec" data-a="vaciar-cub">Vaciar la cubierta</button></p></details>' +
       '</fieldset>' +
-      '<p class="ast-pie">Fase 1 de 3 · exterior. La cubierta superior y el interior llegan en las siguientes fases.</p>';
+      '<p class="ast-pie">Fase 2 de 3 · exterior y cubierta superior. El interior llega en la última fase.</p>';
   }
   p.querySelectorAll('input[data-n]').forEach(i => { if (document.activeElement !== i) i.value = est[i.dataset.n]; });
   p.querySelectorAll('[data-o]').forEach(o => { o.textContent = est[o.dataset.o]; });
@@ -241,6 +264,7 @@ function pintarPanel() {
   p.querySelectorAll('[data-b]').forEach(i => { i.value = est.bandera[i.dataset.b]; });
   p.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', b.dataset.m === est.mascaron.tipo));
   p.querySelector('[data-mc]').value = est.mascaron.color;
+  if (edic) edic.ui();
   p.querySelector('.simbolo').innerHTML = window.Iconos ? Iconos.casilla(est.bandera.icono, 'tropas', 'ico-grande') : '';
 }
 const panel = $('#panel');
@@ -257,6 +281,11 @@ panel.addEventListener('change', ev => { if (ev.target.dataset.n || ev.target.da
 panel.addEventListener('click', async ev => {
   const m = ev.target.closest('[data-m]');
   if (m && editor()) { tocar(e => { e.mascaron.tipo = m.dataset.m; }); confirmar(); pintarPanel(); return; }
+  const el = ev.target.closest('[data-el]');
+  if (el && editor()) { edic.elegirTipo(el.dataset.el); return; }
+  const ac = ev.target.closest('[data-a]');
+  if (ac && ac.dataset.a === 'editar-cub' && editor()) { edic.activar(!edic.activo()); return; }
+  if (ac && ac.dataset.a === 'vaciar-cub') { edic.vaciar(); return; }
   if (ev.target.closest('[data-a="simbolo"]') && editor()) {
     const v = await Iconos.elegir({apartado: 'tropas', actual: est.bandera.icono});
     if (v) { tocar(e => { e.bandera.icono = v; }); confirmar(); pintarPanel(); }
@@ -290,6 +319,8 @@ $('#sesion').addEventListener('click', ev => {
 let dejar = null;
 function cambiarCrew(k) {
   confirmar(); clearTimeout(temporizador);
+  if (edic) edic.activar(false);
+  guardadoEl = {};
   crew = k; deshacer = []; rehacer = []; base = null; existe = false; sinGuardar = false;
   est = porDefecto(k); sucio = true; pintarTripus(); $('#panel').dataset.crew = ''; pintarPanel(); botones(); estadoGuardado('');
   if (dejar) dejar();
@@ -300,6 +331,7 @@ function cambiarCrew(k) {
       existe = true;
       if (!local && !base && !temporizador) {
         Object.assign(est, normalizar(d)); if (d.nombre == null) est.nombre = porDefecto(k).nombre;
+        guardadoEl = mapaEl(est.elementos);
         sobrescribir(est);
         sucio = true; pintarPanel();
       }
@@ -343,6 +375,8 @@ async function migrar(k) {
 }
 
 /* ================= arranque ================= */
+edic = iniciarEdicion({lienzo, camara, control, barco: () => barco, est: () => est, tocar, confirmar, editor, irA, aviso, vista: () => vistaActual,
+  marcarSucio: () => { sucio = true; }});
 pintarTripus(); pintarPanel(); botones(); ajustar(); reconstruir(); irA(new URLSearchParams(location.search).get('vista') || 'exterior', true); bucle();
 datos.iniciar(() => { pintarSesion(); cambiarCrew(crew); })
   .catch(e => estadoGuardado('No se pudo conectar con Firebase: ' + (e.message || e), 'mal'));

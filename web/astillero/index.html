@@ -24,6 +24,7 @@
       <div class="grupo" role="group" aria-label="Vistas">
         <button type="button" data-vista="exterior" class="on">Exterior</button>
         <button type="button" data-vista="cubierta">Cubierta</button>
+        <button type="button" data-vista="planta">Planta</button>
         <button type="button" data-vista="interior" disabled title="Llega en la fase 3">Interior</button>
       </div>
       <div class="grupo">
@@ -33,6 +34,12 @@
       </div>
     </div>
     <div class="ast-estado" id="estado"></div>
+    <div class="ast-acciones" id="acciones" hidden>
+      <span class="ast-acc-txt"></span>
+      <button type="button" data-b="girar" title="Girar 90° (R)">↻ Girar</button>
+      <button type="button" data-b="quitar" title="Quitar (Supr)">🗑 Quitar</button>
+      <button type="button" data-b="hecho" title="Terminar (Esc)">✔ Hecho</button>
+    </div>
   </section>
   <aside class="ast-caja" id="caja">
     <button type="button" class="ast-alterna" id="alterna" aria-expanded="true">Ajustes del barco <span>▾</span></button>

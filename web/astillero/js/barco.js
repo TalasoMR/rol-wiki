@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import {Sopa, color, prisma, caja, G} from './sopa.js';
 import {mascaron} from './mascarones.js';
+import {anadirElementos, TIPOS_CUBIERTA} from './cubierta.js';
 import {crearBandera} from './banderas.js';
 import {hayModelo, instancia, peanaDe, altoDe, cargar as cargarModelo} from './modelos.js';
 
@@ -13,9 +14,9 @@ export const POR_DEFECTO = () => ({
   nombre: '', eslora: 20, manga: 8, cubiertas: 2, mastiles: 3,
   colores: {casco: '#6b3f22', franjas: '#d9a441', madera: '#c69a62', velas: '#efe3c2', barandillas: '#4a2c17', adornos: '#d9a441'},
   bandera: {icono: 'pirate-skull', color: '#f3e6c8', fondo: '#1b1b22', forma: 'rect'},
-  mascaron: {tipo: 'sirena', color: '#d9a441'}
+  mascaron: {tipo: 'sirena', color: '#d9a441'}, elementos: {}
 });
-export const CLAVES = ['nombre', 'eslora', 'manga', 'cubiertas', 'mastiles', 'colores', 'bandera', 'mascaron'];
+export const CLAVES = ['nombre', 'eslora', 'manga', 'cubiertas', 'mastiles', 'colores', 'bandera', 'mascaron', 'elementos'];
 
 const mate = (x, a, b) => Math.min(b, Math.max(a, x));
 const suave = x => { x = mate(x, 0, 1); return x * x * (3 - 2 * x); };
@@ -34,7 +35,19 @@ export function normalizar(d) {
     fondo: hex(b.fondo) || e.bandera.fondo, forma: b.forma || e.bandera.forma};
   const m = d.mascaron || {};
   e.mascaron = {tipo: typeof m.tipo === 'string' ? m.tipo : e.mascaron.tipo, color: hex(m.color) || e.mascaron.color};
+  e.elementos = elementosValidos(d.elementos);
   return e;
+}
+const TIPOS_EL = () => TIPOS_CUBIERTA;
+function elementosValidos(m) {
+  const out = {};
+  if (!m || typeof m !== 'object') return out;
+  for (const [id, v] of Object.entries(m).slice(0, 200)) {
+    if (!/^[A-Za-z0-9]{1,16}$/.test(id) || !v || !TIPOS_EL().includes(v.t) || !['p', 'a', 'c'].includes(v.z)) continue;
+    const i = Math.round(+v.i), j = Math.round(+v.j), g = ((Math.round(+v.g) % 4) + 4) % 4;
+    if (Number.isFinite(i) && Number.isFinite(j)) out[id] = {t: v.t, z: v.z, i, j, g};
+  }
+  return out;
 }
 
 /* medidas derivadas, también las usan la cámara y las fases siguientes */
@@ -42,8 +55,14 @@ export function medidas(e) {
   const L = e.eslora, B = e.manga, deckY = 2 + 0.9 * e.cubiertas, keelY = -(1.3 + e.cubiertas);
   return {L, B, H: deckY - keelY, keelY, deckY, mastil: 4 + 0.36 * L + 0.2 * B,
     hp: 1.7 + 0.02 * L, hf: 1.3 + 0.015 * L,           // alturas del alcázar de popa y del castillo de proa sobre la cubierta principal
-    iP: 6, iF: 19, N: 24};                               // alcázar: estaciones 0-6; castillo: 19-24 (de 24)
+    ...zonasDe(L)};
 }
+/* alcázar (4 m) y castillo (6 m) de largo fijo; el tramo central de la cubierta principal es el que crece con la eslora */
+function zonasDe(L) {
+  const lP = 4, lF = 6, nW = Math.max(2, Math.round((L - 10) / 1.5));
+  return {lP, lF, nW, iP: 6, iF: 6 + nW, N: 6 + nW + 8, xP: -L / 2 + lP, xF: L / 2 - lF};
+}
+export function semiancho(e, x) { const d = medidas(normalizar(e)); return d.B / 2 * perfil((x + d.L / 2) / d.L); }
 
 const BORDA = 1.1;
 function perfil(t) {
@@ -53,7 +72,7 @@ function perfil(t) {
 }
 /* sección t (0 = popa, 1 = proa) */
 function anillo(t, d) {
-  const w = d.B / 2 * perfil(t), x = (t - 0.5) * d.L, dk = d.deckY, tP = d.iP / d.N, tF = d.iF / d.N;
+  const w = d.B / 2 * perfil(t), x = (t - 0.5) * d.L, dk = d.deckY, tP = d.lP / d.L, tF = 1 - d.lF / d.L;
   const alza = d.hp * (1 - suave((t - tP) / 0.07)) + d.hf * suave((t - tF + 0.07) / 0.07) + 1.0 * suave((t - 0.86) / 0.14) + 0.3 * suave((0.1 - t) / 0.1);
   const R = dk + BORDA + alza;
   const keel = d.keelY + d.H * 0.55 * Math.pow(Math.max(0, (t - 0.5) / 0.5), 1.7) + 0.1 * d.H * suave((0.2 - t) / 0.2);
@@ -70,10 +89,22 @@ function anillo(t, d) {
   return {t, w, R, x, yy, zz, vuelo, zAt, pts: yy.map((y, i) => ({x: x + vuelo(y), y, z: w * zz[i]}))};
 }
 
-export function construir(est) {
+/* posición y altura de los mástiles (de proa a popa); los usa también la cubierta para saber qué casillas ocupan */
+export function mastilesDe(e, d) {
+  const TM = [[0.52], [0.66, 0.38], [0.7, 0.52, 0.34], [0.72, 0.58, 0.45, 0.32]][e.mastiles - 1];
+  const ESC = e.mastiles === 1 ? [1] : e.mastiles === 2 ? [0.92, 1] : e.mastiles === 3 ? [0.9, 1, 0.78] : [0.86, 1, 0.94, 0.76];
+  return TM.map((t, i) => ({x: (t - 0.5) * d.L, h: d.mastil * ESC[i], i, esc: ESC[i]}));
+}
+
+export function construir(est, opc = {}) {
   const e = normalizar(est), d = medidas(e), C = Object.fromEntries(Object.entries(e.colores).map(([k, v]) => [k, color(v)]));
   const S = new Sopa(), V = new Sopa(), grupo = new THREE.Group(), banderas = [];
-  const N = d.N, anillos = Array.from({length: N + 1}, (_, i) => anillo(i / N, d)), dk = d.deckY;
+  const N = d.N, dk = d.deckY;
+  const tOf = i => {
+    const x = i <= d.iP ? -d.L / 2 + i * d.lP / d.iP : i <= d.iF ? d.xP + (i - d.iP) * (d.xF - d.xP) / (d.iF - d.iP) : d.xF + (i - d.iF) * d.lF / (N - d.iF);
+    return x / d.L + 0.5;
+  };
+  const anillos = Array.from({length: N + 1}, (_, i) => anillo(tOf(i), d));
   const madera = color(e.colores.madera), claro = color(e.colores.madera, 0.06), oscuro = color(e.colores.madera, -0.12), escalon = color(e.colores.madera, -0.22);
   const CRISTAL = color('#1b2a38'), PUERTA = color('#2a1a10');
 
@@ -157,7 +188,7 @@ export function construir(est) {
       const h = alto * (n - k) / n;
       caja(S, [x + sentido * sd * (k + 0.5), dk + h / 2, 0], [sd, h, ancho], k % 2 ? escalon : madera);
     }
-    const xr = x - sentido * 0.15, ya = dk + alto;                // barandilla del borde, con hueco para la escalera
+    const xr = x - sentido * 0.05, ya = dk + alto;                // barandilla del borde, con hueco para la escalera
     for (const s of [-1, 1]) {
       const z0 = s * 1.05, z1 = s * w, pasos = Math.max(2, Math.round(Math.abs(z1 - z0) / 0.9));
       for (let p = 0; p <= pasos; p++) { const z = z0 + (z1 - z0) * p / pasos; prisma(S, [xr, ya, z], [xr, ya + 0.75, z], 0.05, 0.05, 4, C.barandillas, false); }
@@ -183,10 +214,8 @@ export function construir(est) {
   prisma(S, raiz, punta, 0.22, 0.09, 6, C.barandillas);
 
   /* ---- mástiles repartidos por toda la eslora útil (entre alcázar y castillo) ---- */
-  const TM = [[0.52], [0.66, 0.38], [0.7, 0.52, 0.34], [0.72, 0.58, 0.45, 0.32]][e.mastiles - 1];
-  const ESC = e.mastiles === 1 ? [1] : e.mastiles === 2 ? [0.92, 1] : e.mastiles === 3 ? [0.9, 1, 0.78] : [0.86, 1, 0.94, 0.76];
+  const mastiles = mastilesDe(e, d), ESC = mastiles.map(m => m.esc);
   const velas = color(e.colores.velas);
-  const mastiles = TM.map((t, i) => ({x: (t - 0.5) * d.L, h: d.mastil * ESC[i], i}));
   const rm = 0.14 + 0.012 * d.L;
   const principal = mastiles.reduce((a, b) => b.h > a.h ? b : a);
   for (const m of mastiles) {
@@ -220,6 +249,9 @@ export function construir(est) {
     prisma(S, Cp, Bp, 0.03, 0.03, 4, C.barandillas, false);
   }
 
+  /* ---- elementos de la cubierta superior ---- */
+  const infoEl = anadirElementos(S, C, e, d, opc);
+
   /* ---- mascarón: apoyado en el tajamar, bajo el bauprés, inclinado hacia delante y siempre sobre el agua ---- */
   const esc = 0.7 + 0.04 * d.L;
   if (e.mascaron.tipo !== 'ninguno') {
@@ -250,7 +282,7 @@ export function construir(est) {
   const vmesh = new THREE.Mesh(V.geometria(), new THREE.MeshLambertMaterial(mat));
   vmesh.castShadow = true; vmesh.receiveShadow = true; vmesh.name = 'velas';
   grupo.add(casco, vmesh);
-  grupo.userData = {banderas, medidas: d, velas: vmesh, altura: Math.max(...mastiles.map(m => m.h)) + dk + 2.5 + 0.06 * d.L};
+  grupo.userData = {banderas, medidas: d, elementos: infoEl, velas: vmesh, altura: Math.max(...mastiles.map(m => m.h)) + dk + 2.5 + 0.06 * d.L};
   return grupo;
 }
 

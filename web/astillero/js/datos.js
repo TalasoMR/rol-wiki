@@ -33,8 +33,15 @@ export function escuchar(crew, alRecibir) {
   return F.onSnapshot(F.doc(db, 'astillero', crew), s => alRecibir(s.exists() ? s.data() : null, s.metadata.hasPendingWrites),
     e => alRecibir(null, false, e));
 }
-export const guardar = (crew, datos) => F.setDoc(F.doc(db, 'astillero', crew),
-  Object.assign(limpio(datos), {actualizado: F.serverTimestamp(), editor: sesion.usuario ? sesion.usuario.displayName || '' : ''}), {merge: true});
+export function guardar(crew, parcial, cambiosElementos) {
+  const doc = Object.assign(limpio(parcial), {actualizado: F.serverTimestamp(), editor: sesion.usuario ? sesion.usuario.displayName || '' : ''});
+  const ids = Object.keys(cambiosElementos || {});
+  if (ids.length) {          // los elementos van uno a uno (así dos editores no se pisan); null = quitar
+    doc.elementos = {};
+    for (const id of ids) doc.elementos[id] = cambiosElementos[id] === null ? F.deleteField() : limpio(cambiosElementos[id]);
+  }
+  return F.setDoc(F.doc(db, 'astillero', crew), doc, {merge: true});
+}
 
 /* barcos del editor 2D antiguo de una tripulación (solo lectura) */
 export async function barcosAntiguos(crew) {
