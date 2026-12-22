@@ -6,9 +6,9 @@ import {clone} from 'three/addons/utils/SkeletonUtils.js';
 /* dim: eje que se ajusta ('x' largo, 'y' alto) y su tamaño en unidades de mascarón; incl: inclinación hacia delante;
    todos los modelos miran hacia +Z de origen, y se giran para mirar a +X */
 export const MODELOS = {
-  leon: {archivo: 'leon.glb', dim: 'x', tam: 2.7, incl: 0.12, adelanto: 0.0},
-  aguila: {archivo: 'aguila.glb', dim: 'y', tam: 2.3, incl: 0.12, adelanto: 0.0},
-  doncella: {archivo: 'doncella.glb', dim: 'y', tam: 2.9, incl: 0.25, adelanto: 0.0}
+  leon: {archivo: 'leon.glb', alto: 1.6, dim: 'x', tam: 2.7, incl: 0.12, peana: 2.4},
+  aguila: {archivo: 'aguila.glb', alto: 2.3, dim: 'y', tam: 2.3, incl: 0.12, peana: 1.2},
+  doncella: {archivo: 'doncella.glb', alto: 2.9, dim: 'y', tam: 2.9, incl: 0.25, peana: 0}
 };
 const cargados = new Map();       // tipo -> Object3D normalizado | Promise
 let alCargar = () => {};
@@ -24,8 +24,8 @@ function normalizar(raiz, conf) {
   const k = conf.tam / (conf.dim === 'x' ? tam.x : tam.y);
   const c = caja.getCenter(new THREE.Vector3());
   cuerpo.scale.multiplyScalar(k);
-  // la base queda en el origen y el modelo sobresale hacia delante
-  cuerpo.position.set(-c.x * k + tam.x * k * conf.adelanto, -caja.min.y * k, -c.z * k);
+  // la espalda del modelo queda en x = 0 (se apoya en el tajamar), la base en y = 0 y centrado en z
+  cuerpo.position.set(-caja.min.x * k, -caja.min.y * k, -c.z * k);
   return g;
 }
 export function cargar(tipo) {
@@ -58,3 +58,5 @@ export function instancia(tipo, hex, escala, pos, incl) {
   return g;
 }
 export const hayModelo = tipo => !!MODELOS[tipo];
+export const peanaDe = tipo => (MODELOS[tipo] || {}).peana || 0;
+export const altoDe = tipo => (MODELOS[tipo] || {}).alto || 2;

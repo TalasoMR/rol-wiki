@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import {Sopa, color, prisma, caja, G} from './sopa.js';
 import {mascaron} from './mascarones.js';
 import {crearBandera} from './banderas.js';
-import {hayModelo, instancia, cargar as cargarModelo} from './modelos.js';
+import {hayModelo, instancia, peanaDe, altoDe, cargar as cargarModelo} from './modelos.js';
 
 export const LIMITES = {eslora: [12, 30], manga: [5, 13], cubiertas: [0, 4], mastiles: [1, 4]};
 export const COLORES = [['casco', 'Casco'], ['franjas', 'Franjas y detalles'], ['madera', 'Madera de cubierta'],
@@ -220,16 +220,28 @@ export function construir(est) {
     prisma(S, Cp, Bp, 0.03, 0.03, 4, C.barandillas, false);
   }
 
-  /* ---- mascarón: pegado a la proa, bajo el bauprés, inclinado hacia delante y siempre sobre el agua ---- */
+  /* ---- mascarón: apoyado en el tajamar, bajo el bauprés, inclinado hacia delante y siempre sobre el agua ---- */
   const esc = 0.7 + 0.04 * d.L;
   if (e.mascaron.tipo !== 'ninguno') {
-    const y = Math.max(proa.R - 1.9 - 0.2 * esc, 1.0 + 0.55 * esc);
-    const modelo = hayModelo(e.mascaron.tipo) ? instancia(e.mascaron.tipo, e.mascaron.color, esc, [tp.x - 0.45 * esc, y - 0.2 * esc, 0]) : null;
+    const y = Math.max(proa.R - 0.7 - altoDe(e.mascaron.tipo) * esc, 1.0 + 0.2 * esc);
+    /* x del tajamar a esa altura (la proa es la última sección) */
+    const xAt = yy => {
+      for (let i = 1; i < proa.pts.length; i++) {
+        const a = proa.pts[i - 1], b = proa.pts[i];
+        if (yy <= b.y) return a.x + (b.x - a.x) * (yy - a.y) / (b.y - a.y);
+      }
+      return tp.x;
+    };
+    const xs = xAt(y);
+    const modelo = hayModelo(e.mascaron.tipo) ? instancia(e.mascaron.tipo, e.mascaron.color, esc, [xs - 0.1 * esc, y, 0]) : null;
     if (modelo) {
       grupo.add(modelo);
-      if (e.mascaron.tipo === 'leon' || e.mascaron.tipo === 'aguila') caja(S, [tp.x - 0.45 * esc, y - 0.2 * esc - 0.1, 0], [1.5 * esc, 0.2, 0.9 * esc], C.barandillas);   // peana
-    }
-    else { if (hayModelo(e.mascaron.tipo)) cargarModelo(e.mascaron.tipo); mascaron(S, e.mascaron.tipo, e.mascaron.color, [tp.x - 0.08, y, 0], esc, -0.4); }
+      const pe = peanaDe(e.mascaron.tipo);
+      if (pe) {                                                  // peana sobre el tajamar, con su ménsula
+        caja(S, [xs + pe * esc / 2 - 0.1 * esc, y - 0.1, 0], [pe * esc + 0.3 * esc, 0.2, 0.9 * esc], C.barandillas);
+        prisma(S, [xs + pe * esc * 0.45, y - 0.2, 0], [xAt(y - 1.3 * esc) - 0.1, y - 1.3 * esc, 0], 0.13, 0.13, 4, C.barandillas);
+      }
+    } else { if (hayModelo(e.mascaron.tipo)) cargarModelo(e.mascaron.tipo); mascaron(S, e.mascaron.tipo, e.mascaron.color, [xs - 0.1 * esc, y, 0], esc, -0.3); }
   }
 
   const mat = {vertexColors: true, flatShading: true, side: THREE.DoubleSide};
