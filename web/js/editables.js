@@ -61,7 +61,7 @@ function conectar() {
         try { await F.getDocFromServer(F.doc(db, 'permisos', 'yo')); S.editor = true; }
         catch (e) { if (e.code !== 'permission-denied') fallo(e); }
       }
-      if (S.editor) cargaInicial().then(repartoInicial).then(barcosIniciales).catch(fallo);
+      if (S.editor) cargaInicial().then(repartoInicial).catch(fallo);
       try { if (S.editor) localStorage.setItem('editor', '1'); else localStorage.removeItem('editor'); } catch (e) { /* sin almacenamiento */ }
       escucharRegistro();
       if (vista) vista.pintar(); else window.Wiki.refrescar();
@@ -134,23 +134,6 @@ async function repartoInicial() {
   if (hecho) aviso('Objetos repartidos entre los personajes según los apuntes.');
 }
 
-/* barcos que mencionan los apuntes: se crean una única vez; lo que se cambie o borre después no vuelve */
-async function barcosIniciales() {
-  const marca = ref('meta', 'barcos');
-  if ((await F.getDocFromServer(marca)).exists()) return;
-  const r = await fetch('data/barcos.json', {cache: 'no-cache'});
-  if (!r.ok) return;
-  const plan = Object.entries((await r.json()).barcos || {});
-  const hecho = await F.runTransaction(db, async t => {
-    if ((await t.get(marca)).exists()) return false;
-    const nuevos = [];
-    for (const [id, d] of plan) if (!(await t.get(ref('barcos', id))).exists()) nuevos.push([id, d]);
-    for (const [id, d] of nuevos) t.set(ref('barcos', id), d);
-    t.set(marca, {hecha: new Date().toISOString()});
-    return true;
-  });
-  if (hecho) aviso('Barcos creados a partir de los apuntes.');
-}
 
 /* ================= piezas comunes ================= */
 function barraSesion(sinCopia) {
