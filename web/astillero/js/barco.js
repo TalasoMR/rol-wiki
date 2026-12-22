@@ -14,9 +14,9 @@ export const POR_DEFECTO = () => ({
   nombre: '', eslora: 20, manga: 8, cubiertas: 2, mastiles: 3,
   colores: {casco: '#6b3f22', franjas: '#d9a441', madera: '#c69a62', velas: '#efe3c2', barandillas: '#4a2c17', adornos: '#d9a441'},
   bandera: {icono: 'pirate-skull', color: '#f3e6c8', fondo: '#1b1b22', forma: 'rect'},
-  mascaron: {tipo: 'sirena', color: ''}, elementos: {}
+  mascaron: {tipo: 'sirena', color: ''}, elementos: {}, salas: {}
 });
-export const CLAVES = ['nombre', 'eslora', 'manga', 'cubiertas', 'mastiles', 'colores', 'bandera', 'mascaron', 'elementos'];
+export const CLAVES = ['nombre', 'eslora', 'manga', 'cubiertas', 'mastiles', 'colores', 'bandera', 'mascaron', 'elementos', 'salas'];
 
 const mate = (x, a, b) => Math.min(b, Math.max(a, x));
 const suave = x => { x = mate(x, 0, 1); return x * x * (3 - 2 * x); };
@@ -36,6 +36,7 @@ export function normalizar(d) {
   const m = d.mascaron || {};
   e.mascaron = {tipo: typeof m.tipo === 'string' ? m.tipo : e.mascaron.tipo, color: (hex(m.color) || '').toLowerCase() === '#d9a441' ? '' : (hex(m.color) || '')};   // el dorado era el valor por defecto antiguo: no cuenta como elegido
   e.elementos = elementosValidos(d.elementos);
+  e.salas = salasValidas(d.salas);
   return e;
 }
 const TIPOS_EL = () => TIPOS_CUBIERTA;
@@ -46,6 +47,23 @@ function elementosValidos(m) {
     if (!/^[A-Za-z0-9]{1,16}$/.test(id) || !v || !TIPOS_EL().includes(v.t) || !['p', 'a', 'c'].includes(v.z)) continue;
     const i = Math.round(+v.i), j = Math.round(+v.j), g = ((Math.round(+v.g) % 4) + 4) % 4;
     if (Number.isFinite(i) && Number.isFinite(j)) out[id] = {t: v.t, z: v.z, i, j, g};
+  }
+  return out;
+}
+
+/* habitaciones: solo se comprueba la forma de los datos; que quepan en el casco se comprueba al dibujarlas */
+const HEX = v => hex(v);
+function salasValidas(m) {
+  const out = {};
+  if (!m || typeof m !== 'object') return out;
+  const n = (v, a, b, def) => Number.isFinite(+v) ? Math.round(mate(+v, a, b)) : def;
+  for (const [id, s] of Object.entries(m).slice(0, 80)) {
+    if (!/^[A-Za-z0-9]{1,16}$/.test(id) || !s || typeof s !== 'object') continue;
+    const w = n(s.w, 1, 12, 3), h = n(s.h, 1, 12, 3);
+    out[id] = {t: String(s.t || 'vacia').slice(0, 30), n: String(s.n || '').slice(0, 40), c: n(s.c, 0, 4, 1), i: n(s.i, -60, 60, 0), j: n(s.j, -30, 30, 0), w, h,
+      cp: HEX(s.cp) || '#8a6a48', cs: HEX(s.cs) || '#b08a5a', cd: HEX(s.cd) || '#a33b3b',
+      m: (Array.isArray(s.m) ? s.m : []).slice(0, 120).filter(o => o && typeof o.t === 'string').map(o => ({t: o.t.slice(0, 30), i: n(o.i, 0, 12, 0), j: n(o.j, 0, 12, 0), g: ((n(o.g, -8, 8, 0) % 4) + 4) % 4})),
+      p: (Array.isArray(s.p) ? s.p : []).slice(0, 40).filter(x => typeof x === 'string').map(x => x.slice(0, 80))};
   }
   return out;
 }
@@ -63,6 +81,19 @@ function zonasDe(L) {
   const lP = 4, lF = 6, nW = Math.max(2, Math.round((L - 10) / 1.5));
   return {lP, lF, nW, iP: 6, iF: 6 + nW, N: 6 + nW + 8, xP: -L / 2 + lP, xF: L / 2 - lF};
 }
+/* semianchura interior del casco en ship-local (x a lo largo, y altura): 0 si ahí no hay casco */
+export function corteCasco(e, x, y) {
+  const d = medidas(e);
+  let t = x / d.L + 0.5, r = null;
+  for (let k = 0; k < 3; k++) {
+    if (t <= 0.01 || t >= 0.99) return 0;
+    r = anillo(t, d); t = (x - r.vuelo(y)) / d.L + 0.5;
+  }
+  if (t <= 0.01 || t >= 0.99) return 0;
+  r = anillo(t, d);
+  if (y < r.yy[0] + 0.1 || y > r.R) return 0;
+  return r.w * r.zAt(y);
+}
 export function semiancho(e, x) { const d = medidas(normalizar(e)); return d.B / 2 * perfil((x + d.L / 2) / d.L, d.k); }
 
 /* planta del casco: cuanto más ancho es el barco para su largo (k), antes empieza a cerrarse la proa y más afilada sale */
@@ -73,7 +104,7 @@ function perfil(t, k = 0) {
   return Math.max(0.03, 1 - Math.pow((t - t0) / (1 - t0), 1.7 - 0.4 * k) * 0.97);
 }
 /* sección t (0 = popa, 1 = proa) */
-function anillo(t, d) {
+export function anillo(t, d) {
   const w = d.B / 2 * perfil(t, d.k), x = (t - 0.5) * d.L, dk = d.deckY, tP = d.lP / d.L, tF = 1 - d.lF / d.L;
   const alza = d.hp * (1 - suave((t - tP) / 0.07)) + d.hf * suave((t - tF + 0.07) / 0.07) + 1.0 * suave((t - 0.86) / 0.14) + 0.3 * suave((0.1 - t) / 0.1);
   const R = dk + d.borda + alza;

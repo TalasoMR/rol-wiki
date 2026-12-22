@@ -7,6 +7,9 @@ import {CATALOGO, ORIGINAL} from './mascarones.js';
 import {cuandoLleguen} from './modelos.js';
 import {CATALOGO as CAT_CUB} from './cubierta.js';
 import {iniciarEdicion} from './edicion.js';
+import {iniciarInterior} from './edicion_interior.js';
+import {HABITACIONES, salaDe} from './habitaciones.js';
+import {contextoInt, sitioLibre, cubiertasInt} from './interior.js';
 import * as datos from './datos.js';
 
 const TRIPULACIONES = [['talaso', 'Revolucionarios de las Sombras'], ['dasu', 'Reino de Cuernoburgo'], ['dago', 'Sonrisa Dorada'], ['jassy', 'Tripulación del Sol']];
@@ -21,7 +24,8 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&am
 let crew = TRIPULACIONES.some(t => t[0] === location.hash.slice(1)) ? location.hash.slice(1) : 'talaso';
 let est = normalizar(null);            // el barco que se ve y se edita
 let base = null;                       // foto antes del gesto en curso
-let edic = null, guardadoEl = {};
+let edic = null, inter = null, guardado = {elementos: {}, salas: {}}, herencia = null;
+let personas = new Map(), personasListas = false;
 let deshacer = [], rehacer = [], temporizador = null, sinGuardar = false, existe = false, baja = null;
 const editor = () => datos.sesion.editor;
 const foto = () => JSON.stringify(Object.fromEntries(CLAVES.map(k => [k, est[k]])));
@@ -47,13 +51,14 @@ sol.shadow.bias = -0.0006; sol.shadow.normalBias = 0.06;
 escena.add(sol, sol.target);
 
 /* mar facetado */
+let mar = null;
 {
   const g = new THREE.PlaneGeometry(700, 700, 70, 70); g.rotateX(-Math.PI / 2);
   const p = g.attributes.position;
   for (let i = 0; i < p.count; i++) p.setY(i, -0.04 + (Math.sin(i * 12.9898) * 43758.5453 % 1) * 0.28 - 0.14);
   const m = new THREE.Mesh(g.toNonIndexed(), new THREE.MeshLambertMaterial({color: '#2c7f9a', flatShading: true}));
   m.geometry.computeVertexNormals(); m.position.y = -0.1; m.receiveShadow = true;
-  escena.add(m);
+  escena.add(m); mar = m;
 }
 
 let barco = null, banderas = [], claveTamano = '', autoVista = true;
@@ -62,13 +67,35 @@ function reconstruir() {
   barco = construir(est, edic ? edic.opciones : {});
   banderas = barco.userData.banderas;
   escena.add(barco);
+  interiorNuevo();
   velasFantasma();
   if (edic) edic.alReconstruir();
+  if (inter) inter.alReconstruir();
   const clave = JSON.stringify([est.eslora, est.manga, est.cubiertas, est.mastiles]);
   if (clave !== claveTamano) { claveTamano = clave; if (autoVista) irA(vistaActual, true); }
   const d = barco.userData.medidas, r = d.L * 0.85;
   sol.shadow.camera.left = -r; sol.shadow.camera.right = r; sol.shadow.camera.top = r; sol.shadow.camera.bottom = -r;
   sol.shadow.camera.near = 1; sol.shadow.camera.far = 160; sol.shadow.camera.updateProjectionMatrix();
+}
+function interiorNuevo() {
+  if (!barco) return;
+  if (barco.userData.interior) { barco.remove(barco.userData.interior); liberar(barco.userData.interior); barco.userData.interior = null; }
+  if (vistaActual === 'interior' && inter) { barco.userData.interior = inter.construir(); barco.add(barco.userData.interior); }
+}
+/* en la vista «Interior» el barco se corta a la altura del techo de la cubierta elegida, y sin mar ni sombras se ve por dentro */
+const planoCorte = new THREE.Plane(new THREE.Vector3(0, -1, 0), 100);
+function aplicarVista() {
+  const dentro = vistaActual === 'interior';
+  if (dentro && inter) {
+    const dk = contextoInt(est).decks.find(d => d.c === inter.cubierta());
+    planoCorte.constant = (dk ? dk.techo : 100) - 0.03;
+  }
+  document.body.classList.toggle('en-interior', dentro);
+  renderer.localClippingEnabled = false; renderer.clippingPlanes = dentro ? [planoCorte] : [];
+  mar.visible = !dentro; sol.castShadow = !dentro;
+  escena.background.set(dentro ? '#1d2b36' : '#bfe0ea'); escena.fog.color.set(dentro ? '#1d2b36' : '#bfe0ea');
+  if (inter) inter.activar(dentro);
+  if (dentro && edic) edic.activar(false);
 }
 cuandoCargue(() => { sucio = true; });
 cuandoLleguen(() => { sucio = true; });
@@ -83,7 +110,7 @@ function ajustar() {
 new ResizeObserver(ajustar).observe($('#escena'));
 
 /* ---- vistas rápidas: se encuadra siempre el barco entero ---- */
-const DIR = {exterior: [0.8, 0.42, 0.75], cubierta: [-0.5, 0.95, 0.62], planta: [-0.1, 1, 0], proa: [0.9, 0.2, 1.0]};
+const DIR = {exterior: [0.8, 0.42, 0.75], cubierta: [-0.5, 0.95, 0.62], planta: [-0.1, 1, 0], proa: [0.9, 0.2, 1.0], interior: [-0.12, 1, 0.34]};
 /* distancia mínima a la que todas las esquinas de la caja caben en pantalla, mirando desde la dirección dada */
 function encuadrar(caja, dir, margen, puntos) {
   const c = caja.getCenter(new THREE.Vector3()), v = new THREE.Vector3(...dir).normalize();
@@ -100,6 +127,11 @@ function encuadrar(caja, dir, margen, puntos) {
 }
 function posicionesVista(nombre) {
   const d = medidas(est), m = camara.aspect < 1 ? 0.8 : 0.88;
+  if (nombre === 'interior') {
+    const dk = contextoInt(est).decks.find(x => x.c === inter.cubierta()) || {y: d.deckY - 1.7, techo: d.deckY};
+    const caja = new THREE.Box3(new THREE.Vector3(-d.L / 2 - 0.5, dk.y - 0.2, -d.B / 2 - 0.3), new THREE.Vector3(d.L / 2 + 0.5, dk.y + 1.0, d.B / 2 + 0.3));
+    return encuadrar(caja, DIR.interior, m);
+  }
   if (nombre === 'cubierta' || nombre === 'planta') {
     const caja = new THREE.Box3(new THREE.Vector3(-d.L / 2 - 1.5, d.deckY - 0.3, -d.B / 2 - 0.5), new THREE.Vector3(d.L / 2 + d.B * 0.5 + 2, d.deckY + d.hp + 1.4, d.B / 2 + 0.5));
     return encuadrar(caja, DIR[nombre], m);
@@ -122,6 +154,7 @@ let vistaActual = 'exterior';
 function irA(nombre, rapido) {
   vistaActual = nombre; autoVista = true;
   if (!barco) return;
+  aplicarVista(); interiorNuevo();
   const v = posicionesVista(nombre);
   baja = {ini: [camara.position.clone(), control.target.clone()], fin: [v.p, v.t], t0: performance.now(), dur: rapido ? 1 : 700};
   document.querySelectorAll('[data-vista]').forEach(b => b.classList.toggle('on', b.dataset.vista === nombre));
@@ -151,9 +184,10 @@ function bucle() {
     camara.position.lerpVectors(baja.ini[0], baja.fin[0], e); control.target.lerpVectors(baja.ini[1], baja.fin[1], e);
     if (k >= 1) baja = null;
   }
-  if (sucio) { sucio = false; reconstruir(); }
+  if (sucio) { sucio = false; sucioInt = false; reconstruir(); }
+  else if (sucioInt) { sucioInt = false; interiorNuevo(); }
   if (barco) {
-    const k = edic && edic.activo() ? 0 : 1;      // al editar la cubierta el barco no se balancea
+    const k = (edic && edic.activo()) || vistaActual === 'interior' ? 0 : 1;      // al editar la cubierta el barco no se balancea
     barco.position.y = Math.sin(t * 1.1) * 0.05 * k; barco.rotation.x = Math.sin(t * 0.7) * 0.012 * k; barco.rotation.z = Math.sin(t * 0.9) * 0.008 * k;
     for (const b of banderas) b.actualizar(t);
   }
@@ -171,19 +205,20 @@ function programarGuardado() {
   temporizador = setTimeout(async () => {
     temporizador = null;
     try {
-      const cambios = difElementos();
-      await datos.guardar(crew, Object.fromEntries(CLAVES.filter(k => k !== 'elementos').map(k => [k, est[k]])), cambios);
-      guardadoEl = mapaEl(est.elementos);
+      const cambios = {elementos: dif('elementos'), salas: dif('salas')};
+      await datos.guardar(crew, Object.fromEntries(CLAVES.filter(k => !MAPAS.includes(k)).map(k => [k, est[k]])), cambios);
+      for (const k of MAPAS) guardado[k] = mapaEl(est[k]);
       existe = true; sinGuardar = false; estadoGuardado('Guardado ✔', 'ok');
     }
     catch (e) { estadoGuardado(e.code === 'permission-denied' ? 'Tu cuenta no puede guardar.' : 'No se pudo guardar: ' + (e.code || e.message), 'mal'); }
   }, 350);
 }
+const MAPAS = ['elementos', 'salas'];        // se guardan uno a uno, para que dos editores no se pisen
 const mapaEl = m => Object.fromEntries(Object.entries(m || {}).map(([id, v]) => [id, JSON.stringify(v)]));
-function difElementos() {
-  const c = {}, act = est.elementos || {};
-  for (const [id, v] of Object.entries(act)) if (JSON.stringify(v) !== guardadoEl[id]) c[id] = v;
-  for (const id of Object.keys(guardadoEl)) if (!(id in act)) c[id] = null;
+function dif(k) {
+  const c = {}, act = est[k] || {}, ant = guardado[k] || {};
+  for (const [id, v] of Object.entries(act)) if (JSON.stringify(v) !== ant[id]) c[id] = v;
+  for (const id of Object.keys(ant)) if (!(id in act)) c[id] = null;
   return c;
 }
 /* un gesto = varios cambios seguidos (arrastrar un deslizador o un selector de color) que cuentan como uno al deshacer */
@@ -192,6 +227,9 @@ function tocar(fn) {
   if (!base) base = foto();
   fn(est); sucio = true;
 }
+/* cambios del interior: solo se rehace el interior, no todo el barco (así arrastrar habitaciones va fluido) */
+let sucioInt = false;
+function tocarInt(fn) { if (!editor()) return; if (!base) base = foto(); fn(est); sucioInt = true; }
 function confirmar() {
   if (base == null) return;
   const ahora = foto();
@@ -256,7 +294,8 @@ function pintarPanel() {
       '<div class="cat-cub">' + CAT_CUB.map(c => '<button type="button" data-el="' + c.tipo + '" title="' + esc(c.nombre) + ' (' + c.fx + '×' + c.fz + ' casillas)">' + Iconos.casilla(c.icono, 'tropas', 'sm') + '<span>' + esc(c.nombre) + '</span></button>').join('') + '</div>' +
       '<p><button type="button" class="btn sec" data-a="vaciar-cub">Vaciar la cubierta</button></p></details>' +
       '</fieldset>' +
-      '<p class="ast-pie">Fase 2 de 3 · exterior y cubierta superior. El interior llega en la última fase.</p>';
+      '<details open><summary>Interior</summary><p class="ast-nota" id="int-nota">Abre la vista «Interior» para amueblar las cubiertas por dentro.</p><div id="int-ui"></div></details>' +
+      '<p class="ast-pie">Fase 3 de 3 · exterior, cubierta superior e interior.</p>';
   }
   p.querySelectorAll('input[data-n]').forEach(i => { if (document.activeElement !== i) i.value = est[i.dataset.n]; });
   p.querySelectorAll('[data-o]').forEach(o => { o.textContent = est[o.dataset.o]; });
@@ -266,6 +305,8 @@ function pintarPanel() {
   p.querySelector('[data-mc]').value = est.mascaron.color || ORIGINAL[est.mascaron.tipo] || '#d9a441';
   const bo = p.querySelector('[data-a=mc-orig]'); bo.disabled = !est.mascaron.color; bo.style.opacity = est.mascaron.color ? 1 : 0.5;
   if (edic) edic.ui();
+  if (inter) inter.ui();
+  pintarHerencia();
   p.querySelector('.simbolo').innerHTML = window.Iconos ? Iconos.casilla(est.bandera.icono, 'tropas', 'ico-grande') : '';
 }
 const panel = $('#panel');
@@ -287,6 +328,7 @@ panel.addEventListener('click', async ev => {
   const ac = ev.target.closest('[data-a]');
   if (ac && ac.dataset.a === 'editar-cub' && editor()) { edic.activar(!edic.activo()); return; }
   if (ac && ac.dataset.a === 'mc-orig' && editor()) { tocar(e => { e.mascaron.color = ''; }); confirmar(); pintarPanel(); return; }
+  if (ac && ac.dataset.a === 'heredar' && editor()) { convertirAntiguas(); return; }
   if (ac && ac.dataset.a === 'vaciar-cub') { edic.vaciar(); return; }
   if (ev.target.closest('[data-a="simbolo"]') && editor()) {
     const v = await Iconos.elegir({apartado: 'tropas', actual: est.bandera.icono});
@@ -322,7 +364,7 @@ let dejar = null;
 function cambiarCrew(k) {
   confirmar(); clearTimeout(temporizador);
   if (edic) edic.activar(false);
-  guardadoEl = {};
+  guardado = {elementos: {}, salas: {}}; herencia = null; personas = new Map(); personasListas = false; cargarPersonas(k);
   crew = k; deshacer = []; rehacer = []; base = null; existe = false; sinGuardar = false;
   est = porDefecto(k); sucio = true; pintarTripus(); $('#panel').dataset.crew = ''; pintarPanel(); botones(); estadoGuardado('');
   if (dejar) dejar();
@@ -333,7 +375,8 @@ function cambiarCrew(k) {
       existe = true;
       if (!local && !base && !temporizador) {
         Object.assign(est, normalizar(d)); if (d.nombre == null) est.nombre = porDefecto(k).nombre;
-        guardadoEl = mapaEl(est.elementos);
+        for (const m of MAPAS) guardado[m] = mapaEl(est[m]);
+        herencia = d.heredado || null;
         sobrescribir(est);
         sucio = true; pintarPanel();
       }
@@ -377,9 +420,53 @@ async function migrar(k) {
   } catch (er) { estadoGuardado('No se pudo crear el barco: ' + (er.code || er.message), 'mal'); }
 }
 
+/* ================= interior: personajes y habitaciones del editor antiguo ================= */
+let entidades = null;
+async function cargarPersonas(k) {
+  try {
+    if (!entidades) entidades = fetch('data/entities.json').then(r => r.json()).then(j => j.entidades || {}).catch(() => ({}));
+    const [lista, ent] = await Promise.all([datos.personajes(k), entidades]);
+    if (k !== crew) return;
+    personas = new Map(lista.map(p => [p.id, {nombre: (ent[p.wikiId] && ent[p.wikiId].nombre) || p.nombre || 'Sin nombre', retrato: (ent[p.wikiId] && ent[p.wikiId].retrato) || ''}]));
+  } catch (er) { personas = new Map(); }
+  personasListas = true; sucioInt = true; if (inter) inter.ui();
+}
+const CLAVES_HAB = [['capit', 'camarote_capitan'], ['camarote', 'camarote'], ['cabina', 'camarote'], ['cocina', 'cocina'], ['comedor', 'comedor'], ['almac', 'almacen'], ['bodega', 'bodega_carga'],
+  ['calabozo', 'calabozo'], ['celda', 'calabozo'], ['armer', 'armeria'], ['enfer', 'enfermeria'], ['can', 'cubierta_canones'], ['taller', 'taller'], ['herrer', 'taller'], ['bibliot', 'biblioteca'],
+  ['tesoro', 'sala_tesoro'], ['santa', 'santabarbara'], ['polvor', 'santabarbara'], ['mapas', 'sala_mapas'], ['establo', 'establo'], ['ba', 'bano']];
+const sinTildes = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function hayHerencia() { return herencia && Object.keys(herencia.salas || {}).length && !Object.keys(est.salas).length; }
+function pintarHerencia() {
+  const el = $('#int-ui'); if (!el) return;
+  let b = $('#int-herencia');
+  if (!hayHerencia() || !editor()) { if (b) b.remove(); return; }
+  if (!b) { b = document.createElement('p'); b.id = 'int-herencia'; el.before(b); }
+  b.innerHTML = '<button type="button" class="btn" data-a="heredar">Crear las habitaciones del editor antiguo (' + Object.keys(herencia.salas).length + ')</button>';
+}
+/* convierte las salas del editor 2D (nombre, tipo, color, cubierta, personajes) en habitaciones del nuevo, en la cubierta equivalente */
+function convertirAntiguas() {
+  const ids = (herencia.cubiertas || []).map(c => c.id), sal = Object.values(herencia.salas), N = est.cubiertas;
+  let sinSitio = 0;
+  tocarInt(e => {
+    sal.sort((a, b) => (a.x || 0) - (b.x || 0)).forEach((o, n) => {
+      const idx = Math.max(0, ids.indexOf(o.cubierta)), c = N ? Math.min(N, idx + 1) : 0, txt = sinTildes((o.tipo || '') + ' ' + (o.nombre || ''));
+      const clave = (CLAVES_HAB.find(([k]) => txt.includes(k)) || [0, 'vacia'])[1], h = HABITACIONES[clave];
+      const base = salaDe(clave, c, 0, 0); base.n = o.nombre || h.nombre; base.p = Object.keys(o.pjs || {}).filter(x => o.pjs[x]);
+      if (/^#[0-9a-f]{6}$/i.test(o.color || '') && clave === 'vacia') base.cd = o.color;
+      const sitio = sitioLibre(contextoInt(e), c, base.w, base.h);
+      if (!sitio) { sinSitio++; return; }
+      base.i = sitio.i; base.j = sitio.j; e.salas['h' + n.toString(36) + Math.random().toString(36).slice(2, 7)] = base;
+    });
+  });
+  confirmar(); pintarPanel();
+  aviso('Habitaciones creadas desde el editor antiguo' + (sinSitio ? ' (' + sinSitio + ' no cabían y se han dejado fuera)' : '') + '. Ajústalas en la vista «Interior».');
+}
+
 /* ================= arranque ================= */
 edic = iniciarEdicion({lienzo, camara, control, barco: () => barco, est: () => est, tocar, confirmar, editor, irA, aviso, vista: () => vistaActual,
   marcarSucio: () => { sucio = true; }});
+inter = iniciarInterior({lienzo, camara, control, barco: () => barco, est: () => est, tocarInt, confirmar, editor, aviso, personas: () => personas, personasListas: () => personasListas,
+  marcarSucioInt: () => { sucioInt = true; }, cambioCubierta: () => { aplicarVista(); sucioInt = true; irA('interior'); }});
 pintarTripus(); pintarPanel(); botones(); ajustar(); reconstruir(); irA(new URLSearchParams(location.search).get('vista') || 'exterior', true); bucle();
 datos.iniciar(() => { pintarSesion(); cambiarCrew(crew); })
   .catch(e => estadoGuardado('No se pudo conectar con Firebase: ' + (e.message || e), 'mal'));

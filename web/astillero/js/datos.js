@@ -33,12 +33,13 @@ export function escuchar(crew, alRecibir) {
   return F.onSnapshot(F.doc(db, 'astillero', crew), s => alRecibir(s.exists() ? s.data() : null, s.metadata.hasPendingWrites),
     e => alRecibir(null, false, e));
 }
-export function guardar(crew, parcial, cambiosElementos) {
+export function guardar(crew, parcial, cambios) {
   const doc = Object.assign(limpio(parcial), {actualizado: F.serverTimestamp(), editor: sesion.usuario ? sesion.usuario.displayName || '' : ''});
-  const ids = Object.keys(cambiosElementos || {});
-  if (ids.length) {          // los elementos van uno a uno (así dos editores no se pisan); null = quitar
-    doc.elementos = {};
-    for (const id of ids) doc.elementos[id] = cambiosElementos[id] === null ? F.deleteField() : limpio(cambiosElementos[id]);
+  for (const mapa of Object.keys(cambios || {})) {      // elementos y salas van uno a uno (así dos editores no se pisan); null = quitar
+    const ids = Object.keys(cambios[mapa]);
+    if (!ids.length) continue;
+    doc[mapa] = {};
+    for (const id of ids) doc[mapa][id] = cambios[mapa][id] === null ? F.deleteField() : limpio(cambios[mapa][id]);
   }
   return F.setDoc(F.doc(db, 'astillero', crew), doc, {merge: true});
 }
@@ -55,3 +56,10 @@ export const crearSiFalta = (crew, datos) => F.runTransaction(db, async t => {
   t.set(r, Object.assign(limpio(datos), {creado: Date.now()}));
   return true;
 });
+
+/* personajes de una tripulación (nombre y vínculo con la ficha de la wiki, para el retrato) */
+export async function personajes(crew) {
+  const q = F.query(F.collection(db, 'personajes'), F.where('crew', '==', crew));
+  const s = await F.getDocs(q);
+  return s.docs.map(x => ({id: x.id, nombre: x.data().nombre || '', wikiId: x.data().wikiId || '', orden: x.data().orden || 0})).sort((a, b) => a.orden - b.orden);
+}
