@@ -32,19 +32,20 @@ export function zonas(e) {
   /* el alcázar y el castillo tienen el frente retranqueado 0,55 m, y la cubierta principal gana ese espacio (NOTAS_CASCO.md) */
   return {
     p: {id: 'p', y: d.deckY, ancla: d.xP, min: d.xP - 0.55, max: d.xF + 0.55},
-    a: {id: 'a', y: d.deckY + d.hp, ancla: d.xP, min: d.xP - (d.g ? 3.1 * d.kx : 3.39), max: d.xP - 0.55},
-    c: {id: 'c', y: d.deckY + d.hf, ancla: d.xF, min: d.xF + 0.55, max: d.xF + (d.g ? 4.0 * d.kx : 4.0)}
+    a: {id: 'a', y: d.deckY + d.hp, ancla: d.xP, min: d.xP - (d.g ? 3.1 * d.kp : 3.39), max: d.xP - 0.55},
+    c: {id: 'c', y: d.deckY + d.hf, ancla: d.xF, min: d.xF + 0.55, max: d.xF + (d.g ? 4.0 * d.kf : 4.0)}
   };
 }
 /* casillas en las que no se puede colocar nada: escaleras (metidas en las cubiertas altas), mástiles y bitas del bauprés */
 function bloqueos(e, d, Z) {
   const r = [];                                     // rectángulos {zona, x0, x1, z0, z1}
-  r.push({z: 'a', x0: d.xP - 1.56, x1: d.xP, z0: -0.8, z1: 0.8}, {z: 'c', x0: d.xF, x1: d.xF + 1.30, z0: -0.8, z1: 0.8});
+  if (!d.g || d.nP) r.push({z: 'a', x0: d.xP - 1.56, x1: d.xP, z0: -0.8, z1: 0.8});      // escaleras
+  if (!d.g || d.nF) r.push({z: 'c', x0: d.xF, x1: d.xF + 1.30, z0: -0.8, z1: 0.8});
   for (const m of mastilesDe(e, d)) {
     const rm = d.g ? m.rm + 0.2 : 0.5, zona = m.x < d.xP ? 'a' : m.x > d.xF ? 'c' : 'p', mz = m.z || 0;
     r.push({z: zona, x0: m.x - rm, x1: m.x + rm, z0: mz - rm, z1: mz + rm});
   }
-  r.push({z: 'c', x0: d.g ? d.xF + 3.05 * d.kx - 1 : d.xF + 2.4, x1: d.L, z0: -0.5, z1: 0.5});    // bitas y raíz del bauprés
+  r.push({z: 'c', x0: d.g ? d.xF + 3.05 * d.kf - 1 : d.xF + 2.4, x1: d.L, z0: -0.5, z1: 0.5});    // bitas y raíz del bauprés
   return r;
 }
 export function contexto(est) {

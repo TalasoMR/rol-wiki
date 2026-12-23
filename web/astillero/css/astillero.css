@@ -107,7 +107,7 @@ body.en-interior .ast-panel{display:flex;flex-direction:column}
 body.en-interior .ast-panel>*{flex:0 0 auto}
 body.en-interior .sec-int{order:-1}
 @media (max-width:520px){
-  .ast-estado{top:auto;bottom:.4rem}
+  .ast-estado{top:auto;bottom:.4rem;left:auto;right:.5rem}
   .ast-acciones{bottom:auto;top:2.9rem;left:.35rem;right:.35rem;transform:none;max-width:none;padding:.25rem .35rem;border-radius:12px;gap:.25rem;justify-content:space-between}
   .ast-acc-txt{flex:1 1 100%;font-size:.74rem;line-height:1.2}
   .ast-acciones button{padding:.25rem .5rem;font-size:.8rem;min-height:30px;flex:1}
@@ -165,3 +165,7 @@ body.en-interior .ast-escena canvas.ast-minimapa,body.en-cubierta .ast-escena ca
 @media (max-width:520px){.ast-escena canvas.ast-minimapa{width:140px;height:80px}body.en-interior .ast-escena canvas.ast-minimapa,body.en-cubierta .ast-escena canvas.ast-minimapa{top:auto;bottom:.6rem}}
 .int-cubs select{padding:.35rem .5rem;border:2px solid #b99a5a;border-radius:8px;background:#fff8e6;font:inherit}
 input[data-ibusca]{width:100%;margin:.2rem 0 .4rem;padding:.4rem .6rem;border:2px solid #b99a5a;border-radius:8px;background:#fff8e6;font:inherit}
+/* diseño del casco */
+.ast-panel .fila select{grid-column:2/4;padding:.35rem .5rem;border:2px solid #b99a5a;border-radius:8px;background:#fff8e6;font:inherit;min-width:0}
+.ast-panel .adornos{display:grid;grid-template-columns:repeat(auto-fill,minmax(8rem,1fr));gap:.3rem;margin:.5rem 0;font-size:.9rem}
+.ast-panel .adornos label{display:flex;gap:.4rem;align-items:center;cursor:pointer}

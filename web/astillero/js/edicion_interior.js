@@ -188,7 +188,7 @@ export function iniciarInterior(X) {
     const s = salas()[id]; if (!s) return;
     if (s.c !== cubActual()) { cub = s.c; X.cambioCubierta(); }
     sala = id; mueble = null; colocando = null; refrescar();
-    if (viajar && X.barco().userData.medidas.g) X.irPunto(s.i - 0.5 + s.w / 2, s.j - 0.5 + s.h / 2, Math.max(22, Math.max(s.w, s.h) * 2.5));
+    if (viajar && X.barco().userData.medidas.grande) X.irPunto(s.i - 0.5 + s.w / 2, s.j - 0.5 + s.h / 2, Math.max(22, Math.max(s.w, s.h) * 2.5));
   }
   const chipSala = ([id, x]) => '<button type="button" class="chip' + (id === sala ? ' on' : '') + '" data-isala="' + id + '">' + esc(x.n || 'Sin nombre') +
     (x.p.length ? ' <small>·' + x.p.length + '👤</small>' : '') + '</button>';
@@ -421,7 +421,7 @@ export function iniciarInterior(X) {
     ui,
     /* grupo del interior de la cubierta elegida (lo añade main al barco) */
     construir() {
-      dibujado = X.barco().userData.medidas.g ? X.foco() : null;
+      dibujado = X.barco().userData.medidas.grande ? X.foco() : null;
       return construirInterior(vistaPrevia(), {foco: dibujado, c: cubActual(), sala, mueble: arr && arr.tipo === 'pared' ? null : mueble, pared: arr && arr.tipo === 'pared' ? {sala: arr.id, lado: arr.lado, roja: arr.roja} : null, personas: X.personas(), alCargar: X.marcarSucioInt});
     },
     liberar: liberarInterior,

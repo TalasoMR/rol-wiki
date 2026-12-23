@@ -13,7 +13,7 @@ export function iniciarMinimapa(X) {
     c.hidden = e.eslora <= 60;
     if (c.hidden) return;
     const d = medidas(e);
-    if (!d.g) { c.hidden = true; return; }
+    if (!d.grande) { c.hidden = true; return; }
     const t = X.control.target, dentro = X.vista() === 'interior', cub = dentro ? X.cubierta() : null, sel = dentro ? X.sala() : null;
     const nueva = [Math.round(t.x), Math.round(t.z), Math.round(X.camara.position.x), Math.round(X.camara.position.z), dentro, cub, sel, X.version(), c.clientWidth].join();
     if (nueva === firma) return;

@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import {crearControles, ayudaControles, proyeccion} from '../../js/controles3d.js';
 import {construir, liberar, normalizar, medidas, piezasDe, maxMastiles, maxManga, maxCubiertas, POR_DEFECTO, LIMITES, COLORES, CLAVES} from './barco.js';
+import {FAMILIAS, PROAS, POPAS, APAREJOS, MATERIALES, ADORNOS, deFamilia, validarDiseno} from './diseno.js';
 import {iniciarMinimapa} from './minimapa.js';
 import {FORMAS, cuandoCargue} from './banderas.js';
 import {CATALOGO} from './mascarones.js';
@@ -10,11 +11,11 @@ import {MUEBLES} from './muebles.js';
 import {archivoMueble} from './interior.js';
 import {CAT_CUBIERTA} from './catalogo.js';
 import {crearCatalogo} from './catalogo_ui.js';
-import {CATALOGO as CAT_CUB} from './cubierta.js';
+import {CATALOGO as CAT_CUB, contexto as contextoCub, cabe as cabeElemento} from './cubierta.js';
 import {iniciarEdicion} from './edicion.js';
 import {iniciarInterior} from './edicion_interior.js';
 import {HABITACIONES, salaDe} from './habitaciones.js';
-import {contextoInt, sitioLibre, cubiertasInt} from './interior.js';
+import {contextoInt, sitioLibre, cubiertasInt, salaCabe} from './interior.js';
 import * as datos from './datos.js';
 
 const TRIPULACIONES = [['talaso', 'Revolucionarios de las Sombras'], ['dasu', 'Reino de Cuernoburgo'], ['dago', 'Sonrisa Dorada'], ['jassy', 'Tripulación del Sol']];
@@ -77,10 +78,10 @@ let barco = null, banderas = [], claveTamano = '', autoVista = true, version = 0
 /* niebla, mar, cámara y sombras según el tamaño del barco; en los de siempre, los valores de siempre */
 let esGrande = false;
 function ambiente(d) {
-  esGrande = !!d.g;
-  control.maxDistance = d.g ? d.L * 4 : 400;
-  mar.scale.set(d.g ? Math.max(1, d.L * 8 / 700) : 1, 1, d.g ? Math.max(1, d.L * 8 / 700) : 1);
-  if (!d.g) { camara.near = 0.5; camara.far = 1200; camara.updateProjectionMatrix(); escena.fog.near = 90; escena.fog.far = 320; sol.position.set(30, 50, 22); sol.target.position.set(0, 0, 0); }
+  esGrande = !!d.grande;
+  control.maxDistance = d.grande ? d.L * 4 : 400;
+  mar.scale.set(d.grande ? Math.max(1, d.L * 8 / 700) : 1, 1, d.grande ? Math.max(1, d.L * 8 / 700) : 1);
+  if (!d.grande) { camara.near = 0.5; camara.far = 1200; camara.updateProjectionMatrix(); escena.fog.near = 90; escena.fog.far = 320; sol.position.set(30, 50, 22); sol.target.position.set(0, 0, 0); }
 }
 /* en los gigantes, lo cercano y lo lejano de la cámara siguen a la distancia, y las sombras solo se calculan de cerca */
 function ajustarLejania() {
@@ -108,10 +109,10 @@ function reconstruir() {
   velasFantasma();
   if (edic) edic.alReconstruir();
   if (inter) inter.alReconstruir();
-  const clave = JSON.stringify([est.eslora, est.manga, est.cubiertas, est.mastiles]);
+  const clave = JSON.stringify([est.eslora, est.manga, est.cubiertas, est.mastiles, est.diseno && est.diseno.familia]);
   if (clave !== claveTamano) { claveTamano = clave; if (autoVista) irA(vistaActual, true); }
   const d = barco.userData.medidas, r = d.L * 0.85;
-  if (d.g) return;
+  if (d.grande) return;
   sol.shadow.camera.left = -r; sol.shadow.camera.right = r; sol.shadow.camera.top = r; sol.shadow.camera.bottom = -r;
   sol.shadow.camera.near = 1; sol.shadow.camera.far = 160; sol.shadow.camera.updateProjectionMatrix();
 }
@@ -301,11 +302,11 @@ function bucle() {
   }
   control.update();
   if (lente.orto) camara.updateProjectionMatrix();
-  if (barco && esGrande) {
-    ajustarLejania();
+  if (barco && barco.userData.actualizar) {      // casco generado: niveles de detalle (y, en los enormes, cámara y niebla)
+    if (esGrande) ajustarLejania();
     if (barco.userData.actualizar(camara, lienzo.clientHeight, movil, vistaActual === 'interior' ? planoCorte.constant : null)) pintar = true;
-    if (inter) inter.revisarFoco();
-    if (edic) edic.cuadro();
+    if (esGrande && inter) inter.revisarFoco();
+    if (esGrande && edic) edic.cuadro();
   }
   /* un barco gigante no se balancea: solo se redibuja si algo cambia (y unas veces por segundo, por las banderas) */
   if (!esGrande || pintar || performance.now() - ultimoDibujo > 120) { renderer.render(escena, camara); ultimoDibujo = performance.now(); pintar = false; }
@@ -395,6 +396,41 @@ $('#captura').onclick = () => {
 
 /* ================= panel ================= */
 let catCub = null;                     // catálogo de la cubierta (solo editores)
+/* ---------- diseño del casco: familia, piezas intercambiables, material y adornos ---------- */
+const opciones = o => Object.entries(o).map(([k, v]) => '<option value="' + k + '">' + (v.nombre || v) + '</option>').join('');
+function seccionDiseno() {
+  const sel = (k, nombre, o) => '<label class="fila"><span>' + nombre + '</span><select data-d="' + k + '">' + opciones(o) + '</select></label>';
+  return '<details open class="sec-diseno"><summary>Diseño</summary>' + sel('familia', 'Familia', FAMILIAS) + sel('proa', 'Proa', PROAS) + sel('popa', 'Popa', POPAS) +
+    sel('aparejo', 'Aparejo', APAREJOS) + sel('material', 'Material', MATERIALES) +
+    '<div class="adornos">' + Object.entries(ADORNOS).map(([k, n]) => '<label><input type="checkbox" data-ad="' + k + '"><span>' + n + '</span></label>').join('') + '</div>' +
+    '<p class="ast-nota hueco" hidden></p><p class="ast-nota">Al elegir material se ponen sus colores; luego puedes cambiarlos.</p>' +
+    '<p><button type="button" class="btn sec" data-a="galeon">Volver a mi galeón</button></p></details>';
+}
+function pintarDiseno(p) {
+  const d = est.diseno || deFamilia('galeon');
+  p.querySelectorAll('[data-d]').forEach(s => { s.value = d[s.dataset.d]; });
+  p.querySelectorAll('[data-ad]').forEach(c => { c.checked = d.adornos.includes(c.dataset.ad); });
+  const h = p.querySelector('.hueco'), txt = est.diseno ? textoHuecos() : ''; h.textContent = txt; h.hidden = !txt;
+  const b = p.querySelector('[data-a=galeon]'); b.disabled = !est.diseno; b.style.opacity = est.diseno ? 1 : 0.5;
+}
+function cambiarDiseno(campo, valor) {
+  tocar(e => {
+    const d = e.diseno || deFamilia('galeon');
+    let n = campo === 'familia' ? deFamilia(valor, d.material, FAMILIAS[valor].adornos || d.adornos.filter(a => a !== 'escudos'))
+      : campo === 'adorno' ? {...d, adornos: valor[1] ? [...d.adornos, valor[0]] : d.adornos.filter(a => a !== valor[0])} : {...d, [campo]: valor};
+    const previos = d.material === 'normal' ? {...e.colores} : d.previos;
+    if (campo === 'material') Object.assign(e.colores, valor === 'normal' ? previos || MATERIALES.normal.colores : MATERIALES[valor].colores);
+    n.previos = previos;
+    e.diseno = validarDiseno(n);
+  });
+  confirmar(); pintarPanel();
+}
+/* al cambiar el casco puede que algo ya no entre: no se borra, se ve en rojo */
+function textoHuecos() {
+  const ci = contextoInt(est), cc = contextoCub(est);
+  const s = Object.entries(est.salas).filter(([id, v]) => !salaCabe(ci, v, id)).length, m = Object.entries(est.elementos).filter(([id, v]) => !cabeElemento(cc, v, id)).length;
+  return s || m ? '⚠ En este casco no caben ' + [s && s + (s === 1 ? ' habitación' : ' habitaciones'), m && m + (m === 1 ? ' elemento de cubierta' : ' elementos de cubierta')].filter(Boolean).join(' y ') + ': se ven en rojo y no se borran.' : '';
+}
 function pintarPanel() {
   const p = $('#panel'), ed = editor();
   if (!p.dataset.crew || p.dataset.crew !== crew + (ed ? 1 : 0)) {
@@ -406,6 +442,7 @@ function pintarPanel() {
     p.innerHTML = (ed ? '' : '<p class="ast-nota">Solo lectura: puedes girar la cámara, pero para cambiar el barco hay que iniciar sesión con una cuenta de editor.</p>') +
       '<fieldset ' + (ed ? '' : 'disabled') + '>' +
       '<details open><summary>Barco</summary><label class="fila"><span>Nombre</span><input type="text" data-n="nombre" maxlength="60" placeholder="Nombre del barco"></label></details>' +
+      seccionDiseno() +
       '<details open><summary>Tamaño</summary>' + ctlLog('eslora', 'Eslora (largo)') + ctlLog('manga', 'Manga (ancho)') + ctl('cubiertas', 'Cubiertas interiores') + ctl('mastiles', 'Mástiles') + '</details>' +
       '<details open><summary>Colores</summary><div class="colores">' + COLORES.map(([k, n]) => '<label><input type="color" data-c="' + k + '"><span>' + n + '</span></label>').join('') + '</div></details>' +
       '<details open><summary>Bandera</summary><div class="bandera"><button type="button" class="simbolo" data-a="simbolo" title="Elegir símbolo"></button>' +
@@ -426,6 +463,7 @@ function pintarPanel() {
     }
   }
   pintarTamano();
+  pintarDiseno(p);
   p.querySelectorAll('input[data-n]:not([data-log])').forEach(i => { if (document.activeElement !== i) i.value = est[i.dataset.n]; });
   p.querySelectorAll('[data-o]').forEach(o => { o.textContent = est[o.dataset.o]; });
   p.querySelectorAll('input[data-c]').forEach(i => { i.value = est.colores[i.dataset.c]; });
@@ -472,6 +510,12 @@ panel.addEventListener('input', ev => {
   else return;
   pintarTamano();
 });
+panel.addEventListener('change', ev => {
+  const c = ev.target;
+  if (!editor()) return;
+  if (c.dataset.d) cambiarDiseno(c.dataset.d, c.value);
+  else if (c.dataset.ad) cambiarDiseno('adorno', [c.dataset.ad, c.checked]);
+});
 panel.addEventListener('change', ev => { if (ev.target.dataset.num && editor()) { const v = Math.round(+ev.target.value); if (v) { tocar(e => { ponerMedida(e, ev.target.dataset.num, v); }); confirmar(); } pintarPanel(); return; } if (ev.target.dataset.n || ev.target.dataset.c || ev.target.dataset.b || ev.target.dataset.mc) { confirmar(); pintarPanel(); } });
 panel.addEventListener('click', async ev => {
   const m = ev.target.closest('[data-m]');
@@ -486,6 +530,7 @@ panel.addEventListener('click', async ev => {
     if (edic.activo() && catCub) panel.scrollTop += catCub.el.getBoundingClientRect().top - panel.getBoundingClientRect().top - 8;      // el catálogo, a la vista
     return;
   }
+  if (ac && ac.dataset.a === 'galeon' && editor()) { tocar(e => { if (e.diseno && e.diseno.material !== 'normal') Object.assign(e.colores, e.diseno.previos || MATERIALES.normal.colores); e.diseno = null; }); confirmar(); pintarPanel(); return; }
   if (ac && ac.dataset.a === 'mc-orig' && editor()) { tocar(e => { e.mascaron.color = ''; }); confirmar(); pintarPanel(); return; }
   if (ac && ac.dataset.a === 'heredar' && editor()) { convertirAntiguas(); return; }
   if (ac && ac.dataset.a === 'vaciar-cub') { edic.vaciar(); return; }

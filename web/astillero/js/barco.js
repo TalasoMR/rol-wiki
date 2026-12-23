@@ -6,7 +6,8 @@ import {Sopa, color} from './sopa.js';
 import {anadirElementos, TIPOS_CUBIERTA} from './cubierta.js';
 import {crearBandera} from './banderas.js';
 import {poner, matriz, paleta, anclaDe} from './piezas.js';
-import {esGigante, medidasG, semiG, corteG, mastilesG, piezasG, construirG} from './gigante.js';
+import {generado, medidasG, semiG, corteG, mastilesG, piezasG, construirG} from './gigante.js';
+import {validarDiseno} from './diseno.js';
 
 export const LIMITES = {eslora: [12, 1500], manga: [5, 650], cubiertas: [0, 60], mastiles: [1, 36]};
 /* lo máximo crece con la eslora (hasta 30 m, igual que siempre) */
@@ -15,6 +16,7 @@ export const maxCubiertas = L => L <= 30 ? 4 : Math.min(60, 4 + Math.floor((L - 
 export const COLORES = [['casco', 'Casco'], ['franjas', 'Franjas y detalles'], ['madera', 'Madera de cubierta'],
   ['velas', 'Velas'], ['barandillas', 'Barandillas'], ['adornos', 'Adornos']];
 export const POR_DEFECTO = () => ({
+  diseno: null,
   nombre: '', eslora: 20, manga: 8, cubiertas: 2, mastiles: 3,
   colores: {casco: '#6b3f22', franjas: '#d9a441', madera: '#c69a62', velas: '#efe3c2', barandillas: '#4a2c17', adornos: '#d9a441'},
   bandera: {icono: 'pirate-skull', color: '#f3e6c8', fondo: '#1b1b22', forma: 'rect'},
@@ -22,7 +24,7 @@ export const POR_DEFECTO = () => ({
 });
 /* por debajo de 15 m no caben cuatro mástiles: las velas y las cofas se pisan */
 export const maxMastiles = L => L < 15 ? 3 : L <= 30 ? 4 : Math.min(36, 4 + Math.floor((L - 30) / 45));
-export const CLAVES = ['nombre', 'eslora', 'manga', 'cubiertas', 'mastiles', 'colores', 'bandera', 'mascaron', 'elementos', 'salas'];
+export const CLAVES = ['nombre', 'eslora', 'manga', 'cubiertas', 'mastiles', 'colores', 'bandera', 'mascaron', 'elementos', 'salas', 'diseno'];
 
 const mate = (x, a, b) => Math.min(b, Math.max(a, x));
 const suave = x => { x = mate(x, 0, 1); return x * x * (3 - 2 * x); };
@@ -43,6 +45,7 @@ export function normalizar(d) {
   e.mascaron = {tipo: typeof m.tipo === 'string' ? m.tipo : e.mascaron.tipo, color: (hex(m.color) || '').toLowerCase() === '#d9a441' ? '' : (hex(m.color) || '')};   // el dorado era el valor por defecto antiguo: no cuenta como elegido
   e.elementos = elementosValidos(d.elementos);
   e.salas = salasValidas(d.salas);
+  e.diseno = validarDiseno(d.diseno);
   return e;
 }
 const TIPOS_EL = () => TIPOS_CUBIERTA;
@@ -79,7 +82,7 @@ function salasValidas(m) {
 /* Alturas en proporción a la eslora, como las piezas del casco: cada cubierta interior mide 1,7 m de suelo a suelo (0,6 sobre el agua y 1,1 bajo ella);
    bajo la más baja queda la bodega (la base del casco), de 1,8 + 0,07·eslora. Alcázar (1,80 m) y castillo (1,40 m) tienen altura fija. */
 export function medidas(e) {
-  if (esGigante(e)) return medidasG(e);
+  if (generado(e)) return medidasG(e);
   const L = e.eslora, B = e.manga, deckY = 1.0 + 0.04 * L + 0.6 * e.cubiertas, keelY = -(0.8 + 0.03 * L + 1.1 * e.cubiertas), hb = 1.8 + 0.07 * L, borda = 0.7 + 0.02 * Math.min(L, 30);
   const n = Math.max(1, Math.round((L - 10) / 2));
   return {L, B, borda, H: deckY - keelY, keelY, deckY, hb, fb: hb / 3.2, fo: borda / 1.1, sy: B / 8, n, fx: (L - 10) / (2 * n),
@@ -191,7 +194,7 @@ function obenques(d, m, poner1) {
 
 /* piezas que necesita el barco (para pedirlas todas de una vez) */
 export function piezasDe(e) {
-  if (esGigante(e)) return piezasG(e);
+  if (generado(e)) return piezasG(e);
   const l = ['casco/alcazar_popa', 'casco/castillo_proa', 'casco/casco_popa_base', 'casco/casco_proa_base', 'casco/casco_medio_base', 'casco/casco_medio_borda',
     'aparejo/mastil', 'aparejo/verga', 'aparejo/vela_cuadra', 'aparejo/cofa', 'aparejo/asta_bandera', 'aparejo/bauspres', 'aparejo/vela_foque', 'aparejo/timon_pala', 'aparejo/obenques'];
   if (e.cubiertas > 0) l.push('casco/casco_popa_piso', 'casco/casco_proa_piso', 'casco/casco_medio_piso');
@@ -202,7 +205,7 @@ export function piezasDe(e) {
 
 export function construir(est, opc = {}) {
   const e = normalizar(est);
-  if (esGigante(e)) return construirG(e, opc, anadirElementos);
+  if (generado(e)) return construirG(e, opc, anadirElementos);
   const d = medidas(e), pal = paleta(e.colores), S = new Sopa(), V = new Sopa(), grupo = new THREE.Group(), banderas = [];
   const dk = d.deckY, sy = d.sy;
 

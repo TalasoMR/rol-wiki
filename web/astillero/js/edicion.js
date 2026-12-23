@@ -83,7 +83,7 @@ export function iniciarEdicion(X) {
   /* en los barcos gigantes la cuadrícula solo se dibuja alrededor de donde se mira, y se rehace al desplazarse */
   let rejilla = null;
   function centroRejilla() {
-    if (!X.barco().userData.medidas.g) return rejilla = null;
+    if (!X.barco().userData.medidas.grande) return rejilla = null;
     return rejilla = {x: X.control.target.x, z: X.control.target.z, r: 30};
   }
   function cuadro() {

@@ -53,7 +53,7 @@ export function salaCabe(ctx, s, id) {
 }
 /* primer sitio libre de la cubierta para una sala de w×h (de popa a proa) */
 export function sitioLibre(ctx, c, w, h, cerca) {
-  if (ctx.d.g) {          // barcos gigantes: en anillos alrededor de donde se está mirando
+  if (ctx.d.grande) {          // barcos gigantes: en anillos alrededor de donde se está mirando
     const x = Math.round((cerca ? cerca.x : 0) - w / 2), z = Math.round((cerca ? cerca.z : 0) - h / 2);
     for (let r = 0; r <= 400; r += r < 40 ? 1 : 4) {
       const paso = r < 40 ? 1 : 4;
@@ -138,7 +138,7 @@ export function construirInterior(est, o) {
   const ocupadas = new Set();
   const salas = Object.entries(e.salas).filter(([, s]) => s.c === dk.c);
   for (const [, s] of salas) for (const [i, j] of celdasDe(s)) ocupadas.add(i + ',' + j);
-  const foco = ctx.d.g ? o.foco || {x: 0, z: 0, r: 40} : null;
+  const foco = ctx.d.grande ? o.foco || {x: 0, z: 0, r: 40} : null;
   if (!foco) for (const [i, j] of casillasCubierta(ctx, dk.c)) if (!ocupadas.has(i + ',' + j)) caja(S, [i, dk.y - 0.03, j], [0.95, 0.06, 0.95], sueloLibre);
   if (foco) {          // suelo entero de una pieza y casillas solo alrededor de donde se mira
     sueloG(S, ctx.d, dk.y - 0.09, sueloLibre);

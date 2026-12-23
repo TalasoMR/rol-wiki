@@ -7,8 +7,12 @@ import {Sopa, color, prisma, caja} from './sopa.js';
 import {poner, matriz, paleta, pieza} from './piezas.js';
 import {crearBandera} from './banderas.js';
 import {escala} from './escala.js';
+import {formaDe} from './diseno.js';
+import {velamen, adornar} from './aparejos.js';
 
 export const esGigante = e => e.eslora > 60 || e.manga > 13 || e.cubiertas > 4 || e.mastiles > 4;
+/* los gigantes y los barcos con diseño llevan el casco generado aquí; el resto, las piezas del galeón (barco.js) */
+export const generado = e => esGigante(e) || !!e.diseno;
 
 const PISO = 1.7;
 const mate = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -26,10 +30,14 @@ export function medidasG(e) {
   const deckY = 1.0 + 0.04 * Math.min(L, 100) + 0.6 * c + 0.004 * Math.max(0, L - 100);
   const keelY = deckY - hb - PISO * c;
   const nP = mate(1 + Math.floor((kx - 1) / 7), 1, 8), nF = mate(1 + Math.floor((kx - 1) / 10), 1, 6);
-  const lP = 4 * kx, lF = 6 * kx;
+  const forma = formaDe(e.diseno), [np, nf] = forma.niveles, pisosP = np ? nP + np - 1 : 0, pisosF = nf ? nF + nf - 1 : 0;
+  const curvas = {popa: suavizar(forma.popa.ancho), proa: suavizar(forma.proa.ancho)};
+  /* cada proa y popa tiene su largo; entre las dos nunca pasan de tres cuartos de la eslora */
+  const a = forma.popa.largo || 1, b = forma.proa.largo || 1, cabe = Math.max(1, (4 * a + 6 * b) * kx / (0.75 * L));
+  const kp = kx * a / (e.diseno ? cabe : 1), kf = kx * b / (e.diseno ? cabe : 1), lP = 4 * kp, lF = 6 * kf;
   const mastil = Math.min(250, 4 + 0.36 * Math.min(L, 100) + 0.15 * Math.max(0, L - 100) + 0.2 * Math.min(B, 100));
-  return {g: true, L, B, kx, sy, borda: 1.3, H: deckY - keelY, keelY, deckY, hb, fb: hb / 3.2, fo: 1.3 / 1.1,
-    n: 1, fx: 1, mastil, nP, nF, hp: 1.8 * nP, hf: 1.4 * nF, lP, lF, xP: -L / 2 + lP, xF: L / 2 - lF};
+  return {g: true, grande: esGigante(e), forma, curvas, L, B, kx, kp, kf, sy, borda: 1.3, H: deckY - keelY, keelY, deckY, hb, fb: hb / 3.2, fo: 1.3 / 1.1,
+    n: 1, fx: 1, mastil, nP: pisosP, nF: pisosF, hp: 1.8 * pisosP, hf: 1.4 * pisosF, lP, lF, xP: -L / 2 + lP, xF: L / 2 - lF};
 }
 /* el contorno del galeón (NOTAS_CASCO.md): [distancia a la unión con el tramo central, fracción de la semianchura] */
 /* se suavizan (curva que pasa por los puntos) para que en grande la proa no se vea a facetas */
@@ -43,43 +51,56 @@ function suavizar([X, Y]) {
   rx.push(X[X.length - 1]); ry.push(Y[Y.length - 1]);
   return [rx, ry];
 }
-const POPA = suavizar([[0, 1.38, 1.96, 2.40, 2.66, 3.20], [1, 0.945, 0.91, 0.87, 0.835, 0.815]]);
-const PROA = suavizar([[0, 1.35, 2.26, 2.99, 3.62, 4.02, 4.50], [1, 0.935, 0.80, 0.59, 0.31, 0.13, 0]]);
 /* semianchura de la cara del casco (sin las molduras) a lo largo del barco; 0 donde no hay casco */
 export function semiG(d, x) {
   const w = 4 * d.sy;
   if (x >= d.xP && x <= d.xF) return w;
-  if (x < d.xP) { const r = (d.xP - x) / d.kx; return r > 3.201 ? 0 : w * interp(POPA[0], POPA[1], r); }
-  const r = (x - d.xF) / d.kx; return r > 4.501 ? 0 : w * interp(PROA[0], PROA[1], r);
+  const {popa, proa} = d.curvas;
+  if (x < d.xP) { const r = (d.xP - x) / d.kp; return r > 3.201 ? 0 : w * interp(popa[0], popa[1], r); }
+  const r = (x - d.xF) / d.kf; return r > 4.501 ? 0 : w * interp(proa[0], proa[1], r);
 }
 /* cierre del casco hacia la quilla: fracción del ancho según la altura dentro de la bodega (0 quilla, 1 arriba) */
-const FU = [0, 0.08, 0.24, 0.41, 0.58, 0.72, 1], FF = [0.04, 0.36, 0.63, 0.83, 0.95, 1, 1];
-const cierre = (d, y) => interp(FU, FF, (y - d.keelY) / d.hb);
+const FU = [0, 0.08, 0.24, 0.41, 0.58, 0.72, 1];
+const cierre = (d, y) => interp(FU, d.forma.ff, (y - d.keelY) / d.hb);
 export function corteG(d, x, y) {
   if (y < d.keelY || y > d.deckY + 0.05) return 0;
   if (x < d.xP) x = d.xP - (d.xP - x) / estira(d, y);         // abajo la popa es más corta
+  else if (x > d.xF) x = d.xF + (x - d.xF) / estiraProa(d, y);
   return Math.max(0, semiG(d, x) * cierre(d, y) - 0.14);
 }
 /* ---- la forma de la popa, como la del galeón: abajo se recoge en curva hacia la quilla y arriba el espejo se echa hacia atrás ----
    `estira` = cuánto de su largo tiene la popa a cada altura (1 = entera) */
 function estira(d, y) {
-  const t = (y - d.keelY) / (d.deckY - d.keelY);
-  return t >= 1 ? 1 : interp([0, 0.2, 0.4, 0.55, 0.72, 0.86, 1], [0.12, 0.26, 0.42, 0.56, 0.74, 0.9, 1], t);
+  const t = (y - d.keelY) / (d.deckY - d.keelY), [X, Y] = d.forma.popa.estira;
+  return t >= 1 ? 1 : interp(X, Y, t);
 }
+function estiraProa(d, y) {
+  const t = (y - d.keelY) / (d.deckY - d.keelY), p = d.forma.proa.estira;
+  return !p || t >= 1 ? 1 : interp(p[0], p[1], t);
+}
+/* la proa: se recoge abajo y, si es lanzada, se adelanta al subir */
+const curvaProa = d => !!(d.forma.proa.estira || d.forma.proa.lanza);
+export function proaX(d, x, y) {
+  if (x <= d.xF || !curvaProa(d)) return x;
+  const r = x - d.xF, peso = Math.min(1, r / (4.5 * d.kf));
+  const lanza = (d.forma.proa.lanza || 0) * mate(y - (d.deckY - PISO), 0, PISO + d.hf + 2);
+  return d.xF + r * estiraProa(d, y) + lanza * peso;
+}
+export const deforma = (d, x, y) => x < d.xP ? popaX(d, x, y) : proaX(d, x, y);
 /* x de un punto de popa ya con su forma (y la inclinación del espejo, que crece con la altura) */
 export function popaX(d, x, y) {
   if (x >= d.xP) return x;
-  const r = d.xP - x, peso = Math.min(1, r / (3.2 * d.kx));
+  const r = d.xP - x, peso = Math.min(1, r / (3.2 * d.kp));
   /* la galería vuela sobre lo de abajo (como en el galeón) y el espejo sigue echándose atrás hacia arriba */
-  const inclina = mate((y - (d.deckY - PISO)) / PISO, 0, 1) * 1.1 +          // justo en una fila de paneles, para que no haga escalones
-     Math.max(0, Math.min(y, d.deckY + d.hp + 2) - d.deckY) * 0.3;
+  const inclina = mate((y - (d.deckY - PISO)) / PISO, 0, 1) * d.forma.popa.vuelo +          // justo en una fila de paneles, para que no haga escalones
+     Math.max(0, Math.min(y, d.deckY + d.hp + 2) - d.deckY) * d.forma.popa.inclina;
   return d.xP - r * estira(d, y) - inclina * peso;          // lineal en x: los paneles vecinos encajan sin rendijas
 }
 /* puntos de babor, de popa a proa */
 export function babor(d) {
-  const pts = [], w = 4 * d.sy;
-  for (let i = POPA[0].length - 1; i >= 0; i--) pts.push([d.xP - POPA[0][i] * d.kx, w * POPA[1][i]]);
-  for (let i = 0; i < PROA[0].length; i++) pts.push([d.xF + PROA[0][i] * d.kx, w * PROA[1][i]]);
+  const pts = [], w = 4 * d.sy, {popa, proa} = d.curvas;
+  for (let i = popa[0].length - 1; i >= 0; i--) pts.push([d.xP - popa[0][i] * d.kp, w * popa[1][i]]);
+  for (let i = 0; i < proa[0].length; i++) pts.push([d.xF + proa[0][i] * d.kf, w * proa[1][i]]);
   return pts;
 }
 /* trozo del contorno entre dos x */
@@ -89,7 +110,7 @@ function recorrido(pts, popa = true, proa = false) {
   const r = [], par = (a, b, tipo) => { if (Math.hypot(b[0] - a[0], b[1] - a[1]) > 0.05) r.push({a, b, tipo}); };
   for (let i = 1; i < pts.length; i++) par(pts[i - 1], pts[i], 'lado');
   const u = pts[pts.length - 1];
-  if (proa) par(u, [u[0], -u[1]], 'frente');
+  if (proa) par(u, [u[0], -u[1]], 'proa');
   for (let i = pts.length - 1; i > 0; i--) par([pts[i][0], -pts[i][1]], [pts[i - 1][0], -pts[i - 1][1]], 'lado');
   if (popa) par([pts[0][0], -pts[0][1]], pts[0], 'popa');
   return r;
@@ -194,7 +215,8 @@ export function construirG(e, opc, anadirElementos) {
   const dk = d.deckY, w = 4 * d.sy;
   const C = {casco: color(e.colores.casco), oscuro: color(e.colores.casco, -0.25), franjas: color(e.colores.franjas), baranda: color(e.colores.barandillas),
     adorno: color(e.colores.adornos), cristal: new THREE.Color('#7fb4c4'), tejado: color(e.colores.barandillas, 0.06), madera: color(e.colores.madera), claro: color(e.colores.madera, 0.06), tostado: color(e.colores.madera, -0.12), luz: new THREE.Color('#ffd98a')};
-  const trozos = new Map();
+  const trozos = new Map(), F = d.forma;
+  const conProa = curvaProa(d);
   /* reparte paneles de ~2 m por un recorrido, a la altura y */
   function fila(rec, y, tipoDe, altoEsc = 1) {
     let s0 = 0;
@@ -205,8 +227,8 @@ export function construirG(e, opc, anadirElementos) {
         const u = (i + 0.5) / n, x = g.a[0] + dx * u, z = g.a[1] + dz * u, tipo = tipoDe(g, i, x);
         if (!tipo) continue;
         const ex = t.clone().multiplyScalar(largo / n / 2), ey = new THREE.Vector3(0, altoEsc, 0), o = new THREE.Vector3(x, y, z), ez = nor.clone();
-        if (x < d.xP) {                                    // en la popa el panel se inclina con el casco
-          const curva = v => { v.x = popaX(d, v.x, v.y); return v; };
+        if (x < d.xP || (conProa && x > d.xF)) {            // en la popa (y en las proas curvas) el panel sigue al casco
+          const curva = v => { v.x = deforma(d, v.x, v.y); return v; };
           const p0 = curva(o.clone());
           for (const e3 of [ex, ez]) e3.copy(curva(o.clone().add(e3)).sub(p0));
           ey.copy(curva(o.clone().addScaledVector(ey, PISO)).sub(p0).divideScalar(PISO));          // ajustado al pie y a lo alto de la fila
@@ -223,18 +245,20 @@ export function construirG(e, opc, anadirElementos) {
   }
 
   /* ---- piel: franjas por cubierta a la vista, y bajo el agua el cierre hasta la quilla ---- */
-  const contorno = recorrido(babor(d));
+  const contorno = recorrido(babor(d), true, true);
   const banda = (rec, y0, y1, col, f0 = 1, f1 = 1) => {
     for (const g of rec) {
       const dx = g.b[0] - g.a[0], dz = g.b[1] - g.a[1], l = Math.hypot(dx, dz), ox = dz / l * 0.03, oz = -dx / l * 0.03;       // un poco por dentro de los paneles
       S.quad([g.a[0] + ox, y0, g.a[1] * f0 + oz], [g.b[0] + ox, y0, g.b[1] * f0 + oz], [g.b[0] + ox, y1, g.b[1] * f1 + oz], [g.a[0] + ox, y1, g.a[1] * f1 + oz], col);
     }
   };
-  const filas = Math.ceil((dk + 1.5) / PISO);
+  const filas = e.diseno ? Math.max(1, Math.min(Math.ceil((dk + 1.5) / PISO), Math.floor((dk - d.keelY) / PISO))) : Math.ceil((dk + 1.5) / PISO);
+  /* cañoneras según la familia */
+  const panel = (tramoG, k, i) => tramoG.tipo === 'lado' && (F.portas === 'todas' || (F.portas === 'una' && k === 1) || (F.portas === 'pocas' && k === 1 && i % 3 === 1)) ? 'canonera' : 'lisa';
   for (let k = 1; k <= filas; k++) {
     const y = dk - PISO * k;
     banda(contorno, y, y + 1.2, C.casco); banda(contorno, y + 1.2, y + 1.36, C.franjas); banda(contorno, y + 1.36, y + PISO, C.casco);
-    fila(contorno, y, g => g.tipo === 'popa' ? 'lisa' : 'canonera');
+    fila(contorno, y, (tg, i) => panel(tg, k, i));
   }
   {
     const base = dk - PISO * filas, ys = [d.keelY];
@@ -266,24 +290,26 @@ export function construirG(e, opc, anadirElementos) {
   fila(recorrido(tramo(d, d.xP - 0.55, d.xF + 0.55), false), dk, () => 'borda');
 
   /* ---- alcázar de popa y castillo de proa: pisos con ventanas, suelo arriba, borda y escaleras ---- */
-  const xT = d.xP - 3.2 * d.kx, xPunta = d.xF + 4.5 * d.kx;
+  const xT = d.xP - 3.2 * d.kp, xPunta = d.xF + 4.5 * d.kf;
   function castillo(popa) {
     const niveles = popa ? d.nP : d.nF, alto = popa ? 1.8 : 1.4, frente = popa ? d.xP - 0.55 : d.xF + 0.55;
     const x0 = popa ? xT : frente, x1 = popa ? frente : xPunta, pts = tramo(d, x0, x1);
-    const rec = recorrido(pts, popa, false), mw = semiG(d, frente);
+    const rec = recorrido(pts, popa, !popa), mw = semiG(d, frente);
     const muro = popa ? {a: [frente, mw], b: [frente, -mw], tipo: 'frente'} : {a: [frente, -mw], b: [frente, mw], tipo: 'frente'};
     for (let k = 0; k < niveles; k++) {
       const y = dk + alto * k, todo = [...rec, muro];
       banda(todo, y, y + alto, C.casco); banda(todo, y + alto - 0.16, y + alto, C.franjas);
-      fila(todo, y, (g, i, x) => g.tipo === 'frente' ? (Math.abs(i - Math.round(mw)) < 1 ? null : i % 2 ? 'ventana' : 'lisa') : popa && g.tipo !== 'popa' && i % 2 ? 'ventana' : 'lisa', alto / PISO);
+      const v = F.ventanas ? 'ventana' : 'lisa';
+      fila(todo, y, (g, i) => g.tipo === 'frente' ? (Math.abs(i - Math.round(mw)) < 1 ? null : i % 2 ? v : 'lisa') : popa && g.tipo === 'lado' && i % 2 ? v : 'lisa', alto / PISO);
       /* escalera del frente, metida en la cubierta alta como en el galeón */
       const paso = (popa ? 1.56 : 1.30) / 6;
       for (let s = 0; s < 6; s++) caja(S, [frente + (popa ? 0.55 - paso * (s + 0.5) : -0.55 + paso * (s + 0.5)), y + alto * (s + 1) / 12, 0], [paso, alto * (s + 1) / 6, 1.6], C.tostado);
     }
     const arriba = dk + alto * niveles;
-    suelo(arriba - 0.02, x0, x1, popa ? {x0: frente - 1.01, x1: frente, z: 0.85} : {x0: frente, x1: frente + 0.75, z: 0.85});
-    fila(recorrido(pts, false, false), arriba, () => 'borda');
-    balaustrada([muro], arriba);
+    suelo(arriba - 0.02, x0, x1, !niveles ? null : popa ? {x0: frente - 1.01, x1: frente, z: 0.85} : {x0: frente, x1: frente + 0.75, z: 0.85});
+    fila(recorrido(pts, false, !popa), arriba, () => 'borda');
+    if (popa && F.popaId !== 'galeria' && semiG(d, xT) > 0.3) fila([{a: [xT, -semiG(d, xT)], b: [xT, semiG(d, xT)], tipo: 'popa'}], arriba, () => 'borda');
+    if (niveles) balaustrada([muro], arriba);
     return arriba;
   }
   function balaustrada(rec, y) {
@@ -306,14 +332,16 @@ export function construirG(e, opc, anadirElementos) {
     }
   }
   const yPopa = castillo(true), yProa = castillo(false);
-  /* ---- la popa del galeón: balcones con barandilla en cada piso, coronamiento alto y sus dos faroles grandes ---- */
+  /* ---- la popa: galería con balcones (galeón), ventanales sueltos u otros remates ---- */
   {
-    const mw = semiG(d, xT), B2 = mw * 0.94;
-    for (let k = 0; k < d.nP; k++) {
+    const mw = semiG(d, xT), B2 = mw * 0.94, galeria = F.popaId === 'galeria', conVentanas = galeria || (F.ventanas && mw > 1.2);
+    for (let k = 0; conVentanas && k < d.nP; k++) {
       const y = dk + 1.8 * k, n = Math.max(2, Math.round(2 * B2 / 0.7));
+      if (galeria) {
       caja(S, [xT - 0.42, y + 0.06, 0], [0.8, 0.14, 2 * B2 + 0.3], C.franjas);                              // balcón
       caja(S, [xT - 0.78, y + 0.62, 0], [0.13, 0.12, 2 * B2 + 0.3], C.adorno);
       for (let i = 0; i <= n; i++) caja(S, [xT - 0.78, y + 0.34, -B2 + 2 * B2 * i / n], [0.09, 0.5, 0.09], C.adorno);
+      }
       /* ventanales de arco, con su marco dorado */
       const nv = Math.max(3, Math.floor(2 * B2 * 0.92 / 1.6)), hueco = 2 * B2 * 0.92 / nv;
       for (let i = 0; i < nv; i++) {
@@ -323,6 +351,7 @@ export function construirG(e, opc, anadirElementos) {
         caja(S, [xT - 0.29, y + 0.82, z], [0.04, 1.08, 0.06], C.oscuro);
         caja(S, [xT - 0.29, y + 0.95, z], [0.04, 0.06, a - 0.2], C.oscuro);
       }
+      if (!galeria) continue;
       /* tejadillo de madera sobre la galería y jambas en las esquinas */
       const vuela = [[xT - 1.0, y + 1.6], [xT - 0.1, y + 1.98]], ancho = B2 + 0.25;
       S.quad([vuela[0][0], vuela[0][1], -ancho], [vuela[0][0], vuela[0][1], ancho], [vuela[1][0], vuela[1][1], ancho], [vuela[1][0], vuela[1][1], -ancho], C.tejado);
@@ -330,6 +359,7 @@ export function construirG(e, opc, anadirElementos) {
       for (const lado of [-1, 1]) prisma(S, [xT - 0.78, y, lado * (B2 + 0.1)], [xT - 0.95, y + 1.62, lado * (B2 + 0.1)], 0.09, 0.09, 4, C.adorno);
       for (let i = 0; i <= 8; i++) caja(S, [xT - 0.3, y - 0.14, -B2 * 0.9 + B2 * 1.8 * i / 8], [0.4, 0.28, 0.22], C.franjas);   // ménsulas
     }
+    if (galeria && d.nP) {
     /* coronamiento: se arquea por el centro */
     const N = 16, alto = z => yPopa + 0.95 + Math.cos(z / mw * Math.PI / 2) * Math.min(3, 1.0 + 0.012 * d.B);
     for (let i = 0; i < N; i++) {
@@ -345,19 +375,45 @@ export function construirG(e, opc, anadirElementos) {
       prisma(S, [xT - 0.15, y + 1.2 * g, z], [xT - 0.15, y + 1.55 * g, z], 0.34 * g, 0.02, 6, C.adorno);
       for (let y = dk - PISO * 2; y < yPopa + 1.3; y += PISO / 4) prisma(S, [xT, y, lado * mw], [xT, Math.min(y + PISO / 4, yPopa + 1.3), lado * mw], 0.13, 0.13, 6, C.adorno);
     }
+    } else if (F.popaId === 'alta') {
+      const y = yPopa + 0.9 + Math.min(2.5, 0.02 * d.L);
+      S.quad([xT - 0.05, yPopa, -mw], [xT - 0.05, yPopa, mw], [xT - 0.35, y, mw * 0.85], [xT - 0.35, y, -mw * 0.85], C.casco);
+      prisma(S, [xT - 0.4, y, -mw * 0.85], [xT - 0.4, y, mw * 0.85], 0.16, 0.16, 4, C.adorno);
+      for (const lado of [-1, 1]) prisma(S, [xT - 0.05, yPopa, lado * mw], [xT - 0.4, y, lado * mw * 0.85], 0.14, 0.14, 4, C.adorno);
+    }
     /* proa: la roda y las dos molduras doradas que suben hasta el mascarón */
-    prisma(S, [xPunta, -1, 0], [xPunta, yProa + 1.3, 0], 0.3, 0.3, 6, C.adorno);
+    const tramos = conProa ? 12 : 1, pie = Math.max(-1, d.keelY + 0.1);
+    for (let i = 0; i < tramos; i++) prisma(S, [xPunta, pie + (yProa + 1.3 - pie) * i / tramos, 0], [xPunta, pie + (yProa + 1.3 - pie) * (i + 1) / tramos, 0], 0.3, 0.3, 6, C.adorno);
     const g = Math.min(d.kx, 45);
-    for (const lado of [-1, 1]) for (const [y0, y1, r] of [[dk - 0.2, dk + 0.1, 0.11], [dk - 1.4, dk - 0.5, 0.09]]) {
-      const x0 = d.xF + 2.3 * d.kx, z0 = lado * (semiG(d, x0) + 0.2);
+    if (F.proaId === 'galeon') for (const lado of [-1, 1]) for (const [y0, y1, r] of [[dk - 0.2, dk + 0.1, 0.11], [dk - 1.4, dk - 0.5, 0.09]]) {
+      const x0 = d.xF + 2.3 * d.kf, z0 = lado * (semiG(d, x0) + 0.2);
       const medio = [xPunta + 0.15 * g, y0 - 0.25, lado * 0.45 * g];
       prisma(S, [x0, y0, z0], medio, r * Math.sqrt(g), r * Math.sqrt(g), 5, C.franjas);
       prisma(S, medio, [xPunta + 0.9 * g, y1, lado * 0.1 * g], r * Math.sqrt(g), r * Math.sqrt(g) * 0.6, 5, C.franjas);
     }
   }
 
+  /* ---- arrufo: la borda sube hacia las puntas (drakkar, junco, goleta…) ---- */
+  for (const [alto, xa, xb, base] of [[F.popa.arrufo, xT, d.xP, yPopa], [F.proa.arrufo, xPunta, d.xF, yProa]]) {
+    if (!alto) continue;
+    const sube = x => alto * Math.min(2.5, Math.sqrt(d.kx)) * Math.pow(mate((x - xb) / (xa - xb), 0, 1), 2), N = 12;
+    for (let i = 0; i < N; i++) {
+      const a = xb + (xa - xb) * i / N, b = xb + (xa - xb) * (i + 1) / N, wa = semiG(d, a), wb = semiG(d, b), y = base + d.borda - 0.06;
+      for (const s of [1, -1]) {
+        S.quad([a, y, s * wa], [b, y, s * wb], [b, y + sube(b), s * wb], [a, y + sube(a), s * wa], C.casco);
+        prisma(S, [a, y + sube(a), s * wa], [b, y + sube(b), s * wb], 0.09, 0.09, 4, C.adorno);
+      }
+      if (i === N - 1) S.quad([b, y, -wb], [b, y, wb], [b, y + sube(b), wb], [b, y + sube(b), -wb], C.casco);
+    }
+  }
+  if (F.proaId === 'espolon') {
+    const y = 0.35, x = proaX(d, xPunta, y), l = mate(0.12 * d.L, 1.5, 30);
+    prisma(S, [x - l, y, 0], [x + 0.2, y, 0], 0.6 * Math.sqrt(d.kx), 0.45 * Math.sqrt(d.kx), 8, C.oscuro);
+    prisma(S, [x + 0.2, y, 0], [x + l, y - 0.1, 0], 0.45 * Math.sqrt(d.kx), 0.02, 8, C.baranda);
+  }
+
   /* ---- todo lo construido hasta aquí toma la forma de la popa; después, el timón, que va por el canto de atrás ---- */
-  for (let i = 0; i < S.p.length; i += 3) S.p[i] = popaX(d, S.p[i], S.p[i + 1]);
+  for (let i = 0; i < S.p.length; i += 3) S.p[i] = deforma(d, S.p[i], S.p[i + 1]);
   {
     const gr = Math.min(d.kx, 8), tope = Math.max(0.9, d.keelY + d.hb), punto = y => [popaX(d, xT, y), y, 0];
     for (let k = 0; k < 6; k++) {
@@ -389,41 +445,31 @@ export function construirG(e, opc, anadirElementos) {
       escala(ponOb, A.clone().setZ(A.z + lado * 0.2), B.clone().setZ(B.z + lado * 0.2), new THREE.Vector3(x + 0.04, zt, z + lado * m.rm * 0.7), new THREE.Vector3(x - 0.14, zt, z + lado * m.rm * 0.7), 4, fuera, true, paso, g);
     }
   }
-  for (const m of mastiles) {
-    const {h, x, z} = m, k = m.rm / 0.25, g = Math.max(1, h / 16), an = anchoVelas(m);
-    poner(S, V, 'aparejo/mastil', matriz(x, dk, z, 0, k, h / 10, k), pal);
-    const niv = h > 60 ? [[0.22, 0.45, 1.0], [0.48, 0.70, 0.86], [0.73, 0.93, 0.68]] : [[0.30, 0.635, 1.0], [0.715, 0.925, 0.78]];
-    for (const [a, b, f] of niv) {
-      const y = dk + b * h, ancho = an * f, xv = x + m.rm + 0.1 * g;
-      const panza = mate((m.sep - 1.45 * g) / (1.27 * g), 0.55, 1) * g;
-      poner(S, V, 'aparejo/verga', matriz(xv, y, z, 0, g, g, (ancho + 0.7) / 6), pal);
-      poner(S, V, 'aparejo/vela_cuadra', matriz(xv, y, z, 0, panza, (b - a) * h / 4, ancho / 6), pal);
+  /* roda y codaste curvados de drakkar y barcos de roda curva */
+  if (F.popaId === 'curva') voluta(xT, yPopa, -1);
+  if (F.proaId === 'curva') voluta(xPunta, yProa, 1);
+  function voluta(x0, y0, s) {
+    const R = mate(0.13 * d.L, 1.6, 22), sube = (F[s < 0 ? 'popa' : 'proa'].arrufo || 0) * Math.min(2.5, Math.sqrt(d.kx));
+    const arriba = y0 + d.borda + sube - 0.2, grosor = 0.12 + 0.035 * R;
+    /* la roda (o el codaste) sube hasta el final del arrufo y de ahí se enrosca */
+    for (let i = 0; i < 8; i++) {
+      const y1 = y0 - 0.5 + (arriba - y0 + 0.5) * i / 8, y2 = y0 - 0.5 + (arriba - y0 + 0.5) * (i + 1) / 8;
+      prisma(S, [deforma(d, x0, y1), y1, 0], [deforma(d, x0, y2), y2, 0], grosor, grosor, 6, C.adorno);
     }
-    if (g < 3 || m === principal) poner(S, V, 'aparejo/cofa', matriz(x, dk + 0.70 * h, z, 0, g, g, g), pal);
-    obenques(m);
-    const hF = Math.max(1.5, h * 0.09);
-    poner(S, V, 'aparejo/asta_bandera', matriz(x, dk + h - 0.02, z, 0, 1.3 * g, hF * 1.1 / 1.6, 1.3 * g), pal);
-    if (banderas.length < 8 || m === principal) {
-      const b = crearBandera(e.bandera, hF);
-      b.malla.position.set(x, dk + h + 0.2 + hF / 2, z);
-      grupo.add(b.malla); banderas.push(b);
+    let p = [deforma(d, x0, arriba), arriba, 0];
+    for (let i = 1; i <= 14; i++) {
+      const u = i / 14, a = u * 4.2, r = R * (1 - 0.55 * u);
+      const q = [p[0] + s * Math.sin(a) * r * 0.22, p[1] + Math.cos(a) * r * 0.22, 0];
+      prisma(S, p, q, grosor * (1 - 0.6 * (u - 1 / 14)), grosor * (1 - 0.6 * u), 6, C.adorno);
+      p = q;
     }
   }
-  /* ---- bauprés, foque y mascarón ---- */
-  {
-    const g = Math.min(d.kx, Math.max(1, d.mastil / 16)), bx = d.xF + 3.05 * d.kx, by = yProa + 0.66, INC = 18 * Math.PI / 180;
-    poner(S, V, 'aparejo/bauspres', matriz(bx, by, 0, 0, g, g, g), pal);
-    const pr = mastiles.reduce((a, b) => b.x > a.x ? b : a);
-    const pu = new THREE.Vector3(bx + Math.cos(INC) * 6.4 * g, by + Math.sin(INC) * 6.4 * g, 0), to = new THREE.Vector3(pr.x, dk + 0.97 * pr.h, 0);
-    const es = new THREE.Vector3(bx, by + 1.2 * g, 0);
-    const c = color(e.colores.velas);
-    V.tri(pu.toArray(), to.toArray(), es.toArray(), c);
-    prisma(S, pu.toArray(), to.toArray(), 0.04 * g, 0.04 * g, 3, C.baranda, false);
-  }
+  velamen({S, V, e, d, pal, C, mastiles, principal, grupo, banderas, obenques, anchoVelas, yProa, xPunta});
+  adornar({S, e, d, C, yPopa, yProa, xT, xPunta});
   const infoEl = anadirElementos(S, pal, e, d, opc);
   if (e.mascaron.tipo !== 'ninguno') {
     const esc = 1.1 * Math.min(d.kx, 45), pm = paleta(e.colores, e.mascaron.color ? {mascaron: e.mascaron.color} : {});
-    poner(S, V, 'mascarones/mascaron_' + e.mascaron.tipo, matriz(xPunta + 0.5 * esc, dk - 0.42 * esc, 0, 0, esc, esc, esc), pm);
+    poner(S, V, 'mascarones/mascaron_' + e.mascaron.tipo, matriz(proaX(d, xPunta, dk - 0.42 * esc) + 0.5 * esc, dk - 0.42 * esc, 0, 0, esc, esc, esc), pm);
   }
 
   const mat = {vertexColors: true, flatShading: true, side: THREE.DoubleSide};
@@ -476,7 +522,8 @@ export function construirG(e, opc, anadirElementos) {
 }
 /* suelo de una cubierta interior: el contorno del casco a esa altura */
 export function sueloG(S, d, y, col) {
-  const k = estira(d, y + 0.6), pts = babor(d).map(([x, w]) => [x < d.xP ? d.xP - (d.xP - x) * k : x, w]), f = cierre(d, y + 0.6);
+  const k = estira(d, y + 0.6), kf = estiraProa(d, y + 0.6), f = cierre(d, y + 0.6);
+  const pts = babor(d).map(([x, w]) => [x < d.xP ? d.xP - (d.xP - x) * k : x > d.xF ? d.xF + (x - d.xF) * kf : x, w]);
   for (let i = 1; i < pts.length; i++) {
     const [a, wa] = pts[i - 1], [b, wb] = pts[i];
     const p = Math.max(0, wa * f - 0.14), q = Math.max(0, wb * f - 0.14);
