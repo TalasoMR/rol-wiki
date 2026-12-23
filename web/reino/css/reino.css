@@ -105,3 +105,8 @@ button.r-oro{cursor:pointer;min-height:0}
   .r-vista{display:grid;grid-template-columns:repeat(2,36px)}
   .r-panel .fila button, .r-panel .fila select{padding:4px 9px;font-size:.88rem}
 }
+.r-panel .mejora select{margin:0 0 4px;vertical-align:top}
+@media (max-width:640px){
+  .r-panel .tipos select{max-width:128px}
+  .r-panel .tipos .botones button{padding:4px 8px}
+}

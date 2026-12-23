@@ -420,10 +420,10 @@ function confirmarObra() {
 }
 
 /* ---- niveles: de uno o de muchos a la vez, siempre en un solo paso ---- */
-/* modo: {suma: 1 | -1} · {a: n} (exactamente n) · {hasta: n} (solo sube hasta n) */
+/* modo: {suma: 1 | -1} · {a: n} (exactamente n) */
 function destino(e, modo) {
   const n = e.nivel || 1, max = nivelMax(e.t);
-  const d = modo.suma ? n + modo.suma : modo.a || Math.max(n, modo.hasta);
+  const d = modo.suma ? n + modo.suma : modo.a;
   return Math.max(1, Math.min(max, d));
 }
 function cambiarNivel(ids, modo) {
@@ -444,6 +444,7 @@ function cambiarNivel(ids, modo) {
   if (frenados) aviso += '; ' + frenados + ' no pueden pasar del nivel de la casa real';
   if (resto - frenados > 0) aviso += '; ' + (resto - frenados) + (modo.suma === 1 ? ' ya al máximo' : modo.suma === -1 ? ' ya al mínimo' : ' ya estaban así');
   aviso += '.';
+  if (ids.length === 1 && k === 1) aviso = Object.values(nuevos)[0].nombre + ': nivel ' + Object.values(nuevos)[0].nivel + '.';
   if (!k) { estado(aviso, true); return pintaPanel(); }
   const tipos = new Set(Object.values(nuevos).map(e => e.t)), t = [...tipos][0];
   const niveles = new Set(Object.values(nuevos).map(e => e.nivel));
@@ -733,16 +734,20 @@ function ficha() {
   const suma = textoAporta(aporta(e));
   if (suma) out += '<p class="chico">Aporta al reino: ' + suma + '</p>';
   if (!editor()) return out + '<p>' + (esc(e.desc) || '<span class="chico">Sin descripción.</span>') + '</p>';
-  if (n < nivelMax(e.t)) {
+  const max = nivelMax(e.t);
+  if (max > 1) {
     const frena = LIMITE_CASA_REAL && e.t !== 'casa_real' && n >= nivelReal();
-    out += '<div class="mejora">' + imagen(e.t, n + 1) + '<div><button type="button" data-a="mejorar"' + (frena ? ' disabled' : '') + '>⬆ Nivel ' + (n + 1) + '</button>' +
-      (frena ? '<p class="chico aviso">Antes hay que mejorar la casa real (está en el nivel ' + nivelReal() + ').</p>' : '') +
-      (textoAporta(aporta(e, n + 1)) ? '<p class="chico">Pasaría a: ' + textoAporta(aporta(e, n + 1)) + '</p>' : '') + '</div></div>';
-  } else if (n > 1) out += '<p class="chico">Nivel máximo.</p>';
+    out += '<div class="mejora">' + imagen(e.t, Math.min(max, n + 1)) + '<div><button type="button" data-a="mejorar"' + (frena || n >= max ? ' disabled' : '') + '>⬆ Mejorar</button>' +
+      '<button type="button" data-a="bajar"' + (n <= 1 ? ' disabled' : '') + '>⬇ Bajar nivel</button>' +
+      '<select id="f-nivel" aria-label="Nivel">' + [1, 2, 3, 4, 5].map(k => '<option value="' + k + '"' + (k === n ? ' selected' : '') + '>Nivel ' + k + '</option>').join('') + '</select>' +
+      (frena && n < max ? '<p class="chico aviso">Antes hay que mejorar la casa real (está en el nivel ' + nivelReal() + ').</p>' : '') +
+      (n < max ? (textoAporta(aporta(e, n + 1)) ? '<p class="chico">Con un nivel más: ' + textoAporta(aporta(e, n + 1)) + '</p>' : '') : '<p class="chico">Nivel máximo.</p>') + '</div></div>';
+  }
   const grupo = delTipo(e.t).length;
   if (grupo > 1) {
-    if (nivelMax(e.t) > 1) out += '<div class="fila grupo"><button type="button" data-a="tipo-mejorar">⬆ Mejorar ' + todos(e.t) + esc(plural(e.t).toLowerCase()) + ' (' + grupo + ')</button>' +
-      '<select id="f-destino" aria-label="Nivel destino"><option value="0">un nivel más</option>' + [2, 3, 4, 5].map(k => '<option value="' + k + '">hasta el nivel ' + k + '</option>').join('') + '</select></div>';
+    const nombre = todos(e.t) + esc(plural(e.t).toLowerCase());
+    if (max > 1) out += '<div class="fila grupo"><button type="button" data-a="tipo-mejorar">⬆ Mejorar ' + nombre + ' (' + grupo + ')</button>' +
+      '<button type="button" data-a="tipo-bajar">⬇ Bajar ' + nombre + '</button><select id="f-destino" aria-label="Poner a nivel ' + nombre + '">' + opcionesNivel.replace('Poner a nivel…', (EDIFICIOS[e.t].fem ? 'Todas' : 'Todos') + ' a nivel…') + '</select></div>';
     out += '<div class="fila"><button type="button" data-a="tipo-marcar">☑ Seleccionar ' + todos(e.t) + 'de este tipo</button></div>';
   }
   out += '<label>Nombre<input id="f-nombre" maxlength="60" value="' + esc(e.nombre) + '"></label><label>Descripción<textarea id="f-desc" rows="2" maxlength="800">' + esc(e.desc) + '</textarea></label>' +
@@ -771,7 +776,7 @@ function panelTipos() {
     const p = por[t], total = p.reduce((a, b) => a + b, 0), uno = nivelMax(t) === 1;
     return '<li data-tipo="' + t + '"><span><b>' + esc(total === 1 ? EDIFICIOS[t].nombre : plural(t)) + '</b> (' + total + ')<small>' +
       (uno ? 'Un solo nivel' : p.map((k, n) => k ? k + ' en nivel ' + (n + 1) : '').filter(Boolean).join(' · ')) + '</small></span>' +
-      (editor() ? '<span class="botones">' + (uno ? '' : '<button type="button" data-a="t-subir" title="Subir todos un nivel">⬆ +1</button><select data-poner aria-label="Poner a nivel">' + opcionesNivel + '</select>') +
+      (editor() ? '<span class="botones">' + (uno ? '' : '<button type="button" data-a="t-subir" title="Subir un nivel ' + todos(t) + 'de este tipo">⬆ +1</button><button type="button" data-a="t-bajar" title="Bajar un nivel ' + todos(t) + 'de este tipo">⬇ −1</button><select data-poner aria-label="Poner a nivel">' + opcionesNivel + '</select>') +
         '<button type="button" data-a="t-marcar" title="Seleccionar ' + todos(t) + 'de este tipo">☑</button></span>' : '') + '</li>';
   });
   return cabecera('Por tipo') + '<ul class="tipos">' + filas.join('') + '</ul>';
@@ -834,9 +839,12 @@ $('#panel').addEventListener('click', e => {
   else if (d.a === 'otro') { colocando = null; obra = null; sinFantasma(); }
   else if (d.a === 'confirmar') return confirmarObra();
   else if (d.a === 'mejorar') return cambiarNivel([sel], {suma: 1});
-  else if (d.a === 'tipo-mejorar') { const n = +$('#f-destino').value; return cambiarNivel(delTipo(edificios[sel].t), n ? {hasta: n} : {suma: 1}); }
+  else if (d.a === 'bajar') return cambiarNivel([sel], {suma: -1});
+  else if (d.a === 'tipo-mejorar') return cambiarNivel(delTipo(edificios[sel].t), {suma: 1});
+  else if (d.a === 'tipo-bajar') return cambiarNivel(delTipo(edificios[sel].t), {suma: -1});
   else if (d.a === 'tipo-marcar') return marcarTipo(edificios[sel].t);
   else if (d.a === 't-subir') return cambiarNivel(delTipo(b.closest('li').dataset.tipo), {suma: 1});
+  else if (d.a === 't-bajar') return cambiarNivel(delTipo(b.closest('li').dataset.tipo), {suma: -1});
   else if (d.a === 't-marcar') return marcarTipo(b.closest('li').dataset.tipo);
   else if (d.a === 'sel-subir') return cambiarNivel([...marcados], {suma: 1});
   else if (d.a === 'sel-bajar') return cambiarNivel([...marcados], {suma: -1});
@@ -857,6 +865,8 @@ $('#panel').addEventListener('input', e => {
 });
 $('#panel').addEventListener('change', e => {
   const n = +e.target.value;
+  if (e.target.id === 'f-nivel') { cambiarNivel([sel], {a: n}); return; }
+  if (e.target.id === 'f-destino') { if (n) cambiarNivel(delTipo(edificios[sel].t), {a: n}); return; }
   if (e.target.id === 'f-sel-nivel') { if (n) cambiarNivel([...marcados], {a: n}); return; }
   if ('poner' in e.target.dataset) { if (n) cambiarNivel(delTipo(e.target.closest('li').dataset.tipo), {a: n}); return; }
   const x = edificios[sel];
