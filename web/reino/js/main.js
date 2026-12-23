@@ -9,6 +9,7 @@ import {PUNTOS, NIVELES_REINO} from '../estadisticas.js';
 import {crearTerreno} from './terreno.js';
 import {crearCamara, gestos} from './camara.js';
 import {crearMinimapa} from './minimapa.js';
+import {crearVida} from './vida.js';
 import * as datos from './datos.js';
 
 const $ = s => document.querySelector(s);
@@ -66,6 +67,7 @@ const lienzo = $('#lienzo');
 const renderer = new THREE.WebGLRenderer({canvas: lienzo, antialias: true, powerPreference: 'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio || 1, movil ? 1.5 : 2));
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.shadowMap.autoUpdate = false;          // las sombras solo se rehacen cuando cambia algo (la gente lleva la suya)
 const escena = new THREE.Scene();
 escena.background = new THREE.Color('#b9dbe8');
 escena.fog = new THREE.Fog('#b9dbe8', 200, 700);
@@ -78,6 +80,12 @@ let sucio = true, mapaListo = false;
 const terreno = crearTerreno(escena, mapa);
 const cam = crearCamara(lienzo, mapa, () => { sucio = true; });
 const mini = crearMinimapa($('#minimapa'), mapa, cam, () => edificios);
+
+/* ---- gente y animales (solo decorativos). Se apagan con el botón 🚶 (se recuerda en cada aparato) ---- */
+const vida = crearVida(escena, mapa, () => edificios, (...a) => postura(...a), () => totales().t.población, movil);
+let verVida = true;
+try { verVida = localStorage.getItem('reino_vida') !== '0'; } catch (e) {}
+vida.activar(verVida);
 
 /* ---- edificios: una malla instanciada por modelo ---- */
 const grupoEd = new THREE.Group(); escena.add(grupoEd);
@@ -725,6 +733,7 @@ function pintaBotones() {
   document.body.classList.toggle('es-editor', editor());
   $('#cuadricula').classList.toggle('on', verRejilla);
   $('#varios').classList.toggle('on', varios);
+  $('#vida').classList.toggle('on', verVida);
   for (const b of document.querySelectorAll('[data-modo]')) b.classList.toggle('on', b.dataset.modo === modo);
 }
 function ficha() {
@@ -883,6 +892,11 @@ $('#historial').onclick = () => {
   if (verHistorial) { sel = null; if (!dejarHistorial) try { dejarHistorial = datos.escucharHistorial(l => { historial = l; if (verHistorial) pintaPanel(); }, e => { estado('No se puede leer el historial (' + (e.code || e.message) + ').', true); }); } catch (e) { historial = []; } }
   pintaPanel();
 };
+$('#vida').onclick = () => {
+  verVida = !verVida; vida.activar(verVida); if (verVida) vida.cambiado();
+  try { localStorage.setItem('reino_vida', verVida ? '1' : '0'); } catch (e) {}
+  pintaBotones(); sucio = true;
+};
 $('#varios').onclick = () => {
   if (varios) return soltar();
   if (modo === 'terreno') { modo = 'construir'; pincelMarca.visible = false; }
@@ -991,20 +1005,30 @@ function ajustar() {
   renderer.setSize(w, h, false); cam.camara.aspect = w / h; cam.camara.updateProjectionMatrix(); sucio = true;
 }
 new ResizeObserver(ajustar).observe($('#escena'));
-function cuadro() {
+/* se dibuja cuando algo cambia; con gente en pantalla, además a 30 cuadros por segundo (24 en móvil).
+   Con la pestaña oculta el navegador no llama a `cuadro`, así que todo queda en pausa. */
+let antes = 0;
+function cuadro(ahora = 0) {
   requestAnimationFrame(cuadro);
-  if (!sucio || !mapaListo) return;
+  if (!mapaListo) return;
+  const paso = ahora - antes, anima = !document.hidden && vida.visible(cam.v.dist) && paso >= (movil ? 40 : 31);
+  if (!sucio && !anima) return;
+  if (anima) antes = ahora;
+  const dt = anima ? Math.min(0.1, paso / 1000) : 0;
+  if (!sucio) { vida.paso(dt, cam.v.dist); renderer.render(escena, cam.camara); return; }
   sucio = false;
+  renderer.shadowMap.needsUpdate = true;
   cam.colocar();
   if (terreno.actualizar(cam.v, cam.v.dist)) sucio = true;
-  if (edSucios) { montaEdificios(); edSucios = false; if (sel && edificios[sel]) { const e = edificios[sel]; ponMarca(seleccion, e.t, e.i, e.j, e.g); } }
+  if (edSucios) { montaEdificios(); edSucios = false; vida.cambiado(); if (sel && edificios[sel]) { const e = edificios[sel]; ponMarca(seleccion, e.t, e.i, e.j, e.g); } }
   montaRejilla();
   const v = cam.v, r = Math.max(20, Math.min(70, v.dist * 0.45));
   sol.target.position.set(v.x, v.y, v.z); sol.position.set(v.x + 35, v.y + 60, v.z + 22);
   Object.assign(sol.shadow.camera, {left: -r, right: r, top: r, bottom: -r, near: 5, far: 180}); sol.shadow.camera.updateProjectionMatrix();
   escena.fog.near = v.dist + 60; escena.fog.far = v.dist + 400;
+  vida.paso(dt, cam.v.dist);
   renderer.render(escena, cam.camara);
   mini.dibujar();
 }
 cam.colocar(); pintaBotones(); ajustar(); cuadro();
-window.__reino = {cam, renderer, edificios: () => edificios, marcados};
+window.__reino = {cam, renderer, vida, edificios: () => edificios, marcados};
