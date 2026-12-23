@@ -44,7 +44,11 @@ export const COSTES = {
   jardin:      [25, 40, 65, 100, 150],
   farola:      [5, 8, 12, 18, 28],
   bandera:     [8, 12, 18, 28, 42],
-  arbol:       [3, 5, 8, 12, 18]
+  arbol:       [3, 5, 8, 12, 18],
+  // Piezas de un solo nivel
+  puente:      [80],
+  cascada:     [40],
+  pared_roca:  [15]
 };
 /* parte del oro invertido que se recupera al derribar (0.5 = la mitad). El pueblo inicial no costó oro: no devuelve nada. */
 export const REEMBOLSO = 0.5;

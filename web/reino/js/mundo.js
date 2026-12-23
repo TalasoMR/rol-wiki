@@ -7,7 +7,8 @@ export const TROZO = 40;              // casillas por lado de cada documento gua
 export const NT = N / TROZO;          // documentos por lado
 export const SUELOS = [['Hierba', '#7ba24a'], ['Roca', '#8d8a84'], ['Tierra', '#a07a4f'], ['Nieve', '#eef3f6'], ['Camino', '#c6ab78'], ['Agua', '#3f8fb5']];
 export const AGUA = 5, CAMINO = 4, NIEVE = 3, ROCA = 1;
-export const ADORNOS = ['', 'Pino', 'Pino alto', 'Roca', 'Peñasco', 'Arbusto'];
+export const ADORNOS = ['', 'Pino', 'Pino alto', 'Roca', 'Peñasco', 'Arbusto', 'Piedra de río'];
+export const PIEDRA_RIO = 6;          // la única que va dentro del agua
 
 /* los vértices del borde derecho e inferior van en el último trozo */
 export const anchoV = c => c === NT - 1 ? TROZO + 1 : TROZO;

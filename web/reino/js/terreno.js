@@ -1,7 +1,7 @@
 /* Terreno por trozos (dos niveles de detalle), árboles y rocas instanciados, y montañas de fondo. */
 import * as THREE from 'three';
 import {N, V, ESCALON, TROZO, NT, SUELOS, AGUA, CAMINO, alturaEn} from './mundo.js';
-import {geoAdorno} from './modelos.js';
+import {geoAdorno, variantes} from './modelos.js';
 
 const R = 20, NR = N / R;              // trozos de dibujo (para descartar lo que no se ve)
 const COL = SUELOS.map(s => new THREE.Color(s[1]));
@@ -74,11 +74,15 @@ export function crearTerreno(escena, m) {
     for (let j = a.cz * TROZO; j < (a.cz + 1) * TROZO; j++) for (let i = a.cx * TROZO; i < (a.cx + 1) * TROZO; i++) {
       const t = m.d[j * N + i];
       if (!t) continue;
-      if (!listas.has(t)) listas.set(t, []);
-      listas.get(t).push([i, j]);
+      const clave = t * 10 + Math.floor(hash(i + 5, j + 11) * variantes(t));      // el tipo y su variante
+      if (!listas.has(clave)) listas.set(clave, []);
+      listas.get(clave).push([i, j]);
     }
-    for (const [t, celdas] of listas) {
-      const malla = new THREE.InstancedMesh(geoAdorno(t, a.nivel), mat, celdas.length);
+    a.faltan = false;
+    for (const [clave, celdas] of listas) {
+      const t = Math.floor(clave / 10), geo = geoAdorno(t, a.nivel, clave % 10);
+      if (!geo) { a.faltan = true; continue; }
+      const malla = new THREE.InstancedMesh(geo, mat, celdas.length);
       celdas.forEach(([i, j], k) => {
         const x = i + 0.5 + (hash(i, j) - 0.5) * 0.5, z = j + 0.5 + (hash(j, i) - 0.5) * 0.5, s = 0.8 + hash(i + 7, j) * 0.5;
         P.set(x, alturaEn(m, x, z) - 0.08, z); Q.setFromAxisAngle(EJE, hash(i, j + 3) * 6.283); S.setScalar(s);
@@ -95,7 +99,7 @@ export function crearTerreno(escena, m) {
   const fbm = (x, z) => ruido(x, z) * 0.6 + ruido(x * 2.3 + 9, z * 2.3 + 4) * 0.28 + ruido(x * 5.1 + 3, z * 5.1 + 7) * 0.12;
   const ANILLOS = [0, 3, 7, 12, 18, 26, 35, 46, 59, 74, 92, 113, 138, 168, 204, 248, 300, 360], PUNTOS = 4 * N;
   const exterior = new THREE.Mesh(new THREE.BufferGeometry(), mat); escena.add(exterior);
-  const lejanos = new THREE.InstancedMesh(geoAdorno(1, 1), mat, 3200); lejanos.count = 0; lejanos.frustumCulled = false; escena.add(lejanos);
+  const lejanos = new THREE.InstancedMesh(geoAdorno(1, 1) || new THREE.BufferGeometry(), mat, 3200); lejanos.count = 0; lejanos.frustumCulled = false; escena.add(lejanos);
   let fueraSucio = true;
   function montaFuera() {
     /* punto k del contorno cuadrado situado a distancia d del borde del mapa */
@@ -166,6 +170,8 @@ export function crearTerreno(escena, m) {
         adornosSucios.add(Math.floor(z / TROZO) * NT + Math.floor(x / TROZO));
       }
     },
+    /* han llegado modelos: se montan los trozos que los esperaban */
+    modelos() { lejanos.geometry = geoAdorno(1, 1) || lejanos.geometry; adornos.forEach((a, k) => { if (a.faltan) adornosSucios.add(k); }); },
     todo() { fueraSucio = true; trozos.forEach((t, k) => sucios.add(k)); adornos.forEach((a, k) => adornosSucios.add(k)); },
     /* detalle según la distancia a lo que se está mirando; devuelve true si ha cambiado algo */
     actualizar(foco, dist) {

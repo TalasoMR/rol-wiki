@@ -1,10 +1,10 @@
 /* Constructor del reino: escena, herramientas, deshacer/rehacer y guardado. */
 import * as THREE from 'three';
-import {N, V, ESCALON, SUELOS, ADORNOS, AGUA, CAMINO, NT, vacio, pegar, alturaEn} from './mundo.js';
-import {EDIFICIOS, CATEGORIAS, NIVEL_MAX, medidas} from './catalogo.js';
+import {N, V, ESCALON, SUELOS, ADORNOS, AGUA, CAMINO, PIEDRA_RIO, NT, vacio, pegar, alturaEn} from './mundo.js';
+import {EDIFICIOS, CATEGORIAS, nivelMax, medidas} from './catalogo.js';
 import {COSTES, REEMBOLSO} from '../costes.js';
-import {miniatura} from './miniaturas.js';
-import {geoEdificio, geoSuelos} from './modelos.js';
+import {imagen, rellenar} from './miniaturas.js';
+import {geoEdificio, geoSuelos, cuandoLleguen, esperar} from './modelos.js';
 import {PUNTOS, NIVELES_REINO} from '../estadisticas.js';
 import {crearTerreno} from './terreno.js';
 import {crearCamara, gestos} from './camara.js';
@@ -91,14 +91,40 @@ function indexar() {
   }
 }
 const esMuro = (i, j) => { const id = enCelda.get(i + ',' + j); return !!id && !!EDIFICIOS[edificios[id].t].muro; };
+/* altura de un edificio: el puente va de una orilla a la otra (con su pendiente) y la cascada baja del escalón de detrás al de delante */
+function postura(t, i, j, g) {
+  const e = EDIFICIOS[t], [w, h] = medidas(t, g), alto = (a, b) => mapa.h[(j + b) * V + i + a];
+  if (e.cruza) {
+    const lado = l => { let y = 0; for (let k = 0; k <= e.w; k++) y = Math.max(y, g % 2 ? alto(l, k) : alto(k, l)); return y; };
+    const A = lado(0), B = lado(e.h);
+    return {y: (A + B) / 2 * ESCALON, cae: (B - A) * ESCALON / e.h, eje: g % 2 ? 0 : 2, A, B};
+  }
+  if (e.salto) {
+    const pie = [], borde = [];
+    for (let b = 0; b <= h; b++) for (let a = 0; a <= w; a++) ([b === 1, a === 0, b === 0, a === 1][g] ? pie : borde).push(alto(a, b));
+    const y = Math.min(...pie), sube = Math.max(...borde) - y;
+    return {y: y * ESCALON, alto: Math.max(0.3, sube * ESCALON / 1.36), pie, borde};
+  }
+  return {y: alturaEn(mapa, i + w / 2, j + h / 2)};
+}
+const cizalla = new THREE.Matrix4();
+/* matriz de colocar un edificio; x, z = centro de la huella */
+function colocacion(M, p, x, z, giro, largo) {
+  M.compose(new THREE.Vector3(x, p.y, z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), giro), new THREE.Vector3(largo || 1, p.alto || 1, 1));
+  if (p.cae) {
+    cizalla.identity(); cizalla.elements[p.eje * 4 + 1] = p.cae; cizalla.elements[13] = -p.cae * (p.eje ? z : x);
+    M.premultiply(cizalla);
+  }
+  return M;
+}
 function montaEdificios() {
   for (const x of [...grupoEd.children]) { grupoEd.remove(x); x.dispose(); }
   const piezas = new Map(), losas = [];
-  const pon = (modelo, id, x, y, z, giro, largo) => { if (!piezas.has(modelo)) piezas.set(modelo, []); piezas.get(modelo).push({id, x, y, z, giro, largo: largo || 1}); };
+  const pon = (modelo, id, x, p, z, giro, largo) => { if (!piezas.has(modelo)) piezas.set(modelo, []); piezas.get(modelo).push({id, x, p, z, giro, largo}); };
   for (const [id, e] of Object.entries(edificios)) {
     if (!EDIFICIOS[e.t]) continue;
     if (EDIFICIOS[e.t].suelo) { const [w, h] = medidas(e.t, e.g); losas.push({t: e.t, i: e.i, j: e.j, w, h, nivel: e.nivel || 1}); continue; }
-    const [w, h] = medidas(e.t, e.g), x = e.i + w / 2, z = e.j + h / 2, y = alturaEn(mapa, x, z), n = e.nivel || 1;
+    const [w, h] = medidas(e.t, e.g), x = e.i + w / 2, z = e.j + h / 2, y = postura(e.t, e.i, e.j, e.g), n = e.nivel || 1;
     if (!EDIFICIOS[e.t].muro) { pon(e.t + '|' + n, id, x, y, z, -e.g * Math.PI / 2); continue; }
     /* también en diagonal (si no hay ya un camino en ángulo recto), para seguir bordes irregulares */
     const vecinos = [[1, 0], [0, -1], [-1, 0], [0, 1], [1, -1], [-1, -1], [-1, 1], [1, 1]]
@@ -107,21 +133,23 @@ function montaEdificios() {
       /* la hoja va en la dirección en que corre la muralla */
       const v = vecinos[0], otro = vecinos.find(w => w !== v && v && (w[0] * v[0] + w[1] * v[1]) < 0) || v;
       const dx = v ? v[0] - (otro === v ? 0 : otro[0]) : 0, dz = v ? v[1] - (otro === v ? 0 : otro[1]) : 0;
-      pon('puerta|' + n + '|hoja', id, x, y, z, v ? Math.atan2(-dz, dx) : -e.g * Math.PI / 2);
+      pon('puerta|' + n, id, x, y, z, v ? Math.atan2(-dz, dx) : -e.g * Math.PI / 2);
     } else {
       pon(e.t + '|' + n + '|poste', id, x, y, z, 0);
       for (const [a, b] of vecinos) pon(e.t + '|' + n + '|tramo', id, x, y, z, Math.atan2(-b, a), Math.hypot(a, b));
     }
   }
-  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(), EJE = new THREE.Vector3(0, 1, 0);
+  const M = new THREE.Matrix4();
   for (const [modelo, lista] of piezas) {
     const [t, n, parte] = modelo.split('|');
-    const malla = new THREE.InstancedMesh(geoEdificio(t, +n, parte), terreno.material, lista.length);
-    lista.forEach((p, k) => malla.setMatrixAt(k, M.compose(P.set(p.x, p.y, p.z), Q.setFromAxisAngle(EJE, p.giro), S.set(p.largo, 1, 1))));
+    const geo = geoEdificio(t, +n, parte);
+    if (!geo) continue;                 // aún no ha llegado: se vuelve a montar cuando llegue
+    const malla = new THREE.InstancedMesh(geo, terreno.material, lista.length);
+    lista.forEach((p, k) => malla.setMatrixAt(k, colocacion(M, p.p, p.x, p.z, p.giro, p.largo)));
     malla.castShadow = malla.receiveShadow = true; malla.userData.ids = lista.map(p => p.id);
     malla.computeBoundingSphere(); grupoEd.add(malla);
   }
-  suelos.geometry.dispose(); suelos.geometry = geoSuelos(losas, (x, z) => alturaEn(mapa, x, z)); suelos.visible = losas.length > 0;
+  suelos.geometry.dispose(); suelos.geometry = geoSuelos(losas, (i, j) => { const k = j * V + i; return [mapa.h[k] * ESCALON, mapa.h[k + 1] * ESCALON, mapa.h[k + V] * ESCALON, mapa.h[k + V + 1] * ESCALON]; }); suelos.visible = losas.length > 0;
   pintaPoblacion();
 }
 
@@ -154,13 +182,39 @@ const marca = (color, opacidad) => {
 };
 const huella = marca('#4fe06a', 0.45), seleccion = marca('#ffd35a', 0.5), pincelMarca = marca('#ffffff', 0.3);
 const fantasma = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshLambertMaterial({vertexColors: true, flatShading: true, transparent: true, opacity: 0.65, depthWrite: false}));
-fantasma.visible = false; escena.add(fantasma);
-function ponMarca(m, i, j, w, h) { const y = alturaEn(mapa, i + w / 2, j + h / 2); m.position.set(i + w / 2, y + 0.07, j + h / 2); m.scale.set(w, 1, h); m.visible = true; }
+fantasma.visible = false; fantasma.matrixAutoUpdate = false; escena.add(fantasma);
+function ponMarca(m, t, i, j, g) { const [w, h] = medidas(t, g), y = postura(t, i, j, g).y; m.position.set(i + w / 2, y + 0.07, j + h / 2); m.scale.set(w, 1, h); m.visible = true; }
 
+/* el puente apoya sus dos extremos en tierra con agua en medio; la cascada va en un escalón del río */
+function noCabeEnRio(t, i, j, g, salvo) {
+  const [w, h] = medidas(t, g), e = EDIFICIOS[t], p = postura(t, i, j, g);
+  let agua = 0;
+  for (let b = 0; b < h; b++) for (let a = 0; a < w; a++) {
+    const k = (j + b) * N + i + a, otro = enCelda.get((i + a) + ',' + (j + b)), l = g % 2 ? a : b, mojada = mapa.t[k] === AGUA;
+    if (otro && otro !== salvo) return 'Ahí ya hay otro edificio.';
+    if (mapa.d[k]) return 'Quita antes los árboles o las rocas.';
+    if (mojada) agua++;
+    if (e.cruza && mojada && (l === 0 || l === e.h - 1)) return 'Los dos extremos tienen que apoyar en tierra (el río puede medir hasta 4 casillas).';
+  }
+  if (e.salto) {
+    if (agua < w * h) return 'La cascada va dentro del río.';
+    const s = Math.min(...p.borde) - Math.max(...p.pie), dif = x => Math.max(...x) - Math.min(...x);
+    return s < 2 || dif(p.pie) > 2 || dif(p.borde) > 2 ? 'Ponla en un escalón del río, mirando hacia abajo (gírala con ↻).' : '';
+  }
+  if (!agua) return 'El puente tiene que cruzar agua.';
+  if (Math.abs(p.A - p.B) > 4) return 'Una orilla está mucho más alta que la otra: usa «Aplanar».';
+  for (let b = 0; b <= h; b++) for (let a = 0; a <= w; a++) {
+    const l = g % 2 ? a : b, y = mapa.h[(j + b) * V + i + a], tabla = p.A + (p.B - p.A) * l / e.h;
+    if (y > tabla + 1) return 'El terreno tapa el puente.';
+    if ((l === 0 || l === e.h) && tabla - y > 2) return 'La orilla no está llana: usa «Aplanar».';
+  }
+  return '';
+}
 /* motivo por el que no cabe (o '' si cabe) */
 function noCabe(t, i, j, g, salvo) {
   const [w, h] = medidas(t, g);
   if (i < 1 || j < 1 || i + w > N - 1 || j + h > N - 1) return 'Fuera del mapa.';
+  if (EDIFICIOS[t].cruza || EDIFICIOS[t].salto) return noCabeEnRio(t, i, j, g, salvo);
   const base = mapa.h[j * V + i], enCuesta = EDIFICIOS[t].suelo;
   for (let b = 0; b <= h; b++) for (let a = 0; a <= w; a++) {
     const d = Math.abs(mapa.h[(j + b) * V + i + a] - base);
@@ -283,13 +337,15 @@ const esquina = (t, g, p) => { const [w, h] = medidas(t, g); return [Math.round(
 function verFantasma(t, i, j, g, salvo) {
   const motivo = noCabe(t, i, j, g, salvo), [w, h] = medidas(t, g);
   if (i < 0 || j < 0 || i + w > N || j + h > N) { fantasma.visible = huella.visible = false; return motivo; }
-  fantasma.geometry = geoEdificio(t, salvo ? edificios[salvo].nivel : 1, EDIFICIOS[t].muro ? (t === 'puerta' ? 'hoja' : 'poste') : '');
-  fantasma.position.set(i + w / 2, alturaEn(mapa, i + w / 2, j + h / 2) + 0.06, j + h / 2); fantasma.rotation.y = -g * Math.PI / 2; fantasma.visible = true;
-  ponMarca(huella, i, j, w, h); huella.material.color.set(motivo ? '#ff5b4a' : '#4fe06a');
+  const geo = geoEdificio(t, salvo ? edificios[salvo].nivel : 1, EDIFICIOS[t].muro && t !== 'puerta' ? 'poste' : '');
+  verFantasma.ultimo = geo ? null : [t, i, j, g, salvo];      // sin modelo todavía: se repite al llegar
+  if (geo) { fantasma.geometry = geo; colocacion(fantasma.matrix, postura(t, i, j, g), i + w / 2, j + h / 2, -g * Math.PI / 2); fantasma.matrix.elements[13] += 0.06; }
+  fantasma.visible = !!geo;
+  ponMarca(huella, t, i, j, g); huella.material.color.set(motivo ? '#ff5b4a' : '#4fe06a');
   sucio = true;
   return motivo;
 }
-const sinFantasma = () => { fantasma.visible = huella.visible = false; sucio = true; };
+const sinFantasma = () => { verFantasma.ultimo = null; fantasma.visible = huella.visible = false; sucio = true; };
 
 /* los muros se levantan casilla a casilla mientras se arrastra (y se cobran juntos al soltar) */
 function levantar(p) {
@@ -335,7 +391,7 @@ function confirmarObra() {
 /* por qué no se puede subir de nivel (o '') */
 function topeMejora(e) {
   const n = e.nivel || 1;
-  if (n >= NIVEL_MAX) return 'Ya está al nivel máximo.';
+  if (n >= nivelMax(e.t)) return 'Ya está al nivel máximo.';
   if (e.t !== 'casa_real' && n >= nivelReal()) return 'Antes hay que mejorar la casa real (está en el nivel ' + nivelReal() + ').';
   return faltaOro(coste(e.t, n + 1));
 }
@@ -381,9 +437,9 @@ function golpe(p) {
         celda('d', k, 0);
       }
       celda('t', k, pincel.suelo);
-      if (pincel.suelo === CAMINO) celda('d', k, 0);
+      if (pincel.suelo === CAMINO || (pincel.suelo !== AGUA && mapa.d[k] === PIEDRA_RIO)) celda('d', k, 0);
     } else if (pincel.accion === 'quitar') celda('d', k, 0);
-    else if (mapa.t[k] !== AGUA && mapa.t[k] !== CAMINO) {
+    else if (pincel.adorno === PIEDRA_RIO ? mapa.t[k] === AGUA : mapa.t[k] !== AGUA && mapa.t[k] !== CAMINO) {
       /* árboles y rocas salteados, no en bloque */
       if ((r === 1 && i === ci && j === cj) || (r > 1 && Math.random() < 0.22)) celda('d', k, pincel.adorno);
     }
@@ -490,17 +546,17 @@ function pintaBotones() {
 function ficha() {
   const e = edificios[sel], c = EDIFICIOS[e.t], [w, h] = medidas(e.t, e.g), n = e.nivel || 1;
   let out = '<div class="cab"><h2>' + esc(e.nombre) + '</h2><button type="button" class="x" data-a="cerrar" aria-label="Cerrar">✕</button></div>' +
-    '<p class="chico">' + esc(c.nombre) + ' · ' + esc(c.cat) + ' · <b>nivel ' + n + '</b> de ' + NIVEL_MAX + ' · ' + w + '×' + h + '</p>';
+    '<p class="chico">' + esc(c.nombre) + ' · ' + esc(c.cat) + ' · <b>nivel ' + n + '</b> de ' + nivelMax(e.t) + ' · ' + w + '×' + h + '</p>';
   const suma = textoAporta(aporta(e));
   if (suma) out += '<p class="chico">Aporta al reino: ' + suma + '</p>';
   if (!editor()) return out + '<p>' + (esc(e.desc) || '<span class="chico">Sin descripción.</span>') + '</p>';
-  if (n < NIVEL_MAX) {
+  if (n < nivelMax(e.t)) {
     const tope = topeMejora(e), precio = coste(e.t, n + 1);
-    out += '<div class="mejora"><img src="' + miniatura(e.t, n + 1) + '" alt=""><div><button type="button" data-a="mejorar"' + (tope ? ' disabled' : '') + '>⬆ Nivel ' + (n + 1) + ' · ' + num(precio) + ' 🪙</button>';
+    out += '<div class="mejora">' + imagen(e.t, n + 1) + '<div><button type="button" data-a="mejorar"' + (tope ? ' disabled' : '') + '>⬆ Nivel ' + (n + 1) + ' · ' + num(precio) + ' 🪙</button>';
     const todos = c.tramo ? iguales(e) : [];
     if (todos.length > 1) out += '<button type="button" data-a="mejorar-todos"' + (tope || faltaOro(precio * todos.length) ? ' disabled' : '') + '>' + (c.suelo ? 'Las ' + todos.length + ' casillas · ' : 'Los ' + todos.length + ' tramos · ') + num(precio * todos.length) + ' 🪙</button>';
     out += (tope ? '<p class="chico aviso">' + esc(tope) + '</p>' : '') + (textoAporta(aporta(e, n + 1)) ? '<p class="chico">Pasaría a: ' + textoAporta(aporta(e, n + 1)) + '</p>' : '') + '</div></div>';
-  } else out += '<p class="chico">Nivel máximo.</p>';
+  } else if (n > 1) out += '<p class="chico">Nivel máximo.</p>';
   out += '<label>Nombre<input id="f-nombre" maxlength="60" value="' + esc(e.nombre) + '"></label><label>Descripción<textarea id="f-desc" rows="2" maxlength="800">' + esc(e.desc) + '</textarea></label>' +
     '<div class="fila"><button type="button" data-a="mover">✥ Mover</button><button type="button" data-a="girar">↻ Girar</button>' +
     (e.t === 'casa_real' ? '' : '<button type="button" class="rojo" data-a="derribar">🗑 Derribar' + (reembolso(e) ? ' · +' + num(reembolso(e)) + ' 🪙' : '') + '</button>') + '</div>';
@@ -512,7 +568,7 @@ function tarjetas() {
   const lista = Object.entries(EDIFICIOS).filter(([, x]) => (!categoria || x.cat === categoria) && (!q || plano(x.nombre + ' ' + x.cat).includes(q)));
   return lista.map(([k, x]) => {
     const c = coste(k, 1), hecho = x.unico && Object.values(edificios).some(e => e.t === k), falta = faltaOro(c);
-    return '<button type="button" class="obra' + (falta || hecho ? ' no' : '') + '" data-t="' + k + '"' + (hecho ? ' disabled' : '') + '><img src="' + miniatura(k, 1) + '" alt=""><b>' + x.nombre + '</b><small>' + x.w + '×' + x.h + (x.hab ? ' · ' + x.hab[0] + ' hab.' : '') + '</small>' +
+    return '<button type="button" class="obra' + (falta || hecho ? ' no' : '') + '" data-t="' + k + '"' + (hecho ? ' disabled' : '') + '>' + imagen(k, 1) + '<b>' + x.nombre + '</b><small>' + x.w + '×' + x.h + (x.hab ? ' · ' + x.hab[0] + ' hab.' : '') + '</small>' +
       '<small class="precio">' + (hecho ? 'Ya la tenéis' : num(c) + ' 🪙' + (falta ? ' · faltan ' + num(c - disponible()) : '')) + '</small></button>';
   }).join('') || '<p class="chico">Nada con ese nombre.</p>';
 }
@@ -526,7 +582,7 @@ function pintaPanel() {
   const panel = $('#panel');
   let html = '';
   const e = edificios[sel];
-  if (e) ponMarca(seleccion, e.i, e.j, ...medidas(e.t, e.g)); else { sel = null; seleccion.visible = false; }
+  if (e) ponMarca(seleccion, e.t, e.i, e.j, e.g); else { sel = null; seleccion.visible = false; }
   if (editor() && modo === 'terreno') {
     const boton = (a, t) => '<button type="button" data-accion="' + a + '" class="' + (pincel.accion === a ? 'on' : '') + '">' + t + '</button>';
     html = '<div class="fila">' + boton('subir', '▲ Subir') + boton('bajar', '▼ Bajar') + boton('aplanar', '▬ Aplanar') + boton('suelo', '🖌 Suelo') + boton('adorno', '🌲 Árboles y rocas') + boton('quitar', '✖ Quitar') + '</div>';
@@ -632,10 +688,24 @@ function carga(docs) {
   if (trazo) for (const c of trazo.terreno.values()) mapa[c[0]][c[1]] = c[3];
   if (trazo) for (const [id, v] of Object.entries(trazo.edificios)) { if (v[1]) edificios[id] = v[1]; else delete edificios[id]; }
   for (const o of enObra) for (const [id, v] of Object.entries(o.cambios)) { if (v[1]) edificios[id] = v[1]; else delete edificios[id]; }
-  indexar(); mapaListo = true; sucio = edSucios = true; claveRejilla = ''; mini.cambiado();
-  $('#cargando').hidden = true;
+  indexar(); if (!mapaListo) return primeraVez(); sucio = edSucios = true; claveRejilla = ''; mini.cambiado();
   if (sel && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) pintaPanel();
 }
+/* la primera vez se espera a los modelos del pueblo, para que no aparezcan a trozos (8 s como mucho) */
+let esperando = false;
+async function primeraVez() {
+  if (esperando) return;
+  esperando = true;
+  terreno.actualizar(cam.v, cam.v.dist); montaEdificios();
+  await esperar(8000);
+  terreno.modelos(); mapaListo = true; sucio = edSucios = true; claveRejilla = ''; mini.cambiado(); pintaPoblacion();
+  $('#cargando').hidden = true;
+}
+cuandoLleguen(() => {
+  if (!mapaListo) return;
+  terreno.modelos(); rellenar(); sucio = edSucios = true;
+  if (verFantasma.ultimo) verFantasma(...verFantasma.ultimo);
+});
 /* sin nada guardado todavía (o sin conexión con la base de datos) se enseña el pueblo inicial */
 async function muestraInicial() {
   const x = await pideInicial();
@@ -682,7 +752,7 @@ function cuadro() {
   sucio = false;
   cam.colocar();
   if (terreno.actualizar(cam.v, cam.v.dist)) sucio = true;
-  if (edSucios) { montaEdificios(); edSucios = false; if (sel && edificios[sel]) ponMarca(seleccion, edificios[sel].i, edificios[sel].j, ...medidas(edificios[sel].t, edificios[sel].g)); }
+  if (edSucios) { montaEdificios(); edSucios = false; if (sel && edificios[sel]) { const e = edificios[sel]; ponMarca(seleccion, e.t, e.i, e.j, e.g); } }
   montaRejilla();
   const v = cam.v, r = Math.max(20, Math.min(70, v.dist * 0.45));
   sol.target.position.set(v.x, v.y, v.z); sol.position.set(v.x + 35, v.y + 60, v.z + 22);

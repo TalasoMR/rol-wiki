@@ -1,6 +1,7 @@
 /* Catálogo de edificios: medidas en casillas y habitantes por nivel. Sin DOM: también lo usa el generador. Los precios están en ../costes.js */
 export const CATEGORIAS = ['Defensa', 'Viviendas', 'Gobierno', 'Servicios', 'Comercio', 'Producción', 'Decoraciones'];
-/* muro: se une con los vecinos · tramo: se pone arrastrando · suelo: va pegado al terreno (también en cuesta) */
+/* niveles: los que tiene (5 si no se dice) · cruza: puente, apoya sus dos extremos en tierra y pasa sobre agua · salto: va en un escalón del río
+   carpeta: la de su .glb si no es la de su categoría · muro: se une con los vecinos · tramo: se pone arrastrando · suelo: va pegado al terreno (también en cuesta) */
 const e = (nombre, cat, w, h, mas) => Object.assign({nombre, cat, w, h}, mas || {});
 export const EDIFICIOS = {
   valla: e('Valla', 'Defensa', 1, 1, {muro: true, tramo: true}),
@@ -39,7 +40,11 @@ export const EDIFICIOS = {
   jardin: e('Jardín', 'Decoraciones', 3, 3),
   farola: e('Farola', 'Decoraciones', 1, 1),
   bandera: e('Bandera', 'Decoraciones', 1, 1),
-  arbol: e('Árbol', 'Decoraciones', 1, 1)
+  arbol: e('Árbol', 'Decoraciones', 1, 1),
+  puente: e('Puente', 'Decoraciones', 2, 6, {niveles: 1, cruza: true, carpeta: 'terreno'}),
+  cascada: e('Cascada', 'Decoraciones', 3, 1, {niveles: 1, salto: true, carpeta: 'terreno'}),
+  pared_roca: e('Pared de roca', 'Decoraciones', 2, 1, {niveles: 1, carpeta: 'terreno'})
 };
 export const NIVEL_MAX = 5;
+export const nivelMax = t => EDIFICIOS[t].niveles || NIVEL_MAX;
 export const medidas = (t, g) => { const x = EDIFICIOS[t]; return g % 2 ? [x.h, x.w] : [x.w, x.h]; };
