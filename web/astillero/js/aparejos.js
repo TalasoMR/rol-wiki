@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import {color, prisma, caja, G} from './sopa.js';
 import {poner, matriz} from './piezas.js';
 import {crearBandera} from './banderas.js';
-import {babor, semiG, proaX, deforma} from './gigante.js';
+import {babor, semiG, proaX, deforma, perfil} from './gigante.js';
 
 const mate = (x, a, b) => Math.min(b, Math.max(a, x));
 const mezcla = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
@@ -115,7 +115,7 @@ export function velamen({S, V, e, d, pal, C, mastiles, principal, grupo, bandera
 }
 
 /* puntos repartidos por las dos bandas entre x0 y x1: {x, z, nx, nz} (n hacia fuera) */
-function bandas(d, x0, x1, paso) {
+export function bandas(d, x0, x1, paso) {
   const pts = babor(d), r = [];
   let largo = 0;
   for (let i = 1; i < pts.length; i++) largo += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
@@ -134,28 +134,30 @@ function bandas(d, x0, x1, paso) {
   return r;
 }
 /* cinta que sigue el casco, un poco por fuera de los paneles */
-function cinta(S, d, y, alto, col, fuera = 0.17, x0 = -1e9, x1 = 1e9) {
+export function cinta(S, d, y, alto, col, fuera = 0.17, x0 = -1e9, x1 = 1e9) {
   const pts = babor(d);
   for (let i = 1; i < pts.length; i++) {
     const [ax, az] = pts[i - 1], [bx, bz] = pts[i], l = Math.hypot(bx - ax, bz - az);
     if (l < 1e-4 || bx < x0 || ax > x1) continue;
     const ox = -(bz - az) / l * fuera, oz = (bx - ax) / l * fuera;
     for (const s of [1, -1]) {
-      const p = (x, z, yy) => [deforma(d, x + ox, yy), yy, s * (z + oz)];
+      const p = (x, z, yy) => [deforma(d, x + ox, yy), yy, s * (z + oz) * perfil(d, yy)];
       S.quad(p(ax, az, y), p(bx, bz, y), p(bx, bz, y + alto), p(ax, az, y + alto), col);
     }
   }
 }
 
+/* filas de remos: una o dos según lo alto que sea el casco; la galera lleva tres, al tresbolillo */
 function remos(S, C, d) {
-  const filas = d.deckY > 3.2 ? [Math.min(d.deckY - 0.75, 1.7), 0.75] : [Math.max(0.55, d.deckY - 0.8)];
+  const n = d.forma.bancos || (d.deckY > 3.2 ? 2 : 1), alto = Math.min(d.deckY - 0.6, 1.9);
+  const filas = n === 1 ? [Math.max(0.55, d.deckY - 0.8)] : n === 2 ? [Math.min(d.deckY - 0.75, 1.7), 0.75] : [alto, alto * 0.66 + 0.1, alto * 0.33 + 0.1];
   filas.forEach((y, f) => {
-    for (const q of bandas(d, d.xP + 0.3 + f * 0.5, d.xF - 0.3, 1.5)) {
-      const largo = 2.6 + 1.4 * y, a = [q.x, y, q.z + q.nz * 0.1], b = [q.x - 0.25 * largo, -0.15, q.z + q.nz * largo];
+    for (const q of bandas(d, d.xP + 0.3 + f * 0.45, d.xF - 0.3, n > 2 ? 1.35 : 1.5)) {
+      const z = q.z * perfil(d, y), largo = 2.6 + 1.4 * y + (n > 2 ? (n - 1 - f) * 0.7 : 0), a = [q.x, y, z + q.nz * 0.1], b = [q.x - 0.25 * largo, -0.15, z + q.nz * largo];
       prisma(S, a, b, 0.06, 0.05, 5, C.claro);
-      const dir = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], n = Math.hypot(...dir), fin = [b[0] + dir[0] / n * 0.75, b[1] + dir[1] / n * 0.75, b[2] + dir[2] / n * 0.75];
+      const dir = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = Math.hypot(...dir), fin = [b[0] + dir[0] / l * 0.75, b[1] + dir[1] / l * 0.75, b[2] + dir[2] / l * 0.75];
       prisma(S, b, fin, 0.16, 0.13, 4, C.tostado);
-      S.forma(G.cil(8), [q.x, y, q.z + q.nz * 0.16], [0.17, 0.08, 0.17], [Math.PI / 2, 0, 0], C.oscuro);      // tolete
+      S.forma(G.cil(8), [q.x, y, z + q.nz * 0.16], [0.17, 0.08, 0.17], [Math.PI / 2, 0, 0], C.oscuro);      // tolete
     }
   });
 }
@@ -164,7 +166,7 @@ function paletas(S, C, e, d, mastiles) {
   const R = mate(d.deckY * 0.95 + 0.8, 1.7, 14), y = 0.45 * R, hierro = color('#2b2f33'), x = 0;
   const ancho = mate(d.B * 0.16, 0.7, 5), N = 14;
   for (const s of [1, -1]) {
-    const z0 = s * (semiG(d, x) + 0.35), z1 = z0 + s * ancho;
+    const z0 = s * (semiG(d, x) * perfil(d, y) + 0.35), z1 = z0 + s * ancho;
     prisma(S, [x, y, z0 - s * 0.4], [x, y, z1 + s * 0.2], R * 0.09, R * 0.09, 8, hierro);
     for (const z of [z0, z1]) for (let i = 0; i < N; i++) {
       const a = 2 * Math.PI * i / N, b = 2 * Math.PI * (i + 1) / N, p = [x + R * Math.cos(a), y + R * Math.sin(a), z], q = [x + R * Math.cos(b), y + R * Math.sin(b), z];
@@ -196,7 +198,7 @@ function paletas(S, C, e, d, mastiles) {
 /* ============ materiales y adornos ============ */
 export function adornar({S, e, d, C, yPopa, yProa, xT, xPunta}) {
   const dk = d.deckY, F = d.forma, mat = F.material, borde = dk + d.borda, x0 = d.xP - 1.5 * d.kx, x1 = d.xF + 1.6 * d.kx;
-  const P = (q, y, fuera) => [deforma(d, q.x + q.nx * fuera, y), y, q.z + q.nz * fuera];
+  const P = (q, y, fuera) => [deforma(d, q.x + q.nx * fuera, y), y, (q.z + q.nz * fuera) * perfil(d, y)];
   const bola = (p, r, col) => S.forma(G.ico(), p, [r, r, r], [0, 0, 0], col);
   const faroles = (paso, luz) => {
     for (const q of bandas(d, x0, x1, paso)) {
@@ -255,7 +257,7 @@ export function adornar({S, e, d, C, yPopa, yProa, xT, xPunta}) {
   if (hay('faroles') && mat !== 'fantasma') faroles(4, C.luz);
   if (hay('estandartes')) for (const q of bandas(d, d.xP, d.xF, 5)) {
     const col = q.k % 2 ? C.adorno : C.franjas, a = 0.55, alto = Math.min(2.2, dk - 0.2);
-    const p = (du, dy) => [q.x + q.nx * 0.3 + q.tx * du, dk - dy, q.z + q.nz * 0.3];
+    const p = (du, dy) => [q.x + q.nx * 0.3 + q.tx * du, dk - dy, (q.z + q.nz * 0.3) * perfil(d, dk - dy)];
     S.quad(p(-a, -0.1), p(a, -0.1), p(a, alto * 0.75), p(-a, alto * 0.75), col);
     S.tri(p(-a, alto * 0.75), p(a, alto * 0.75), p(0, alto), col);
     bola([p(0, alto * 0.35)[0], dk - alto * 0.35, q.z + q.nz * 0.34], 0.17, C.casco);

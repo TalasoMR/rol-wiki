@@ -2,7 +2,8 @@
 import * as THREE from 'three';
 import {crearControles, ayudaControles, proyeccion} from '../../js/controles3d.js';
 import {construir, liberar, normalizar, medidas, piezasDe, maxMastiles, maxManga, maxCubiertas, POR_DEFECTO, LIMITES, COLORES, CLAVES} from './barco.js';
-import {FAMILIAS, PROAS, POPAS, APAREJOS, MATERIALES, ADORNOS, deFamilia, validarDiseno} from './diseno.js';
+import {FAMILIAS, PROAS, POPAS, APAREJOS, MATERIALES, ADORNOS, deFamilia, validarDiseno, alAzar} from './diseno.js';
+import {crearCatalogoDisenos} from './catalogo_disenos_ui.js';
 import {iniciarMinimapa} from './minimapa.js';
 import {FORMAS, cuandoCargue} from './banderas.js';
 import {CATALOGO} from './mascarones.js';
@@ -212,6 +213,7 @@ function velasFantasma() {
   const m = barco.userData.velas.material, f = vistaActual === 'cubierta' || vistaActual === 'planta';
   m.transparent = f; m.opacity = f ? 0.14 : 1; m.depthWrite = !f; m.needsUpdate = true;
   barco.userData.velas.castShadow = !f;
+  if (barco.userData.animal) barco.userData.animal.visible = vistaActual !== 'interior';
   pintar = true;
 }
 document.addEventListener('click', ev => {
@@ -400,7 +402,7 @@ let catCub = null;                     // catálogo de la cubierta (solo editore
 const opciones = o => Object.entries(o).map(([k, v]) => '<option value="' + k + '">' + (v.nombre || v) + '</option>').join('');
 function seccionDiseno() {
   const sel = (k, nombre, o) => '<label class="fila"><span>' + nombre + '</span><select data-d="' + k + '">' + opciones(o) + '</select></label>';
-  return '<details open class="sec-diseno"><summary>Diseño</summary>' + sel('familia', 'Familia', FAMILIAS) + sel('proa', 'Proa', PROAS) + sel('popa', 'Popa', POPAS) +
+  return '<details open class="sec-diseno"><summary>Diseño</summary><div class="dis-botones"><button type="button" class="btn" data-a="catalogo">📖 Catálogo de diseños</button><button type="button" class="btn sec" data-a="azar">🎲 Diseño aleatorio</button></div>' + sel('familia', 'Familia', FAMILIAS) + sel('proa', 'Proa', PROAS) + sel('popa', 'Popa', POPAS) +
     sel('aparejo', 'Aparejo', APAREJOS) + sel('material', 'Material', MATERIALES) +
     '<div class="adornos">' + Object.entries(ADORNOS).map(([k, n]) => '<label><input type="checkbox" data-ad="' + k + '"><span>' + n + '</span></label>').join('') + '</div>' +
     '<p class="ast-nota hueco" hidden></p><p class="ast-nota">Al elegir material se ponen sus colores; luego puedes cambiarlos.</p>' +
@@ -413,17 +415,35 @@ function pintarDiseno(p) {
   const h = p.querySelector('.hueco'), txt = est.diseno ? textoHuecos() : ''; h.textContent = txt; h.hidden = !txt;
   const b = p.querySelector('[data-a=galeon]'); b.disabled = !est.diseno; b.style.opacity = est.diseno ? 1 : 0.5;
 }
+/* pone un diseño (o ninguno: mi galeón). Los colores propios se guardan al salir del galeón para poder recuperarlos */
+function ponerDiseno(e, n, conColores) {
+  const previos = e.diseno ? e.diseno.previos : {...e.colores};
+  const propios = previos || (e.diseno && e.diseno.material === 'normal' ? {...e.colores} : MATERIALES.normal.colores);
+  const nuevo = n && validarDiseno({...n, previos});
+  if (!nuevo) { if (e.diseno) Object.assign(e.colores, propios); }
+  else if (conColores) Object.assign(e.colores, conColores === 'material' && nuevo.material === 'normal' ? propios : MATERIALES[nuevo.material].colores);
+  e.diseno = nuevo;
+}
 function cambiarDiseno(campo, valor) {
   tocar(e => {
     const d = e.diseno || deFamilia('galeon');
-    let n = campo === 'familia' ? deFamilia(valor, d.material, FAMILIAS[valor].adornos || d.adornos.filter(a => a !== 'escudos'))
+    const n = campo === 'familia' ? deFamilia(valor, d.material, FAMILIAS[valor].adornos || d.adornos.filter(a => a !== 'escudos'))
       : campo === 'adorno' ? {...d, adornos: valor[1] ? [...d.adornos, valor[0]] : d.adornos.filter(a => a !== valor[0])} : {...d, [campo]: valor};
-    const previos = d.material === 'normal' ? {...e.colores} : d.previos;
-    if (campo === 'material') Object.assign(e.colores, valor === 'normal' ? previos || MATERIALES.normal.colores : MATERIALES[valor].colores);
-    n.previos = previos;
-    e.diseno = validarDiseno(n);
+    ponerDiseno(e, n, campo === 'material' && 'material');
   });
   confirmar(); pintarPanel();
+}
+/* un diseño entero (del catálogo o al azar) con los colores de su material, como se ve en la miniatura */
+function aplicarDiseno(n) {
+  if (!editor()) return;
+  tocar(e => ponerDiseno(e, n, 'todo'));
+  confirmar(); pintarPanel();
+}
+const azar = () => crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296;
+let catDis = null;
+function abrirCatalogo() {
+  if (!catDis) catDis = crearCatalogoDisenos({elegir: x => aplicarDiseno(x.diseno), actual: () => est.diseno});
+  catDis.abrir();
 }
 /* al cambiar el casco puede que algo ya no entre: no se borra, se ve en rojo */
 function textoHuecos() {
@@ -530,7 +550,9 @@ panel.addEventListener('click', async ev => {
     if (edic.activo() && catCub) panel.scrollTop += catCub.el.getBoundingClientRect().top - panel.getBoundingClientRect().top - 8;      // el catálogo, a la vista
     return;
   }
-  if (ac && ac.dataset.a === 'galeon' && editor()) { tocar(e => { if (e.diseno && e.diseno.material !== 'normal') Object.assign(e.colores, e.diseno.previos || MATERIALES.normal.colores); e.diseno = null; }); confirmar(); pintarPanel(); return; }
+  if (ac && ac.dataset.a === 'galeon' && editor()) { tocar(e => ponerDiseno(e, null)); confirmar(); pintarPanel(); return; }
+  if (ac && ac.dataset.a === 'catalogo' && editor()) { abrirCatalogo(); return; }
+  if (ac && ac.dataset.a === 'azar' && editor()) { aplicarDiseno(alAzar(azar)); return; }
   if (ac && ac.dataset.a === 'mc-orig' && editor()) { tocar(e => { e.mascaron.color = ''; }); confirmar(); pintarPanel(); return; }
   if (ac && ac.dataset.a === 'heredar' && editor()) { convertirAntiguas(); return; }
   if (ac && ac.dataset.a === 'vaciar-cub') { edic.vaciar(); return; }

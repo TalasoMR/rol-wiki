@@ -9,6 +9,8 @@ import {crearBandera} from './banderas.js';
 import {escala} from './escala.js';
 import {formaDe} from './diseno.js';
 import {velamen, adornar} from './aparejos.js';
+import {vestir} from './costados.js';
+import {animal} from './animales.js';
 
 export const esGigante = e => e.eslora > 60 || e.manga > 13 || e.cubiertas > 4 || e.mastiles > 4;
 /* los gigantes y los barcos con diseño llevan el casco generado aquí; el resto, las piezas del galeón (barco.js) */
@@ -36,7 +38,7 @@ export function medidasG(e) {
   const a = forma.popa.largo || 1, b = forma.proa.largo || 1, cabe = Math.max(1, (4 * a + 6 * b) * kx / (0.75 * L));
   const kp = kx * a / (e.diseno ? cabe : 1), kf = kx * b / (e.diseno ? cabe : 1), lP = 4 * kp, lF = 6 * kf;
   const mastil = Math.min(250, 4 + 0.36 * Math.min(L, 100) + 0.15 * Math.max(0, L - 100) + 0.2 * Math.min(B, 100));
-  return {g: true, grande: esGigante(e), forma, curvas, L, B, kx, kp, kf, sy, borda: 1.3, H: deckY - keelY, keelY, deckY, hb, fb: hb / 3.2, fo: 1.3 / 1.1,
+  return {g: true, grande: esGigante(e), forma, curvas, L, B, kx, kp, kf, sy, borda: forma.borda, H: deckY - keelY, keelY, deckY, hb, fb: hb / 3.2, fo: 1.3 / 1.1,
     n: 1, fx: 1, mastil, nP: pisosP, nF: pisosF, hp: 1.8 * pisosP, hf: 1.4 * pisosF, lP, lF, xP: -L / 2 + lP, xF: L / 2 - lF};
 }
 /* el contorno del galeón (NOTAS_CASCO.md): [distancia a la unión con el tramo central, fracción de la semianchura] */
@@ -85,6 +87,12 @@ export function proaX(d, x, y) {
   const r = x - d.xF, peso = Math.min(1, r / (4.5 * d.kf));
   const lanza = (d.forma.proa.lanza || 0) * mate(y - (d.deckY - PISO), 0, PISO + d.hf + 2);
   return d.xF + r * estiraProa(d, y) + lanza * peso;
+}
+/* la sección del tramo central: panza bajo la cubierta y borda abierta o cerrada. Es lineal entre filas, así los paneles y la piel coinciden */
+export function perfil(d, y) {
+  const F = d.forma;
+  if (y <= d.deckY) return interp([0, 1, 2, 3, 4], [0, 1, 2, 3, 4].map(k => F.panza[Math.min(k, F.panza.length - 1)]), (d.deckY - y) / PISO);
+  return 1 + F.incl * mate((y - d.deckY) / d.borda, 0, 1);
 }
 export const deforma = (d, x, y) => x < d.xP ? popaX(d, x, y) : proaX(d, x, y);
 /* x de un punto de popa ya con su forma (y la inclinación del espejo, que crece con la altura) */
@@ -216,9 +224,10 @@ export function construirG(e, opc, anadirElementos) {
   const C = {casco: color(e.colores.casco), oscuro: color(e.colores.casco, -0.25), franjas: color(e.colores.franjas), baranda: color(e.colores.barandillas),
     adorno: color(e.colores.adornos), cristal: new THREE.Color('#7fb4c4'), tejado: color(e.colores.barandillas, 0.06), madera: color(e.colores.madera), claro: color(e.colores.madera, 0.06), tostado: color(e.colores.madera, -0.12), luz: new THREE.Color('#ffd98a')};
   const trozos = new Map(), F = d.forma;
-  const conProa = curvaProa(d);
+  const conProa = curvaProa(d), conPerfil = F.incl !== 0 || F.panza.some(v => v !== 1), bocas = [];
   /* reparte paneles de ~2 m por un recorrido, a la altura y */
-  function fila(rec, y, tipoDe, altoEsc = 1) {
+  function fila(rec, y, tipoDe, altoEsc = 1, sonda = PISO, conBocas = false) {
+    if (F.sinPaneles) return;
     let s0 = 0;
     for (const g of juntar(rec)) {
       const dx = g.b[0] - g.a[0], dz = g.b[1] - g.a[1], largo = Math.hypot(dx, dz), n = Math.max(1, Math.round(largo / 2));
@@ -227,17 +236,18 @@ export function construirG(e, opc, anadirElementos) {
         const u = (i + 0.5) / n, x = g.a[0] + dx * u, z = g.a[1] + dz * u, tipo = tipoDe(g, i, x);
         if (!tipo) continue;
         const ex = t.clone().multiplyScalar(largo / n / 2), ey = new THREE.Vector3(0, altoEsc, 0), o = new THREE.Vector3(x, y, z), ez = nor.clone();
-        if (x < d.xP || (conProa && x > d.xF)) {            // en la popa (y en las proas curvas) el panel sigue al casco
-          const curva = v => { v.x = deforma(d, v.x, v.y); return v; };
+        if (conPerfil || x < d.xP || (conProa && x > d.xF)) {            // el panel sigue la forma del casco
+          const curva = v => { v.x = deforma(d, v.x, v.y); if (conPerfil) v.z *= perfil(d, v.y); return v; };
           const p0 = curva(o.clone());
           for (const e3 of [ex, ez]) e3.copy(curva(o.clone().add(e3)).sub(p0));
-          ey.copy(curva(o.clone().addScaledVector(ey, PISO)).sub(p0).divideScalar(PISO));          // ajustado al pie y a lo alto de la fila
+          ey.copy(curva(o.clone().addScaledVector(ey, sonda)).sub(p0).divideScalar(sonda));          // ajustado al pie y a lo alto de la fila
           o.copy(p0);
         }
         const M = new THREE.Matrix4().makeBasis(ex, ey, ez).setPosition(o);
         const clave = tipo + '|' + g.tipo[0] + Math.floor((s0 + largo * u) / 48) + '|' + (z > 0) + '|' + Math.floor((y + 500) / 13.6);
         let tr = trozos.get(clave);
         if (!tr) trozos.set(clave, tr = {tipo, mats: [], caja: new THREE.Box3()});
+        if (conBocas && tipo === 'canonera' && bocas.length < 500) bocas.push(M);
         tr.mats.push(M); tr.caja.expandByPoint(o).expandByPoint(new THREE.Vector3(o.x, y + 1.8, z));
       }
       s0 += largo;
@@ -258,7 +268,7 @@ export function construirG(e, opc, anadirElementos) {
   for (let k = 1; k <= filas; k++) {
     const y = dk - PISO * k;
     banda(contorno, y, y + 1.2, C.casco); banda(contorno, y + 1.2, y + 1.36, C.franjas); banda(contorno, y + 1.36, y + PISO, C.casco);
-    fila(contorno, y, (tg, i) => panel(tg, k, i));
+    fila(contorno, y, (tg, i) => panel(tg, k, i), 1, PISO, k <= F.tapas);
   }
   {
     const base = dk - PISO * filas, ys = [d.keelY];
@@ -287,7 +297,8 @@ export function construirG(e, opc, anadirElementos) {
     }
   }
   suelo(dk - 0.02, d.xP - 0.55, d.xF + 0.55);
-  fila(recorrido(tramo(d, d.xP - 0.55, d.xF + 0.55), false), dk, () => 'borda');
+  const bordaEsc = d.borda / 1.3, sondaB = e.diseno ? 1.3 : PISO;
+  fila(recorrido(tramo(d, d.xP - 0.55, d.xF + 0.55), false), dk, () => 'borda', bordaEsc, sondaB);
 
   /* ---- alcázar de popa y castillo de proa: pisos con ventanas, suelo arriba, borda y escaleras ---- */
   const xT = d.xP - 3.2 * d.kp, xPunta = d.xF + 4.5 * d.kf;
@@ -307,8 +318,8 @@ export function construirG(e, opc, anadirElementos) {
     }
     const arriba = dk + alto * niveles;
     suelo(arriba - 0.02, x0, x1, !niveles ? null : popa ? {x0: frente - 1.01, x1: frente, z: 0.85} : {x0: frente, x1: frente + 0.75, z: 0.85});
-    fila(recorrido(pts, false, !popa), arriba, () => 'borda');
-    if (popa && F.popaId !== 'galeria' && semiG(d, xT) > 0.3) fila([{a: [xT, -semiG(d, xT)], b: [xT, semiG(d, xT)], tipo: 'popa'}], arriba, () => 'borda');
+    fila(recorrido(pts, false, !popa), arriba, () => 'borda', bordaEsc, sondaB);
+    if (popa && F.popaId !== 'galeria' && semiG(d, xT) > 0.3) fila([{a: [xT, -semiG(d, xT)], b: [xT, semiG(d, xT)], tipo: 'popa'}], arriba, () => 'borda', bordaEsc, sondaB);
     if (niveles) balaustrada([muro], arriba);
     return arriba;
   }
@@ -413,7 +424,7 @@ export function construirG(e, opc, anadirElementos) {
   }
 
   /* ---- todo lo construido hasta aquí toma la forma de la popa; después, el timón, que va por el canto de atrás ---- */
-  for (let i = 0; i < S.p.length; i += 3) S.p[i] = deforma(d, S.p[i], S.p[i + 1]);
+  for (let i = 0; i < S.p.length; i += 3) { S.p[i] = deforma(d, S.p[i], S.p[i + 1]); if (conPerfil) S.p[i + 2] *= perfil(d, S.p[i + 1]); }
   {
     const gr = Math.min(d.kx, 8), tope = Math.max(0.9, d.keelY + d.hb), punto = y => [popaX(d, xT, y), y, 0];
     for (let k = 0; k < 6; k++) {
@@ -464,6 +475,9 @@ export function construirG(e, opc, anadirElementos) {
       p = q;
     }
   }
+  if (e.diseno) vestir({S, e, d, C, bocas, yPopa, yProa, xT, xPunta});
+  const A = new Sopa();                                       // el animal va en su malla: en la vista interior se quita para ver las habitaciones
+  if (F.animal) animal({S: A, e, d, C, tipo: F.animal, yPopa, yProa, xT, xPunta});
   velamen({S, V, e, d, pal, C, mastiles, principal, grupo, banderas, obenques, anchoVelas, yProa, xPunta});
   adornar({S, e, d, C, yPopa, yProa, xT, xPunta});
   const infoEl = anadirElementos(S, pal, e, d, opc);
@@ -478,6 +492,11 @@ export function construirG(e, opc, anadirElementos) {
   const vmesh = new THREE.Mesh(V.geometria(), new THREE.MeshLambertMaterial(mat));
   vmesh.castShadow = true; vmesh.receiveShadow = true; vmesh.name = 'velas';
   grupo.add(piel, vmesh);
+  let bicho = null;
+  if (A.p.length) {
+    bicho = new THREE.Mesh(A.geometria(), new THREE.MeshLambertMaterial(mat));
+    bicho.castShadow = true; bicho.receiveShadow = true; grupo.add(bicho);
+  }
 
   /* ---- niveles de detalle ---- */
   const geos = paneles(e.colores), material = new THREE.MeshLambertMaterial(mat);
@@ -515,9 +534,9 @@ export function construirG(e, opc, anadirElementos) {
     }
     return cambio;
   }
-  grupo.userData = {banderas, medidas: d, elementos: infoEl, velas: vmesh, actualizar, propios: geos,
+  grupo.userData = {banderas, medidas: d, elementos: infoEl, velas: vmesh, animal: bicho, actualizar, propios: geos,
     paneles: lista.reduce((a, t) => a + t.mats.length, 0), altura: Math.max(...mastiles.map(m => m.h)) + dk + 2.5,
-    triangulos: (S.p.length + V.p.length) / 9};
+    triangulos: (S.p.length + V.p.length + A.p.length) / 9};
   return grupo;
 }
 /* suelo de una cubierta interior: el contorno del casco a esa altura */
