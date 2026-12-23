@@ -365,6 +365,13 @@ function abrir(m) {
     opciones.push(['⇄ Cambiar tipo', () => window.Tipos.dialogo(id)]);
     if (mapa.has('tipo~' + id)) opciones.push(['↺ Volver al tipo original', () => escribirCambio({k: 'tipo~' + id, t: 'tipo', h: '', e: 'Tipo de ' + ficha.actual}, 'restaurar', '', '', '')]);
   }
+  if (ficha && ficha.k.startsWith('ent~')) {
+    const id = ficha.k.slice(4), e = window.Wiki.D.ent[id];
+    if (e && (e.tipo === 'personaje' || e.tipo === 'dios')) {
+      opciones.push(['👥 Cambiar pertenencia', () => window.Pertenencia.dialogo(id)]);
+      if (mapa.has('pert~' + id)) opciones.push(['↺ Volver a la pertenencia original', () => escribirCambio({k: 'pert~' + id, t: 'pert', h: '', e: 'Pertenencia de ' + e.nombre}, 'restaurar', '', '', '')]);
+    }
+  }
   if (m.corregido) opciones.push(['↺ Volver al texto original', () => escribirCambio(m, 'restaurar', '', '', m.actual)]);
   const d = N().dialogo('<h2>Editar</h2><p class="apagado">' + esc(m.e) + '</p><div class="pie-form columna">' +
     opciones.map((o, i) => '<button type="button" class="btn sec" data-op="' + i + '">' + o[0] + '</button>').join('') + '<button data-cerrar class="btn sec">Cancelar</button></div>');
@@ -432,5 +439,15 @@ function tipos() {
 function guardarTipo(id, cambio, nombre, texto, antes, motivo) {
   escribirCambio({k: 'tipo~' + id, t: 'tipo', h: '', e: 'Tipo de ' + nombre}, 'corregir', JSON.stringify(cambio), motivo, texto.split(' → ')[0], {texto, antes});
 }
-return {tipos, guardarTipo, cargar, poner, aplicar, lapiz, vista, esEditor, huella, podar, deArbol, guardarArbol, quitarArbol, hayArbol, limpiarLapices: () => { metas = []; }};
+/* ---------- cambios de pertenencia (los aplica js/pertenencia.js) ---------- */
+function pertenencias() {
+  const r = [];
+  for (const c of mapa.values()) if (c.clave.startsWith('pert~')) { try { r.push({id: c.clave.slice(5), lista: JSON.parse(c.nuevo), antes: c.antes}); } catch (e) { /* corrupta: se ignora */ } }
+  return r;
+}
+function guardarPert(id, lista, nombre, era, ahora, antes, motivo) {
+  escribirCambio({k: 'pert~' + id, t: 'pert', h: '', e: 'Pertenencia de ' + nombre}, 'corregir', JSON.stringify(lista), motivo, era, {texto: era + ' → ' + ahora, antes});
+}
+const fueraDelMenu = id => (mapa.get('menu~' + id) || {}).op === 'ocultar';
+return {pertenencias, guardarPert, fueraDelMenu, tipos, guardarTipo, cargar, poner, aplicar, lapiz, vista, esEditor, huella, podar, deArbol, guardarArbol, quitarArbol, hayArbol, limpiarLapices: () => { metas = []; }};
 })();

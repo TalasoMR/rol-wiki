@@ -754,3 +754,17 @@ dialog.form .botones{display:flex;gap:.5rem;justify-content:flex-end;margin-top:
 .ast-panel .btn.sec{background:#2a1d1012;color:var(--tinta);border-color:#8a7442}
 .tipo-pais{background:#2f6b4f26;color:#1f5238}
 dialog.form .tp-padre[hidden]{display:none}
+/* pertenencia a grupos */
+.mbr small{display:block;font-size:.76rem;color:var(--tinta2)}
+h4.antiguos{margin:.8rem 0 .3rem;color:var(--tinta2)}
+.pt-filas{list-style:none;margin:.3rem 0;padding:0;display:flex;flex-direction:column;gap:.4rem}
+.pt-filas li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:.3rem;border:1px solid #b99a5a;border-radius:10px;padding:.4rem .5rem;background:#fff8e688}
+.pt-filas .pt-nom{grid-column:1/-1;overflow-wrap:anywhere}
+.pt-filas .pt-nom span{font-size:.8rem;color:var(--tinta2)}
+.pt-filas input,.pt-filas select{min-width:0;width:100%;margin:0;font-size:16px}
+.pt-filas li.pt-vacio{display:block;color:var(--tinta2)}
+.pt-x{cursor:pointer;border:1px solid #8a7442;background:#fff8e6;color:var(--tinta);border-radius:8px;min-width:2.4rem;min-height:2.4rem}
+.pt-res{max-height:30vh;overflow:auto;display:flex;flex-wrap:wrap;align-content:flex-start;gap:.3rem;margin:.3rem 0}
+.pt-res h3{flex:1 0 100%;margin:.4rem 0 0;font-size:.85rem;color:var(--tinta2)}
+.pt-res button{cursor:pointer;border:1px solid #a98a55;background:#fff8e6;color:var(--tinta);border-radius:999px;font:inherit;font-size:.88rem;padding:.3rem .7rem;text-align:left}
+@media (max-width:640px){.pt-filas li{grid-template-columns:minmax(0,1fr) auto}.pt-filas .pt-cargo{grid-column:1/-1}}

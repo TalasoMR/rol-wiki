@@ -181,10 +181,12 @@ function filaDatos(k, v, id, m) { return '<tr><th>' + esc(k) + '</th><td>' + enl
 
 function miembrosGrupo(g, profundidad) {
   let html = '';
-  if (g.miembros && g.miembros.length) {
-    html += '<div class="miembros">' + g.miembros.map(i => D.ent[i]).filter(Boolean).map(m =>
-      '<a class="mbr" href="#/ficha/' + m.id + '">' + avatar(m, 'md') + esc(nom(m)) + '</a>').join('') + '</div>';
-  }
+  const lista = ids => '<div class="miembros">' + ids.map(i => D.ent[i]).filter(Boolean).map(m => {
+    const c = (m.clasificacion || []).find(x => (x.subgrupo_id || x.grupo_id) === g.id);
+    return '<a class="mbr" href="#/ficha/' + m.id + '">' + avatar(m, 'md') + esc(nom(m)) + (c && c.cargo ? '<small>' + esc(c.cargo) + '</small>' : '') + '</a>';
+  }).join('') + '</div>';
+  if (g.miembros && g.miembros.length) html += lista(g.miembros);
+  if (g.antiguos && g.antiguos.length) html += '<h4 class="antiguos">Antiguos miembros</h4>' + lista(g.antiguos);
   for (const sid of g.subgrupos || []) {
     const s = D.ent[sid]; if (!s) continue;
     html += '<h3 style="margin-top:1rem"><a href="#/ficha/' + s.id + '">' + esc(s.nombre) + '</a></h3>' + miembrosGrupo(s, (profundidad || 0) + 1);
@@ -210,7 +212,7 @@ function vistaFicha(id) {
       const partes = [esc(c.categoria)];
       if (c.grupo) partes.push(c.grupo_id ? '<a href="#/ficha/' + c.grupo_id + '">' + esc(c.grupo) + '</a>' : esc(c.grupo));
       if (c.subgrupo) partes.push(c.subgrupo_id ? '<a href="#/ficha/' + c.subgrupo_id + '">' + esc(c.subgrupo) + '</a>' : esc(c.subgrupo));
-      return partes.join(' › ');
+      return partes.join(' › ') + (c.cargo ? ' — <i>' + esc(c.cargo) + '</i>' : '') + (c.antiguo ? ' (antiguo miembro)' : '');
     }).join(' &nbsp;|&nbsp; ') + '</p>';
   }
   if (e.provisional) h += '<div class="aviso"><b>Ficha nueva:</b> creada desde los apuntes como ' + esc(TIPOS_FICHA[e.tipoFicha] || e.tipo) + '. Todavía no se ha procesado en la wiki: aquí solo está lo que se escribió al crearla.</div>';
@@ -231,7 +233,7 @@ function vistaFicha(id) {
   h += '</div>';
   if (e.tipo === 'grupo') {
     const mh = miembrosGrupo(e);
-    h += '<div class="perg"><h2>Miembros</h2>' + (mh || '<p class="vacio">No hay personajes de los apuntes en este grupo.</p>') + '</div>';
+    h += '<div class="perg"><h2>Miembros</h2>' + (Correcciones.esEditor() ? '<p><button type="button" class="btn sec" data-miembros="' + e.id + '">👥 Añadir o quitar miembros</button></p>' : '') + (mh || '<p class="vacio">No hay personajes de los apuntes en este grupo.</p>') + '</div>';
   }
   if (e.relacionados && e.relacionados.length) {
     h += '<div class="perg"><h2>Relacionado con</h2>' + e.relacionados.map(i => D.ent[i]).filter(Boolean).map(r =>
@@ -454,7 +456,7 @@ function vistaContradicciones() {
     '</tbody></table></div>' : '<p class="vacio">Ninguna.</p>') + (C.nota ? '<p class="migas">' + esc(C.nota.replace(/\*\*/g, '')) + '</p>' : '') + '</div>';
   h += listaRev('Muertes dudosas', muertes) + listaRev('Armas legendarias', armas) + listaRev('Emparejamientos y clasificación (Drive frente a apuntes)', drive);
   if (D.avisos.length) h = h.replace('</p>', '</p><div class="perg aviso-corr"><h2>Los apuntes han cambiado algo que corregisteis</h2><p>Se muestra lo nuevo. Revisadlo y, si hace falta, volved a corregirlo.</p><ul>' +
-    D.avisos.map(a => '<li><b>' + esc(a.etiqueta) + '</b>: ' + (a.op === 'tipo' ? 'puesto a mano como «' + esc(a.nuevo) + '»; se mantiene, pero ahora: ' + esc(a.ahora) + '.</li>' : (a.op === 'ocultar' ? 'lo teníais oculto' : 'lo habíais corregido a «' + esc(a.nuevo) + '»') + (a.ahora ? '. Ahora dice: «' + esc(a.ahora) + '»' : '') + '.</li>')).join('') + '</ul></div>');
+    D.avisos.map(a => '<li><b>' + esc(a.etiqueta) + '</b>: ' + (a.op === 'tipo' || a.op === 'pert' ? 'puesto a mano como «' + esc(a.nuevo) + '»; se mantiene, pero ahora: ' + esc(a.ahora) + '.</li>' : (a.op === 'ocultar' ? 'lo teníais oculto' : 'lo habíais corregido a «' + esc(a.nuevo) + '»') + (a.ahora ? '. Ahora dice: «' + esc(a.ahora) + '»' : '') + '.</li>')).join('') + '</ul></div>');
   if (D.resueltas.length) h += '<div class="perg"><details><summary><b>Resueltas (' + D.resueltas.length + ')</b></summary><ul>' + D.resueltas.map(c => '<li><b>' + esc(c.dato || '') + '</b>' + (c.nota ? ' — ' + esc(c.nota) : '') + '</li>').join('') + '</ul></details></div>';
   $app.innerHTML = h;
 }
@@ -571,7 +573,9 @@ function montar() {
   anadirProvisionales();
   /* cambios de tipo: primero los fijos de data/tipos.json y por encima los hechos con el lápiz */
   const deTipo = Tipos.aplicar(D, CRUDO.tipos.concat(Correcciones.tipos()));
-  C.avisos = (C.avisos || []).concat(deTipo); D.avisos = C.avisos;
+  /* y después, quién pertenece a qué (correcciones «pert~») */
+  const dePert = Pertenencia.aplicar(D, Correcciones.pertenencias(), {fueraDelMenu: Correcciones.fueraDelMenu});
+  C.avisos = (C.avisos || []).concat(deTipo, dePert); D.avisos = C.avisos;
   try { D.avisos = C.avisos.concat(ArbolUI.avisos()); } catch (e) { console.warn(e); }
   const docs = Object.values(D.ent).map(e => ({
     id: e.id, nombre: e.nombre, alias: e.alias || [], tipo: e.tipo, resumen: e.resumen, retrato: e.retrato,

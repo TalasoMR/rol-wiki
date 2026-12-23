@@ -219,5 +219,5 @@ function dialogo(id) {
   f.tipo.onchange = opciones; opciones();
 }
 
-raiz.Tipos = {LISTA, NOMBRE, PADRES, clase, chip, padre, firma, aplicar, dialogo};
+raiz.Tipos = {clasifica, LISTA, NOMBRE, PADRES, clase, chip, padre, firma, aplicar, dialogo};
 })(typeof window !== 'undefined' ? window : globalThis);
