@@ -573,7 +573,9 @@ function montar() {
   Object.assign(D, C);
   anadirProvisionales();
   /* cambios de tipo: primero los fijos de data/tipos.json y por encima los hechos con el lápiz */
-  const deTipo = Tipos.aplicar(D, CRUDO.tipos.concat(Correcciones.tipos()));
+  /* un cambio fijado en data/tipos.json con fecha gana a las correcciones de la web anteriores a él */
+  const fijado = new Map(CRUDO.tipos.map(c => [c.id, c.fecha || 0]));
+  const deTipo = Tipos.aplicar(D, CRUDO.tipos.concat(Correcciones.tipos().filter(c => !(c.fecha < fijado.get(c.id)))));
   /* y después, quién pertenece a qué (correcciones «pert~») */
   const dePert = Pertenencia.aplicar(D, Correcciones.pertenencias(), {fueraDelMenu: Correcciones.fueraDelMenu});
   C.avisos = (C.avisos || []).concat(deTipo, dePert); D.avisos = C.avisos;

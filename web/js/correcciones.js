@@ -433,7 +433,7 @@ const hayArbol = (arbol, k) => mapa.has(claveArbol(arbol, k));
 /* ---------- cambios de tipo (los aplica js/tipos.js) ---------- */
 function tipos() {
   const r = [];
-  for (const c of mapa.values()) if (c.clave.startsWith('tipo~')) { try { r.push(Object.assign({id: c.clave.slice(5), antes: c.antes || ''}, JSON.parse(c.nuevo))); } catch (e) { /* corrupta: se ignora */ } }
+  for (const c of mapa.values()) if (c.clave.startsWith('tipo~')) { try { r.push(Object.assign({id: c.clave.slice(5), antes: c.antes || '', fecha: c.fecha || 0}, JSON.parse(c.nuevo))); } catch (e) { /* corrupta: se ignora */ } }
   return r;
 }
 function guardarTipo(id, cambio, nombre, texto, antes, motivo) {
