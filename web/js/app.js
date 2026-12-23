@@ -233,6 +233,7 @@ function vistaFicha(id) {
   h += '</div>';
   if (e.tipo === 'grupo') {
     const mh = miembrosGrupo(e);
+    if (e.id === 'g-nuevo-cuernoburgo') h += '<div class="perg"><h2>Constructor del reino</h2><p>El pueblo en 3D, para verlo y hacerlo crecer.</p><p><a class="btn" href="reino/">🏰 Ver Nuevo Cuernoburgo</a></p></div>';
     h += '<div class="perg"><h2>Miembros</h2>' + (Correcciones.esEditor() ? '<p><button type="button" class="btn sec" data-miembros="' + e.id + '">👥 Añadir o quitar miembros</button></p>' : '') + (mh || '<p class="vacio">No hay personajes de los apuntes en este grupo.</p>') + '</div>';
   }
   if (e.relacionados && e.relacionados.length) {

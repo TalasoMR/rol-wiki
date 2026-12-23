@@ -1,0 +1,77 @@
+/* Firebase (mismo proyecto y sesión de Google que la wiki). Colección `reino`:
+   documento `principal` {nombre, edificios{id:…}} y 25 documentos `t_X_Z` {h, t, d} con el terreno. */
+import {cortar, pegar, vacio, idTrozo, trozoC, trozoV, N, V} from './mundo.js';
+
+const VER = '13.5.1', CDN = 'https://www.gstatic.com/firebasejs/' + VER + '/';
+let F = null, db = null, auth = null;
+export const sesion = {usuario: null, editor: false, listo: false, error: ''};
+const limpio = o => JSON.parse(JSON.stringify(o));
+const ref = id => F.doc(db, 'reino', id);
+const quien = () => sesion.usuario ? sesion.usuario.displayName || '' : '';
+
+export async function iniciar(alCambiar) {
+  const [a, au, fs] = await Promise.all([import(CDN + 'firebase-app.js'), import(CDN + 'firebase-auth.js'), import(CDN + 'firebase-firestore.js')]);
+  F = Object.assign({}, au, fs);
+  const app = a.initializeApp(window.FIREBASE_CONFIG);
+  db = F.getFirestore(app); auth = F.getAuth(app);
+  if (location.hostname === '127.0.0.1' && localStorage.getItem('emulador')) {     // solo para pruebas con el emulador
+    F.connectFirestoreEmulator(db, '127.0.0.1', 8089);
+    F.connectAuthEmulator(auth, 'http://127.0.0.1:9099', {disableWarnings: true});
+  }
+  F.onAuthStateChanged(auth, async u => {
+    sesion.usuario = u; sesion.editor = false;
+    if (u) {
+      try { await F.getDocFromServer(F.doc(db, 'permisos', 'yo')); sesion.editor = true; }
+      catch (e) { if (e.code !== 'permission-denied') sesion.error = e.code || e.message; }
+    }
+    sesion.listo = true;
+    alCambiar();
+  });
+}
+export const entrar = () => F.signInWithPopup(auth, new F.GoogleAuthProvider());
+export const salir = () => F.signOut(auth);
+
+/* escucha todo el reino: alRecibir(Map id -> datos) con solo los documentos que han cambiado */
+export function escuchar(alRecibir, alFallar) {
+  return F.onSnapshot(F.collection(db, 'reino'), s => {
+    const cambios = new Map();
+    for (const c of s.docChanges()) if (c.type !== 'removed') cambios.set(c.doc.id, c.doc.data());
+    alRecibir(cambios, s.size, s.metadata.fromCache);
+  }, alFallar);
+}
+
+/* el pueblo inicial se crea una sola vez (dos editores a la vez no se pisan) */
+export const crearSiFalta = inicial => F.runTransaction(db, async t => {
+  if ((await t.get(ref('principal'))).exists()) return false;
+  for (const [id, d] of Object.entries(inicial.trozos)) t.set(ref(id), d);
+  t.set(ref('principal'), {version: 1, nombre: inicial.nombre, edificios: inicial.edificios, creado: Date.now(), editor: quien()});
+  return true;
+});
+
+/* edificios uno a uno: {id: objeto | null} */
+export function guardarEdificios(cambios) {
+  const edificios = {};
+  for (const [id, e] of Object.entries(cambios)) edificios[id] = e === null ? F.deleteField() : limpio(e);
+  return F.setDoc(ref('principal'), {edificios, actualizado: F.serverTimestamp(), editor: quien()}, {merge: true});
+}
+
+/* terreno: lista de [capa, índice, valor]. Se mezcla con lo que haya en el servidor, casilla a casilla */
+export function guardarTerreno(cambios) {
+  const porTrozo = new Map();
+  for (const [k, i, v] of cambios) {
+    const paso = k === 'h' ? V : N, x = i % paso, z = Math.floor(i / paso);
+    const [cx, cz] = k === 'h' ? trozoV(x, z) : trozoC(x, z), id = idTrozo(cx, cz);
+    if (!porTrozo.has(id)) porTrozo.set(id, {cx, cz, lista: []});
+    porTrozo.get(id).lista.push([k, i, v]);
+  }
+  return F.runTransaction(db, async t => {
+    const leidos = [];
+    for (const [id, p] of porTrozo) leidos.push([id, p, await t.get(ref(id))]);
+    for (const [id, p, s] of leidos) {
+      const m = vacio();
+      if (s.exists()) pegar(m, p.cx, p.cz, s.data());
+      for (const [k, i, v] of p.lista) m[k][i] = v;
+      t.set(ref(id), cortar(m, p.cx, p.cz));
+    }
+  });
+}

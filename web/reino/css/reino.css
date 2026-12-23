@@ -1,0 +1,46 @@
+/* Constructor del reino */
+html, body.reino{height:100%;margin:0}
+body.reino{display:flex;flex-direction:column;overflow:hidden;height:100dvh}
+body.reino::before, body.reino::after{display:none}
+.r-cab{display:flex;align-items:center;gap:12px;flex:0 0 auto;padding:8px 12px}
+.r-titulo{font-weight:700;font-size:1.1rem;color:var(--oro, #d9a441);white-space:nowrap}
+.r-sesion{margin-left:auto;display:flex;align-items:center;gap:8px;color:#e9dcc0;font-size:.85rem}
+.r-escena{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;background:#b9dbe8;margin:0;padding:0;max-width:none;width:100%}
+#lienzo{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.r-cargando{position:absolute;top:45%;left:0;right:0;text-align:center;color:#17324a;font-weight:700}
+.r-estado{position:absolute;top:10px;left:50%;transform:translateX(-50%);max-width:min(90%,420px);text-align:center;font-size:.85rem;background:#17242fe6;color:#f3e6c8;border-radius:999px;padding:4px 14px;pointer-events:none}
+.r-estado:empty{display:none}
+.r-estado.malo{background:#8c2f25;color:#fff}
+#minimapa{position:absolute;top:10px;left:10px;width:150px;height:150px;border:3px solid #2b1d0e;border-radius:10px;background:#2b1d0e;box-shadow:0 4px 14px #0006;touch-action:none;cursor:pointer}
+.r-vista{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:6px}
+.r-vista button, .r-barra button, .r-panel button, .r-sesion button{font:inherit;border:1px solid #7a5a2c;background:#f3e6c8;color:#2b1d0e;border-radius:10px;cursor:pointer;min-height:40px;padding:6px 12px}
+.r-vista button{width:40px;padding:0;font-size:1.1rem}
+.reino button.on{background:#2b4c63;color:#fff;border-color:#f0c86a}
+.reino button:disabled{opacity:.45;cursor:default}
+.r-abajo{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));pointer-events:none}
+.r-abajo>*{pointer-events:auto}
+.r-barra{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.r-panel{background:#f3e6c8f5;color:#2b1d0e;border:2px solid #a9844a;border-radius:14px;padding:10px 12px;width:min(640px,100%);box-sizing:border-box;max-height:42dvh;overflow:auto;box-shadow:0 6px 24px #0005}
+.r-panel[hidden]{display:none}
+.r-panel .fila{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.r-panel h3{margin:8px 0 2px;font-size:.9rem}
+.r-panel h2{margin:0;font-size:1.15rem}
+.r-panel .cab{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.r-panel .x{min-width:40px}
+.r-panel .chico{font-size:.82rem;color:#5a4527;margin:4px 0}
+.r-panel label{display:flex;flex-direction:column;gap:3px;font-size:.85rem;font-weight:700;margin:6px 0}
+.r-panel input:not([type=range]), .r-panel textarea{font:inherit;font-weight:400;padding:6px 8px;border:1px solid #8a7142;border-radius:8px;background:#fff8e6;color:#2b1d0e}
+.r-panel .rango{flex-direction:row;align-items:center;gap:10px}
+.r-panel .rango input{flex:1}
+.r-panel i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px;border:1px solid #0004}
+.r-panel button.rojo{background:#8c2f25;color:#fff;border-color:#5e1c15}
+body.reino:not(.es-editor) .solo-ed{display:none}
+body.reino:not(.es-editor) [data-modo="ver"]{display:none}
+body.reino #dado, body.reino .dado-boton{display:none}
+@media (max-width:640px){
+  .r-cab .marca-txt{display:none}
+  #minimapa{width:104px;height:104px}
+  .r-sesion .quien{display:none}
+  .r-barra button{padding:6px 9px;font-size:.9rem}
+}
+.r-panel .colocando{align-items:center}

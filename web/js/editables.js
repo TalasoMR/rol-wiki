@@ -6,7 +6,7 @@ const VER = '13.5.1', CDN = 'https://www.gstatic.com/firebasejs/' + VER + '/';
 const INVENTARIOS = [['talaso', 'Talaso'], ['dasu', 'Dasu'], ['dago', 'Dago'], ['jassy', 'Jassy']];
 const TRIPULACIONES = [['talaso', 'Revolucionarios de las Sombras'], ['dasu', 'Reino de Cuernoburgo'],
   ['dago', 'Sonrisa Dorada'], ['jassy', 'Tripulación del Sol']];
-const COLECCIONES = ['inventarios', 'objetos', 'tripulaciones', 'personajes', 'tablero', 'fichas', 'correcciones', 'barcos', 'astillero', 'apuntes', 'apuntes_carpetas', 'fichas_wiki'];
+const COLECCIONES = ['inventarios', 'objetos', 'tripulaciones', 'personajes', 'tablero', 'fichas', 'correcciones', 'barcos', 'astillero', 'reino', 'apuntes', 'apuntes_carpetas', 'fichas_wiki'];
 const BASICAS = ['inventarios', 'objetos', 'tripulaciones', 'personajes'];   // las que traen las copias antiguas
 const PLANTILLA = () => ({
   cols: [{id: 'c1', n: 'Valor'}, {id: 'c2', n: 'Bonus'}, {id: 'c3', n: 'Total'}],
@@ -184,7 +184,7 @@ async function importar(archivo) {
     const incluidas = COLECCIONES.concat('apuestas', 'registro').filter(c => c in copia);
     if (copia.version !== 1 || !BASICAS.every(c => c in copia) || !incluidas.every(c => esObjeto(copia[c]) && Object.entries(copia[c]).every(([id, d]) => esObjeto(d) && !id.includes('/'))))
       return aviso('Ese archivo no es una copia de seguridad de esta web.');
-    if (!confirm('Importar la copia del ' + String(copia.fecha || '?').slice(0, 10) + ' SUSTITUYE todos los inventarios, tripulaciones, barcos, astillero, tablero, apuntes y correcciones actuales, también para los demás. ¿Seguro?')) return;
+    if (!confirm('Importar la copia del ' + String(copia.fecha || '?').slice(0, 10) + ' SUSTITUYE todos los inventarios, tripulaciones, barcos, astillero, reino, tablero, apuntes y correcciones actuales, también para los demás. ¿Seguro?')) return;
     const ops = [];
     for (const c of incluidas) {       // lo que la copia no trae (copias antiguas) se deja como está
       const actuales = c === 'apuestas' || c === 'registro' ? (await F.getDocs(F.collection(db, c))).docs.map(d => d.id) : [...S.datos[c].keys()];
