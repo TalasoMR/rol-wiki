@@ -752,3 +752,5 @@ dialog.form .botones{display:flex;gap:.5rem;justify-content:flex-end;margin-top:
 .ap-buscar::placeholder{color:#e9dcc0c4}
 .lat.on small,.lat:hover small{color:var(--tinta)}
 .ast-panel .btn.sec{background:#2a1d1012;color:var(--tinta);border-color:#8a7442}
+.tipo-pais{background:#2f6b4f26;color:#1f5238}
+dialog.form .tp-padre[hidden]{display:none}

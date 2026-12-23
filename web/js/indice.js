@@ -3,14 +3,14 @@ window.Indice = (function () {
 'use strict';
 
 const CATS = [   // [tipo, en la dirección, botón, contador]
-  ['personaje', 'personajes', 'Personajes', 'personajes'], ['grupo', 'grupos', 'Grupos', 'grupos'], ['dios', 'dioses', 'Dioses', 'dioses'],
+  ['personaje', 'personajes', 'Personajes', 'personajes'], ['grupo', 'grupos', 'Grupos', 'grupos'], ['pais', 'paises', 'Países', 'países'], ['dios', 'dioses', 'Dioses', 'dioses'],
   ['lugar', 'lugares', 'Lugares', 'lugares'], ['objeto', 'objetos', 'Objetos', 'objetos'], ['arma', 'armas', 'Armas legendarias', 'armas legendarias'],
   ['suceso', 'sucesos', 'Sucesos', 'sucesos']];
 const ORDENES = [['alfabetico', 'Alfabético'], ['cronologico', 'Cronológico'], ['recientes', 'Más recientes en los apuntes']];
 const porDefecto = t => t === 'suceso' ? 'cronologico' : 'alfabetico';
 const AGRUPABLE = new Set(['personaje', 'grupo', 'suceso']);
 const TANDA = 60;
-const CLASES = ['Piratas', 'Reinos', 'Organizaciones', 'Marina', 'Dioses', 'Otros'];
+const CLASES = ['Piratas', 'Países', 'Reinos', 'Organizaciones', 'Marina', 'Dioses', 'Otros'];
 const TIPOS_GRUPO = ['Tripulaciones', 'Reinos', 'Ciudades', 'Organizaciones', 'Suborganizaciones', 'Otros'];
 const SIN_DATOS = /^Aparece en los apuntes \(ver apariciones\)/;
 const SIN_FECHA = 'Sin fecha en los apuntes';
@@ -40,7 +40,8 @@ function vista($app, w, r, arg) {
   const {D, esc, norm, nom, avatar, chipTipo, lugarTxt, PLURAL} = w;
   const est = leer(r, arg);
   const todos = Object.values(D.ent);
-  const conteo = t => todos.filter(e => e.tipo === t).length;
+  const cat = Tipos.chip;               // «pais» aparte de los demás grupos
+  const conteo = t => todos.filter(e => cat(e) === t).length;
   const cats = CATS.filter(c => conteo(c[0]) > 0);
   if (est.cat && !conteo(est.cat)) est.cat = null;
   const guardado = history.state || {};     // al volver atrás desde una ficha: misma cantidad cargada y misma altura
@@ -70,9 +71,7 @@ function vista($app, w, r, arg) {
       return {nombre: c.grupo && c.grupo !== c.categoria ? c.categoria + ' · ' + c.grupo : c.categoria || 'Otros', peso: i < 0 ? CLASES.length : i};
     }
     if (e.tipo === 'grupo') {
-      const raiz = (e.ruta || [])[0], hondo = (e.ruta || []).length > 2;
-      const n = raiz === 'Piratas' ? 'Tripulaciones' : raiz === 'Reinos' ? (hondo ? 'Ciudades' : 'Reinos')
-        : raiz === 'Organizaciones' ? (hondo ? 'Suborganizaciones' : 'Organizaciones') : 'Otros';
+      const n = {tripulacion: 'Tripulaciones', reino: 'Reinos', ciudad: 'Ciudades', organizacion: 'Organizaciones', suborganizacion: 'Suborganizaciones'}[Tipos.clase(e)] || 'Otros';
       return {nombre: n, peso: TIPOS_GRUPO.indexOf(n)};
     }
     const a = arcos.get(e.arco);
@@ -124,13 +123,13 @@ function vista($app, w, r, arg) {
   }
   function tarjeta(e) {
     return '<a class="res" href="#/ficha/' + e.id + '">' + avatar(e) + '<div class="txt"><h3>' + esc(nom(e)) + '</h3>' +
-      chipTipo(e.tipo) + (lugarTxt(e) ? '<span class="chip">' + esc(lugarTxt(e).split(' · ')[0]) + '</span>' : '') +
+      chipTipo(Tipos.clase(e)) + (lugarTxt(e) ? '<span class="chip">' + esc(lugarTxt(e).split(' · ')[0]) + '</span>' : '') +
       (e.resumen ? '<p>' + esc(e.tipo === 'arma' ? linea(e) : e.resumen) + '</p>' : '') + '</div></a>';
   }
 
   $app.innerHTML =
     '<section class="hero"><h1>Crónicas de la partida</h1>' +
-    '<p>Busca cualquier personaje, reino, tripulación, dios, lugar, objeto, arma o suceso de nuestros apuntes. Admite nombres a medias y faltas de ortografía.</p>' +
+    '<p>Busca cualquier personaje, país, reino, tripulación, dios, lugar, objeto, arma o suceso de nuestros apuntes. Admite nombres a medias y faltas de ortografía.</p>' +
     '<div class="caja-busca"><input id="q" type="search" autocomplete="off"' + (est.cat ? '' : ' autofocus') + '></div>' +
     '<div class="filtros" id="filtros"><button type="button" data-t="">Todo</button>' +
     cats.map(c => '<button type="button" data-t="' + c[0] + '">' + c[2] + '</button>').join('') + '</div></section>' +
@@ -175,7 +174,7 @@ function vista($app, w, r, arg) {
     const q = est.q.trim();
     cont.innerHTML = '';
     if (q) {
-      let res = w.fuse.search(norm(q)).map(x => x.item).filter(e => e && (!est.cat || e.tipo === est.cat)).slice(0, 80);
+      let res = w.fuse.search(norm(q)).map(x => x.item).filter(e => e && (!est.cat || cat(e) === est.cat)).slice(0, 80);
       if (!res.length) {
         cont.innerHTML = '<p class="vacio">Nada con «' + esc(q) + '» en ' + (c ? esc(c[2].toLowerCase()) : 'los apuntes') +
           '. Prueba con otra grafía o con parte del nombre' + (c ? ', o quita la categoría para buscar en todo' : '') + '.</p>';
@@ -191,7 +190,7 @@ function vista($app, w, r, arg) {
       return;
     }
     const orden = est.orden || porDefecto(est.cat);
-    const elementos = todos.filter(e => e.tipo === est.cat);
+    const elementos = todos.filter(e => cat(e) === est.cat);
     cont.innerHTML = '<div class="ind-barra"><b>' + esc(PLURAL[est.cat]) + '</b> <span>(' + elementos.length + ')</span>' +
       '<label>Orden <select id="ind-orden">' + ORDENES.map(o => '<option value="' + o[0] + '"' + (o[0] === orden ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></label>' +
       (AGRUPABLE.has(est.cat) ? '<label><input type="checkbox" id="ind-agrupar"' + (est.plano ? '' : ' checked') + '> Agrupar</label>' : '') + '</div>';

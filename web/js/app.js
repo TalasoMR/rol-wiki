@@ -10,9 +10,9 @@ const lap = m => Correcciones.lapiz(m);
 /* ---------- utilidades ---------- */
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-const TIPOS = {personaje:'Personaje', dios:'Dios', grupo:'Grupo', lugar:'Lugar', objeto:'Objeto', suceso:'Suceso', arma:'Arma legendaria'};
-const PLURAL = {personaje:'Personajes', dios:'Dioses', grupo:'Grupos', lugar:'Lugares', objeto:'Objetos', suceso:'Sucesos', arma:'Armas legendarias'};
-const ICONO = {personaje:'🧑', dios:'✨', grupo:'🏴‍☠️', lugar:'🏝️', objeto:'🗡️', suceso:'📜', arma:'⚔️'};
+const TIPOS = {pais:'País', personaje:'Personaje', dios:'Dios', grupo:'Grupo', lugar:'Lugar', objeto:'Objeto', suceso:'Suceso', arma:'Arma legendaria'};
+const PLURAL = {pais:'Países', personaje:'Personajes', dios:'Dioses', grupo:'Grupos', lugar:'Lugares', objeto:'Objetos', suceso:'Sucesos', arma:'Armas legendarias'};
+const ICONO = {pais:'🌍', personaje:'🧑', dios:'✨', grupo:'🏴‍☠️', lugar:'🏝️', objeto:'🗡️', suceso:'📜', arma:'⚔️'};
 
 /* nombre para mostrar: los muertos llevan «(muerto)» en toda la web */
 const nom = e => e.nombre + (e.estado ? ' (' + e.estado + ')' : '');
@@ -76,9 +76,13 @@ function enlazar(texto, propioId) {
 function avatar(e, clase) {
   if (e && e.tipo === 'arma') return Iconos.casilla(e.icono, null, 'avatar-ico ' + (clase || ''));
   if (e && e.retrato) return '<img class="avatar ' + (clase || '') + '" loading="lazy" src="' + esc(e.retrato) + '" alt="' + esc(nom(e)) + '">';
-  return '<span class="avatar ' + (clase || '') + '">' + (ICONO[e ? e.tipo : 'personaje'] || '•') + '</span>';
+  return '<span class="avatar ' + (clase || '') + '">' + (ICONO[e ? Tipos.chip(e) : 'personaje'] || '•') + '</span>';
 }
-function chipTipo(t) { return '<span class="chip tipo-' + t + '">' + (TIPOS[t] || t) + '</span>'; }
+/* los grupos dicen qué son: país, reino, ciudad, tripulación… */
+function chipTipo(t) {
+  const color = ['reino', 'ciudad', 'tripulacion', 'organizacion', 'suborganizacion'].includes(t) ? 'grupo' : t;
+  return '<span class="chip tipo-' + color + '">' + (Tipos.NOMBRE[t] || TIPOS[t] || t) + '</span>';
+}
 function lugarTxt(e) {
   if (e.tipo === 'grupo') return (e.ruta || []).join(' › ');
   return (e.clasificacion || []).map(c => [c.categoria, c.grupo, c.subgrupo].filter(Boolean).join(' › ')).join(' · ');
@@ -197,7 +201,7 @@ function vistaFicha(id) {
   let h = '<div class="perg"><div class="ficha-cab">';
   if (esPers) h += e.retrato ? '<img class="retrato" src="' + esc(e.retrato) + '" alt="' + esc(nom(e)) + '">' : '<div class="retrato-vacio" title="Sin retrato en el Drive">' + (ICONO[e.tipo]) + '</div>';
   if (e.tipo === 'arma') h += Iconos.casilla(e.icono, null, 'ico-grande');
-  h += '<div class="info"><h1>' + esc(nom(e)) + ' ' + lap(e.m.nom) + '</h1>' + chipTipo(e.tipo) +
+  h += '<div class="info"><h1>' + esc(nom(e)) + ' ' + lap(e.m.nom) + '</h1>' + chipTipo(Tipos.clase(e)) +
     (Correcciones.esEditor() ? ' <span class="quitar-ficha">Ficha entera ' + lap(e.m.ficha) + '</span>' : '');
   if (e.alias && e.alias.length) h += '<p class="migas"><b>También:</b> ' + e.alias.map(esc).join(', ') + ' ' + lap(e.m.alias) + '</p>';
   if (e.tipo === 'grupo') h += '<p class="migas">' + (e.ruta || []).map(esc).join(' › ') + '</p>';
@@ -450,7 +454,7 @@ function vistaContradicciones() {
     '</tbody></table></div>' : '<p class="vacio">Ninguna.</p>') + (C.nota ? '<p class="migas">' + esc(C.nota.replace(/\*\*/g, '')) + '</p>' : '') + '</div>';
   h += listaRev('Muertes dudosas', muertes) + listaRev('Armas legendarias', armas) + listaRev('Emparejamientos y clasificación (Drive frente a apuntes)', drive);
   if (D.avisos.length) h = h.replace('</p>', '</p><div class="perg aviso-corr"><h2>Los apuntes han cambiado algo que corregisteis</h2><p>Se muestra lo nuevo. Revisadlo y, si hace falta, volved a corregirlo.</p><ul>' +
-    D.avisos.map(a => '<li><b>' + esc(a.etiqueta) + '</b>: ' + (a.op === 'ocultar' ? 'lo teníais oculto' : 'lo habíais corregido a «' + esc(a.nuevo) + '»') + (a.ahora ? '. Ahora dice: «' + esc(a.ahora) + '»' : '') + '.</li>').join('') + '</ul></div>');
+    D.avisos.map(a => '<li><b>' + esc(a.etiqueta) + '</b>: ' + (a.op === 'tipo' ? 'puesto a mano como «' + esc(a.nuevo) + '»; se mantiene, pero ahora: ' + esc(a.ahora) + '.</li>' : (a.op === 'ocultar' ? 'lo teníais oculto' : 'lo habíais corregido a «' + esc(a.nuevo) + '»') + (a.ahora ? '. Ahora dice: «' + esc(a.ahora) + '»' : '') + '.</li>')).join('') + '</ul></div>');
   if (D.resueltas.length) h += '<div class="perg"><details><summary><b>Resueltas (' + D.resueltas.length + ')</b></summary><ul>' + D.resueltas.map(c => '<li><b>' + esc(c.dato || '') + '</b>' + (c.nota ? ' — ' + esc(c.nota) : '') + '</li>').join('') + '</ul></details></div>';
   $app.innerHTML = h;
 }
@@ -543,7 +547,7 @@ function anadirProvisionales() {
     const e = {id: f.id, nombre: f.nombre, tipo: tipoE, alias: [], retrato: null, resumen: f.nota || 'Ficha creada desde los apuntes. Todavía no se ha procesado en la wiki.', datos: {}, duda: false,
       relacionados: g ? [g.id] : [], arboles: [], n_apariciones: 0, provisional: true, tipoFicha: t, m: {}, fuente: '', fecha: ''};
     if (tipoE === 'grupo') {
-      const cat = t === 'tripulacion' ? 'Piratas' : t === 'organizacion' ? 'Organizaciones' : 'Reinos';
+      const cat = t === 'tripulacion' ? 'Piratas' : t === 'organizacion' ? 'Organizaciones' : t === 'pais' ? 'Países' : 'Reinos';
       Object.assign(e, {categoria: cat, ruta: g && g.ruta ? g.ruta.concat(f.nombre) : [cat, f.nombre], miembros: [], subgrupos: [], origen: 'web'});
     } else if (tipoE === 'personaje' || tipoE === 'dios') e.clasificacion = g ? [{categoria: g.categoria || (g.ruta || [''])[0], grupo: g.nombre, grupo_id: g.id}] : [];
     D.ent[f.id] = e;
@@ -565,7 +569,10 @@ function montar() {
   const C = Correcciones.aplicar(CRUDO);
   Object.assign(D, C);
   anadirProvisionales();
-  try { D.avisos = (C.avisos || []).concat(ArbolUI.avisos()); } catch (e) { console.warn(e); }
+  /* cambios de tipo: primero los fijos de data/tipos.json y por encima los hechos con el lápiz */
+  const deTipo = Tipos.aplicar(D, CRUDO.tipos.concat(Correcciones.tipos()));
+  C.avisos = (C.avisos || []).concat(deTipo); D.avisos = C.avisos;
+  try { D.avisos = C.avisos.concat(ArbolUI.avisos()); } catch (e) { console.warn(e); }
   const docs = Object.values(D.ent).map(e => ({
     id: e.id, nombre: e.nombre, alias: e.alias || [], tipo: e.tipo, resumen: e.resumen, retrato: e.retrato,
     clasificacion: e.clasificacion, ruta: e.ruta, origen: e.origen, fecha: e.fecha,
@@ -604,7 +611,9 @@ async function inicio() {
     const [ent, menu, arb, contr] = await Promise.all([cargar('entities.json'), cargar('menu.json'), cargar('arboles.json'), cargar('contradicciones.json'), Correcciones.cargar()]);
     let historia = null;
     try { historia = await cargar('historia.json'); } catch (e) { /* sin historia */ }
-    CRUDO = {ent: ent.entidades, menu, arboles: arb, contr, historia, meta: D.meta};
+    let tipos = [];
+    try { tipos = (await cargar('tipos.json')).cambios || []; } catch (e) { /* sin cambios de tipo fijos */ }
+    CRUDO = {ent: ent.entidades, menu, arboles: arb, contr, historia, meta: D.meta, tipos};
     const f = D.meta.actualizado ? new Date(D.meta.actualizado + 'T12:00:00').toLocaleDateString('es-ES', {day: 'numeric', month: 'long', year: 'numeric'}) : '—';
     document.getElementById('actualizado').innerHTML = 'Última actualización: <b>' + esc(f) + '</b>';
     document.getElementById('pie-fecha').textContent = 'Última actualización: ' + f;

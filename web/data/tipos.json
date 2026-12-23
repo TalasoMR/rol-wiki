@@ -1,0 +1,11 @@
+{
+ "cambios": [
+  {
+   "id": "g-galopolis",
+   "tipo": "pais",
+   "padre": "",
+   "antes": "reino|",
+   "nota": "Galópolis es un país, no un reino."
+  }
+ ]
+}

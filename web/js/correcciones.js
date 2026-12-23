@@ -359,6 +359,12 @@ function abrir(m) {
     corregir('✎ Corregir el nombre', m);
     ocultar('🗑 Ocultar en toda la web', m.ficha, 'la ficha entera');
   } else { corregir('✎ Corregir', m); ocultar('🗑 Ocultar', m, 'este texto'); }
+  const ficha = m.t === 'ficha' ? m : m.ficha;
+  if (ficha && ficha.k.startsWith('ent~')) {
+    const id = ficha.k.slice(4);
+    opciones.push(['⇄ Cambiar tipo', () => window.Tipos.dialogo(id)]);
+    if (mapa.has('tipo~' + id)) opciones.push(['↺ Volver al tipo original', () => escribirCambio({k: 'tipo~' + id, t: 'tipo', h: '', e: 'Tipo de ' + ficha.actual}, 'restaurar', '', '', '')]);
+  }
   if (m.corregido) opciones.push(['↺ Volver al texto original', () => escribirCambio(m, 'restaurar', '', '', m.actual)]);
   const d = N().dialogo('<h2>Editar</h2><p class="apagado">' + esc(m.e) + '</p><div class="pie-form columna">' +
     opciones.map((o, i) => '<button type="button" class="btn sec" data-op="' + i + '">' + o[0] + '</button>').join('') + '<button data-cerrar class="btn sec">Cancelar</button></div>');
@@ -417,5 +423,14 @@ function guardarArbol(arbol, k, op, etiqueta, texto, antes) {
 }
 function quitarArbol(arbol, k, etiqueta) { if (mapa.has(claveArbol(arbol, k))) escribirCambio({k: claveArbol(arbol, k), t: 'arbol', h: '', e: etiqueta || ''}, 'restaurar', '', '', ''); }
 const hayArbol = (arbol, k) => mapa.has(claveArbol(arbol, k));
-return {cargar, poner, aplicar, lapiz, vista, esEditor, huella, podar, deArbol, guardarArbol, quitarArbol, hayArbol, limpiarLapices: () => { metas = []; }};
+/* ---------- cambios de tipo (los aplica js/tipos.js) ---------- */
+function tipos() {
+  const r = [];
+  for (const c of mapa.values()) if (c.clave.startsWith('tipo~')) { try { r.push(Object.assign({id: c.clave.slice(5), antes: c.antes || ''}, JSON.parse(c.nuevo))); } catch (e) { /* corrupta: se ignora */ } }
+  return r;
+}
+function guardarTipo(id, cambio, nombre, texto, antes, motivo) {
+  escribirCambio({k: 'tipo~' + id, t: 'tipo', h: '', e: 'Tipo de ' + nombre}, 'corregir', JSON.stringify(cambio), motivo, texto.split(' → ')[0], {texto, antes});
+}
+return {tipos, guardarTipo, cargar, poner, aplicar, lapiz, vista, esEditor, huella, podar, deArbol, guardarArbol, quitarArbol, hayArbol, limpiarLapices: () => { metas = []; }};
 })();
