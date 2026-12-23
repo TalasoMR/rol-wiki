@@ -7,6 +7,8 @@ import {CATALOGO} from './mascarones.js';
 import {cuandoLleguen, pedirTodas, listas, colorOriginal} from './piezas.js';
 import {MUEBLES} from './muebles.js';
 import {archivoMueble} from './interior.js';
+import {CAT_CUBIERTA} from './catalogo.js';
+import {crearCatalogo} from './catalogo_ui.js';
 import {CATALOGO as CAT_CUB} from './cubierta.js';
 import {iniciarEdicion} from './edicion.js';
 import {iniciarInterior} from './edicion_interior.js';
@@ -103,7 +105,7 @@ function aplicarVista() {
   if (dentro && edic) edic.activar(false);
 }
 cuandoCargue(() => { sucio = true; });
-cuandoLleguen(() => { sucio = true; });
+cuandoLleguen(() => { sucio = true; pintarColorMascaron(); });
 let sucio = false;
 
 function ajustar() {
@@ -157,6 +159,7 @@ function posicionesVista(nombre) {
 }
 let vistaActual = 'exterior';
 function irA(nombre, rapido) {
+  if (nombre === 'interior' && vistaActual !== 'interior') $('#panel').scrollTop = 0;       // en esta vista el apartado «Interior» va el primero
   vistaActual = nombre; autoVista = true;
   if (!barco) return;
   aplicarVista(); interiorNuevo();
@@ -279,6 +282,7 @@ $('#captura').onclick = () => {
 };
 
 /* ================= panel ================= */
+let catCub = null;                     // catálogo de la cubierta (solo editores)
 function pintarPanel() {
   const p = $('#panel'), ed = editor();
   if (!p.dataset.crew || p.dataset.crew !== crew + (ed ? 1 : 0)) {
@@ -296,18 +300,22 @@ function pintarPanel() {
       '</div><label class="colores solo"><input type="color" data-mc="color"><span>Color del mascarón</span></label><p><button type="button" class="btn sec" data-a="mc-orig">Colores originales</button></p></details>' +
       '<details open><summary>Cubierta superior</summary><div class="cub-barra"><button type="button" class="btn" data-a="editar-cub">✏ Editar cubierta</button><span class="cub-n"></span></div>' +
       '<p class="ast-nota">Elige un elemento y toca la cubierta para colocarlo. Arrastra para moverlo; ↻ gira y 🗑 lo quita. Se ve mejor en la vista «Planta».</p>' +
-      '<div class="cat-cub">' + CAT_CUB.map(c => '<button type="button" data-el="' + c.tipo + '" title="' + esc(c.nombre) + ' (' + c.fx + '×' + c.fz + ' casillas)">' + Iconos.casilla(c.icono, 'tropas', 'sm') + '<span>' + esc(c.nombre) + '</span></button>').join('') + '</div>' +
+      '<div class="cat-cub"></div>' +
       '<p><button type="button" class="btn sec" data-a="vaciar-cub">Vaciar la cubierta</button></p></details>' +
       '</fieldset>' +
-      '<details open><summary>Interior</summary><p class="ast-nota" id="int-nota">Abre la vista «Interior» para amueblar las cubiertas por dentro.</p><div id="int-ui"></div></details>' +
+      '<details open class="sec-int"><summary>Interior</summary><p class="ast-nota" id="int-nota">Abre la vista «Interior» para amueblar las cubiertas por dentro.</p><div id="int-ui"></div></details>' +
       '<p class="ast-pie">Fase 3 de 3 · exterior, cubierta superior e interior.</p>';
+    if (ed) {
+      if (!catCub) catCub = crearCatalogo({clave: 'cubierta', atributo: 'data-el', items: CAT_CUB, categorias: CAT_CUBIERTA, archivo: t => 'cubierta/' + t, marcado: () => edic && edic.colocando()});
+      p.querySelector('.cat-cub').append(catCub.el);
+    }
   }
   p.querySelectorAll('input[data-n]').forEach(i => { if (document.activeElement !== i) i.value = est[i.dataset.n]; });
   p.querySelectorAll('[data-o]').forEach(o => { o.textContent = est[o.dataset.o]; });
   p.querySelectorAll('input[data-c]').forEach(i => { i.value = est.colores[i.dataset.c]; });
   p.querySelectorAll('[data-b]').forEach(i => { i.value = est.bandera[i.dataset.b]; });
   p.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', b.dataset.m === est.mascaron.tipo));
-  p.querySelector('[data-mc]').value = est.mascaron.color || colorOriginal('mascarones/mascaron_' + est.mascaron.tipo, 'Mascaron') || '#d9a441';
+  pintarColorMascaron();
   const sm = p.querySelector('input[data-n=mastiles]'); if (sm) sm.max = maxMastiles(est.eslora);
   const bo = p.querySelector('[data-a=mc-orig]'); bo.disabled = !est.mascaron.color; bo.style.opacity = est.mascaron.color ? 1 : 0.5;
   if (edic) edic.ui();
@@ -316,6 +324,11 @@ function pintarPanel() {
   p.querySelector('.simbolo').innerHTML = window.Iconos ? Iconos.casilla(est.bandera.icono, 'tropas', 'ico-grande') : '';
 }
 const panel = $('#panel');
+/* el color propio del modelo solo se sabe cuando ha llegado: se vuelve a poner al cargar cada pieza */
+function pintarColorMascaron() {
+  const i = $('#panel [data-mc]');
+  if (i && est.mascaron.tipo !== 'ninguno') i.value = est.mascaron.color || colorOriginal('mascarones/mascaron_' + est.mascaron.tipo, 'Mascaron') || '#d9a441';
+}
 panel.addEventListener('input', ev => {
   const i = ev.target;
   if (i.dataset.n) tocar(e => { e[i.dataset.n] = i.type === 'range' ? +i.value : i.value; e.mastiles = Math.min(e.mastiles, maxMastiles(e.eslora)); });
@@ -332,7 +345,11 @@ panel.addEventListener('click', async ev => {
   const el = ev.target.closest('[data-el]');
   if (el && editor()) { edic.elegirTipo(el.dataset.el); return; }
   const ac = ev.target.closest('[data-a]');
-  if (ac && ac.dataset.a === 'editar-cub' && editor()) { edic.activar(!edic.activo()); return; }
+  if (ac && ac.dataset.a === 'editar-cub' && editor()) {
+    edic.activar(!edic.activo());
+    if (edic.activo() && catCub) panel.scrollTop += catCub.el.getBoundingClientRect().top - panel.getBoundingClientRect().top - 8;      // el catálogo, a la vista
+    return;
+  }
   if (ac && ac.dataset.a === 'mc-orig' && editor()) { tocar(e => { e.mascaron.color = ''; }); confirmar(); pintarPanel(); return; }
   if (ac && ac.dataset.a === 'heredar' && editor()) { convertirAntiguas(); return; }
   if (ac && ac.dataset.a === 'vaciar-cub') { edic.vaciar(); return; }
@@ -478,7 +495,7 @@ function convertirAntiguas() {
 
 /* ================= arranque ================= */
 edic = iniciarEdicion({lienzo, camara, control, barco: () => barco, est: () => est, tocar, confirmar, editor, irA, aviso, vista: () => vistaActual,
-  marcarSucio: () => { sucio = true; }});
+  marcarSucio: () => { sucio = true; }, usado: t => { if (catCub) catCub.usado(t); }});
 inter = iniciarInterior({lienzo, camara, control, barco: () => barco, est: () => est, tocarInt, confirmar, editor, aviso, personas: () => personas, personasListas: () => personasListas,
   marcarSucioInt: () => { sucioInt = true; }, cambioCubierta: () => { aplicarVista(); sucioInt = true; irA('interior'); }});
 await pedirTodas(piezasDe(normalizar(est)));

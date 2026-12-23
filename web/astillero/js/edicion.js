@@ -125,7 +125,7 @@ export function iniciarEdicion(X) {
     const id = nuevoId();
     X.tocar(e => { e.elementos[id] = el; });
     X.confirmar();
-    colocando = null; sel = id; quitarFantasma(); X.marcarSucio(); ui();
+    X.usado(el.t); colocando = null; sel = id; quitarFantasma(); X.marcarSucio(); ui();
   }
   function rotar() {
     if (!activo) return;
@@ -217,6 +217,7 @@ export function iniciarEdicion(X) {
   const barra = document.getElementById('acciones');
   function ui() {
     barra.hidden = !activo;
+    document.body.classList.toggle('en-cubierta', activo);
     const el = sel && els()[sel];
     barra.querySelector('.ast-acc-txt').textContent = colocando ? 'Colocar: ' + porTipo[colocando].nombre + ' — toca la cubierta'
       : el ? porTipo[el.t].nombre + ' (' + ZONAS[el.z].toLowerCase() + ')' : 'Toca un elemento para moverlo, o elige uno del catálogo';
@@ -234,6 +235,7 @@ export function iniciarEdicion(X) {
   return {
     opciones, activar, elegirTipo, vaciar, ui, rotar, borrar,
     activo: () => activo,
+    colocando: () => colocando,
     alReconstruir() {
       // el elemento seleccionado puede haber desaparecido (cambio remoto)
       if (sel && !els()[sel]) sel = null;

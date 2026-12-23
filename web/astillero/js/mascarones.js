@@ -3,5 +3,5 @@
 /* [clave, nombre] en el orden del catálogo */
 export const CATALOGO = [
   ['ninguno', 'Ninguno'], ['sirena', 'Sirena'], ['dragon', 'Dragón'], ['leon', 'León'], ['serpiente', 'Serpiente marina'],
-  ['aguila', 'Águila'], ['calavera', 'Calavera'], ['kraken', 'Kraken'], ['doncella', 'Doncella']
+  ['aguila', 'Águila'], ['calavera', 'Calavera'], ['kraken', 'Kraken'], ['doncella', 'Doncella'], ['lobo', 'Lobo']
 ];

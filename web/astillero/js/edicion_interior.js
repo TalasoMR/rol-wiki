@@ -1,9 +1,11 @@
 /* Edición del interior: cubiertas, habitaciones (ya amuebladas o vacías), muebles y personajes asignados.
    Todo con ratón o dedo sobre la cuadrícula de 1 m de la cubierta elegida. */
 import * as THREE from 'three';
-import {construirInterior, liberarInterior, contextoInt, salaCabe, sitioLibre, casillasCubierta} from './interior.js';
+import {construirInterior, liberarInterior, contextoInt, salaCabe, sitioLibre, archivoMueble} from './interior.js';
 import {HABITACIONES, salaDe, cabeMueble, huellaM, porMueble, casillasM} from './habitaciones.js';
 import {MUEBLES} from './muebles.js';
+import {CAT_MUEBLES, SUGERIDOS} from './catalogo.js';
+import {crearCatalogo} from './catalogo_ui.js';
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const MAX_SALAS = 60;
@@ -13,6 +15,8 @@ export function iniciarInterior(X) {
   let activo = false, cub = null, sala = null, mueble = null, colocando = null, giroNuevo = 0, arr = null, inicio = null, punteros = 0, malla = null;
   const rc = new THREE.Raycaster(), ndc = new THREE.Vector2(), tmp = new THREE.Vector3();
   const salas = () => X.est().salas;
+  let catalogo = null;                       // se crea la primera vez que un editor abre una habitación
+  let enVista = null;                        // habitación a cuyo catálogo ya se ha bajado el panel (móvil)
   const nuevoId = () => (Date.now().toString(36).slice(-5) + Math.random().toString(36).slice(2, 6)).replace(/[^a-z0-9]/g, 'x');
   const ctx = () => contextoInt(X.est());
   const cubActual = () => { const c = ctx(), ok = c.decks.some(d => d.c === cub); if (!ok) cub = c.decks[0].c; return cub; };
@@ -78,7 +82,7 @@ export function iniciarInterior(X) {
     const m = {t: colocando, i: Math.round(c.x - (s.i - 0.5) - wx / 2), j: Math.round(c.z - (s.j - 0.5) - wz / 2), g: giroNuevo};
     if (p.pared) { m.i = c.i - s.i; m.j = c.j - s.j; }
     if (!cabeMueble(s, m, -1)) return X.aviso(p.pared ? 'Las piezas de pared van en una casilla del borde de la habitación.' : 'Ahí no cabe: se sale de la habitación o pisa otro mueble.');
-    poner(sala, o => { o.m = (o.m || []).concat([m]); }); X.confirmar(); mueble = salas()[sala].m.length - 1; refrescar();
+    poner(sala, o => { o.m = (o.m || []).concat([m]); }); X.confirmar(); mueble = salas()[sala].m.length - 1; if (catalogo) catalogo.usado(m.t); refrescar();
   }
   function rotar() {
     if (colocando) { giroNuevo = (giroNuevo + 1) % 4; refrescar(); return; }
@@ -162,15 +166,33 @@ export function iniciarInterior(X) {
     const sinCubierta = Object.values(e.salas).filter(s => !c.decks.some(d => d.c === s.c)).length;
     const s = e.salas[sala];
     if (sala && !s) sala = null;
+    /* tres bloques: arriba (cubiertas y habitaciones), el catálogo (que no se repinta) y abajo (ajustes de la habitación) */
+    if (!el.querySelector('.int-arriba')) el.innerHTML = '<div class="int-arriba"></div><div class="int-cat"></div><div class="int-abajo"></div>';
+    const [arriba, hueco, abajo] = el.children;
+    const previo = arriba.querySelector('.int-add'), abierto = previo && previo.dataset.sala === (sala || '') ? previo.open : !s;
     let h = '<div class="int-cubs">' + c.decks.map(d => '<button type="button" class="chip' + (d.c === cu ? ' on' : '') + '" data-icub="' + d.c + '">' + esc(d.nombre) + '</button>').join('') + '</div>';
     if (sinCubierta) h += '<p class="ast-nota">Hay ' + sinCubierta + ' habitación(es) en cubiertas que este barco ya no tiene; no se pierden: vuelve a subir las cubiertas para verlas.</p>';
     h += '<h4>Habitaciones de esta cubierta</h4><div class="int-lista">' + (mias.map(([id, x]) => '<button type="button" class="chip' + (id === sala ? ' on' : '') + '" data-isala="' + id + '">' + esc(x.n || 'Sin nombre') +
       (x.p.length ? ' <small>·' + x.p.length + '👤</small>' : '') + '</button>').join('') || '<span class="apagado">Ninguna todavía.</span>') + '</div>';
     if (ed) {
-      h += '<h4>Añadir habitación</h4><div class="int-presets">' + Object.entries(HABITACIONES).map(([k, x]) => '<button type="button" class="chip" data-ihab="' + k + '" title="' + x.w + '×' + x.h + ' casillas' + (x.m.length ? ', con muebles' : '') + '">' + esc(x.nombre) + '</button>').join('') + '</div>';
+      h += '<details class="int-add" data-sala="' + (sala || '') + '"' + (abierto ? ' open' : '') + '><summary>＋ Añadir habitación</summary><div class="int-presets">' +
+        Object.entries(HABITACIONES).map(([k, x]) => '<button type="button" class="chip" data-ihab="' + k + '" title="' + x.w + '×' + x.h + ' casillas' + (x.m.length ? ', con muebles' : '') + '">' + esc(x.nombre) + '</button>').join('') + '</div></details>';
     }
-    if (s) {
-      h += '<div class="int-sala"><h4>' + esc(s.n || 'Sin nombre') + ' <small>' + s.w + '×' + s.h + '</small></h4>' +
+    if (s && ed) h += '<h4 class="int-titulo">Muebles para «' + esc(s.n || 'Sin nombre') + '»</h4>';
+    arriba.innerHTML = h;
+
+    if (s && ed) {
+      if (!catalogo) {
+        catalogo = crearCatalogo({clave: 'muebles', atributo: 'data-imue', items: MUEBLES, categorias: CAT_MUEBLES, archivo: archivoMueble, marcado: () => colocando});
+        hueco.append(catalogo.el);
+      }
+      catalogo.contexto(sala + ':' + s.t, SUGERIDOS[s.t]); catalogo.marcar();
+    }
+    hueco.hidden = !(s && ed);
+
+    let b = '';
+    if (s && ed) {
+      b = '<div class="int-sala"><h4>' + esc(s.n || 'Sin nombre') + ' <small>' + s.w + '×' + s.h + '</small></h4>' +
         '<label class="fila"><span>Nombre</span><input type="text" data-iname maxlength="40" value="' + esc(s.n) + '"></label>' +
         '<div class="int-mando"><span>Ancho</span><button type="button" data-itam="-1,0">−</button><b>' + s.w + '</b><button type="button" data-itam="1,0">+</button>' +
         '<span>Largo</span><button type="button" data-itam="0,-1">−</button><b>' + s.h + '</b><button type="button" data-itam="0,1">+</button></div>' +
@@ -178,12 +200,16 @@ export function iniciarInterior(X) {
         '<button type="button" data-imov="0,-1" title="A babor">▲</button><button type="button" data-imov="0,1" title="A estribor">▼</button></div>' +
         '<div class="colores"><label><input type="color" data-icol="cp" value="' + s.cp + '"><span>Paredes</span></label><label><input type="color" data-icol="cs" value="' + s.cs + '"><span>Suelo</span></label>' +
         '<label><input type="color" data-icol="cd" value="' + s.cd + '"><span>Detalles</span></label></div>' +
-        '<h4>Muebles</h4><div class="int-muebles">' + MUEBLES.map(m => '<button type="button" class="chip' + (colocando === m.tipo ? ' on' : '') + '" data-imue="' + m.tipo + '" title="' + m.fx + '×' + m.fz + (m.pared ? ' (pared)' : '') + '">' + esc(m.nombre) + '</button>').join('') + '</div>' +
         '<p><button type="button" class="btn sec" data-ivaciar>Quitar los muebles</button> <button type="button" class="btn sec" data-iquitar>🗑 Quitar la habitación</button></p>' +
         '<h4>Personajes</h4><div class="int-gente">' + gente(s) + '</div></div>';
-    } else h += '<p class="ast-nota">' + (ed ? 'Toca una habitación para editarla, o añade una. Arrástrala para moverla; arrastra un mueble para cambiarlo de sitio.' : 'Toca una habitación para ver quién está dentro.') + '</p>';
-    if (!ed && s) h += '<div class="int-sala"><h4>' + esc(s.n || 'Sin nombre') + '</h4><div class="int-gente">' + gente(s) + '</div></div>';
-    el.innerHTML = h; el.classList.toggle('lectura', !ed);
+    } else if (s) b = '<div class="int-sala"><h4>' + esc(s.n || 'Sin nombre') + '</h4><div class="int-gente">' + gente(s) + '</div></div>';
+    else b = '<p class="ast-nota">' + (ed ? 'Toca una habitación para amueblarla, o añade una. Arrástrala para moverla; arrastra un mueble para cambiarlo de sitio.' : 'Toca una habitación para ver quién está dentro.') + '</p>';
+    abajo.innerHTML = b; el.classList.toggle('lectura', !ed);
+    if (activo && s && ed && enVista !== sala && matchMedia('(max-width:899px)').matches) {    // en el móvil, al elegir habitación se baja hasta sus muebles
+      const panel = document.getElementById('panel');
+      panel.scrollTop += arriba.querySelector('.int-titulo').getBoundingClientRect().top - panel.getBoundingClientRect().top - 6;
+    }
+    enVista = activo ? sala : null;
     barra.hidden = !(activo && ed);
     const m = s && mueble != null && s.m[mueble];
     barra.querySelector('.ast-acc-txt').textContent = colocando ? 'Colocar: ' + porMueble[colocando].nombre + ' — toca la habitación' : m ? porMueble[m.t].nombre : s ? 'Arrastra un mueble o elige uno del catálogo' : 'Elige una habitación';
