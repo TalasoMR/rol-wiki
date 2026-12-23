@@ -1,0 +1,290 @@
+{
+ "nota": "Valores de partida del círculo de afinidad, sacados de los Apuntes (2026-12-23). Se vuelcan una sola vez en Firebase; no regenerar ni volver a aplicar.",
+ "tripulaciones": {
+  "talaso": {
+   "p-talaso~p-zelkov": {
+    "mutua": true,
+    "ab": {
+     "i": 8,
+     "t": "confianza",
+     "n": "Talaso se gana la confianza de Zelkov y es la primera persona con quien habla de sus planes; Zelkov se los aprueba (Apuntes German y Apuntes Tala)",
+     "d": true
+    },
+    "ba": null
+   },
+   "p-lirio~p-talaso": {
+    "mutua": true,
+    "ab": {
+     "i": 7,
+     "t": "amistad",
+     "n": "Acaban «llevándose guay»; más tarde Talaso lo libera y huyen juntos (Apuntes German)",
+     "d": true
+    },
+    "ba": null
+   },
+   "p-lirio~p-zelkov": {
+    "mutua": true,
+    "ab": {
+     "i": 4,
+     "t": "amistad",
+     "n": "Zelkov tenía la misión de matar a Lirio; Talaso consigue la paz entre ellos (Apuntes German)",
+     "d": true
+    },
+    "ba": null
+   },
+   "p-dorothea~p-talaso": {
+    "mutua": true,
+    "ab": {
+     "i": 8,
+     "t": "amor",
+     "n": "Comparten sueños y miedos, Talaso le pide salir y tienen mellizos (Apuntes German)",
+     "d": true
+    },
+    "ba": null
+   },
+   "p-talaso~p-tauro": {
+    "mutua": false,
+    "ab": {
+     "i": 7,
+     "t": "confianza",
+     "n": "Talaso habla con Tauro para afianzar relaciones (Apuntes German)",
+     "d": true
+    },
+    "ba": {
+     "i": 8,
+     "t": "lealtad",
+     "n": "Tauro ve la recompensa de Talaso y va a rescatarlo (Apuntes Tala)",
+     "d": true
+    }
+   },
+   "p-revali~p-talaso": {
+    "mutua": false,
+    "ab": {
+     "i": 4,
+     "t": "distancia",
+     "n": "Le dice que le ha cogido demasiada confianza y se va volando (Apuntes Tala)",
+     "d": true,
+     "neg": true
+    },
+    "ba": {
+     "i": 5,
+     "t": "amistad",
+     "n": "Talaso le pide perdón por haber metido a Zenobia en el equipo (Apuntes Tala)",
+     "d": true
+    }
+   },
+   "p-revali~p-zelkov": {
+    "mutua": false,
+    "ab": null,
+    "ba": {
+     "i": 6,
+     "t": "amistad",
+     "n": "Por primera vez, a Zelkov le gusta quien acaba de llegar (Apuntes Tala)",
+     "d": true
+    }
+   },
+   "p-revali~p-zenobia": {
+    "mutua": false,
+    "ab": {
+     "i": 9,
+     "t": "odio",
+     "n": "Se encara con ella, no la quiere en el equipo y quiere matarla (Apuntes Tala)",
+     "d": true
+    },
+    "ba": null
+   },
+   "p-zelkov~p-zenobia": {
+    "mutua": false,
+    "ab": {
+     "i": 5,
+     "t": "neutral",
+     "n": "Ante su llegada, Zelkov es neutro (Apuntes Tala)",
+     "d": true
+    },
+    "ba": null
+   },
+   "p-tauro~p-zenobia": {
+    "mutua": false,
+    "ab": {
+     "i": 6,
+     "t": "amistad",
+     "n": "A favor de ella: es el único en contra de ponerse en su contra (Apuntes Tala)",
+     "d": true
+    },
+    "ba": null
+   },
+   "p-talaso~p-zenobia": {
+    "mutua": false,
+    "ab": {
+     "i": 6,
+     "t": "desconfianza",
+     "n": "Quiere mandarla lejos y casi todos están a favor de quitarla de en medio (Apuntes Tala)",
+     "d": true,
+     "neg": true
+    },
+    "ba": null
+   }
+  },
+  "dasu": {
+   "p-dasu~p-hikari": {
+    "mutua": false,
+    "ab": {
+     "i": 6,
+     "t": "confianza",
+     "n": "Lo elige para acompañarlo a Enbarr y habla con él de Ansia Oscura (Apuntes German)",
+     "d": true
+    },
+    "ba": {
+     "i": 6,
+     "t": "lealtad",
+     "n": "Descontento con lo de Ansia Oscura, acaba cediendo y poniendo de su parte (Apuntes German)",
+     "d": true
+    }
+   },
+   "p-dasu~p-partitio": {
+    "mutua": false,
+    "ab": null,
+    "ba": {
+     "i": 6,
+     "t": "amistad",
+     "n": "Le entrega a Dasu el colgante con inmunidad al fuego (Apuntes German)",
+     "d": true
+    }
+   },
+   "p-dasu~p-temenos": {
+    "mutua": true,
+    "ab": {
+     "i": 6,
+     "t": "confianza",
+     "n": "Quedan en ayudarse mutuamente; Dasu le propone unirse y acepta (Apuntes German)",
+     "d": true
+    },
+    "ba": null
+   },
+   "p-dasu~p-waver-velvet": {
+    "mutua": true,
+    "ab": {
+     "i": 7,
+     "t": "confianza",
+     "n": "Comparten el secreto del libro prohibido y Dasu se ofrece a ayudarle (Apuntes German)",
+     "d": true
+    },
+    "ba": null
+   },
+   "p-agnea~p-dasu": {
+    "mutua": true,
+    "ab": {
+     "i": 5,
+     "t": "amistad",
+     "n": "Dasu la ayuda con un jabalí y ella se une al grupo (Apuntes German)",
+     "d": true
+    },
+    "ba": null
+   },
+   "p-hikari~p-waver-velvet": {
+    "mutua": true,
+    "ab": {
+     "i": 7,
+     "t": "amistad",
+     "n": "Entrenan juntos y «se afianzan más su amistad» (Apuntes German)",
+     "d": true
+    },
+    "ba": null
+   }
+  },
+  "dago": {
+   "p-alibaba~p-dago": {
+    "mutua": false,
+    "ab": {
+     "i": 8,
+     "t": "lealtad",
+     "n": "Tras morir Dago recuerda sus primeros momentos juntos y toma la capitanía; deciden intentar revivirlo (Apuntes German)",
+     "d": true
+    },
+    "ba": {
+     "i": 8,
+     "t": "amistad",
+     "n": "Afianzan su relación y Dago va más de una vez a salvarlo (Apuntes German)",
+     "d": true
+    }
+   },
+   "p-dago~p-tressa": {
+    "mutua": false,
+    "ab": null,
+    "ba": {
+     "i": 5,
+     "t": "lealtad",
+     "n": "Al principio pasaba de ellos; firma un acuerdo, Dago compra su libertad y ella se une (Apuntes German)",
+     "d": true
+    }
+   },
+   "p-dago~p-ringabel": {
+    "mutua": false,
+    "ab": null,
+    "ba": {
+     "i": 5,
+     "t": "lealtad",
+     "n": "Se une con sorprendente facilidad: su libro ya decía que irían a reclutarlo (Apuntes German)",
+     "d": true
+    }
+   },
+   "p-dago~p-rex": {
+    "mutua": false,
+    "ab": {
+     "i": 8,
+     "t": "lealtad",
+     "n": "Da la mitad de su vida para revivir a Rex (Apuntes German)",
+     "d": true
+    },
+    "ba": {
+     "i": 6,
+     "t": "confianza",
+     "n": "Le cuenta las visiones que está teniendo (Apuntes German)",
+     "d": true
+    }
+   },
+   "p-azurda~p-dago": {
+    "mutua": false,
+    "ab": {
+     "i": 8,
+     "t": "lealtad",
+     "n": "Los rescata del abismo y se pone en medio del ataque final (Apuntes German)",
+     "d": true
+    },
+    "ba": null
+   }
+  },
+  "jassy": {
+   "p-jassy~p-linfan": {
+    "mutua": true,
+    "ab": {
+     "i": 7,
+     "t": "confianza",
+     "n": "Hablan y afianzan lazos y objetivos (Apuntes German)",
+     "d": true
+    },
+    "ba": null
+   },
+   "p-drake~p-jassy": {
+    "mutua": true,
+    "ab": {
+     "i": 7,
+     "t": "lealtad",
+     "n": "Jassy lo salva de la ejecución; tras el torneo, Drake dice que su deuda está saldada (Apuntes German)",
+     "d": true
+    },
+    "ba": null
+   },
+   "p-jassy~p-juniper": {
+    "mutua": false,
+    "ab": null,
+    "ba": {
+     "i": 6,
+     "t": "lealtad",
+     "n": "Se une tras ayudar al grupo y se queda en la tripulación cuando otros se van (Apuntes German)",
+     "d": true
+    }
+   }
+  }
+ }
+}

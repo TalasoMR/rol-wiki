@@ -828,11 +828,11 @@ function vistaTripulaciones($app, arg) {
     if (pid) return detalle();
     $app.innerHTML = cabecera() + '<div class="perg caja-barcos"></div><div class="dos-mitades"><div class="perg"><h2>' + esc(nombreCrew) + '</h2><p><a href="#/inventarios/' + crew + '">🎒 Inventario de la tripulación</a></p><div class="miembros lista-pj"></div>' +
       (S.editor ? '<p><button type="button" class="btn nuevo-pj">＋ Personaje</button></p>' : '') + '</div>' +
-      '<div class="perg"><h2>Notas de la tripulación</h2><div class="caja-notas"></div></div></div></div>';
+      '<div class="perg"><h2>Notas de la tripulación</h2><div class="caja-notas"></div></div></div><div class="perg caja-afinidad"></div></div>';
     const raiz = $('.raiz', $app);
     accionesSesion(raiz);
     lista();
-    parches.push(window.Barcos.seccion($('.caja-barcos', raiz), nucleo, crew), lista, notas($('.caja-notas', raiz), () => (S.datos.tripulaciones.get(crew) || {}).notas,
+    parches.push(window.Barcos.seccion($('.caja-barcos', raiz), nucleo, crew), window.Afinidad.seccion($('.caja-afinidad', raiz), nucleo, crew), lista, notas($('.caja-notas', raiz), () => (S.datos.tripulaciones.get(crew) || {}).notas,
       v => escribir(F.setDoc(ref('tripulaciones', crew), {notas: v}, {merge: true}))));
     raiz.addEventListener('click', ev => {
       const b = ev.target.closest('button'); if (!b) return;
