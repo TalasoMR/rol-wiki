@@ -210,9 +210,10 @@
   },
   {
    "titulo": "Charlotte y Heath",
-   "mermaid": "graph TD\n    subgraph B0[\"Abuelos\"]\n        AbueloC[\"Abuelo de Charlotte y Heath\"]\n    end\n    subgraph B1[\"Padres\"]\n        ProgC[\"Progenitor desconocido\"]\n    end\n    subgraph B2[\"Hijos\"]\n        Charlotte[\"Charlotte\"]\n        Heath[\"Heath\"]\n        J_ch((\"·\"))\n    end\n    A0[\" \"]\n    A1[\" \"]\n    A2[\" \"]\n    A3[\" \"]\n    A4[\" \"]\n    A5[\" \"]\n    A6[\" \"]\n    A0 ~~~ A1\n    A1 ~~~ A2\n    A2 ~~~ A3\n    A3 ~~~ A4\n    A4 ~~~ A5\n    A5 ~~~ A6\n    A0 ~~~ AbueloC\n    A2 ~~~ ProgC\n    A4 ~~~ Charlotte\n    A4 ~~~ Heath\n    AbueloC -. \"hijo/a (?)\" .-> ProgC\n    ProgC -- \"hija\" --> Charlotte\n    ProgC -- \"hijo\" --> Heath\n    Charlotte -- \"hermanos\" --- J_ch\n    Heath -- \"hermanos\" --- J_ch\n    classDef union fill:#ffffff,stroke:#444,stroke-width:2px,color:#000\n    classDef junction fill:#bbbbbb,stroke:#888,color:#222\n    classDef anchor fill:none,stroke:none,color:none\n    class A0,A1,A2,A3,A4,A5,A6 anchor\n    class J_ch junction\n    classDef player fill:#ffd54f,stroke:#8d6e00,stroke-width:3px,color:#000\n    style B0 fill:#f6f8ff,stroke:#9aa7d0,stroke-dasharray:4 3\n    style B1 fill:#f6f8ff,stroke:#9aa7d0,stroke-dasharray:4 3\n    style B2 fill:#f6f8ff,stroke:#9aa7d0,stroke-dasharray:4 3",
+   "mermaid": "graph TD\n    subgraph B0[\"Abuelos\"]\n        AbueloC[\"Abuelo de Charlotte y Heath\"]\n    end\n    subgraph B1[\"Padres\"]\n        ProgC[\"Dave\"]\n    end\n    subgraph B2[\"Hijos\"]\n        Charlotte[\"Charlotte\"]\n        Heath[\"Heath\"]\n        J_ch((\"·\"))\n    end\n    A0[\" \"]\n    A1[\" \"]\n    A2[\" \"]\n    A3[\" \"]\n    A4[\" \"]\n    A5[\" \"]\n    A6[\" \"]\n    A0 ~~~ A1\n    A1 ~~~ A2\n    A2 ~~~ A3\n    A3 ~~~ A4\n    A4 ~~~ A5\n    A5 ~~~ A6\n    A0 ~~~ AbueloC\n    A2 ~~~ ProgC\n    A4 ~~~ Charlotte\n    A4 ~~~ Heath\n    AbueloC -. \"hijo/a (?)\" .-> ProgC\n    ProgC -- \"hija\" --> Charlotte\n    ProgC -- \"hijo\" --> Heath\n    Charlotte -- \"hermanos\" --- J_ch\n    Heath -- \"hermanos\" --- J_ch\nclassDef union fill:#ffffff,stroke:#444,stroke-width:2px,color:#000\nclassDef junction fill:#bbbbbb,stroke:#888,color:#222\nclassDef anchor fill:none,stroke:none,color:none\n    class A0,A1,A2,A3,A4,A5,A6 anchor\n    class J_ch junction\nclassDef player fill:#ffd54f,stroke:#8d6e00,stroke-width:3px,color:#000\n    style B0 fill:#f6f8ff,stroke:#9aa7d0,stroke-dasharray:4 3\n    style B1 fill:#f6f8ff,stroke:#9aa7d0,stroke-dasharray:4 3\n    style B2 fill:#f6f8ff,stroke:#9aa7d0,stroke-dasharray:4 3",
    "id": "f-charlotte-y-heath",
    "personajes": [
+    "p-dave",
     "p-charlotte",
     "p-heath"
    ]
@@ -326,7 +327,7 @@
   },
   {
    "titulo": "Dago, Osvald y Dave",
-   "mermaid": "graph TD\n    subgraph B0[\"Bisabuelos\"]\n        Dave[\"Dave\"]\n    end\n    subgraph B1[\"Abuelos\"]\n        HijaD[\"Hija de Dave (esposa de Osvald)\"]\n        Narr[\"Narr (muerto) †\"]\n        Osvald[\"Osvald\"]\n        U_oh((\"⚭\"))\n    end\n    subgraph B2[\"Padres\"]\n        ProgD[\"Progenitor desconocido\"]\n    end\n    subgraph B3[\"Hijos\"]\n        Dago[\"Dago (muerto) †\"]\n    end\n    A0[\" \"]\n    A1[\" \"]\n    A2[\" \"]\n    A3[\" \"]\n    A4[\" \"]\n    A5[\" \"]\n    A6[\" \"]\n    A7[\" \"]\n    A8[\" \"]\n    A0 ~~~ A1\n    A1 ~~~ A2\n    A2 ~~~ A3\n    A3 ~~~ A4\n    A4 ~~~ A5\n    A5 ~~~ A6\n    A6 ~~~ A7\n    A7 ~~~ A8\n    A0 ~~~ Dave\n    A2 ~~~ HijaD\n    A2 ~~~ Narr\n    A2 ~~~ Osvald\n    A4 ~~~ ProgD\n    A6 ~~~ Dago\n    Dave -- \"hija\" --> HijaD\n    Dave -. \"hijo (?)\" .-> Narr\n    Osvald == \"casados\" === U_oh\n    HijaD == \"casados\" === U_oh\n    U_oh -. \"hijo/a (?)\" .-> ProgD\n    ProgD -- \"hijo\" --> Dago\n    classDef union fill:#ffffff,stroke:#444,stroke-width:2px,color:#000\n    classDef junction fill:#bbbbbb,stroke:#888,color:#222\n    classDef anchor fill:none,stroke:none,color:none\n    class A0,A1,A2,A3,A4,A5,A6,A7,A8 anchor\n    class U_oh union\n    classDef player fill:#ffd54f,stroke:#8d6e00,stroke-width:3px,color:#000\n    class Dago player\n    style B0 fill:#f6f8ff,stroke:#9aa7d0,stroke-dasharray:4 3\n    style B1 fill:#f6f8ff,stroke:#9aa7d0,stroke-dasharray:4 3\n    style B2 fill:#f6f8ff,stroke:#9aa7d0,stroke-dasharray:4 3\n    style B3 fill:#f6f8ff,stroke:#9aa7d0,stroke-dasharray:4 3",
+   "mermaid": "graph TD\n    subgraph B0[\"Bisabuelos\"]\n        Dave[\"Dave\"]\n    end\n    subgraph B1[\"Abuelos\"]\n        HijaD[\"Hija de Dave (esposa de Osvald)\"]\n        Narr[\"Narr (muerto) (muerto) †\"]\n        Osvald[\"Osvald\"]\n        U_oh((\"⚭\"))\n    end\n    subgraph B2[\"Padres\"]\n        ProgD[\"Dave\"]\n    end\n    subgraph B3[\"Hijos\"]\n        Dago[\"Dago (muerto) (muerto) †\"]\n    end\n    A0[\" \"]\n    A1[\" \"]\n    A2[\" \"]\n    A3[\" \"]\n    A4[\" \"]\n    A5[\" \"]\n    A6[\" \"]\n    A7[\" \"]\n    A8[\" \"]\n    A0 ~~~ A1\n    A1 ~~~ A2\n    A2 ~~~ A3\n    A3 ~~~ A4\n    A4 ~~~ A5\n    A5 ~~~ A6\n    A6 ~~~ A7\n    A7 ~~~ A8\n    A0 ~~~ Dave\n    A2 ~~~ HijaD\n    A2 ~~~ Narr\n    A2 ~~~ Osvald\n    A4 ~~~ ProgD\n    A6 ~~~ Dago\n    Dave -- \"hija\" --> HijaD\n    Dave -. \"hijo (?)\" .-> Narr\n    Osvald == \"casados\" === U_oh\n    HijaD == \"casados\" === U_oh\n    U_oh -. \"hijo/a (?)\" .-> ProgD\n    ProgD -- \"hijo\" --> Dago\nclassDef union fill:#ffffff,stroke:#444,stroke-width:2px,color:#000\nclassDef junction fill:#bbbbbb,stroke:#888,color:#222\nclassDef anchor fill:none,stroke:none,color:none\n    class A0,A1,A2,A3,A4,A5,A6,A7,A8 anchor\n    class U_oh union\nclassDef player fill:#ffd54f,stroke:#8d6e00,stroke-width:3px,color:#000\n    class Dago player\n    style B0 fill:#f6f8ff,stroke:#9aa7d0,stroke-dasharray:4 3\n    style B1 fill:#f6f8ff,stroke:#9aa7d0,stroke-dasharray:4 3\n    style B2 fill:#f6f8ff,stroke:#9aa7d0,stroke-dasharray:4 3\n    style B3 fill:#f6f8ff,stroke:#9aa7d0,stroke-dasharray:4 3",
    "id": "f-dago-osvald-y-dave",
    "personajes": [
     "p-dave",
@@ -337,10 +338,11 @@
   },
   {
    "titulo": "Jassy, Rob y Jade",
-   "mermaid": "graph TD\n    subgraph B0[\"Abuelos\"]\n        Rob[\"Rob\"]\n    end\n    subgraph B1[\"Padres\"]\n        ProgJ[\"Progenitor desconocido\"]\n    end\n    subgraph B2[\"Hijos\"]\n        Jassy[\"Jassy (muerto?)\"]\n        Jade[\"Jade\"]\n        J_jj((\"·\"))\n    end\n    A0[\" \"]\n    A1[\" \"]\n    A2[\" \"]\n    A3[\" \"]\n    A4[\" \"]\n    A5[\" \"]\n    A6[\" \"]\n    A0 ~~~ A1\n    A1 ~~~ A2\n    A2 ~~~ A3\n    A3 ~~~ A4\n    A4 ~~~ A5\n    A5 ~~~ A6\n    A0 ~~~ Rob\n    A2 ~~~ ProgJ\n    A4 ~~~ Jassy\n    A4 ~~~ Jade\n    Rob -. \"hijo/a (?)\" .-> ProgJ\n    ProgJ -- \"hijo\" --> Jassy\n    Jassy -. \"pariente (?)\" .- J_jj\n    Jade -. \"pariente (?)\" .- J_jj\n    classDef union fill:#ffffff,stroke:#444,stroke-width:2px,color:#000\n    classDef junction fill:#bbbbbb,stroke:#888,color:#222\n    classDef anchor fill:none,stroke:none,color:none\n    class A0,A1,A2,A3,A4,A5,A6 anchor\n    class J_jj junction\n    classDef player fill:#ffd54f,stroke:#8d6e00,stroke-width:3px,color:#000\n    class Jassy player\n    style B0 fill:#f6f8ff,stroke:#9aa7d0,stroke-dasharray:4 3\n    style B1 fill:#f6f8ff,stroke:#9aa7d0,stroke-dasharray:4 3\n    style B2 fill:#f6f8ff,stroke:#9aa7d0,stroke-dasharray:4 3",
+   "mermaid": "graph TD\n    subgraph B0[\"Abuelos\"]\n        Rob[\"Rob\"]\n    end\n    subgraph B1[\"Padres\"]\n        ProgJ[\"Dave\"]\n    end\n    subgraph B2[\"Hijos\"]\n        Jassy[\"Jassy (muerto?)\"]\n        Jade[\"Jade\"]\n        J_jj((\"·\"))\n    end\n    A0[\" \"]\n    A1[\" \"]\n    A2[\" \"]\n    A3[\" \"]\n    A4[\" \"]\n    A5[\" \"]\n    A6[\" \"]\n    A0 ~~~ A1\n    A1 ~~~ A2\n    A2 ~~~ A3\n    A3 ~~~ A4\n    A4 ~~~ A5\n    A5 ~~~ A6\n    A0 ~~~ Rob\n    A2 ~~~ ProgJ\n    A4 ~~~ Jassy\n    A4 ~~~ Jade\n    Rob -. \"hijo/a (?)\" .-> ProgJ\n    ProgJ -- \"hijo\" --> Jassy\n    Jassy -. \"pariente (?)\" .- J_jj\n    Jade -. \"pariente (?)\" .- J_jj\nclassDef union fill:#ffffff,stroke:#444,stroke-width:2px,color:#000\nclassDef junction fill:#bbbbbb,stroke:#888,color:#222\nclassDef anchor fill:none,stroke:none,color:none\n    class A0,A1,A2,A3,A4,A5,A6 anchor\n    class J_jj junction\nclassDef player fill:#ffd54f,stroke:#8d6e00,stroke-width:3px,color:#000\n    class Jassy player\n    style B0 fill:#f6f8ff,stroke:#9aa7d0,stroke-dasharray:4 3\n    style B1 fill:#f6f8ff,stroke:#9aa7d0,stroke-dasharray:4 3\n    style B2 fill:#f6f8ff,stroke:#9aa7d0,stroke-dasharray:4 3",
    "id": "f-jassy-rob-y-jade",
    "personajes": [
     "p-rob",
+    "p-dave",
     "p-jassy",
     "p-jade"
    ]
@@ -460,8 +462,8 @@
   "millard": "p-millard",
   "milard": "p-millard",
   "yan long": "p-yan-long",
-  "eraqus": "p-eraqus",
   "eracus": "p-eraqus",
+  "eraqus": "p-eraqus",
   "solon": "p-solon",
   "thales": "p-thales",
   "kronia": "p-kronya",
@@ -530,8 +532,8 @@
   "owain": "p-owain",
   "marianne": "p-marianne",
   "hilda": "p-hilda",
-  "lysithea": "p-lysithea",
   "lisithea": "p-lysithea",
+  "lysithea": "p-lysithea",
   "jassy": "p-jassy",
   "linfan": "p-linfan",
   "juniper": "p-juniper",
@@ -543,15 +545,15 @@
   "rob": "p-rob",
   "kisara": "p-kisara",
   "seteth": "d-seteth",
-  "fleyn": "d-flayn",
   "flayn": "d-flayn",
+  "fleyn": "d-flayn",
   "byleth": "d-byleth",
   "yamuraiha": "p-yamuraiha",
   "manuela": "p-manuela",
   "yeritza": "p-jeritza",
   "jeritza": "p-jeritza",
-  "elois": "p-alois",
   "alois": "p-alois",
+  "elois": "p-alois",
   "monica": "p-monica",
   "catherine": "p-catherine",
   "gustave": "p-gustave",
@@ -661,8 +663,8 @@
   "reyn": "p-reyn",
   "ronald": "p-ronald",
   "frederica": "p-frederica",
-  "dunban": "p-dunban",
   "dumban": "p-dunban",
+  "dunban": "p-dunban",
   "sharla": "p-sharla",
   "xeno": "p-xeno",
   "electra": "p-electra",
@@ -802,8 +804,8 @@
   "rhea": "d-rhea",
   "diosa madre": "d-sothis",
   "sothis": "d-sothis",
-  "vetustel": "d-vetustel",
   "betustel": "d-vetustel",
+  "vetustel": "d-vetustel",
   "sanada": "p-sanada",
   "fabio": "p-fabio",
   "harley": "p-harley",
