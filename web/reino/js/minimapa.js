@@ -24,7 +24,7 @@ export function crearMinimapa(lienzo, mapa, cam, edificios) {
     ctx.drawImage(fondo, 0, 0);
     for (const e of Object.values(edificios())) {
       const [w, h] = medidas(e.t, e.g);
-      ctx.fillStyle = EDIFICIOS[e.t] && EDIFICIOS[e.t].muro ? '#6b4629' : e.t === 'casa_real' ? '#ffd35a' : '#e8553d';
+      ctx.fillStyle = EDIFICIOS[e.t] && EDIFICIOS[e.t].suelo ? '#e8cf98' : EDIFICIOS[e.t] && EDIFICIOS[e.t].muro ? '#6b4629' : e.t === 'casa_real' ? '#ffd35a' : '#e8553d';
       ctx.fillRect(e.i, e.j, w, h);
     }
     const v = cam.v, r = v.dist * 0.27, s = Math.sin(v.giro), c = Math.cos(v.giro);

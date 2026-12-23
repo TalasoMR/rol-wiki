@@ -6,14 +6,15 @@
 <title>Nuevo Cuernoburgo · Crónicas de la partida</title>
 <base href="../">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏰</text></svg>">
-<link rel="stylesheet" href="css/style.css?v=20261223h">
-<link rel="stylesheet" href="reino/css/reino.css?v=20261223h">
-<script type="importmap">{"imports":{"three":"./astillero/vendor/three/three.module.js","three/addons/":"./astillero/vendor/three/","./reino/js/mundo.js":"./reino/js/mundo.js?v=20261223h","./reino/js/catalogo.js":"./reino/js/catalogo.js?v=20261223h","./reino/js/modelos.js":"./reino/js/modelos.js?v=20261223h","./reino/js/terreno.js":"./reino/js/terreno.js?v=20261223h","./reino/js/camara.js":"./reino/js/camara.js?v=20261223h","./reino/js/minimapa.js":"./reino/js/minimapa.js?v=20261223h","./reino/js/datos.js":"./reino/js/datos.js?v=20261223h","./reino/js/miniaturas.js":"./reino/js/miniaturas.js?v=20261223h","./reino/costes.js":"./reino/costes.js?v=20261223h"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261223j">
+<link rel="stylesheet" href="reino/css/reino.css?v=20261223j">
+<script type="importmap">{"imports":{"three":"./astillero/vendor/three/three.module.js","three/addons/":"./astillero/vendor/three/","./reino/js/mundo.js":"./reino/js/mundo.js?v=20261223j","./reino/js/catalogo.js":"./reino/js/catalogo.js?v=20261223j","./reino/js/modelos.js":"./reino/js/modelos.js?v=20261223j","./reino/js/terreno.js":"./reino/js/terreno.js?v=20261223j","./reino/js/camara.js":"./reino/js/camara.js?v=20261223j","./reino/js/minimapa.js":"./reino/js/minimapa.js?v=20261223j","./reino/js/datos.js":"./reino/js/datos.js?v=20261223j","./reino/js/miniaturas.js":"./reino/js/miniaturas.js?v=20261223j","./reino/costes.js":"./reino/costes.js?v=20261223j","./reino/estadisticas.js":"./reino/estadisticas.js?v=20261223j"}}</script>
 </head>
 <body class="reino">
 <header class="cabecera r-cab">
   <a class="marca" href="./"><span class="ancla">⚓</span><span class="marca-txt">Crónicas de la partida</span></a>
   <span class="r-titulo">Nuevo Cuernoburgo</span>
+  <button type="button" class="r-oro" id="poblacion" title="Estadísticas del reino" hidden>👥 <b>0</b></button>
   <span class="r-oro" id="oro" title="Oro del inventario general del Reino de Cuernoburgo" hidden>🪙 <b>0</b></span>
   <div class="r-sesion" id="sesion"></div>
 </header>
@@ -29,6 +30,7 @@
     <button type="button" id="alejar" title="Alejar" aria-label="Alejar">－</button>
     <button type="button" id="centro" title="Ir al pueblo" aria-label="Ir al pueblo">🏠</button>
     <button type="button" id="cuadricula" title="Cuadrícula" aria-label="Cuadrícula">▦</button>
+    <button type="button" id="datos" title="Estadísticas del reino" aria-label="Estadísticas del reino">📊</button>
     <button type="button" id="historial" title="Historial de obras" aria-label="Historial de obras">📜</button>
     <button type="button" id="captura" title="Guardar captura" aria-label="Guardar captura">📷</button>
   </div>
@@ -43,7 +45,7 @@
     </div>
   </div>
 </main>
-<script src="js/firebase-config.js?v=20261223h"></script>
-<script type="module" src="reino/js/main.js?v=20261223h"></script>
+<script src="js/firebase-config.js?v=20261223j"></script>
+<script type="module" src="reino/js/main.js?v=20261223j"></script>
 </body>
 </html>

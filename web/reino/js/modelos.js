@@ -296,8 +296,92 @@ const EDIF = {
     if (n >= 5) for (const x of [-1.6, -1.2]) roca(x, 0.15, 1.4, 0.22, C.dorado);
   },
   torre: (s, n) => torre(s, n, false),
-  torre_arq: (s, n) => torre(s, n, true)
+  torre_arq: (s, n) => torre(s, n, true),
+  camino: (s, n) => suelo(s, {t: 'camino', i: -0.5, j: -0.5, w: 1, h: 1, nivel: n}, () => 0.02),
+  plaza: (s, n) => suelo(s, {t: 'plaza', i: -2, j: -2, w: 4, h: 4, nivel: n}, () => 0.02),
+  estatua: (s, n) => {
+    const piedra = n >= 4 ? BLANCA : C.piedra, figura = n >= 5 ? C.dorado : n >= 3 ? '#6f8f86' : C.piedra2;
+    s.caja(0, 0, 0, 1.6, 0.18, 1.6, C.piedra2, 0.04); if (n >= 2) s.caja(0, 0.18, 0, 1.2, 0.14, 1.2, piedra, 0.03);
+    s.caja(0, 0.3, 0, 0.75, 0.45 + n * 0.09, 0.75, piedra, 0.08);
+    const y = 0.75 + n * 0.09;
+    for (const x of [-0.13, 0.13]) s.caja(x, y, 0, 0.16, 0.45, 0.2, figura, 0.04);
+    s.caja(0, y + 0.45, 0, 0.5, 0.55, 0.3, figura, 0.1); s.caja(0, y + 1, 0, 0.28, 0.3, 0.28, figura, 0.09);
+    s.caja(-0.32, y + 0.55, 0, 0.14, 0.45, 0.16, figura, 0.04); s.caja(0.34, y + 0.85, 0, 0.14, 0.5, 0.16, figura, 0.04);
+    s.caja(0.34, y + 1.3, 0, 0.07, 0.7 + n * 0.06, 0.07, C.hierro, 0.01);
+    if (n >= 4) s.caja(0, y + 0.45, -0.2, 0.52, 0.7, 0.08, C.tela, 0.02);
+  },
+  fuente: (s, n) => {
+    const piedra = n >= 4 ? BLANCA : n >= 2 ? C.piedra : C.piedra2;
+    s.cilindro(0, 0, 0, 1.4, 0.4, 10, piedra); s.cilindro(0, 0.4, 0, 1.2, 0.04, 10, C.agua);
+    s.cilindro(0, 0.4, 0, 0.22, 0.5 + n * 0.08, 8, piedra);
+    if (n >= 2) { s.cilindro(0, 0.9 + n * 0.08, 0, 0.3, 0.2, 8, piedra, 0.65); s.cilindro(0, 1.1 + n * 0.08, 0, 0.55, 0.03, 8, C.agua); }
+    if (n >= 3) { s.cilindro(0, 1.1 + n * 0.08, 0, 0.12, 0.45, 6, piedra); s.cono(0, 1.55 + n * 0.08, 0, 0.14, 0.4, 6, C.agua); }
+    if (n >= 4) for (let k = 0; k < 8; k++) s.caja(Math.cos(k * 0.785) * 1.36, 0.4, Math.sin(k * 0.785) * 1.36, 0.16, 0.16, 0.16, n >= 5 ? C.dorado : C.piedra2, 0.05);
+    if (n >= 5) s.cono(0, 1.95 + n * 0.08, 0, 0.12, 0.3, 4, C.dorado, 0);
+  },
+  jardin: (s, n) => {
+    s.caja(0, 0, 0, 2.8, 0.1, 2.8, '#6f9a3f', 0.02);
+    for (const k of [-1.36, 1.36]) { s.caja(0, 0.08, k, 2.8, 0.14 + n * 0.03, 0.14, n >= 3 ? C.piedra : C.madera, 0.02); if (k < 0) { s.caja(k, 0.08, 0, 0.14, 0.14 + n * 0.03, 2.6, n >= 3 ? C.piedra : C.madera, 0.02); s.caja(-k, 0.08, 0, 0.14, 0.14 + n * 0.03, 2.6, n >= 3 ? C.piedra : C.madera, 0.02); } }
+    const flores = ['#d9534f', C.dorado, '#c56ad0', '#f2f2f2'];
+    [[-0.75, -0.75], [0.75, -0.75], [-0.75, 0.75], [0.75, 0.75]].forEach(([x, z], k) => {
+      s.caja(x, 0.08, z, 0.9, 0.12, 0.9, C.tronco, 0.04);
+      for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { if ((a + b + k) % 2 && n < 3) continue; s.cono(x + a * 0.28, 0.18, z + b * 0.28, 0.1, 0.16 + n * 0.02, 4, flores[(k + (n >= 4 ? a + 1 : 0)) % 4]); }
+    });
+    if (n >= 2) { s.cono(0, 0.1, 0, 0.35, 0.7 + n * 0.1, 6, C.hoja); }
+    if (n >= 5) for (const x of [-1.3, 1.3]) for (const z of [-1.3, 1.3]) { s.caja(x, 0.1, z, 0.2, 0.55, 0.2, BLANCA, 0.04); s.cono(x, 0.65, z, 0.12, 0.22, 4, C.dorado, 0.78); }
+  },
+  farola: (s, n) => {
+    const h = 1.2 + n * 0.12, palo = n >= 3 ? C.hierro : C.madera2;
+    s.cilindro(0, 0, 0, 0.14, 0.14, 6, C.piedra2); s.cilindro(0, 0.1, 0, n >= 3 ? 0.05 : 0.065, h, 6, palo);
+    const luz = (x, y) => { s.caja(x, y, 0, 0.2, 0.22, 0.2, '#ffd873', 0.04); s.cono(x, y + 0.22, 0, 0.18, 0.16, 4, n >= 5 ? C.dorado : palo, 0.78); };
+    if (n >= 4) { s.caja(0, h, 0, 0.66, 0.05, 0.05, palo, 0.01); luz(-0.3, h - 0.24); luz(0.3, h - 0.24); }
+    luz(0, h + 0.1);
+  },
+  bandera: (s, n) => {
+    const h = 1.8 + n * 0.3;
+    s.cilindro(0, 0, 0, 0.22, 0.16 + (n >= 3 ? 0.1 : 0), 8, n >= 3 ? C.piedra : C.madera);
+    s.cilindro(0, 0.1, 0, 0.045, h, 6, C.madera2);
+    s.caja(0.34, h - 0.45, 0, 0.62, 0.46 + n * 0.03, 0.04, C.tela, 0.01);
+    if (n >= 2) s.caja(0.34, h - 0.29, 0.03, 0.62, 0.12, 0.02, C.tela2, 0);
+    if (n >= 4) s.caja(0.34, h - 0.29, 0.05, 0.16, 0.16, 0.02, C.dorado, 0);
+    s.cono(0, h + 0.1, 0, 0.08, 0.2, 4, n >= 3 ? C.dorado : C.madera, 0.78);
+  },
+  arbol: (s, n) => {
+    const h = 0.55 + n * 0.1, r = 0.38 + n * 0.05;
+    if (n >= 3) s.cilindro(0, 0, 0, 0.46, 0.14, 8, n >= 5 ? BLANCA : C.piedra);
+    s.cilindro(0, 0, 0, 0.09, h, 6, C.tronco);
+    const copa = (y, rr, color) => s.geo(new THREE.IcosahedronGeometry(rr, 0), color, new THREE.Matrix4().makeTranslation(0, y, 0));
+    copa(h + r * 0.7, r, C.hoja2); if (n >= 2) copa(h + r * 1.6, r * 0.7, C.hoja);
+    if (n >= 4) for (let k = 0; k < 5; k++) s.caja(Math.cos(k * 1.26) * r * 0.85, h + r * 0.55, Math.sin(k * 1.26) * r * 0.85, 0.11, 0.11, 0.11, n >= 5 ? C.dorado : '#d9534f', 0.04);
+  }
 };
+
+/* caminos y plazas: losetas pegadas al terreno. `alt(x, z)` da la altura del suelo en cada punto */
+const FIRME = ['#9c7a52', '#a89f8f', '#8f8a82', '#b8b1a3', '#d6d0c2'], JUNTA = ['#8a6a45', '#857d6e', '#66625c', '#7d776b', '#c9a24f'];
+function suelo(s, e, alt) {
+  const n = Math.max(1, Math.min(5, e.nivel || 1));
+  const loseta = (x0, z0, x1, z1, y, color) => s.quad([x0, alt(x0, z0) + y, z0], [x0, alt(x0, z1) + y, z1], [x1, alt(x1, z1) + y, z1], [x1, alt(x1, z0) + y, z0], color);
+  for (let b = 0; b < e.h; b++) for (let a = 0; a < e.w; a++) {
+    const x = e.i + a, z = e.j + b, orla = e.t === 'plaza' && (!a || !b || a === e.w - 1 || b === e.h - 1);
+    loseta(x, z, x + 1, z + 1, 0.05, JUNTA[n - 1]);
+    if (n === 1 && e.t === 'camino') { loseta(x + 0.04, z + 0.04, x + 0.96, z + 0.96, 0.07, FIRME[0]); continue; }
+    const g = n >= 3 ? 0.035 : 0.012;
+    for (let v = 0; v < 2; v++) for (let u = 0; u < 2; u++) {
+      const claro = 0.9 + ((Math.abs(Math.sin((x * 2 + u) * 12.9 + (z * 2 + v) * 78.2)) * 437) % 1) * 0.16;
+      const color = new THREE.Color(orla && n >= 2 ? JUNTA[n - 1] : FIRME[n - 1]).multiplyScalar(claro);
+      loseta(x + u * 0.5 + g, z + v * 0.5 + g, x + u * 0.5 + 0.5 - g, z + v * 0.5 + 0.5 - g, 0.07, color);
+    }
+  }
+  if (e.t === 'plaza' && n >= 3) {                       // rosetón central
+    const cx = e.i + e.w / 2, cz = e.j + e.h / 2;
+    loseta(cx - 0.7, cz - 0.7, cx + 0.7, cz + 0.7, 0.085, JUNTA[n - 1]); loseta(cx - 0.45, cz - 0.45, cx + 0.45, cz + 0.45, 0.1, n >= 5 ? C.dorado : C.teja2);
+  }
+}
+export function geoSuelos(lista, alt) {
+  const s = sopa();
+  for (const e of lista) suelo(s, e, alt);
+  return s.fin();
+}
 
 /* ---- vallas, empalizadas y murallas: poste central y medios tramos hacia +x, que se repiten hacia cada vecino ---- */
 const MUROS = {

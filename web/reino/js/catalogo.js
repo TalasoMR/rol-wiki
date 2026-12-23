@@ -1,10 +1,11 @@
 /* Catálogo de edificios: medidas en casillas y habitantes por nivel. Sin DOM: también lo usa el generador. Los precios están en ../costes.js */
-export const CATEGORIAS = ['Defensa', 'Viviendas', 'Gobierno', 'Servicios', 'Comercio', 'Producción'];
+export const CATEGORIAS = ['Defensa', 'Viviendas', 'Gobierno', 'Servicios', 'Comercio', 'Producción', 'Decoraciones'];
+/* muro: se une con los vecinos · tramo: se pone arrastrando · suelo: va pegado al terreno (también en cuesta) */
 const e = (nombre, cat, w, h, mas) => Object.assign({nombre, cat, w, h}, mas || {});
 export const EDIFICIOS = {
-  valla: e('Valla', 'Defensa', 1, 1, {muro: true}),
-  empalizada: e('Empalizada', 'Defensa', 1, 1, {muro: true}),
-  muralla: e('Muralla', 'Defensa', 1, 1, {muro: true}),
+  valla: e('Valla', 'Defensa', 1, 1, {muro: true, tramo: true}),
+  empalizada: e('Empalizada', 'Defensa', 1, 1, {muro: true, tramo: true}),
+  muralla: e('Muralla', 'Defensa', 1, 1, {muro: true, tramo: true}),
   puerta: e('Puerta', 'Defensa', 1, 1, {muro: true}),
   torre: e('Torre vigía', 'Defensa', 2, 2),
   torre_arq: e('Torre de arqueros', 'Defensa', 2, 2),
@@ -30,7 +31,15 @@ export const EDIFICIOS = {
   granja: e('Granja', 'Producción', 6, 5),
   molino: e('Molino', 'Producción', 3, 3),
   aserradero: e('Aserradero', 'Producción', 5, 4),
-  mina: e('Mina', 'Producción', 4, 4)
+  mina: e('Mina', 'Producción', 4, 4),
+  camino: e('Camino', 'Decoraciones', 1, 1, {suelo: true, tramo: true}),
+  plaza: e('Plaza', 'Decoraciones', 4, 4, {suelo: true}),
+  estatua: e('Estatua', 'Decoraciones', 2, 2),
+  fuente: e('Fuente', 'Decoraciones', 3, 3),
+  jardin: e('Jardín', 'Decoraciones', 3, 3),
+  farola: e('Farola', 'Decoraciones', 1, 1),
+  bandera: e('Bandera', 'Decoraciones', 1, 1),
+  arbol: e('Árbol', 'Decoraciones', 1, 1)
 };
 export const NIVEL_MAX = 5;
 export const medidas = (t, g) => { const x = EDIFICIOS[t]; return g % 2 ? [x.h, x.w] : [x.w, x.h]; };

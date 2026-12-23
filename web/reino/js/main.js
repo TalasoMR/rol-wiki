@@ -4,7 +4,8 @@ import {N, V, ESCALON, SUELOS, ADORNOS, AGUA, CAMINO, NT, vacio, pegar, alturaEn
 import {EDIFICIOS, CATEGORIAS, NIVEL_MAX, medidas} from './catalogo.js';
 import {COSTES, REEMBOLSO} from '../costes.js';
 import {miniatura} from './miniaturas.js';
-import {geoEdificio} from './modelos.js';
+import {geoEdificio, geoSuelos} from './modelos.js';
+import {PUNTOS, NIVELES_REINO} from '../estadisticas.js';
 import {crearTerreno} from './terreno.js';
 import {crearCamara, gestos} from './camara.js';
 import {crearMinimapa} from './minimapa.js';
@@ -19,7 +20,7 @@ const mapa = vacio();
 let edificios = {};
 const editor = () => datos.sesion.editor;
 /* ---- oro ---- */
-let oro = null, enObra = [], historial = null, dejarHistorial = null, verHistorial = false;
+let oro = null, enObra = [], historial = null, dejarHistorial = null, verHistorial = false, verDatos = false;
 const disponible = () => (oro || 0) + enObra.reduce((a, o) => a + o.oro, 0);
 const num = n => Number(n).toLocaleString('es-ES');
 const coste = (t, nivel) => (COSTES[t] || [])[nivel - 1] || 0;
@@ -27,6 +28,36 @@ const reembolso = e => Math.floor((e.inv || 0) * REEMBOLSO);
 const nivelReal = () => Math.max(1, ...Object.values(edificios).filter(e => e.t === 'casa_real').map(e => e.nivel || 1));
 const firma = e => e ? JSON.stringify([e.t, e.i, e.j, e.g, e.nivel || 1, e.inv || 0]) : '';
 const faltaOro = c => c > disponible() ? 'Te faltan ' + num(c - disponible()) + ' de oro.' : '';
+/* ---- estadísticas: salen solo de lo que hay construido ---- */
+const aporta = (e, nivel) => {
+  const n = nivel || e.nivel || 1, c = EDIFICIOS[e.t], r = {población: c && c.hab ? c.hab[n - 1] : 0};
+  for (const k of Object.keys(PUNTOS)) r[k] = (PUNTOS[k][e.t] || 0) * n;
+  return r;
+};
+const cifra = v => Number(Math.round(v * 10) / 10).toLocaleString('es-ES');
+const textoAporta = r => Object.entries(r).filter(([, v]) => v).map(([k, v]) => '+' + cifra(v) + ' ' + k).join(' · ');
+function totales() {
+  const t = {población: 0, defensa: 0, felicidad: 0, comercio: 0}, por = {población: {}, defensa: {}, felicidad: {}, comercio: {}};
+  for (const e of Object.values(edificios)) {
+    if (!EDIFICIOS[e.t]) continue;
+    for (const [k, v] of Object.entries(aporta(e))) if (v) { t[k] += v; por[k][e.t] = (por[k][e.t] || 0) + v; }
+  }
+  for (const k in t) t[k] = Math.round(t[k]);
+  const puntos = t.población + t.defensa + t.felicidad + t.comercio;
+  let nivel = 0; while (nivel + 1 < NIVELES_REINO.length && puntos >= NIVELES_REINO[nivel + 1][0]) nivel++;
+  return {t, por, puntos, nivel};
+}
+function pintaPoblacion() { $('#poblacion b').textContent = num(totales().t.población); $('#poblacion').hidden = !mapaListo; }
+function panelDatos() {
+  const {t, por, puntos, nivel} = totales(), sig = NIVELES_REINO[nivel + 1], base = NIVELES_REINO[nivel][0];
+  const ICONOS = {población: '👥', defensa: '🛡', felicidad: '😊', comercio: '💰'};
+  return '<div class="cab"><h2>Nivel ' + (nivel + 1) + ' · ' + NIVELES_REINO[nivel][1] + '</h2><button type="button" class="x" data-a="cerrar" aria-label="Cerrar">✕</button></div>' +
+    '<div class="progreso"><i style="width:' + (sig ? Math.min(100, (puntos - base) / (sig[0] - base) * 100) : 100) + '%"></i></div>' +
+    '<p class="chico">' + (sig ? num(puntos) + ' puntos · faltan ' + num(sig[0] - puntos) + ' para ser ' + sig[1].toLowerCase() + '.' : num(puntos) + ' puntos · nivel máximo.') + '</p>' +
+    '<div class="datos-reino">' + Object.keys(t).map(k => '<div><span>' + ICONOS[k] + ' ' + k[0].toUpperCase() + k.slice(1) + '</span><b>' + num(t[k]) + '</b><small>' +
+      (Object.entries(por[k]).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([tipo, v]) => EDIFICIOS[tipo].nombre + ' ' + cifra(v)).join(', ') || 'Nada todavía') + '</small></div>').join('') + '</div>' +
+    '<p class="chico">Solo informativo: no genera oro ni cambia nada solo.</p>';
+}
 function pintaOro() { $('#oro').hidden = oro === null; $('#oro b').textContent = num(disponible()); }
 
 /* ================= escena ================= */
@@ -49,6 +80,7 @@ const mini = crearMinimapa($('#minimapa'), mapa, cam, () => edificios);
 
 /* ---- edificios: una malla instanciada por modelo ---- */
 const grupoEd = new THREE.Group(); escena.add(grupoEd);
+const suelos = new THREE.Mesh(new THREE.BufferGeometry(), terreno.material); suelos.receiveShadow = true; suelos.visible = false; escena.add(suelos);
 let edSucios = true;
 const enCelda = new Map();             // "i,j" -> id
 function indexar() {
@@ -61,10 +93,11 @@ function indexar() {
 const esMuro = (i, j) => { const id = enCelda.get(i + ',' + j); return !!id && !!EDIFICIOS[edificios[id].t].muro; };
 function montaEdificios() {
   for (const x of [...grupoEd.children]) { grupoEd.remove(x); x.dispose(); }
-  const piezas = new Map();
+  const piezas = new Map(), losas = [];
   const pon = (modelo, id, x, y, z, giro, largo) => { if (!piezas.has(modelo)) piezas.set(modelo, []); piezas.get(modelo).push({id, x, y, z, giro, largo: largo || 1}); };
   for (const [id, e] of Object.entries(edificios)) {
     if (!EDIFICIOS[e.t]) continue;
+    if (EDIFICIOS[e.t].suelo) { const [w, h] = medidas(e.t, e.g); losas.push({t: e.t, i: e.i, j: e.j, w, h, nivel: e.nivel || 1}); continue; }
     const [w, h] = medidas(e.t, e.g), x = e.i + w / 2, z = e.j + h / 2, y = alturaEn(mapa, x, z), n = e.nivel || 1;
     if (!EDIFICIOS[e.t].muro) { pon(e.t + '|' + n, id, x, y, z, -e.g * Math.PI / 2); continue; }
     /* también en diagonal (si no hay ya un camino en ángulo recto), para seguir bordes irregulares */
@@ -88,6 +121,8 @@ function montaEdificios() {
     malla.castShadow = malla.receiveShadow = true; malla.userData.ids = lista.map(p => p.id);
     malla.computeBoundingSphere(); grupoEd.add(malla);
   }
+  suelos.geometry.dispose(); suelos.geometry = geoSuelos(losas, (x, z) => alturaEn(mapa, x, z)); suelos.visible = losas.length > 0;
+  pintaPoblacion();
 }
 
 /* ---- cuadrícula sobre lo llano, fantasma de colocación y marca de selección ---- */
@@ -126,8 +161,11 @@ function ponMarca(m, i, j, w, h) { const y = alturaEn(mapa, i + w / 2, j + h / 2
 function noCabe(t, i, j, g, salvo) {
   const [w, h] = medidas(t, g);
   if (i < 1 || j < 1 || i + w > N - 1 || j + h > N - 1) return 'Fuera del mapa.';
-  const base = mapa.h[j * V + i];
-  for (let b = 0; b <= h; b++) for (let a = 0; a <= w; a++) if (mapa.h[(j + b) * V + i + a] !== base) return 'El terreno no está llano: usa «Aplanar».';
+  const base = mapa.h[j * V + i], enCuesta = EDIFICIOS[t].suelo;
+  for (let b = 0; b <= h; b++) for (let a = 0; a <= w; a++) {
+    const d = Math.abs(mapa.h[(j + b) * V + i + a] - base);
+    if (enCuesta ? d > 4 * Math.max(w, h) : d) return enCuesta ? 'Demasiada pendiente.' : 'El terreno no está llano: usa «Aplanar».';
+  }
   for (let b = 0; b < h; b++) for (let a = 0; a < w; a++) {
     const k = (j + b) * N + i + a, otro = enCelda.get((i + a) + ',' + (j + b));
     if (mapa.t[k] === AGUA) return 'Ahí hay agua.';
@@ -268,7 +306,8 @@ function cobrarMuro() {
   if (!trazo) return;
   const n = Object.keys(trazo.edificios).length, total = -trazo.oro;
   if (!n) { trazo = null; return; }
-  if (!confirm('¿Levantar ' + n + ' tramo' + (n > 1 ? 's' : '') + ' de ' + EDIFICIOS[colocando].nombre.toLowerCase() + ' por ' + num(total) + ' de oro?')) return anularTrazo();
+  const unidad = EDIFICIOS[colocando].suelo ? 'casilla' : 'tramo';
+  if (!confirm('¿Poner ' + n + ' ' + unidad + (n > 1 ? 's' : '') + ' de ' + EDIFICIOS[colocando].nombre.toLowerCase() + ' por ' + num(total) + ' de oro?')) return anularTrazo();
   cerrarTrazo({accion: 'construir', edificio: EDIFICIOS[colocando].nombre + (n > 1 ? ' × ' + n : ''), nivel: 1});
 }
 /* los demás edificios: se colocan, se ve el precio y se confirma */
@@ -362,7 +401,7 @@ function seleccionar(id) {
   if (!id) seleccion.visible = false;
   pintaPanel(); sucio = true;
 }
-function soltar() { colocando = null; arrastre = null; obra = null; verHistorial = false; sinFantasma(); seleccionar(null); }
+function soltar() { colocando = null; arrastre = null; obra = null; verHistorial = false; verDatos = false; sinFantasma(); seleccionar(null); }
 function girarSel() {
   if (colocando) { giroNuevo = (giroNuevo + 1) % 4; sucio = true; if (obra) { obra.motivo = verFantasma(colocando, obra.i, obra.j, giroNuevo); pintaPanel(); } return; }
   const e = edificios[sel];
@@ -398,7 +437,7 @@ const herramienta = {
       const p = celdaBajo(e);
       if (!p) return false;
       puntoPincel = p;
-      if (EDIFICIOS[colocando].muro) { trazo = null; levantar(p); } else situar(p);
+      if (EDIFICIOS[colocando].tramo) { trazo = null; levantar(p); } else situar(p);
       return true;
     }
     if (modo === 'construir' && sel && edificioBajo(e) === sel) { arrastre = {id: sel, motivo: '', i: null}; return true; }
@@ -415,7 +454,7 @@ const herramienta = {
     }
     puntoPincel = p;
     if (modo === 'terreno') verPincel(p);
-    else if (colocando) { if (EDIFICIOS[colocando].muro) levantar(p); else situar(p); }
+    else if (colocando) { if (EDIFICIOS[colocando].tramo) levantar(p); else situar(p); }
   },
   soltar(e) {
     clearInterval(golpeando); golpeando = null;
@@ -426,11 +465,11 @@ const herramienta = {
       if (a.motivo) return estado(a.motivo, true);
       trazo = vaciaTrazo(); ponEdificio(a.id, {...x, i: a.i, j: a.j}); cerrarTrazo(); pintaPanel(); return;
     }
-    if (colocando) { if (EDIFICIOS[colocando].muro) { cobrarMuro(); sinFantasma(); } else pintaPanel(); }
+    if (colocando) { if (EDIFICIOS[colocando].tramo) { cobrarMuro(); sinFantasma(); } else pintaPanel(); }
   },
   cancelar() {                          // llega un segundo dedo: se descarta lo que no se haya soltado
     clearInterval(golpeando); golpeando = null; arrastre = null; sinFantasma(); pincelMarca.visible = false;
-    if (colocando && EDIFICIOS[colocando].muro) anularTrazo(); else cerrarTrazo();
+    if (colocando && EDIFICIOS[colocando].tramo) anularTrazo(); else cerrarTrazo();
   },
   toque(e) { if (mapaListo && modo !== 'terreno') seleccionar(edificioBajo(e)); },
   pasar(e) {
@@ -451,14 +490,16 @@ function pintaBotones() {
 function ficha() {
   const e = edificios[sel], c = EDIFICIOS[e.t], [w, h] = medidas(e.t, e.g), n = e.nivel || 1;
   let out = '<div class="cab"><h2>' + esc(e.nombre) + '</h2><button type="button" class="x" data-a="cerrar" aria-label="Cerrar">✕</button></div>' +
-    '<p class="chico">' + esc(c.nombre) + ' · ' + esc(c.cat) + ' · <b>nivel ' + n + '</b> de ' + NIVEL_MAX + ' · ' + w + '×' + h + (c.hab ? ' · ' + c.hab[n - 1] + ' habitantes' : '') + '</p>';
+    '<p class="chico">' + esc(c.nombre) + ' · ' + esc(c.cat) + ' · <b>nivel ' + n + '</b> de ' + NIVEL_MAX + ' · ' + w + '×' + h + '</p>';
+  const suma = textoAporta(aporta(e));
+  if (suma) out += '<p class="chico">Aporta al reino: ' + suma + '</p>';
   if (!editor()) return out + '<p>' + (esc(e.desc) || '<span class="chico">Sin descripción.</span>') + '</p>';
   if (n < NIVEL_MAX) {
     const tope = topeMejora(e), precio = coste(e.t, n + 1);
     out += '<div class="mejora"><img src="' + miniatura(e.t, n + 1) + '" alt=""><div><button type="button" data-a="mejorar"' + (tope ? ' disabled' : '') + '>⬆ Nivel ' + (n + 1) + ' · ' + num(precio) + ' 🪙</button>';
-    const todos = c.muro ? iguales(e) : [];
-    if (todos.length > 1) out += '<button type="button" data-a="mejorar-todos"' + (tope || faltaOro(precio * todos.length) ? ' disabled' : '') + '>Los ' + todos.length + ' tramos · ' + num(precio * todos.length) + ' 🪙</button>';
-    out += (tope ? '<p class="chico aviso">' + esc(tope) + '</p>' : '') + (c.hab ? '<p class="chico">Pasaría a ' + c.hab[n] + ' habitantes.</p>' : '') + '</div></div>';
+    const todos = c.tramo ? iguales(e) : [];
+    if (todos.length > 1) out += '<button type="button" data-a="mejorar-todos"' + (tope || faltaOro(precio * todos.length) ? ' disabled' : '') + '>' + (c.suelo ? 'Las ' + todos.length + ' casillas · ' : 'Los ' + todos.length + ' tramos · ') + num(precio * todos.length) + ' 🪙</button>';
+    out += (tope ? '<p class="chico aviso">' + esc(tope) + '</p>' : '') + (textoAporta(aporta(e, n + 1)) ? '<p class="chico">Pasaría a: ' + textoAporta(aporta(e, n + 1)) + '</p>' : '') + '</div></div>';
   } else out += '<p class="chico">Nivel máximo.</p>';
   out += '<label>Nombre<input id="f-nombre" maxlength="60" value="' + esc(e.nombre) + '"></label><label>Descripción<textarea id="f-desc" rows="2" maxlength="800">' + esc(e.desc) + '</textarea></label>' +
     '<div class="fila"><button type="button" data-a="mover">✥ Mover</button><button type="button" data-a="girar">↻ Girar</button>' +
@@ -493,14 +534,15 @@ function pintaPanel() {
     if (pincel.accion === 'adorno') html += '<div class="fila">' + ADORNOS.map((n, k) => k ? '<button type="button" data-adorno="' + k + '" class="' + (pincel.adorno === k ? 'on' : '') + '">' + n + '</button>' : '').join('') + '</div>';
     html += '<label class="rango">Pincel <input type="range" id="radio" min="1" max="9" value="' + pincel.radio + '"><b id="radio-v">' + pincel.radio + '</b></label>' +
       '<p class="chico">Arrastra para pintar. Para mover la vista usa dos dedos, el minimapa o las flechas; botón derecho para girar.</p>';
-  } else if (verHistorial) html = panelHistorial();
+  } else if (verDatos) html = panelDatos();
+  else if (verHistorial) html = panelHistorial();
   else if (sel) html = ficha();
   else if (editor() && modo === 'construir' && colocando) {
-    const muro = EDIFICIOS[colocando].muro, c = coste(colocando, 1), motivo = muro ? faltaOro(c) : motivoObra();
-    html = '<div class="fila colocando"><b>' + EDIFICIOS[colocando].nombre + ' · ' + num(c) + ' 🪙' + (muro ? ' por tramo' : '') + '</b>' +
+    const muro = EDIFICIOS[colocando].tramo, c = coste(colocando, 1), motivo = muro ? faltaOro(c) : motivoObra();
+    html = '<div class="fila colocando"><b>' + EDIFICIOS[colocando].nombre + ' · ' + num(c) + ' 🪙' + (muro ? (EDIFICIOS[colocando].suelo ? ' por casilla' : ' por tramo') : '') + '</b>' +
       (muro ? '' : '<button type="button" class="si" data-a="confirmar"' + (motivo ? ' disabled' : '') + '>✔ Construir</button>') +
       '<button type="button" data-a="girar">↻</button><button type="button" data-a="otro">☰ Otro</button><button type="button" data-a="cerrar">✕ Terminar</button></div>' +
-      '<p class="chico' + (motivo && (muro || obra) ? ' aviso' : '') + '">' + (motivo || (muro ? 'Arrastra para levantar un tramo.' : 'Arrastra para ajustar el sitio y pulsa «Construir».')) + '</p>';
+      '<p class="chico' + (motivo && (muro || obra) ? ' aviso' : '') + '">' + (motivo || (muro ? 'Arrastra para ir poniéndolo.' : 'Arrastra para ajustar el sitio y pulsa «Construir».')) + '</p>';
   } else if (editor() && modo === 'construir') {
     html = '<input type="search" id="buscar" placeholder="Buscar edificio…" value="' + esc(busqueda) + '" autocomplete="off">' +
       '<div class="cats">' + ['', ...CATEGORIAS].map(c => '<button type="button" data-cat="' + c + '" class="' + (categoria === c ? 'on' : '') + '">' + (c || 'Todo') + '</button>').join('') + '</div>' +
@@ -537,12 +579,15 @@ $('#panel').addEventListener('change', e => {
   const campo = e.target.id === 'f-nombre' ? 'nombre' : 'desc', valor = e.target.value.trim() || (campo === 'nombre' ? EDIFICIOS[x.t].nombre : '');
   trazo = vaciaTrazo(); ponEdificio(sel, {...x, [campo]: valor}); cerrarTrazo();
 });
+const abreDatos = () => { verDatos = !verDatos; verHistorial = false; if (verDatos) { sel = null; colocando = null; obra = null; sinFantasma(); } pintaPanel(); };
+$('#datos').onclick = abreDatos;
+$('#poblacion').onclick = abreDatos;
 $('#historial').onclick = () => {
-  verHistorial = !verHistorial;
+  verHistorial = !verHistorial; verDatos = false;
   if (verHistorial) { sel = null; if (!dejarHistorial) try { dejarHistorial = datos.escucharHistorial(l => { historial = l; if (verHistorial) pintaPanel(); }, e => { estado('No se puede leer el historial (' + (e.code || e.message) + ').', true); }); } catch (e) { historial = []; } }
   pintaPanel();
 };
-for (const b of document.querySelectorAll('[data-modo]')) b.onclick = () => { modo = b.dataset.modo; colocando = null; obra = null; verHistorial = false; sinFantasma(); pincelMarca.visible = false; if (modo === 'terreno') sel = null; claveRejilla = ''; pintaPanel(); pintaBotones(); };
+for (const b of document.querySelectorAll('[data-modo]')) b.onclick = () => { modo = b.dataset.modo; colocando = null; obra = null; verHistorial = false; verDatos = false; sinFantasma(); pincelMarca.visible = false; if (modo === 'terreno') sel = null; claveRejilla = ''; pintaPanel(); pintaBotones(); };
 $('#deshacer').onclick = () => aplicarPaso(deshacer, rehacer, true);
 $('#rehacer').onclick = () => aplicarPaso(rehacer, deshacer, false);
 $('#cuadricula').onclick = () => { verRejilla = !verRejilla; claveRejilla = ''; pintaBotones(); sucio = true; };

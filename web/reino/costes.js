@@ -35,7 +35,16 @@ export const COSTES = {
   granja:      [70, 105, 160, 240, 360],
   molino:      [80, 120, 180, 270, 410],
   aserradero:  [90, 135, 205, 310, 470],
-  mina:        [150, 225, 340, 510, 770]
+  mina:        [150, 225, 340, 510, 770],
+  // Decoraciones (caminos: precio por casilla)
+  camino:      [1, 2, 3, 5, 8],
+  plaza:       [30, 45, 70, 105, 160],
+  estatua:     [60, 90, 140, 210, 320],
+  fuente:      [50, 75, 115, 175, 265],
+  jardin:      [25, 40, 65, 100, 150],
+  farola:      [5, 8, 12, 18, 28],
+  bandera:     [8, 12, 18, 28, 42],
+  arbol:       [3, 5, 8, 12, 18]
 };
 /* parte del oro invertido que se recupera al derribar (0.5 = la mitad). El pueblo inicial no costó oro: no devuelve nada. */
 export const REEMBOLSO = 0.5;
