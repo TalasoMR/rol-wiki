@@ -231,6 +231,7 @@ function vistaFicha(id) {
   if (e.secciones_apuntes && e.secciones_apuntes.length) h += '<p class="migas"><b>Aparece en los apartados:</b> ' + e.secciones_apuntes.map(esc).join(' · ') + '</p>';
   if (e.tipo === 'arma') h += detalleArma(e, id);
   h += '</div>';
+  if (esPers) h += Carteles.mini(e.id);
   if (e.tipo === 'grupo') {
     const mh = miembrosGrupo(e);
     if (e.id === 'g-nuevo-cuernoburgo') h += '<div class="perg"><h2>Constructor del reino</h2><p>El pueblo en 3D, para verlo y hacerlo crecer.</p><p><a class="btn" href="reino/">🏰 Ver Nuevo Cuernoburgo</a></p></div>';
@@ -247,7 +248,7 @@ function vistaFicha(id) {
   if (e.apariciones && e.apariciones.length) {
     const resto = e.n_apariciones - e.apariciones.length;
     h += '<div class="perg"><h2>Apariciones en los apuntes <span class="cnt">(' + e.n_apariciones + ')</span></h2><ul class="apar">' +
-      e.apariciones.map((a, i) => '<li><span class="meta"><span class="etq ' + a.f + '">' + (a.f === 'yo' ? 'YO' : 'AMIGO') + '</span>' + esc(a.sec) + '</span>' + enlazar(a.t, id) + ' ' + lap(e.m.apar[i]) + '</li>').join('') + '</ul>' +
+      e.apariciones.map((a, i) => '<li><span class="meta">' + etqFuente(a.f) + esc(a.sec) + '</span>' + enlazar(a.t, id) + ' ' + lap(e.m.apar[i]) + '</li>').join('') + '</ul>' +
       (resto > 0 ? '<p class="migas">…y ' + resto + ' aparición(es) más en los apuntes.</p>' : '') + '</div>';
   }
   $app.innerHTML = h;
@@ -298,7 +299,7 @@ function vistaHistoria() {
   for (const a of H.arcos || []) {
     if (a.grupo && a.grupo !== grupoAnt) { h += '</div><h2 class="arco-grupo">' + esc(a.grupo) + '</h2><div class="cronologia">'; grupoAnt = a.grupo; }
     h += '<article class="perg"><details' + (a.abierto ? ' open' : '') + '><summary><span class="fecha">' + esc(a.fecha || '—') + '</span><h3>' + esc(a.titulo) + '</h3>' +
-      (a.fuente ? ' <span class="etq ' + (a.fuente === 'yo' ? 'yo' : 'amigo') + '">' + (a.fuente === 'yo' ? 'YO' : a.fuente === 'amigo' ? 'AMIGO' : esc(a.fuente)) + '</span>' : '') + '</summary>' +
+      (a.fuente ? ' ' + etqFuente(a.fuente) : '') + '</summary>' +
       (Correcciones.esEditor() ? '<p class="editar-arco">Título ' + lap(a.mt) + ' · Capítulo entero ' + lap(a.m) + '</p>' : '') +
       '<ul>' + (a.resumen || []).map((x, i) => '<li>' + enlazar(x) + ' ' + lap(a.mr[i]) + '</li>').join('') + '</ul></details></article>';
   }
@@ -447,15 +448,15 @@ function vistaContradicciones() {
   const C = D.contr || {items: []};
   const items = C.items || [];
   const apuntes = items.filter(x => x.origen === 'apuntes'), muertes = items.filter(x => x.origen === 'muerte');
-  const armas = items.filter(x => x.origen === 'arma'), clases = items.filter(x => x.origen === 'clase'), drive = items.filter(x => !['apuntes', 'muerte', 'arma', 'clase'].includes(x.origen));
+  const carteles = items.filter(x => x.origen === 'cartel'), armas = items.filter(x => x.origen === 'arma'), clases = items.filter(x => x.origen === 'clase'), drive = items.filter(x => !['apuntes', 'muerte', 'arma', 'clase', 'cartel'].includes(x.origen));
   const campoRev = (c, f) => enlazar(c[f] || '') + (c.campos[f] ? ' ' + lap(Object.assign({}, c.campos[f], {e: c.m.e + ' › ' + f})) : '');
   const listaRev = (titulo, l) => '<div class="perg"><h2>' + titulo + '</h2>' + (l.length ? '<ul>' + l.map(c => '<li>' + (c.dato ? '<b>' + enlazar(c.dato) + '.</b> ' : '') + campoRev(c, 'detalle') + ' <span class="estado-rev">' + lap(c.m) + '</span></li>').join('') + '</ul>' : '<p class="vacio">Ninguna.</p>') + '</div>';
   let h = '<h1 class="titulo-pag">Contradicciones por revisar</h1>' +
-    '<p class="sub">Cuando mis apuntes y los de mi amigo (o el Drive) no coinciden, no se elige: se anotan aquí.</p>';
-  h += '<div class="perg"><h2>Entre apuntes</h2>' + (apuntes.length ? '<div class="tabla-scroll"><table class="contr"><thead><tr><th>#</th><th>Dato</th><th>Yo</th><th>Amigo</th></tr></thead><tbody>' +
+    '<p class="sub">Cuando los documentos de Apuntes (o el Drive) no coinciden, no se elige: se anotan aquí.</p>';
+  h += '<div class="perg"><h2>Entre apuntes</h2>' + (apuntes.length ? '<div class="tabla-scroll"><table class="contr"><thead><tr><th>#</th><th>Dato</th><th>Apuntes Tala</th><th>Apuntes German</th></tr></thead><tbody>' +
     apuntes.map(c => '<tr><td>' + esc(c.n) + ' ' + lap(c.m) + '</td><td>' + campoRev(c, 'dato') + '</td><td>' + campoRev(c, 'yo') + '</td><td>' + campoRev(c, 'amigo') + '</td></tr>').join('') +
     '</tbody></table></div>' : '<p class="vacio">Ninguna.</p>') + (C.nota ? '<p class="migas">' + esc(C.nota.replace(/\*\*/g, '')) + '</p>' : '') + '</div>';
-  h += listaRev('Muertes dudosas', muertes) + listaRev('Armas legendarias', armas) + listaRev('Clases de los personajes', clases) + listaRev('Emparejamientos y clasificación (Drive frente a apuntes)', drive);
+  h += listaRev('Muertes dudosas', muertes) + listaRev('Armas legendarias', armas) + listaRev('Carteles de recompensa', carteles) + listaRev('Clases de los personajes', clases) + listaRev('Emparejamientos y clasificación (Drive frente a apuntes)', drive);
   if (D.avisos.length) h = h.replace('</p>', '</p><div class="perg aviso-corr"><h2>Los apuntes han cambiado algo que corregisteis</h2><p>Se muestra lo nuevo. Revisadlo y, si hace falta, volved a corregirlo.</p><ul>' +
     D.avisos.map(a => '<li><b>' + esc(a.etiqueta) + '</b>: ' + (a.op === 'tipo' || a.op === 'pert' ? 'puesto a mano como «' + esc(a.nuevo) + '»; se mantiene, pero ahora: ' + esc(a.ahora) + '.</li>' : (a.op === 'ocultar' ? 'lo teníais oculto' : 'lo habíais corregido a «' + esc(a.nuevo) + '»') + (a.ahora ? '. Ahora dice: «' + esc(a.ahora) + '»' : '') + '.</li>')).join('') + '</ul></div>');
   if (D.resueltas.length) h += '<div class="perg"><details><summary><b>Resueltas (' + D.resueltas.length + ')</b></summary><ul>' + D.resueltas.map(c => '<li><b>' + esc(c.dato || '') + '</b>' + (c.nota ? ' — ' + esc(c.nota) : '') + '</li>').join('') + '</ul></details></div>';
@@ -463,8 +464,11 @@ function vistaContradicciones() {
 }
 
 /* ---------- armas legendarias ---------- */
-const etqFuente = f => String(f || '').split('+').map(x => x.trim()).filter(Boolean)
-  .map(x => '<span class="etq ' + (x === 'yo' ? 'yo' : 'amigo') + '">' + (x === 'yo' ? 'YO' : 'AMIGO') + '</span>').join('');
+/* de qué documento de Apuntes sale el dato («Apuntes Tala y German» = los dos) */
+function etqFuente(f) {
+  return String(f || '').replace(/^Apuntes (\S+) y (?!Apuntes)/, 'Apuntes $1+Apuntes ').split('+').map(x => x.trim()).filter(Boolean)
+    .map(x => '<span class="etq ' + (x === 'Apuntes Tala' ? 'yo' : 'amigo') + '">' + esc(x) + '</span>').join('');
+}
 function portadorHtml(p) {
   const e = p.id && D.ent[p.id];
   return (e ? '<a href="#/ficha/' + e.id + '">' + esc(nom(e)) + '</a>' : esc(p.nombre)) + (p.duda ? ' <span class="duda">(?)</span>' : '') + ' ' + etqFuente(p.fuente);
@@ -518,13 +522,14 @@ function ruta() {
   Editables.salir();
   Indice.salir();
   Correcciones.limpiarLapices();
-  $app.classList.toggle('ancho', ['inventarios', 'tripulaciones', 'mapa', 'casino', 'tablero', 'apuntes'].includes(r));
+  $app.classList.toggle('ancho', ['sebusca', 'inventarios', 'tripulaciones', 'mapa', 'casino', 'tablero', 'apuntes'].includes(r));
   switch (r) {
     case '': case 'buscar': case 'indice': return vistaBuscar(r, arg);
     case 'ficha': return vistaFicha(arg);
     case 'historia': return vistaHistoria();
     case 'personajes': return vistaPersonajes();
     case 'armas': return vistaArmas();
+    case 'sebusca': return Carteles.pintar($app, arg);
     case 'inventarios': case 'tripulaciones': case 'casino': case 'tablero': case 'apuntes': case 'correcciones': return Editables.abrir(r, arg);
     case 'creditos': return vistaCreditos();
     case 'mapa': return vistaMapa();
@@ -580,7 +585,8 @@ function montar() {
   const dePert = Pertenencia.aplicar(D, Correcciones.pertenencias(), {fueraDelMenu: Correcciones.fueraDelMenu});
   const deClase = Clases.aplicar(D, CRUDO.clases, Correcciones.clases());
   if (D.contr) D.contr = Object.assign({}, D.contr, {items: (D.contr.items || []).concat(deClase.items)});
-  C.avisos = (C.avisos || []).concat(deTipo, dePert, deClase.avisos); D.avisos = C.avisos;
+  const deCartel = Carteles.aplicar(D, CRUDO.carteles, Correcciones.carteles());
+  C.avisos = (C.avisos || []).concat(deTipo, dePert, deClase.avisos, deCartel); D.avisos = C.avisos;
   try { D.avisos = C.avisos.concat(ArbolUI.avisos()); } catch (e) { console.warn(e); }
   const docs = Object.values(D.ent).map(e => ({
     id: e.id, nombre: e.nombre, alias: e.alias || [], tipo: e.tipo, resumen: e.resumen, retrato: e.retrato,
@@ -624,7 +630,9 @@ async function inicio() {
     try { tipos = (await cargar('tipos.json')).cambios || []; } catch (e) { /* sin cambios de tipo fijos */ }
     let clases = null;
     try { clases = await cargar('clases.json'); } catch (e) { /* sin clases */ }
-    CRUDO = {ent: ent.entidades, menu, arboles: arb, contr, historia, meta: D.meta, tipos, clases};
+    let carteles = null;
+    try { carteles = await cargar('carteles.json'); } catch (e) { /* sin carteles */ }
+    CRUDO = {ent: ent.entidades, menu, arboles: arb, contr, historia, meta: D.meta, tipos, clases, carteles};
     const f = D.meta.actualizado ? new Date(D.meta.actualizado + 'T12:00:00').toLocaleDateString('es-ES', {day: 'numeric', month: 'long', year: 'numeric'}) : '—';
     document.getElementById('actualizado').innerHTML = 'Última actualización: <b>' + esc(f) + '</b>';
     document.getElementById('pie-fecha').textContent = 'Última actualización: ' + f;
@@ -639,7 +647,7 @@ async function inicio() {
   }
 }
 function ponerFichas(lista) { FN.lista = lista || []; FN.cargadas = true; refrescar(); }
-window.Wiki = {D, esc, norm, nom, avatar, refrescar, ponerFichas};
+window.Wiki = {D, esc, norm, nom, avatar, refrescar, ponerFichas, generado: k => CRUDO && CRUDO[k]};
 window.addEventListener('hashchange', () => { if (D.ent) ruta(); });
 inicio();
 })();

@@ -169,12 +169,39 @@
    "dato": "Espada de Némesis",
    "yo": "",
    "amigo": "",
-   "detalle": "Los apuntes de mi amigo dan a Némesis una espada (la reliquia que recoge Byleth) y también dicen que el arma legendaria de Némesis es un látigo.",
+   "detalle": "«Apuntes German» da a Némesis una espada (la reliquia que recoge Byleth) y también dicen que el arma legendaria de Némesis es un látigo.",
    "origen": "arma"
   },
   {
    "id": "cd13",
    "n": "D13",
+   "dato": "Cartel de 12.000 sin nombre",
+   "yo": "",
+   "amigo": "",
+   "detalle": "Apuntes German: Dago encuentra un cartel de 12.000 y va a buscar a esa persona, pero no dice quién es. No se ha creado cartel.",
+   "origen": "cartel"
+  },
+  {
+   "id": "cd14",
+   "n": "D14",
+   "dato": "Recompensa de Barth",
+   "yo": "",
+   "amigo": "",
+   "detalle": "Apuntes Tala escribe «Barth: 12k2». Se ha puesto 12.000 (?).",
+   "origen": "cartel"
+  },
+  {
+   "id": "cd15",
+   "n": "D15",
+   "dato": "Quién emite los carteles",
+   "yo": "",
+   "amigo": "",
+   "detalle": "Los apuntes casi nunca lo dicen. Se ha puesto la Marina en los que se ven en su cuartel (y con (?) en Donnel y Noctis); el resto figura como desconocido.",
+   "origen": "cartel"
+  },
+  {
+   "id": "cd16",
+   "n": "D16",
    "dato": "Emparejamiento del retrato del Drive «Panette»",
    "yo": "",
    "amigo": "",
@@ -182,8 +209,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd14",
-   "n": "D14",
+   "id": "cd17",
+   "n": "D17",
    "dato": "Emparejamiento del retrato del Drive «Zelon»",
    "yo": "",
    "amigo": "",
@@ -191,17 +218,17 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd15",
-   "n": "D15",
-   "dato": "Emparejamiento del retrato del Drive «Leon»",
+   "id": "cd18",
+   "n": "D18",
+   "dato": "Emparejamiento del retrato del Drive «Archibald»",
    "yo": "",
    "amigo": "",
-   "detalle": "El archivo del Drive se llama «Leon» y se ha emparejado con «León Bastralle» de los apuntes (?). Confirma si es el mismo personaje.",
+   "detalle": "El archivo del Drive se llama «Archibald» y se ha emparejado con «Archivald» de los apuntes (?). Confirma si es el mismo personaje.",
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd16",
-   "n": "D16",
+   "id": "cd19",
+   "n": "D19",
    "dato": "Emparejamiento del retrato del Drive «Durand»",
    "yo": "",
    "amigo": "",
@@ -209,8 +236,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd17",
-   "n": "D17",
+   "id": "cd20",
+   "n": "D20",
    "dato": "Emparejamiento del retrato del Drive «Miklan»",
    "yo": "",
    "amigo": "",
@@ -218,8 +245,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd18",
-   "n": "D18",
+   "id": "cd21",
+   "n": "D21",
    "dato": "Emparejamiento del retrato del Drive «Marcello»",
    "yo": "",
    "amigo": "",
@@ -227,8 +254,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd19",
-   "n": "D19",
+   "id": "cd22",
+   "n": "D22",
    "dato": "Emparejamiento del retrato del Drive «Sérénica»",
    "yo": "",
    "amigo": "",
@@ -236,8 +263,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd20",
-   "n": "D20",
+   "id": "cd23",
+   "n": "D23",
    "dato": "Emparejamiento del retrato del Drive «Ansia Ocura»",
    "yo": "",
    "amigo": "",
@@ -245,8 +272,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd21",
-   "n": "D21",
+   "id": "cd24",
+   "n": "D24",
    "dato": "Emparejamiento del retrato del Drive «Quahuag»",
    "yo": "",
    "amigo": "",
@@ -254,8 +281,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd22",
-   "n": "D22",
+   "id": "cd25",
+   "n": "D25",
    "dato": "Emparejamiento del retrato del Drive «Ninae»",
    "yo": "",
    "amigo": "",
@@ -263,8 +290,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd23",
-   "n": "D23",
+   "id": "cd26",
+   "n": "D26",
    "dato": "Emparejamiento del retrato del Drive «Cordelia»",
    "yo": "",
    "amigo": "",
@@ -272,8 +299,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd24",
-   "n": "D24",
+   "id": "cd27",
+   "n": "D27",
    "dato": "Emparejamiento del retrato del Drive «Serinoa TS»",
    "yo": "",
    "amigo": "",
@@ -281,8 +308,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd25",
-   "n": "D25",
+   "id": "cd28",
+   "n": "D28",
    "dato": "Emparejamiento del retrato del Drive «Randal»",
    "yo": "",
    "amigo": "",
@@ -290,8 +317,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd26",
-   "n": "D26",
+   "id": "cd29",
+   "n": "D29",
    "dato": "Emparejamiento del retrato del Drive «Manuel»",
    "yo": "",
    "amigo": "",
@@ -299,8 +326,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd27",
-   "n": "D27",
+   "id": "cd30",
+   "n": "D30",
    "dato": "Emparejamiento del retrato del Drive «Zenon»",
    "yo": "",
    "amigo": "",
@@ -308,8 +335,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd28",
-   "n": "D28",
+   "id": "cd31",
+   "n": "D31",
    "dato": "Emparejamiento del retrato del Drive «Flora»",
    "yo": "",
    "amigo": "",
@@ -317,8 +344,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd29",
-   "n": "D29",
+   "id": "cd32",
+   "n": "D32",
    "dato": "Emparejamiento del retrato del Drive «Brigitte»",
    "yo": "",
    "amigo": "",
@@ -326,8 +353,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd30",
-   "n": "D30",
+   "id": "cd33",
+   "n": "D33",
    "dato": "Emparejamiento del retrato del Drive «Olberic»",
    "yo": "",
    "amigo": "",
@@ -335,8 +362,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd31",
-   "n": "D31",
+   "id": "cd34",
+   "n": "D34",
    "dato": "Emparejamiento del retrato del Drive «Gangrel»",
    "yo": "",
    "amigo": "",
@@ -344,8 +371,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd32",
-   "n": "D32",
+   "id": "cd35",
+   "n": "D35",
    "dato": "Emparejamiento del retrato del Drive «Fernand»",
    "yo": "",
    "amigo": "",
@@ -353,8 +380,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd33",
-   "n": "D33",
+   "id": "cd36",
+   "n": "D36",
    "dato": "Emparejamiento del retrato del Drive «rodolph»",
    "yo": "",
    "amigo": "",
@@ -362,8 +389,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd34",
-   "n": "D34",
+   "id": "cd37",
+   "n": "D37",
    "dato": "Emparejamiento del retrato del Drive «Azura»",
    "yo": "",
    "amigo": "",
@@ -371,8 +398,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd35",
-   "n": "D35",
+   "id": "cd38",
+   "n": "D38",
    "dato": "Emparejamiento del retrato del Drive «Chrom»",
    "yo": "",
    "amigo": "",
@@ -380,8 +407,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd36",
-   "n": "D36",
+   "id": "cd39",
+   "n": "D39",
    "dato": "Emparejamiento del retrato del Drive «Lissa»",
    "yo": "",
    "amigo": "",

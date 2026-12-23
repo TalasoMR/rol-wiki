@@ -1,0 +1,1069 @@
+{
+ "carteles": [
+  {
+   "id": "p-talaso",
+   "personaje": "p-talaso",
+   "nombre": "Talaso",
+   "alias": "Fragmento Revelado",
+   "recompensa": 500000,
+   "otras": [],
+   "duda": false,
+   "emisor": "",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "",
+   "orden": 7,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 25000,
+     "fecha": "Cap. 1 · 13-mar",
+     "orden": 3,
+     "fuente": "Apuntes German"
+    },
+    {
+     "cantidad": 70000,
+     "fecha": "sin fecha",
+     "orden": 5,
+     "fuente": "Apuntes Tala"
+    },
+    {
+     "cantidad": 500000,
+     "fecha": "Cap. 3",
+     "orden": 7,
+     "fuente": "Apuntes Tala y German"
+    }
+   ]
+  },
+  {
+   "id": "p-lirio",
+   "personaje": "p-lirio",
+   "nombre": "Lirio",
+   "alias": "Ladrón de la Rama Iris",
+   "recompensa": 150000,
+   "otras": [],
+   "duda": false,
+   "emisor": "",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "La primera recompensa fue por robar la rama Iris.",
+   "orden": 7,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 50000,
+     "fecha": "Cap. 0 · 7-feb",
+     "orden": 1,
+     "fuente": "Apuntes German"
+    },
+    {
+     "cantidad": 60000,
+     "fecha": "Cap. 1 · 13-mar",
+     "orden": 3,
+     "fuente": "Apuntes German"
+    },
+    {
+     "cantidad": 150000,
+     "fecha": "Cap. 3",
+     "orden": 7,
+     "fuente": "Apuntes Tala y German"
+    }
+   ]
+  },
+  {
+   "id": "p-donnel",
+   "personaje": "p-donnel",
+   "nombre": "Donnel",
+   "alias": "",
+   "recompensa": 50000,
+   "otras": [],
+   "duda": false,
+   "emisor": "La Marina",
+   "emisorDuda": true,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "Con el mensaje «traidor de la marina».",
+   "orden": 7,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 30000,
+     "fecha": "Cap. 1 · 13-mar",
+     "orden": 3,
+     "fuente": "Apuntes German"
+    },
+    {
+     "cantidad": 50000,
+     "fecha": "Cap. 3",
+     "orden": 7,
+     "fuente": "Apuntes Tala y German"
+    }
+   ]
+  },
+  {
+   "id": "p-dago",
+   "personaje": "p-dago",
+   "nombre": "Dago",
+   "alias": "",
+   "recompensa": 700000,
+   "otras": [],
+   "duda": false,
+   "emisor": "",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "",
+   "orden": 8,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 5000,
+     "fecha": "Cap. 1 · 13-mar",
+     "orden": 3,
+     "fuente": "Apuntes German"
+    },
+    {
+     "cantidad": 30000,
+     "fecha": "Cap. 3",
+     "orden": 6,
+     "fuente": "Apuntes German"
+    },
+    {
+     "cantidad": 700000,
+     "fecha": "Cap. 3 · 13-sep",
+     "orden": 8,
+     "fuente": "Apuntes Tala y German"
+    }
+   ]
+  },
+  {
+   "id": "p-zeke",
+   "personaje": "p-zeke",
+   "nombre": "Zeke",
+   "alias": "",
+   "recompensa": 200000,
+   "otras": [],
+   "duda": false,
+   "emisor": "",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "Ha revelado que es el fragmento de la electricidad.",
+   "orden": 4,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 50000,
+     "fecha": "Cap. 1 · 13-mar",
+     "orden": 3,
+     "fuente": "Apuntes German"
+    },
+    {
+     "cantidad": 200000,
+     "fecha": "Cap. 2",
+     "orden": 4,
+     "fuente": "Apuntes Tala y German"
+    }
+   ]
+  },
+  {
+   "id": "p-kora",
+   "personaje": "p-kora",
+   "nombre": "Kora",
+   "alias": "",
+   "recompensa": 100000,
+   "otras": [],
+   "duda": false,
+   "emisor": "",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "",
+   "orden": 9,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 10000,
+     "fecha": "Cap. 0 · 7-feb",
+     "orden": 1,
+     "fuente": "Apuntes German"
+    },
+    {
+     "cantidad": 20000,
+     "fecha": "Cap. 1 · 13-mar",
+     "orden": 3,
+     "fuente": "Apuntes German"
+    },
+    {
+     "cantidad": 60000,
+     "fecha": "Cap. 2",
+     "orden": 4,
+     "fuente": "Apuntes German"
+    },
+    {
+     "cantidad": 100000,
+     "fecha": "lista de carteles",
+     "orden": 9,
+     "fuente": "Apuntes Tala"
+    }
+   ]
+  },
+  {
+   "id": "p-newt",
+   "personaje": "p-newt",
+   "nombre": "Newt",
+   "alias": "",
+   "recompensa": 60000,
+   "otras": [],
+   "duda": false,
+   "emisor": "",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "",
+   "orden": 9,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 5000,
+     "fecha": "Cap. 1 · 13-mar",
+     "orden": 3,
+     "fuente": "Apuntes German"
+    },
+    {
+     "cantidad": 15000,
+     "fecha": "Cap. 2",
+     "orden": 4,
+     "fuente": "Apuntes German"
+    },
+    {
+     "cantidad": 60000,
+     "fecha": "lista de carteles",
+     "orden": 9,
+     "fuente": "Apuntes Tala"
+    }
+   ]
+  },
+  {
+   "id": "p-jin",
+   "personaje": "p-jin",
+   "nombre": "Jin",
+   "alias": "",
+   "recompensa": 8000000000,
+   "otras": [
+    9000000000
+   ],
+   "duda": true,
+   "emisor": "",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "Los dos documentos no coinciden. «B» se ha leído como miles de millones (?).",
+   "orden": 9,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 9000000000,
+     "fecha": "Cap. 1 · 13-mar",
+     "orden": 3,
+     "fuente": "Apuntes German"
+    },
+    {
+     "cantidad": 8000000000,
+     "fecha": "lista de carteles",
+     "orden": 9,
+     "fuente": "Apuntes Tala"
+    }
+   ]
+  },
+  {
+   "id": "p-mahlos",
+   "personaje": "p-mahlos",
+   "nombre": "Mahlos",
+   "alias": "",
+   "recompensa": 7000000000,
+   "otras": [
+    8000000000
+   ],
+   "duda": true,
+   "emisor": "",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "Los dos documentos no coinciden. «B» se ha leído como miles de millones (?).",
+   "orden": 9,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 8000000000,
+     "fecha": "Cap. 1 · 13-mar",
+     "orden": 3,
+     "fuente": "Apuntes German"
+    },
+    {
+     "cantidad": 7000000000,
+     "fecha": "lista de carteles",
+     "orden": 9,
+     "fuente": "Apuntes Tala"
+    }
+   ]
+  },
+  {
+   "id": "p-dagas",
+   "personaje": "p-dagas",
+   "nombre": "Dagas",
+   "alias": "",
+   "recompensa": 9000000000,
+   "otras": [],
+   "duda": true,
+   "emisor": "",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "«B» se ha leído como miles de millones (?).",
+   "orden": 3,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 9000000000,
+     "fecha": "Cap. 1 · 13-mar",
+     "orden": 3,
+     "fuente": "Apuntes Tala y German"
+    }
+   ]
+  },
+  {
+   "id": "p-tytos",
+   "personaje": "p-tytos",
+   "nombre": "Tytos",
+   "alias": "",
+   "recompensa": 1600000,
+   "otras": [
+    800000000
+   ],
+   "duda": true,
+   "emisor": "",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "Aparece con dos cifras muy distintas: 800M y 1.600.000.",
+   "orden": 4,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 800000000,
+     "fecha": "Cap. 1 · 13-mar",
+     "orden": 3,
+     "fuente": "Apuntes German"
+    },
+    {
+     "cantidad": 1600000,
+     "fecha": "Cap. 2",
+     "orden": 4,
+     "fuente": "Apuntes Tala y German"
+    }
+   ]
+  },
+  {
+   "id": "p-glodell",
+   "personaje": "p-glodell",
+   "nombre": "Glodell",
+   "alias": "",
+   "recompensa": 70000,
+   "otras": [],
+   "duda": false,
+   "emisor": "",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "",
+   "orden": 3,
+   "fuente": "Apuntes German",
+   "historial": [
+    {
+     "cantidad": 70000,
+     "fecha": "Cap. 1 · 13-mar",
+     "orden": 3,
+     "fuente": "Apuntes German"
+    }
+   ]
+  },
+  {
+   "id": "p-noctis",
+   "personaje": "p-noctis",
+   "nombre": "Noctis",
+   "alias": "",
+   "recompensa": 50000,
+   "otras": [],
+   "duda": false,
+   "emisor": "La Marina",
+   "emisorDuda": true,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "",
+   "orden": 4,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 25000,
+     "fecha": "Cap. 1",
+     "orden": 2,
+     "fuente": "Apuntes German"
+    },
+    {
+     "cantidad": 50000,
+     "fecha": "Cap. 2",
+     "orden": 4,
+     "fuente": "Apuntes Tala y German"
+    }
+   ]
+  },
+  {
+   "id": "p-sinbad",
+   "personaje": "p-sinbad",
+   "nombre": "Sinbad",
+   "alias": "",
+   "recompensa": 40000,
+   "otras": [],
+   "duda": false,
+   "emisor": "",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "Está en la cárcel.",
+   "orden": 4,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 40000,
+     "fecha": "Cap. 2",
+     "orden": 4,
+     "fuente": "Apuntes Tala y German"
+    }
+   ]
+  },
+  {
+   "id": "p-skull",
+   "personaje": "p-skull",
+   "nombre": "Skull",
+   "alias": "",
+   "recompensa": 25000,
+   "otras": [],
+   "duda": false,
+   "emisor": "",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "",
+   "orden": 4,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 12000,
+     "fecha": "Cap. 1 · 13-mar",
+     "orden": 3,
+     "fuente": "Apuntes German"
+    },
+    {
+     "cantidad": 25000,
+     "fecha": "Cap. 2",
+     "orden": 4,
+     "fuente": "Apuntes Tala y German"
+    }
+   ]
+  },
+  {
+   "id": "p-anna",
+   "personaje": "p-anna",
+   "nombre": "Anna",
+   "alias": "",
+   "recompensa": 10000,
+   "otras": [],
+   "duda": false,
+   "emisor": "",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "",
+   "orden": 4,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 10000,
+     "fecha": "Cap. 2",
+     "orden": 4,
+     "fuente": "Apuntes Tala y German"
+    }
+   ]
+  },
+  {
+   "id": "p-shinji",
+   "personaje": "p-shinji",
+   "nombre": "Shinji",
+   "alias": "",
+   "recompensa": 70000,
+   "otras": [],
+   "duda": false,
+   "emisor": "",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "",
+   "orden": 4,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 70000,
+     "fecha": "Cap. 2",
+     "orden": 4,
+     "fuente": "Apuntes Tala y German"
+    }
+   ]
+  },
+  {
+   "id": "p-hortensia",
+   "personaje": "p-hortensia",
+   "nombre": "Hortensia",
+   "alias": "",
+   "recompensa": 50000,
+   "otras": [],
+   "duda": false,
+   "emisor": "La Marina",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "",
+   "orden": 6,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 20000,
+     "fecha": "Cap. 2",
+     "orden": 4,
+     "fuente": "Apuntes Tala y German"
+    },
+    {
+     "cantidad": 50000,
+     "fecha": "Cap. 3",
+     "orden": 6,
+     "fuente": "Apuntes German"
+    }
+   ]
+  },
+  {
+   "id": "p-takaya",
+   "personaje": "p-takaya",
+   "nombre": "Takaya",
+   "alias": "",
+   "recompensa": 400000,
+   "otras": [],
+   "duda": false,
+   "emisor": "La Marina",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "",
+   "orden": 6,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 150000,
+     "fecha": "Cap. 2",
+     "orden": 4,
+     "fuente": "Apuntes German"
+    },
+    {
+     "cantidad": 400000,
+     "fecha": "Cap. 3",
+     "orden": 6,
+     "fuente": "Apuntes Tala y German"
+    }
+   ]
+  },
+  {
+   "id": "p-osvald",
+   "personaje": "p-osvald",
+   "nombre": "Osvald",
+   "alias": "",
+   "recompensa": 650000,
+   "otras": [],
+   "duda": false,
+   "emisor": "",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "El cartel lo enseña el noticiero Penn.",
+   "orden": 4,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 650000,
+     "fecha": "Cap. 2",
+     "orden": 4,
+     "fuente": "Apuntes Tala y German"
+    }
+   ]
+  },
+  {
+   "id": "p-reyna",
+   "personaje": "p-reyna",
+   "nombre": "Reyna",
+   "alias": "",
+   "recompensa": 250000,
+   "otras": [],
+   "duda": false,
+   "emisor": "",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "",
+   "orden": 7,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 100000,
+     "fecha": "Cap. 3",
+     "orden": 6,
+     "fuente": "Apuntes Tala y German"
+    },
+    {
+     "cantidad": 250000,
+     "fecha": "Cap. 3",
+     "orden": 7,
+     "fuente": "Apuntes German"
+    }
+   ]
+  },
+  {
+   "id": "p-alibaba",
+   "personaje": "p-alibaba",
+   "nombre": "Alibaba",
+   "alias": "",
+   "recompensa": 100000,
+   "otras": [],
+   "duda": false,
+   "emisor": "",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "",
+   "orden": 8,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 25000,
+     "fecha": "Cap. 3",
+     "orden": 6,
+     "fuente": "Apuntes German"
+    },
+    {
+     "cantidad": 100000,
+     "fecha": "Cap. 3 · 13-sep",
+     "orden": 8,
+     "fuente": "Apuntes Tala y German"
+    }
+   ]
+  },
+  {
+   "id": "p-servando",
+   "personaje": "p-servando",
+   "nombre": "Servando",
+   "alias": "",
+   "recompensa": 1000,
+   "otras": [],
+   "duda": false,
+   "emisor": "",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "",
+   "orden": 6,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 1000,
+     "fecha": "Cap. 3",
+     "orden": 6,
+     "fuente": "Apuntes Tala y German"
+    }
+   ]
+  },
+  {
+   "id": "p-barth",
+   "personaje": "p-barth",
+   "nombre": "Barth",
+   "alias": "",
+   "recompensa": 12000,
+   "otras": [],
+   "duda": true,
+   "emisor": "",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "Los apuntes escriben «12k2» (?).",
+   "orden": 9,
+   "fuente": "Apuntes Tala",
+   "historial": [
+    {
+     "cantidad": 12000,
+     "fecha": "lista de carteles",
+     "orden": 9,
+     "fuente": "Apuntes Tala",
+     "duda": true
+    }
+   ]
+  },
+  {
+   "id": "p-jassy",
+   "personaje": "p-jassy",
+   "nombre": "Jassy",
+   "alias": "",
+   "recompensa": 50000,
+   "otras": [],
+   "duda": false,
+   "emisor": "",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "",
+   "orden": 7,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 50000,
+     "fecha": "Cap. 3",
+     "orden": 7,
+     "fuente": "Apuntes Tala y German"
+    }
+   ]
+  },
+  {
+   "id": "p-linfan",
+   "personaje": "p-linfan",
+   "nombre": "Linfan",
+   "alias": "",
+   "recompensa": 5000,
+   "otras": [],
+   "duda": false,
+   "emisor": "",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "",
+   "orden": 7,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 5000,
+     "fecha": "Cap. 3",
+     "orden": 7,
+     "fuente": "Apuntes Tala y German"
+    }
+   ]
+  },
+  {
+   "id": "p-juniper",
+   "personaje": "p-juniper",
+   "nombre": "Juniper",
+   "alias": "",
+   "recompensa": 15000,
+   "otras": [],
+   "duda": false,
+   "emisor": "",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "",
+   "orden": 7,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 15000,
+     "fecha": "Cap. 3",
+     "orden": 7,
+     "fuente": "Apuntes Tala y German"
+    }
+   ]
+  },
+  {
+   "id": "p-drake",
+   "personaje": "p-drake",
+   "nombre": "Drake",
+   "alias": "",
+   "recompensa": 20000,
+   "otras": [],
+   "duda": false,
+   "emisor": "",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "",
+   "orden": 7,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 20000,
+     "fecha": "Cap. 3",
+     "orden": 7,
+     "fuente": "Apuntes Tala y German"
+    }
+   ]
+  },
+  {
+   "id": "p-pandreo",
+   "personaje": "p-pandreo",
+   "nombre": "Pandreo",
+   "alias": "",
+   "recompensa": 100000,
+   "otras": [],
+   "duda": false,
+   "emisor": "",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "",
+   "orden": 7,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 100000,
+     "fecha": "Cap. 3",
+     "orden": 7,
+     "fuente": "Apuntes Tala y German"
+    }
+   ]
+  },
+  {
+   "id": "p-maestro-kogg",
+   "personaje": "p-maestro-kogg",
+   "nombre": "Maestro Kogg",
+   "alias": "",
+   "recompensa": 700000,
+   "otras": [],
+   "duda": false,
+   "emisor": "La Marina",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "",
+   "orden": 6,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 700000,
+     "fecha": "Cap. 3",
+     "orden": 6,
+     "fuente": "Apuntes Tala y German"
+    }
+   ]
+  },
+  {
+   "id": "p-chidori",
+   "personaje": "p-chidori",
+   "nombre": "chidori",
+   "alias": "",
+   "recompensa": 120000,
+   "otras": [],
+   "duda": false,
+   "emisor": "La Marina",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "",
+   "orden": 6,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 120000,
+     "fecha": "Cap. 3",
+     "orden": 6,
+     "fuente": "Apuntes Tala y German"
+    }
+   ]
+  },
+  {
+   "id": "p-lanz",
+   "personaje": "p-lanz",
+   "nombre": "Lanz",
+   "alias": "",
+   "recompensa": 40000,
+   "otras": [],
+   "duda": false,
+   "emisor": "La Marina",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "",
+   "orden": 6,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 40000,
+     "fecha": "Cap. 3",
+     "orden": 6,
+     "fuente": "Apuntes Tala y German"
+    }
+   ]
+  },
+  {
+   "id": "p-loveless",
+   "personaje": "p-loveless",
+   "nombre": "Loveless",
+   "alias": "",
+   "recompensa": 500000,
+   "otras": [],
+   "duda": false,
+   "emisor": "La Marina",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "",
+   "orden": 6,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 500000,
+     "fecha": "Cap. 3",
+     "orden": 6,
+     "fuente": "Apuntes Tala y German"
+    }
+   ]
+  },
+  {
+   "id": "p-aedelgard",
+   "personaje": "p-aedelgard",
+   "nombre": "Aedelgard",
+   "alias": "",
+   "recompensa": 70000,
+   "otras": [],
+   "duda": false,
+   "emisor": "Edelgard",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "Edelgard busca a su hermana.",
+   "orden": 7,
+   "fuente": "Apuntes Tala",
+   "historial": [
+    {
+     "cantidad": 70000,
+     "fecha": "Cap. 3",
+     "orden": 7,
+     "fuente": "Apuntes Tala"
+    }
+   ]
+  },
+  {
+   "id": "p-axel",
+   "personaje": "p-axel",
+   "nombre": "Axel",
+   "alias": "",
+   "recompensa": 30000,
+   "otras": [],
+   "duda": false,
+   "emisor": "",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "",
+   "orden": 7,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 30000,
+     "fecha": "Cap. 3",
+     "orden": 7,
+     "fuente": "Apuntes Tala y German"
+    }
+   ]
+  },
+  {
+   "id": "p-rex",
+   "personaje": "p-rex",
+   "nombre": "Rex",
+   "alias": "",
+   "recompensa": 250000,
+   "otras": [],
+   "duda": false,
+   "emisor": "",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "",
+   "orden": 8,
+   "fuente": "Apuntes Tala y German",
+   "historial": [
+    {
+     "cantidad": 250000,
+     "fecha": "Cap. 3 · 13-sep",
+     "orden": 8,
+     "fuente": "Apuntes Tala y German"
+    }
+   ]
+  },
+  {
+   "id": "p-finch",
+   "personaje": "p-finch",
+   "nombre": "Finch",
+   "alias": "",
+   "recompensa": 30000,
+   "otras": [],
+   "duda": false,
+   "emisor": "",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "",
+   "orden": 9,
+   "fuente": "Apuntes Tala",
+   "historial": [
+    {
+     "cantidad": 30000,
+     "fecha": "lista de carteles",
+     "orden": 9,
+     "fuente": "Apuntes Tala"
+    }
+   ]
+  },
+  {
+   "id": "p-vince",
+   "personaje": "p-vince",
+   "nombre": "Vince",
+   "alias": "",
+   "recompensa": 45000,
+   "otras": [],
+   "duda": false,
+   "emisor": "",
+   "emisorDuda": false,
+   "soloVivo": false,
+   "estado": "activa",
+   "nota": "",
+   "orden": 9,
+   "fuente": "Apuntes Tala",
+   "historial": [
+    {
+     "cantidad": 45000,
+     "fecha": "lista de carteles",
+     "orden": 9,
+     "fuente": "Apuntes Tala"
+    }
+   ]
+  }
+ ],
+ "revisar": [
+  {
+   "dato": "Cartel de 12.000 sin nombre",
+   "detalle": "Apuntes German: Dago encuentra un cartel de 12.000 y va a buscar a esa persona, pero no dice quién es. No se ha creado cartel."
+  },
+  {
+   "dato": "Recompensa de Barth",
+   "detalle": "Apuntes Tala escribe «Barth: 12k2». Se ha puesto 12.000 (?)."
+  },
+  {
+   "dato": "Quién emite los carteles",
+   "detalle": "Los apuntes casi nunca lo dicen. Se ha puesto la Marina en los que se ven en su cuartel (y con (?) en Donnel y Noctis); el resto figura como desconocido."
+  }
+ ]
+}

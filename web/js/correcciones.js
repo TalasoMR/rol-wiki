@@ -460,6 +460,22 @@ function pertenencias() {
 function guardarPert(id, lista, nombre, era, ahora, antes, motivo) {
   escribirCambio({k: 'pert~' + id, t: 'pert', h: '', e: 'Pertenencia de ' + nombre}, 'corregir', JSON.stringify(lista), motivo, era, {texto: era + ' → ' + ahora, antes});
 }
+/* ---------- carteles de «Se busca» (los aplica js/carteles.js) ---------- */
+function carteles() {
+  const editados = [], borrados = [];
+  for (const c of mapa.values()) {
+    if (c.clave.startsWith('cartelx~')) borrados.push(c.clave.slice(8));
+    else if (c.clave.startsWith('cartel~')) { try { const datos = JSON.parse(c.nuevo); if (c.foto) datos.campos.foto = c.foto; editados.push({id: c.clave.slice(7), datos}); } catch (e) { /* corrupta: se ignora */ } }
+  }
+  return {editados, borrados};
+}
+function guardarCartel(id, datos, etiqueta, era, ahora, motivo, foto) {
+  const sin = Object.assign({}, datos, {campos: Object.assign({}, datos.campos)});
+  delete sin.campos.foto;                         // la foto va aparte: no se copia en el registro
+  if (foto === '') sin.campos.foto = '';
+  escribirCambio({k: 'cartel~' + id, t: 'cartel', h: '', e: etiqueta}, 'corregir', JSON.stringify(sin), motivo, era, {texto: era + ' → ' + ahora, foto: foto || ''});
+}
+function borrarCartel(id, etiqueta, era, motivo) { escribirCambio({k: 'cartelx~' + id, t: 'cartel', h: '', e: etiqueta}, 'ocultar', '', motivo, era, {texto: era + ' de oro'}); }
 const fueraDelMenu = id => (mapa.get('menu~' + id) || {}).op === 'ocultar';
-return {clases, guardarClase, pertenencias, guardarPert, fueraDelMenu, tipos, guardarTipo, cargar, poner, aplicar, lapiz, vista, esEditor, huella, podar, deArbol, guardarArbol, quitarArbol, hayArbol, limpiarLapices: () => { metas = []; }};
+return {carteles, guardarCartel, borrarCartel, clases, guardarClase, pertenencias, guardarPert, fueraDelMenu, tipos, guardarTipo, cargar, poner, aplicar, lapiz, vista, esEditor, huella, podar, deArbol, guardarArbol, quitarArbol, hayArbol, limpiarLapices: () => { metas = []; }};
 })();

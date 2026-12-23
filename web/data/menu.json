@@ -189,6 +189,19 @@
       ]
      },
      {
+      "id": "g-altena-petalogelido",
+      "nombre": "Petalogélido",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-dietrich",
+        "nombre": "Dietrich",
+        "tipo": "persona",
+        "retrato": "img/p-dietrich.webp"
+       }
+      ]
+     },
+     {
       "id": "g-altena-astladam",
       "nombre": "Ástladam",
       "tipo": "grupo",
@@ -236,6 +249,12 @@
         "nombre": "Alcryst",
         "tipo": "persona",
         "retrato": "img/p-alcryst.webp"
+       },
+       {
+        "id": "p-amber",
+        "nombre": "Amber",
+        "tipo": "persona",
+        "retrato": "img/p-amber.webp"
        },
        {
         "id": "p-centurio",
@@ -670,6 +689,12 @@
         "nombre": "Lirio",
         "tipo": "persona",
         "retrato": "img/p-lirio.webp"
+       },
+       {
+        "id": "p-yangus",
+        "nombre": "Yangus",
+        "tipo": "persona",
+        "retrato": "img/p-yangus.webp"
        }
       ]
      },
@@ -761,10 +786,34 @@
       "tipo": "grupo",
       "hijos": [
        {
+        "id": "p-archivald",
+        "nombre": "Archivald",
+        "tipo": "persona",
+        "retrato": "img/p-archivald.webp"
+       },
+       {
+        "id": "p-hirk",
+        "nombre": "Hirk",
+        "tipo": "persona",
+        "retrato": "img/p-hirk.webp"
+       },
+       {
         "id": "p-inyoni",
         "nombre": "Inyoni",
         "tipo": "persona",
         "retrato": "img/p-inyoni.webp"
+       },
+       {
+        "id": "p-kain",
+        "nombre": "Kain",
+        "tipo": "persona",
+        "retrato": "img/p-kain.webp"
+       },
+       {
+        "id": "p-z-aanta",
+        "nombre": "Z’aanta",
+        "tipo": "persona",
+        "retrato": "img/p-z-aanta.webp"
        }
       ]
      },
@@ -981,6 +1030,12 @@
       "tipo": "grupo",
       "hijos": [
        {
+        "id": "p-tithi",
+        "nombre": "Tithi",
+        "tipo": "persona",
+        "retrato": "img/p-tithi.webp"
+       },
+       {
         "id": "p-tressa",
         "nombre": "Tressa",
         "tipo": "persona",
@@ -1030,6 +1085,12 @@
       "nombre": "Byleth",
       "tipo": "persona",
       "retrato": "img/d-byleth.webp"
+     },
+     {
+      "id": "p-dietrich",
+      "nombre": "Dietrich",
+      "tipo": "persona",
+      "retrato": "img/p-dietrich.webp"
      },
      {
       "id": "d-flayn",
@@ -1152,6 +1213,12 @@
         "nombre": "Erador",
         "tipo": "persona",
         "retrato": "img/p-erador.webp"
+       },
+       {
+        "id": "p-regna",
+        "nombre": "Regna",
+        "tipo": "persona",
+        "retrato": "img/p-regna.webp"
        },
        {
         "id": "p-saymon",
@@ -1860,10 +1927,10 @@
         "retrato": "img/p-heralda.webp"
        },
        {
-        "id": "p-leon-bastralle",
-        "nombre": "León Bastralle",
+        "id": "p-leon",
+        "nombre": "Leon",
         "tipo": "persona",
-        "retrato": "img/p-leon-bastralle.webp"
+        "retrato": "img/p-leon.webp"
        },
        {
         "id": "p-nowi",
@@ -2046,6 +2113,19 @@
     "tipo": "grupo",
     "hijos": [
      {
+      "id": "g-valentia-iglesia-portuaria",
+      "nombre": "Iglesia Portuaria",
+      "tipo": "grupo",
+      "hijos": [
+       {
+        "id": "p-barth",
+        "nombre": "Barth",
+        "tipo": "persona",
+        "retrato": "img/p-barth.webp"
+       }
+      ]
+     },
+     {
       "id": "g-valentia-rigel",
       "nombre": "Rigel",
       "tipo": "grupo",
@@ -2186,8 +2266,7 @@
       "id": "p-dyle",
       "nombre": "Dyle",
       "tipo": "persona",
-      "retrato": "img/p-dyle.webp",
-      "estado": "muerto"
+      "retrato": "img/p-dyle.webp"
      },
      {
       "id": "p-gunter",
@@ -2473,6 +2552,12 @@
     "nombre": "Casa Lamine",
     "tipo": "grupo",
     "hijos": [
+     {
+      "id": "p-dietrich",
+      "nombre": "Dietrich",
+      "tipo": "persona",
+      "retrato": "img/p-dietrich.webp"
+     },
      {
       "id": "p-fabio",
       "nombre": "Fabio",
@@ -2845,6 +2930,12 @@
       "retrato": "img/p-duran.webp"
      },
      {
+      "id": "p-maestro-kogg",
+      "nombre": "Maestro Kogg",
+      "tipo": "persona",
+      "retrato": "img/p-maestro-kogg.webp"
+     },
+     {
       "id": "p-nina",
       "nombre": "Nina",
       "tipo": "persona",
@@ -2980,6 +3071,12 @@
       "retrato": "img/p-sinbad.webp"
      },
      {
+      "id": "p-tithi",
+      "nombre": "Tithi",
+      "tipo": "persona",
+      "retrato": "img/p-tithi.webp"
+     },
+     {
       "id": "p-zenobia",
       "nombre": "Zenobia",
       "tipo": "persona",
@@ -3011,10 +3108,10 @@
       "retrato": "img/p-genny.webp"
      },
      {
-      "id": "p-leon-bastralle",
-      "nombre": "León Bastralle",
+      "id": "p-leon",
+      "nombre": "Leon",
       "tipo": "persona",
-      "retrato": "img/p-leon-bastralle.webp"
+      "retrato": "img/p-leon.webp"
      },
      {
       "id": "p-saber",
@@ -3192,6 +3289,12 @@
     "nombre": "Piratas del Sello",
     "tipo": "grupo",
     "hijos": [
+     {
+      "id": "p-archivald",
+      "nombre": "Archivald",
+      "tipo": "persona",
+      "retrato": "img/p-archivald.webp"
+     },
      {
       "id": "p-eraqus",
       "nombre": "Eraqus",
@@ -5004,8 +5107,7 @@
       "id": "p-dyle",
       "nombre": "Dyle",
       "tipo": "persona",
-      "retrato": "img/p-dyle.webp",
-      "estado": "muerto"
+      "retrato": "img/p-dyle.webp"
      },
      {
       "id": "p-kratos",
@@ -5189,6 +5291,18 @@
    {
     "id": "p-emmeryne",
     "nombre": "Emmeryne",
+    "tipo": "persona",
+    "retrato": null
+   },
+   {
+    "id": "p-h-aanit",
+    "nombre": "H’aanit",
+    "tipo": "persona",
+    "retrato": null
+   },
+   {
+    "id": "p-joy",
+    "nombre": "Joy",
     "tipo": "persona",
     "retrato": null
    },

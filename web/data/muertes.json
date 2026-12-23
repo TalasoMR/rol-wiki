@@ -5,7 +5,7 @@
    "nombre": "Dago",
    "alias": [],
    "duda": false,
-   "fuente": "yo + amigo",
+   "fuente": "Apuntes Tala y German",
    "detalle": "Muere intentando matar al Gigante en los Juegos de Zenobia. Alibaba y la tripulación deciden intentar revivirlo; no consta que lo consigan."
   },
   {
@@ -15,7 +15,7 @@
     "Boreas"
    ],
    "duda": false,
-   "fuente": "yo + amigo",
+   "fuente": "Apuntes Tala y German",
    "detalle": "Muere al caer del pájaro gigante del poblado Orni."
   },
   {
@@ -23,7 +23,7 @@
    "nombre": "Servando",
    "alias": [],
    "duda": false,
-   "fuente": "yo + amigo",
+   "fuente": "Apuntes Tala y German",
    "detalle": "Muere en el laberinto del minotauro; ante Arsene queda muerto definitivamente."
   },
   {
@@ -31,7 +31,7 @@
    "nombre": "Ansia Oscura",
    "alias": [],
    "duda": false,
-   "fuente": "yo + amigo",
+   "fuente": "Apuntes Tala y German",
    "detalle": "Muere en el laberinto del minotauro, definitivamente."
   },
   {
@@ -39,7 +39,7 @@
    "nombre": "Skull",
    "alias": [],
    "duda": false,
-   "fuente": "yo + amigo",
+   "fuente": "Apuntes Tala y German",
    "detalle": "La bestia lo elige como sacrificio en la prueba del barco."
   },
   {
@@ -47,7 +47,7 @@
    "nombre": "Jassy",
    "alias": [],
    "duda": true,
-   "fuente": "amigo",
+   "fuente": "Apuntes German",
    "detalle": "«Unos piratas han matado a Jassy» y Takaya consigue su fragmento; justo después se pide un deseo para «salvarnos a todos», así que no está claro si sigue muerto."
   },
   {
@@ -55,7 +55,7 @@
    "nombre": "Bard",
    "alias": [],
    "duda": false,
-   "fuente": "amigo",
+   "fuente": "Apuntes German",
    "detalle": "El padre de Talaso le dejó el fragmento «antes de morir»."
   },
   {
@@ -63,7 +63,7 @@
    "nombre": "Madre de Talaso",
    "alias": [],
    "duda": false,
-   "fuente": "amigo",
+   "fuente": "Apuntes German",
    "detalle": "Talaso comunica a Sinbad el fallecimiento de su madre.",
    "genero": "f"
   },
@@ -72,7 +72,7 @@
    "nombre": "Throne",
    "alias": [],
    "duda": false,
-   "fuente": "amigo",
+   "fuente": "Apuntes German",
    "detalle": "La Sierpe Negra la manda matar a Zelkov y muere.",
    "genero": "f"
   },
@@ -81,7 +81,7 @@
    "nombre": "Águila",
    "alias": [],
    "duda": false,
-   "fuente": "amigo",
+   "fuente": "Apuntes German",
    "detalle": "Muere en el plan contra el mercader de Brisia."
   },
   {
@@ -89,7 +89,7 @@
    "nombre": "Lon Ku",
    "alias": [],
    "duda": false,
-   "fuente": "amigo",
+   "fuente": "Apuntes German",
    "detalle": "El grupo de Dasu acaba con su vida."
   },
   {
@@ -97,7 +97,7 @@
    "nombre": "Billy",
    "alias": [],
    "duda": false,
-   "fuente": "amigo",
+   "fuente": "Apuntes German",
    "detalle": "León Bastralle lo mata."
   },
   {
@@ -105,7 +105,7 @@
    "nombre": "Papp",
    "alias": [],
    "duda": false,
-   "fuente": "yo + amigo",
+   "fuente": "Apuntes Tala y German",
    "detalle": "Fallecido por enfermedad; lo entierran en Cumbrecantal."
   },
   {
@@ -115,7 +115,7 @@
     "Francisco"
    ],
    "duda": false,
-   "fuente": "amigo",
+   "fuente": "Apuntes German",
    "detalle": "Aparece asesinado en la gran iglesia."
   },
   {
@@ -123,7 +123,7 @@
    "nombre": "Michelle",
    "alias": [],
    "duda": false,
-   "fuente": "amigo",
+   "fuente": "Apuntes German",
    "detalle": "Fallece tras cumplir su misión.",
    "genero": "f"
   },
@@ -132,7 +132,7 @@
    "nombre": "Alois",
    "alias": [],
    "duda": false,
-   "fuente": "yo + amigo",
+   "fuente": "Apuntes Tala y German",
    "detalle": "Muere en Remire a manos de Kronya, que había poseído a Mónica."
   },
   {
@@ -140,7 +140,7 @@
    "nombre": "Elion",
    "alias": [],
    "duda": false,
-   "fuente": "amigo",
+   "fuente": "Apuntes German",
    "detalle": "Dasu encuentra su cuerpo descompuesto."
   },
   {
@@ -150,7 +150,7 @@
     "Lord Lonato"
    ],
    "duda": false,
-   "fuente": "amigo",
+   "fuente": "Apuntes German",
    "detalle": "La Iglesia manda acabar con él y la misión termina en victoria."
   },
   {
@@ -158,7 +158,7 @@
    "nombre": "Lambert",
    "alias": [],
    "duda": false,
-   "fuente": "amigo",
+   "fuente": "Apuntes German",
    "detalle": "Padre de Dimitri, ya fallecido cuando se recupera su arma."
   },
   {
@@ -168,7 +168,7 @@
     "Barguello"
    ],
    "duda": false,
-   "fuente": "yo",
+   "fuente": "Apuntes Tala",
    "detalle": "Zelkov gana la ruleta de veneno; Bargello habla «antes de morir»."
   },
   {
@@ -176,7 +176,7 @@
    "nombre": "Juanito",
    "alias": [],
    "duda": false,
-   "fuente": "yo",
+   "fuente": "Apuntes Tala",
    "detalle": "Lo matan cuando intenta quitar las cadenas a Talaso en Galópolis."
   },
   {
@@ -186,7 +186,7 @@
     "Sofie"
    ],
    "duda": false,
-   "fuente": "yo",
+   "fuente": "Apuntes Tala",
    "detalle": "Se convierte en polvo durante el Gommage.",
    "genero": "f"
   },
@@ -195,7 +195,7 @@
    "nombre": "Shigure",
    "alias": [],
    "duda": false,
-   "fuente": "amigo",
+   "fuente": "Apuntes German",
    "detalle": "Se suicida en la fiesta de Ignea."
   },
   {
@@ -203,7 +203,7 @@
    "nombre": "Narr",
    "alias": [],
    "duda": false,
-   "fuente": "amigo",
+   "fuente": "Apuntes German",
    "detalle": "El grupo lo mata cuando acosaba a Dago."
   },
   {
@@ -211,7 +211,7 @@
    "nombre": "Hammy",
    "alias": [],
    "duda": false,
-   "fuente": "amigo",
+   "fuente": "Apuntes German",
    "detalle": "Hikari la mata en el torneo subterráneo de Octagonia.",
    "genero": "f"
   },
@@ -220,7 +220,7 @@
    "nombre": "Jorn",
    "alias": [],
    "duda": false,
-   "fuente": "amigo",
+   "fuente": "Apuntes German",
    "detalle": "Hikari acaba con él en el torneo subterráneo."
   },
   {
@@ -228,24 +228,16 @@
    "nombre": "Yuzu",
    "alias": [],
    "duda": true,
-   "fuente": "amigo",
+   "fuente": "Apuntes German",
    "detalle": "Pierde contra Hikari y Leoxes obliga a matarla; no consta expresamente que lo haga.",
    "genero": "f"
-  },
-  {
-   "id": "dyle",
-   "nombre": "Dyle",
-   "alias": [],
-   "duda": false,
-   "fuente": "amigo",
-   "detalle": "Desaparece en Nohr; investigan sus restos."
   },
   {
    "id": "giovanna",
    "nombre": "Giovanna",
    "alias": [],
    "duda": false,
-   "fuente": "amigo",
+   "fuente": "Apuntes German",
    "detalle": "Aparece asesinada en Canalsobre.",
    "genero": "f"
   },
@@ -256,7 +248,7 @@
     "Ringwell"
    ],
    "duda": true,
-   "fuente": "amigo",
+   "fuente": "Apuntes German",
    "detalle": "Los apuntes hablan de una marine, «Ringwell», hallada muerta; puede que no sea Rinwell.",
    "genero": "f"
   },
@@ -265,7 +257,7 @@
    "nombre": "Akhos",
    "alias": [],
    "duda": true,
-   "fuente": "amigo",
+   "fuente": "Apuntes German",
    "detalle": "La frase «Vandham lo combate y lo matan» es ambigua y después se dice que Akhos lanza una flecha."
   },
   {
@@ -273,7 +265,7 @@
    "nombre": "Bana",
    "alias": [],
    "duda": true,
-   "fuente": "amigo",
+   "fuente": "Apuntes German",
    "detalle": "«Cae al abismo» al huir; no se dice que muera."
   },
   {
@@ -281,7 +273,7 @@
    "nombre": "Maxwell",
    "alias": [],
    "duda": true,
-   "fuente": "amigo",
+   "fuente": "Apuntes German",
    "detalle": "León Bastralle va al Bastión del Vencedor «para recordar a Maxwell»."
   },
   {
@@ -289,7 +281,7 @@
    "nombre": "Kratos",
    "alias": [],
    "duda": false,
-   "fuente": "amigo",
+   "fuente": "Apuntes German",
    "detalle": "Capitán de la Tripulación de la Espada, fallecido."
   },
   {
@@ -297,7 +289,7 @@
    "nombre": "Lima IV",
    "alias": [],
    "duda": false,
-   "fuente": "yo + amigo",
+   "fuente": "Apuntes Tala y German",
    "detalle": "El rey de Zophia muere y lo sustituye Desaix."
   },
   {
@@ -305,7 +297,7 @@
    "nombre": "Vetustel",
    "alias": [],
    "duda": false,
-   "fuente": "amigo",
+   "fuente": "Apuntes German",
    "detalle": "Los apuntes hablan de la muerte de Vetustel."
   },
   {
@@ -313,7 +305,7 @@
    "nombre": "Rauru",
    "alias": [],
    "duda": false,
-   "fuente": "amigo",
+   "fuente": "Apuntes German",
    "detalle": "«Rauru está muerto»."
   },
   {
@@ -321,7 +313,7 @@
    "nombre": "Mineru",
    "alias": [],
    "duda": false,
-   "fuente": "amigo",
+   "fuente": "Apuntes German",
    "detalle": "«Mineru ya muerta».",
    "genero": "f"
   },
@@ -330,7 +322,7 @@
    "nombre": "Némesis",
    "alias": [],
    "duda": false,
-   "fuente": "amigo",
+   "fuente": "Apuntes German",
    "detalle": "Seiros acabó con Némesis."
   }
  ]

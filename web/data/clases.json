@@ -145,6 +145,10 @@
    "clase": "Mercader, Support negativo",
    "duda": false
   },
+  "p-amber": {
+   "clase": "Guerrero, Comandante de guerra",
+   "duda": false
+  },
   "p-anette": {
    "clase": "Maga, Boticaria",
    "duda": true
@@ -316,6 +320,10 @@
   "p-diamant": {
    "clase": "Tanque, Guerrero, Estratega",
    "duda": false
+  },
+  "p-dietrich": {
+   "clase": "Guerrero",
+   "duda": true
   },
   "p-dimitri": {
    "clase": "Guerrero, Comandante de guerra, Estratega",
@@ -521,6 +529,10 @@
    "clase": "Estratega, Guerrero",
    "duda": false
   },
+  "p-h-aanit": {
+   "clase": "Cazadora, Cocinera",
+   "duda": false
+  },
   "p-hakuryuu": {
    "clase": "Guerrero, Boticario",
    "duda": false
@@ -559,6 +571,10 @@
   },
   "p-hilda": {
    "clase": "Guerrera, Cocinera",
+   "duda": false
+  },
+  "p-hirk": {
+   "clase": "Estratega, Comandante de guerra, Cazador",
    "duda": false
   },
   "p-hisame": {
@@ -637,6 +653,10 @@
    "clase": "Cazadora, Arquera",
    "duda": false
   },
+  "p-kain": {
+   "clase": "Cazador, Estratega",
+   "duda": false
+  },
   "p-kalderasha": {
    "clase": "Bardo, Bailarín, Maestro",
    "duda": false
@@ -695,6 +715,10 @@
   },
   "p-lars": {
    "clase": "Guerrero, Mago",
+   "duda": false
+  },
+  "p-leon": {
+   "clase": "Arquero, Mercader, Timonel",
    "duda": false
   },
   "p-leon-bastralle": {
@@ -775,6 +799,10 @@
   },
   "p-lysithea": {
    "clase": "Support negativa, Maga",
+   "duda": false
+  },
+  "p-maestro-kogg": {
+   "clase": "Guerrero, Pícaro",
    "duda": false
   },
   "p-magilou": {
@@ -993,6 +1021,10 @@
    "clase": "Erudito, Mercader, (guerrero)1",
    "duda": false
   },
+  "p-regna": {
+   "clase": "Estratega, Maestro",
+   "duda": false
+  },
   "p-revali": {
    "clase": "Arquero, Unidad aérea",
    "duda": false
@@ -1185,6 +1217,10 @@
    "clase": "Bailarina, Guerrera",
    "duda": false
   },
+  "p-tithi": {
+   "clase": "Bailarina, Maga",
+   "duda": false
+  },
   "p-tora": {
    "clase": "Herrero, Timonel",
    "duda": false
@@ -1257,6 +1293,10 @@
    "clase": "Clérigo, Totem madera",
    "duda": false
   },
+  "p-yangus": {
+   "clase": "Tanque, Guerrero, Herrero",
+   "duda": false
+  },
   "p-yarne": {
    "clase": "Guerrero, Cazador",
    "duda": false
@@ -1295,6 +1335,10 @@
   },
   "p-yuzu": {
    "clase": "Guerrera, Herrera",
+   "duda": false
+  },
+  "p-z-aanta": {
+   "clase": "Maestro, Cazador",
    "duda": false
   },
   "p-zainab": {
@@ -1356,6 +1400,10 @@
    "detalle": "en el documento se llama «Chrom»; se ha emparejado por parecido de nombre."
   },
   {
+   "persona": "p-dietrich",
+   "detalle": "su retrato es de otro juego (fe fortunes, fefw) que la línea del documento («Fefw»): puede ser otra persona con el mismo nombre."
+  },
+  {
    "persona": "p-erdhart",
    "detalle": "en el documento se llama «Erhardt»; se ha emparejado por parecido de nombre."
   },
@@ -1393,11 +1441,11 @@
   },
   {
    "persona": "p-adenine",
-   "detalle": "los apuntes dicen «Tótem de aire, maestra de magia e historia (nº 5.5); bibliotecaria de Garreg March» y el documento de clases «Totem aire, Erudita, Maestra»."
+   "detalle": "los apuntes dicen «Tótem de aire, maestra de magia e historia (nº 5.5, fuente antigua); bibliotecaria de Garreg March» y el documento de clases «Totem aire, Erudita, Maestra»."
   },
   {
    "persona": "p-donnel",
-   "detalle": "los apuntes dicen «Cocinero (nº 10), aldeano de Ylisse sur (amigo)» y el documento de clases «Aldeano»."
+   "detalle": "los apuntes dicen «Cocinero (nº 10, fuente antigua), aldeano de Ylisse sur (Apuntes German)» y el documento de clases «Aldeano»."
   },
   {
    "persona": "p-hikari",

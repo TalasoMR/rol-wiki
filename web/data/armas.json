@@ -7,17 +7,17 @@
    "icono": "battle-axe",
    "duda": false,
    "portador": "Edelgard",
-   "portador_fuente": "yo + amigo",
+   "portador_fuente": "Apuntes Tala y German",
    "anteriores": [],
    "historia": [],
    "datos": [
     {
      "texto": "Es un hacha.",
-     "fuente": "yo + amigo"
+     "fuente": "Apuntes Tala y German"
     },
     {
      "texto": "Edelgard la saca cuando empieza la guerra contra Faerghus.",
-     "fuente": "amigo"
+     "fuente": "Apuntes German"
     }
    ],
    "buscar": [
@@ -32,46 +32,46 @@
    "icono": "trident",
    "duda": false,
    "portador": "Dimitri",
-   "portador_fuente": "amigo",
+   "portador_fuente": "Apuntes German",
    "anteriores": [
     {
      "nombre": "Lambert",
-     "fuente": "amigo",
+     "fuente": "Apuntes German",
      "duda": false
     },
     {
      "nombre": "Miklain",
-     "fuente": "amigo",
+     "fuente": "Apuntes German",
      "duda": false
     },
     {
      "nombre": "Iglesia de Seiros",
-     "fuente": "amigo",
+     "fuente": "Apuntes German",
      "duda": false
     }
    ],
    "historia": [
     {
      "texto": "Perteneció al rey Lambert, padre de Dimitri.",
-     "fuente": "amigo"
+     "fuente": "Apuntes German"
     },
     {
      "texto": "Miklain, hermano de Sylvain, la roba de la escuela; el arma lo controlaba.",
-     "fuente": "amigo"
+     "fuente": "Apuntes German"
     },
     {
      "texto": "Tras vencer a Miklain, Rhea la deja en posesión de la Iglesia.",
-     "fuente": "amigo"
+     "fuente": "Apuntes German"
     },
     {
      "texto": "Dimitri supera sus pruebas y es digno de empuñarla.",
-     "fuente": "amigo"
+     "fuente": "Apuntes German"
     }
    ],
    "datos": [
     {
      "texto": "Es una lanza; los apuntes no le dan nombre. En la guerra Dimitri saca «una lanza» legendaria (?).",
-     "fuente": "amigo"
+     "fuente": "Apuntes German"
     }
    ],
    "buscar": [
@@ -90,28 +90,28 @@
    "icono": "broadsword",
    "duda": false,
    "portador": "Byleth",
-   "portador_fuente": "amigo",
+   "portador_fuente": "Apuntes German",
    "anteriores": [
     {
      "nombre": "Némesis",
-     "fuente": "amigo",
+     "fuente": "Apuntes German",
      "duda": false
     }
    ],
    "historia": [
     {
      "texto": "Era la espada del dios Némesis y se guardaba como reliquia (Mausoleo).",
-     "fuente": "amigo"
+     "fuente": "Apuntes German"
     },
     {
      "texto": "Byleth la recoge al defender el Mausoleo y pasa a tener un arma legendaria.",
-     "fuente": "amigo"
+     "fuente": "Apuntes German"
     }
    ],
    "datos": [
     {
      "texto": "El Caballero Sanguinario quiere atacar a Byleth para robársela.",
-     "fuente": "yo"
+     "fuente": "Apuntes Tala"
     }
    ],
    "buscar": [
@@ -119,7 +119,7 @@
     "profesor de la escuela ha conseguido un arma legendaria",
     "robarle el arma"
    ],
-   "contradiccion": "Los apuntes de mi amigo dan a Némesis una espada (la reliquia que recoge Byleth) y también dicen que el arma legendaria de Némesis es un látigo."
+   "contradiccion": "«Apuntes German» da a Némesis una espada (la reliquia que recoge Byleth) y también dicen que el arma legendaria de Némesis es un látigo."
   },
   {
    "id": "arma-de-catherine",
@@ -128,11 +128,11 @@
    "icono": "relic-blade",
    "duda": false,
    "portador": "Catherine",
-   "portador_fuente": "amigo",
+   "portador_fuente": "Apuntes German",
    "anteriores": [
     {
      "nombre": "Pandoria",
-     "fuente": "amigo",
+     "fuente": "Apuntes German",
      "duda": true
     }
    ],
@@ -140,11 +140,11 @@
    "datos": [
     {
      "texto": "Arma legendaria; desprende un aura parecida a la de Dasu.",
-     "fuente": "amigo"
+     "fuente": "Apuntes German"
     },
     {
      "texto": "Adenine dice que Seiros acabó con Némesis con un arma similar a la de Catherine, que antes venía de Pandoria (?).",
-     "fuente": "amigo"
+     "fuente": "Apuntes German"
     }
    ],
    "buscar": [
@@ -165,11 +165,11 @@
    "datos": [
     {
      "texto": "Daga asociada a la diosa Mila.",
-     "fuente": "amigo"
+     "fuente": "Apuntes German"
     },
     {
      "texto": "Catherine cuenta que hay un arma legendaria por cada dios, forjadas por Mineru, diosa de la herrería.",
-     "fuente": "amigo"
+     "fuente": "Apuntes German"
     }
    ],
    "buscar": [
@@ -185,21 +185,21 @@
    "icono": "warhammer",
    "duda": false,
    "portador": "Zenobia",
-   "portador_fuente": "yo + amigo",
+   "portador_fuente": "Apuntes Tala y German",
    "anteriores": [],
    "historia": [],
    "datos": [
     {
      "texto": "Martillo asociado a Zenobia.",
-     "fuente": "amigo"
+     "fuente": "Apuntes German"
     },
     {
      "texto": "«Martillo de los cielos»: 9 de daño; con +15 hace 4 de daño a otro enemigo.",
-     "fuente": "yo"
+     "fuente": "Apuntes Tala"
     },
     {
      "texto": "Catherine cuenta que hay un arma legendaria por cada dios, forjadas por Mineru, diosa de la herrería.",
-     "fuente": "amigo"
+     "fuente": "Apuntes German"
     }
    ],
    "buscar": [
@@ -220,11 +220,11 @@
    "datos": [
     {
      "texto": "Katana asociada al dios Izanagi.",
-     "fuente": "amigo"
+     "fuente": "Apuntes German"
     },
     {
      "texto": "Catherine cuenta que hay un arma legendaria por cada dios, forjadas por Mineru, diosa de la herrería.",
-     "fuente": "amigo"
+     "fuente": "Apuntes German"
     }
    ],
    "buscar": [
@@ -244,11 +244,11 @@
    "datos": [
     {
      "texto": "Látigo asociado a Némesis.",
-     "fuente": "amigo"
+     "fuente": "Apuntes German"
     },
     {
      "texto": "Catherine cuenta que hay un arma legendaria por cada dios, forjadas por Mineru, diosa de la herrería.",
-     "fuente": "amigo"
+     "fuente": "Apuntes German"
     }
    ],
    "buscar": [
@@ -268,11 +268,11 @@
    "datos": [
     {
      "texto": "Arco asociado a Mikoto.",
-     "fuente": "amigo"
+     "fuente": "Apuntes German"
     },
     {
      "texto": "Catherine cuenta que hay un arma legendaria por cada dios, forjadas por Mineru, diosa de la herrería.",
-     "fuente": "amigo"
+     "fuente": "Apuntes German"
     }
    ],
    "buscar": [
@@ -286,13 +286,13 @@
    "icono": "winged-sword",
    "duda": false,
    "portador": "Noctis",
-   "portador_fuente": "amigo",
+   "portador_fuente": "Apuntes German",
    "anteriores": [],
    "historia": [],
    "datos": [
     {
      "texto": "Noctis tiene un arma legendaria; los apuntes no dicen cuál es.",
-     "fuente": "amigo"
+     "fuente": "Apuntes German"
     }
    ],
    "buscar": [
@@ -308,34 +308,54 @@
    "icono": "shard-sword",
    "duda": false,
    "portador": "Rex",
-   "portador_fuente": "amigo",
+   "portador_fuente": "Apuntes German",
    "anteriores": [
     {
      "nombre": "Klaus",
-     "fuente": "amigo",
+     "fuente": "Apuntes German",
      "duda": false
     }
    ],
    "historia": [
     {
      "texto": "La empuñó Klaus.",
-     "fuente": "amigo"
+     "fuente": "Apuntes German"
     },
     {
      "texto": "Rex la tiene: resulta ser el avatar de la espada y la espada le habla.",
-     "fuente": "amigo"
+     "fuente": "Apuntes German"
     }
    ],
    "datos": [
     {
      "texto": "Espada legendaria; Rex ha tenido visiones desde el arma.",
-     "fuente": "amigo"
+     "fuente": "Apuntes German"
     }
    ],
    "buscar": [
     "Epsilon",
     "la Espada legendaria",
     "avatar de la espada"
+   ]
+  },
+  {
+   "id": "arma-de-dietrich",
+   "nombre": "Arma de Dietrich",
+   "alias": [],
+   "icono": "broadsword",
+   "duda": true,
+   "portador": "Dietrich",
+   "portador_fuente": "Apuntes German",
+   "anteriores": [],
+   "historia": [],
+   "datos": [
+    {
+     "texto": "Parece ser un arma legendaria (?): lo cura tras matar a personas. Los apuntes no le dan nombre.",
+     "fuente": "Apuntes German"
+    }
+   ],
+   "buscar": [
+    "Dietrich tiene un arma legendaria"
    ]
   }
  ]
