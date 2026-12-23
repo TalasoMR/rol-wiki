@@ -57,7 +57,7 @@ export function gestos(lienzo, cam, herramienta) {
     if (dedos.size === 2) { if (modo === 'herramienta') herramienta.cancelar(); modo = 'dos'; previo = dos(); return; }
     if (dedos.size > 2) return;
     movido = 0;
-    if (e.button === 2 || e.button === 1 || e.shiftKey) modo = 'girar';
+    if (e.button === 2 || e.button === 1) modo = 'girar';
     else modo = herramienta.pulsar(e) ? 'herramienta' : 'mover';
   });
   lienzo.addEventListener('pointermove', e => {

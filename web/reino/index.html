@@ -7,15 +7,14 @@
 <base href="../">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏰</text></svg>">
 <link rel="stylesheet" href="css/style.css?v=20261223j">
-<link rel="stylesheet" href="reino/css/reino.css?v=20261223k">
-<script type="importmap">{"imports":{"three":"./astillero/vendor/three/three.module.js","three/addons/":"./astillero/vendor/three/","./reino/js/mundo.js":"./reino/js/mundo.js?v=20261223k","./reino/js/catalogo.js":"./reino/js/catalogo.js?v=20261223k","./reino/js/modelos.js":"./reino/js/modelos.js?v=20261223k","./reino/js/terreno.js":"./reino/js/terreno.js?v=20261223k","./reino/js/camara.js":"./reino/js/camara.js?v=20261223k","./reino/js/minimapa.js":"./reino/js/minimapa.js?v=20261223k","./reino/js/datos.js":"./reino/js/datos.js?v=20261223k","./reino/js/miniaturas.js":"./reino/js/miniaturas.js?v=20261223k","./reino/costes.js":"./reino/costes.js?v=20261223k","./reino/estadisticas.js":"./reino/estadisticas.js?v=20261223k"}}</script>
+<link rel="stylesheet" href="reino/css/reino.css?v=20261223m">
+<script type="importmap">{"imports":{"three":"./astillero/vendor/three/three.module.js","three/addons/":"./astillero/vendor/three/","./reino/js/mundo.js":"./reino/js/mundo.js?v=20261223m","./reino/js/catalogo.js":"./reino/js/catalogo.js?v=20261223m","./reino/js/modelos.js":"./reino/js/modelos.js?v=20261223m","./reino/js/terreno.js":"./reino/js/terreno.js?v=20261223m","./reino/js/camara.js":"./reino/js/camara.js?v=20261223m","./reino/js/minimapa.js":"./reino/js/minimapa.js?v=20261223m","./reino/js/datos.js":"./reino/js/datos.js?v=20261223m","./reino/js/miniaturas.js":"./reino/js/miniaturas.js?v=20261223m","./reino/config.js":"./reino/config.js?v=20261223m","./reino/estadisticas.js":"./reino/estadisticas.js?v=20261223m"}}</script>
 </head>
 <body class="reino">
 <header class="cabecera r-cab">
   <a class="marca" href="./"><span class="ancla">⚓</span><span class="marca-txt">Crónicas de la partida</span></a>
   <span class="r-titulo">Nuevo Cuernoburgo</span>
   <button type="button" class="r-oro" id="poblacion" title="Estadísticas del reino" hidden>👥 <b>0</b></button>
-  <span class="r-oro" id="oro" title="Oro del inventario general del Reino de Cuernoburgo" hidden>🪙 <b>0</b></span>
   <div class="r-sesion" id="sesion"></div>
 </header>
 <main class="r-escena" id="escena">
@@ -30,6 +29,7 @@
     <button type="button" id="alejar" title="Alejar" aria-label="Alejar">－</button>
     <button type="button" id="centro" title="Ir al pueblo" aria-label="Ir al pueblo">🏠</button>
     <button type="button" id="cuadricula" title="Cuadrícula" aria-label="Cuadrícula">▦</button>
+    <button type="button" id="tipos" title="Edificios por tipo" aria-label="Edificios por tipo">🗂</button>
     <button type="button" id="datos" title="Estadísticas del reino" aria-label="Estadísticas del reino">📊</button>
     <button type="button" id="historial" title="Historial de obras" aria-label="Historial de obras">📜</button>
     <button type="button" id="captura" title="Guardar captura" aria-label="Guardar captura">📷</button>
@@ -40,12 +40,13 @@
       <button type="button" data-modo="ver">👁 Ver</button>
       <button type="button" data-modo="construir" class="solo-ed">🏠 Construir</button>
       <button type="button" data-modo="terreno" class="solo-ed">⛰ Terreno</button>
+      <button type="button" id="varios" class="solo-ed" title="Seleccionar varios">⬚ Seleccionar varios</button>
       <button type="button" id="deshacer" class="solo-ed" title="Deshacer" aria-label="Deshacer" disabled>↶</button>
       <button type="button" id="rehacer" class="solo-ed" title="Rehacer" aria-label="Rehacer" disabled>↷</button>
     </div>
   </div>
 </main>
 <script src="js/firebase-config.js?v=20261223j"></script>
-<script type="module" src="reino/js/main.js?v=20261223k"></script>
+<script type="module" src="reino/js/main.js?v=20261223m"></script>
 </body>
 </html>

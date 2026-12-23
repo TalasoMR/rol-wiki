@@ -91,3 +91,17 @@ button.r-oro{cursor:pointer;min-height:0}
 .r-panel .datos-reino b{font-size:1.35rem}
 .r-panel .datos-reino small{font-size:.72rem;color:#5a4527;line-height:1.25}
 @media (max-width:640px){.r-titulo{display:none}}
+
+/* selección múltiple y acciones en grupo */
+.r-lazo{position:absolute;border:2px dashed #fff;background:#ffd35a44;box-shadow:0 0 0 1px #2b1d0e;pointer-events:none}
+.r-lazo[hidden]{display:none}
+.r-panel select{font:inherit;min-height:40px;border:1px solid #7a5a2c;background:#fff8e6;color:#2b1d0e;border-radius:10px;padding:4px 8px}
+.r-panel .tipos{list-style:none;margin:6px 0 0;padding:0}
+.r-panel .tipos li{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid #8a714244;font-size:.9rem}
+.r-panel .tipos small{display:block;color:#5a4527;font-size:.76rem}
+.r-panel .tipos .botones{display:flex;gap:4px;margin-left:auto}
+.r-panel .tipos select{max-width:150px}
+@media (max-width:640px){
+  .r-vista{display:grid;grid-template-columns:repeat(2,36px)}
+  .r-panel .fila button, .r-panel .fila select{padding:4px 9px;font-size:.88rem}
+}

@@ -1,4 +1,4 @@
-/* Catálogo de edificios: medidas en casillas y habitantes por nivel. Sin DOM: también lo usa el generador. Los precios están en ../costes.js */
+/* Catálogo de edificios: medidas en casillas y habitantes por nivel. Sin DOM: también lo usa el generador. */
 export const CATEGORIAS = ['Defensa', 'Viviendas', 'Gobierno', 'Servicios', 'Comercio', 'Producción', 'Decoraciones'];
 /* niveles: los que tiene (5 si no se dice) · cruza: puente, apoya sus dos extremos en tierra y pasa sobre agua · salto: va en un escalón del río
    carpeta: la de su .glb si no es la de su categoría · muro: se une con los vecinos · tramo: se pone arrastrando · suelo: va pegado al terreno (también en cuesta) */
@@ -13,7 +13,7 @@ export const EDIFICIOS = {
   casa_p: e('Casa pequeña', 'Viviendas', 2, 2, {hab: [4, 5, 6, 7, 8]}),
   casa_m: e('Casa mediana', 'Viviendas', 3, 3, {hab: [6, 8, 10, 12, 14]}),
   casa_g: e('Casa grande', 'Viviendas', 4, 3, {hab: [10, 13, 16, 20, 24]}),
-  casa_real: e('Casa real', 'Gobierno', 6, 6, {unico: true, desc: 'La casa principal del reino. Su nivel marca el máximo de los demás.'}),
+  casa_real: e('Casa real', 'Gobierno', 6, 6, {unico: true, desc: 'La casa principal del reino.'}),
   cuartel: e('Cuartel', 'Gobierno', 5, 4),
   carcel: e('Cárcel', 'Gobierno', 4, 3),
   hospital: e('Hospital', 'Servicios', 5, 4),
@@ -45,6 +45,50 @@ export const EDIFICIOS = {
   cascada: e('Cascada', 'Decoraciones', 3, 1, {niveles: 1, salto: true, carpeta: 'terreno'}),
   pared_roca: e('Pared de roca', 'Decoraciones', 2, 1, {niveles: 1, carpeta: 'terreno'})
 };
+/* plural y género, para las acciones en grupo */
+const PLURALES = {
+  valla: ['Vallas', 1],
+  empalizada: ['Empalizadas', 1],
+  muralla: ['Murallas', 1],
+  puerta: ['Puertas', 1],
+  torre: ['Torres vigía', 1],
+  torre_arq: ['Torres de arqueros', 1],
+  casa_p: ['Casas pequeñas', 1],
+  casa_m: ['Casas medianas', 1],
+  casa_g: ['Casas grandes', 1],
+  casa_real: ['Casas reales', 1],
+  cuartel: ['Cuarteles', 0],
+  carcel: ['Cárceles', 1],
+  hospital: ['Hospitales', 0],
+  posada: ['Posadas', 1],
+  taberna: ['Tabernas', 1],
+  templo: ['Templos', 0],
+  pozo: ['Pozos', 0],
+  establo: ['Establos', 0],
+  tienda: ['Tiendas', 1],
+  herreria: ['Herrerías', 1],
+  armeria: ['Armerías', 1],
+  mercado: ['Mercados', 0],
+  panaderia: ['Panaderías', 1],
+  alquimista: ['Alquimistas', 0],
+  sastre: ['Sastres', 0],
+  granja: ['Granjas', 1],
+  molino: ['Molinos', 0],
+  aserradero: ['Aserraderos', 0],
+  mina: ['Minas', 1],
+  camino: ['Caminos', 0],
+  plaza: ['Plazas', 1],
+  estatua: ['Estatuas', 1],
+  fuente: ['Fuentes', 1],
+  jardin: ['Jardines', 0],
+  farola: ['Farolas', 1],
+  bandera: ['Banderas', 1],
+  arbol: ['Árboles', 0],
+  puente: ['Puentes', 0],
+  cascada: ['Cascadas', 1],
+  pared_roca: ['Paredes de roca', 1]
+};
+for (const [k, [p, f]] of Object.entries(PLURALES)) Object.assign(EDIFICIOS[k], {plural: p, fem: !!f});
 export const NIVEL_MAX = 5;
 export const nivelMax = t => EDIFICIOS[t].niveles || NIVEL_MAX;
 export const medidas = (t, g) => { const x = EDIFICIOS[t]; return g % 2 ? [x.h, x.w] : [x.w, x.h]; };
