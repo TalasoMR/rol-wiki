@@ -201,7 +201,7 @@ function vistaFicha(id) {
   if (!e) { $app.innerHTML = '<div class="perg"><h2>Ficha no encontrada</h2><p>No hay nada con ese enlace en los apuntes. <a href="#/">Volver al buscador</a></p></div>'; return; }
   const esPers = e.tipo === 'personaje' || e.tipo === 'dios';
   let h = '<div class="perg"><div class="ficha-cab">';
-  if (esPers) h += e.retrato ? '<img class="retrato" src="' + esc(e.retrato) + '" alt="' + esc(nom(e)) + '">' : '<div class="retrato-vacio" title="Sin retrato en el Drive">' + (ICONO[e.tipo]) + '</div>';
+  if (esPers) h += Retratos.marco(e.id, e.nombre, e.retrato ? '<img class="retrato" src="' + esc(e.retrato) + '" alt="' + esc(nom(e)) + '">' : '<div class="retrato-vacio" title="Sin retrato">' + (ICONO[e.tipo]) + '</div>');
   if (e.tipo === 'arma') h += Iconos.casilla(e.icono, null, 'ico-grande');
   h += '<div class="info"><h1>' + esc(nom(e)) + ' ' + lap(e.m.nom) + '</h1>' + (e.clase ? '<p class="clase-rol">⚔ ' + esc(Clases.texto(e)) + '</p>' : '') + chipTipo(Tipos.clase(e)) +
     (Correcciones.esEditor() ? ' <span class="quitar-ficha">Ficha entera ' + lap(e.m.ficha) + '</span>' : '');
@@ -577,6 +577,7 @@ function montar() {
   const C = Correcciones.aplicar(CRUDO);
   Object.assign(D, C);
   anadirProvisionales();
+  Retratos.aplicar(D, CRUDO.carteles);       // antes que tipos y pertenencias, que copian el retrato al menú
   /* cambios de tipo: primero los fijos de data/tipos.json y por encima los hechos con el lápiz */
   /* un cambio fijado en data/tipos.json con fecha gana a las correcciones de la web anteriores a él */
   const fijado = new Map(CRUDO.tipos.map(c => [c.id, c.fecha || 0]));

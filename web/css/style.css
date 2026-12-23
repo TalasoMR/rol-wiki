@@ -98,6 +98,15 @@ button.stat:hover{border-color:var(--oro);background:#ffffff1c}
 /* ficha */
 .ficha-cab{display:flex;gap:1rem;align-items:flex-start;flex-wrap:wrap;margin-bottom:1.2rem}
 .retrato{width:200px;max-width:42vw;border-radius:12px;border:3px solid var(--oro);box-shadow:var(--sombra);background:#2a1d1015;object-fit:cover}
+.retrato-caja{position:relative;display:inline-block;line-height:0;flex:none}
+.retrato-caja .retrato-vacio{line-height:normal;width:200px;max-width:42vw}
+.retrato-btn{position:absolute;right:8px;bottom:8px;width:40px;height:40px;border-radius:50%;border:2px solid var(--oro);background:#2b1d0ecc;font-size:1.15rem;line-height:1;cursor:pointer;padding:0}
+.pj-cab .retrato-btn{right:-6px;bottom:-6px;width:30px;height:30px;font-size:.85rem}
+.retrato-previa{display:block;width:9rem;height:9rem;object-fit:cover;border-radius:12px;border:3px solid var(--oro);margin:0 auto}
+.recorte{position:relative;width:min(20rem,100%);aspect-ratio:1;margin:0 auto;border:3px solid var(--oro);overflow:hidden}
+.recorte canvas{width:100%;height:100%;display:block;touch-action:none;cursor:move}
+.recorte span{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 20rem #0005;pointer-events:none}
+dialog.form label.btn{display:block;margin:0;text-align:center;cursor:pointer}
 .retrato-vacio{width:200px;max-width:42vw;aspect-ratio:1;border-radius:12px;border:3px dashed #8a7442;display:flex;align-items:center;justify-content:center;font-size:3.5rem;color:#8a7442;background:#2a1d1010}
 .ficha-cab .info{flex:1;min-width:230px}
 .ficha-cab h1{font-size:2rem;margin:.1em 0}

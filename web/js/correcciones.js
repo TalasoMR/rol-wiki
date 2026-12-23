@@ -9,6 +9,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp
 const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 let mapa = new Map();               // clave -> corrección activa
+let conocidas = new Set();          // todas las claves que han existido, también las restauradas
 let metas = [];                     // lo que hay detrás de cada lápiz pintado
 
 function huella(s) {
@@ -23,6 +24,7 @@ const firmaArco = a => [a.titulo || ''].concat(a.resumen || []).join('\x1f');
 const textoRev = c => [c.dato, c.yo, c.amigo, c.detalle].map(x => x || '').join('|');
 
 function poner(lista) {
+  conocidas = new Set(lista.filter(c => c && c.clave).map(c => c.clave));
   mapa = new Map(lista.filter(c => c && c.activa && c.clave).map(c => [c.clave, c]));
 }
 /* solo para pruebas en este ordenador, con el emulador de Firebase */
@@ -313,12 +315,12 @@ function lapiz(meta) {
 }
 const idDe = clave => encodeURIComponent(clave).replace(/\./g, '%2E').replace(/\*/g, '%2A').slice(0, 1400);
 
-function escribirCambio(m, op, nuevo, motivo, antes, extra) {
+function escribirCambio(m, op, nuevo, motivo, antes, extra, enRegistro) {
   const n = N(), F = n.F, lote = F.writeBatch(n.db);
   if (op === 'restaurar') lote.update(n.ref('correcciones', idDe(m.k)), {activa: false, fecha: Date.now()});
   else lote.set(n.ref('correcciones', idDe(m.k)), Object.assign({clave: m.k, tipo: m.t, op, h: m.h, nuevo: nuevo || '', etiqueta: m.e, activa: true, fecha: Date.now()}, extra || {}));
-  lote.set(n.ref('registro', n.nuevoId()), {fecha: Date.now(), quien: (n.S.usuario && n.S.usuario.email) || '', clave: m.k, accion: op, etiqueta: m.e,
-    antes: String(antes == null ? '' : antes).slice(0, 3000), despues: String(nuevo || '').slice(0, 3000), motivo: motivo || ''});
+  lote.set(n.ref('registro', n.nuevoId()), Object.assign({fecha: Date.now(), quien: (n.S.usuario && n.S.usuario.email) || '', clave: m.k, accion: op, etiqueta: m.e,
+    antes: String(antes == null ? '' : antes).slice(0, 3000), despues: String(nuevo || '').slice(0, 3000), motivo: motivo || ''}, enRegistro || {}));
   n.escribir(lote.commit());
 }
 const campoMotivo = '<label>Motivo (opcional)<input name="motivo" maxlength="200" autocomplete="off"></label>';
@@ -402,7 +404,7 @@ function vista($app, n) {
     const acciones = {ocultar: 'ocultó', corregir: 'corrigió', resuelto: 'resolvió', restaurar: 'restauró'};
     caja.innerHTML = bloque('🗑 Papelera', l.filter(c => c.op === 'ocultar')) + bloque('✎ Corregido', l.filter(c => c.op === 'corregir')) + bloque('✔ Resuelto', l.filter(c => c.op === 'resuelto')) +
       '<div class="perg"><h2>Registro de cambios</h2>' + (registro.length ? '<ul class="papelera">' + registro.map(r => '<li><div><b>' + esc(r.etiqueta) + '</b><small>' + esc(fecha(r.fecha)) + ' · ' + esc(r.quien) + ' ' + esc(acciones[r.accion] || r.accion) + '</small>' +
-        (r.antes ? '<span><i>Antes:</i> ' + esc(r.antes) + '</span>' : '') + (r.despues ? '<span><i>Después:</i> ' + esc(r.despues) + '</span>' : '') + (r.motivo ? '<span><i>Motivo:</i> ' + esc(r.motivo) + '</span>' : '') + '</div></li>').join('') + '</ul>'
+        (r.antes ? '<span><i>Antes:</i> ' + esc(r.antes) + '</span>' : '') + (r.despues ? '<span><i>Después:</i> ' + esc(r.despues) + '</span>' : '') + (r.motivo ? '<span><i>Motivo:</i> ' + esc(r.motivo) + '</span>' : '') + (/^data:image\//.test(r.foto || '') ? '<span><i>Retrato anterior:</i> <img class="avatar md" src="' + esc(r.foto) + '" alt=""></span>' : '') + '</div></li>').join('') + '</ul>'
         : '<p class="apagado">Todavía no hay cambios.</p>') + '</div>';
   }
   function pintar() {
@@ -460,6 +462,35 @@ function pertenencias() {
 function guardarPert(id, lista, nombre, era, ahora, antes, motivo) {
   escribirCambio({k: 'pert~' + id, t: 'pert', h: '', e: 'Pertenencia de ' + nombre}, 'corregir', JSON.stringify(lista), motivo, era, {texto: era + ' → ' + ahora, antes});
 }
+/* ---------- retratos (los aplica js/retratos.js) ---------- */
+function retratos() {
+  const web = new Map(), quitados = new Set(), tocadas = new Set(), cartel = [];
+  for (const k of conocidas) { const m = k.match(/^retratox?~(.+)$/); if (m) tocadas.add(m[1]); }
+  for (const c of mapa.values()) {
+    let d = {};
+    if (/^(retrato|cartel)~/.test(c.clave)) { try { d = JSON.parse(c.nuevo); } catch (e) { continue; } }
+    if (c.clave.startsWith('retratox~')) quitados.add(c.clave.slice(9));
+    else if (c.clave.startsWith('retrato~') && c.foto) web.set(c.clave.slice(8), {foto: c.foto, nombre: d.nombre || ''});
+    else if (c.clave.startsWith('cartel~') && c.foto) cartel.push({id: c.clave.slice(7), personaje: d.personaje, nombre: d.nombre || '', foto: c.foto});
+  }
+  return {web, quitados, tocadas, cartel};
+}
+/* la foto va en el documento (y la sustituida, en el registro); en los textos solo se dice qué se hizo */
+const mRet = (pre, clave, nombre) => ({k: pre + '~' + clave, t: 'retrato', h: '', e: 'Retrato de ' + nombre});
+const datosRet = (nombre, texto) => ({texto, nuevo: JSON.stringify({nombre})});
+function guardarRetrato(clave, nombre, foto, antes) {
+  if (mapa.has('retratox~' + clave)) escribirCambio(mRet('retratox', clave, nombre), 'restaurar', '', '', '');
+  escribirCambio(mRet('retrato', clave, nombre), 'corregir', '', '', antes ? 'otro retrato' : 'sin retrato', Object.assign(datosRet(nombre, 'retrato subido'), {foto}), antes && antes.startsWith('data:') ? {foto: antes} : null);
+}
+function quitarRetrato(clave, nombre, antes) {
+  escribirCambio(mRet('retratox', clave, nombre), 'ocultar', '', '', 'con retrato', {texto: 'retrato quitado'}, antes && antes.startsWith('data:') ? {foto: antes} : null);
+}
+function retratoDelDrive(clave, nombre, antes, delCartel) {
+  const reg = antes && antes.startsWith('data:') ? {foto: antes} : null;
+  if (mapa.has('retratox~' + clave)) escribirCambio(mRet('retratox', clave, nombre), 'restaurar', '', '', '');
+  if (mapa.has('retrato~' + clave)) escribirCambio(mRet('retrato', clave, nombre), 'restaurar', '', '', 'retrato subido', null, reg);
+  else if (delCartel) escribirCambio(mRet('retrato', clave, nombre), 'corregir', '', '', 'foto del cartel', Object.assign(datosRet(nombre, 'vuelta al del Drive'), {activa: false}), reg);
+}
 /* ---------- carteles de «Se busca» (los aplica js/carteles.js) ---------- */
 function carteles() {
   const editados = [], borrados = [];
@@ -477,5 +508,5 @@ function guardarCartel(id, datos, etiqueta, era, ahora, motivo, foto) {
 }
 function borrarCartel(id, etiqueta, era, motivo) { escribirCambio({k: 'cartelx~' + id, t: 'cartel', h: '', e: etiqueta}, 'ocultar', '', motivo, era, {texto: era + ' de oro'}); }
 const fueraDelMenu = id => (mapa.get('menu~' + id) || {}).op === 'ocultar';
-return {carteles, guardarCartel, borrarCartel, clases, guardarClase, pertenencias, guardarPert, fueraDelMenu, tipos, guardarTipo, cargar, poner, aplicar, lapiz, vista, esEditor, huella, podar, deArbol, guardarArbol, quitarArbol, hayArbol, limpiarLapices: () => { metas = []; }};
+return {retratos, guardarRetrato, quitarRetrato, retratoDelDrive, carteles, guardarCartel, borrarCartel, clases, guardarClase, pertenencias, guardarPert, fueraDelMenu, tipos, guardarTipo, cargar, poner, aplicar, lapiz, vista, esEditor, huella, podar, deArbol, guardarArbol, quitarArbol, hayArbol, limpiarLapices: () => { metas = []; }};
 })();

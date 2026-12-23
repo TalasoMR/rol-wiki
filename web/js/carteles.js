@@ -58,7 +58,7 @@ const s_orden = d => d.subidas.length + (d.momento || 0) / 1e14;
 const de = id => lista.find(c => c.personaje === id);
 
 /* ---------- el cartel ---------- */
-const foto = c => c.foto || (c.e && c.e.retrato) || '';
+const foto = c => c.e ? c.e.retrato || '' : c.foto || '';      // el retrato es el del personaje; los carteles sin ficha llevan el suyo
 const sellos = c => [c.fallecido ? 'FALLECIDO' : '', c.estado === 'cobrada' ? 'COBRADA' : '', c.estado === 'retirada' ? 'RETIRADA' : ''].filter(Boolean);
 const emisorTxt = c => c.emisor ? c.emisor + (c.emisorDuda ? ' (?)' : '') : 'autor desconocido';
 function antes(c) {                                       // cifras anteriores distintas de la actual, de la más reciente a la más antigua
@@ -157,6 +157,7 @@ function pintar($app, id) {
       '<p><b>Estado:</b> ' + ESTADOS[estadoDe(c)] + (c.fallecido && c.estado !== 'activa' ? ' · ' + ESTADOS[c.estado] : '') + '</p>' + (c.nota ? '<p><b>Nota:</b> ' + esc(c.nota) + '</p>' : '') +
       '<h3>Historial de la recompensa</h3><ul class="c-historial">' + (c.historial.length ? c.historial.slice().reverse().map(h => '<li><b>' + cifra(h.cantidad) + (h.duda ? ' (?)' : '') + '</b><span>' + esc(h.fecha) + ' · ' + esc(h.fuente) + '</span></li>').join('') : '<li><span>Sin historial.</span></li>') + '</ul>' +
       '<p class="c-botones"><button type="button" class="btn" data-c="descargar">⬇ Descargar imagen</button>' +
+      (editor && c.e ? '<button type="button" class="btn sec" data-retrato="' + esc(c.e.id) + '" data-nombre="' + esc(c.e.nombre) + '">📷 Retrato</button>' : '') +
       (editor ? '<button type="button" class="btn sec" data-c="editar">✎ Editar</button><button type="button" class="btn sec" data-c="subir">⬆ Subir recompensa</button><button type="button" class="btn peligro" data-c="borrar">🗑 Borrar</button>' : '') + '</p></div></div>';
     $app.querySelector('.c-botones').addEventListener('click', ev => {
       const b = ev.target.closest('[data-c]'); if (!b) return;
@@ -180,15 +181,6 @@ function pintar($app, id) {
 const dialogo = (h, f) => window.Editables.nucleo.dialogo(h, f);
 const pie = t => '<div class="pie-form"><button data-cerrar class="btn sec">Cancelar</button><button class="btn">' + t + '</button></div>';
 const motivo = '<label>Motivo (opcional)<input name="motivo" maxlength="200" autocomplete="off"></label>';
-function reducir(archivo) {                                     // la foto subida se encoge para que quepa en la corrección
-  return new Promise((ok, mal) => {
-    const i = new Image(), url = URL.createObjectURL(archivo);
-    i.onload = () => { const k = Math.min(1, 400 / Math.max(i.width, i.height)), cv = document.createElement('canvas'); cv.width = Math.round(i.width * k); cv.height = Math.round(i.height * k);
-      cv.getContext('2d').drawImage(i, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url); ok(cv.toDataURL('image/jpeg', .82)); };
-    i.onerror = () => mal(new Error('no es una imagen'));
-    i.src = url;
-  });
-}
 function datosDe(id) { const c = window.Correcciones.carteles().editados.find(x => x.id === id); return c ? JSON.parse(JSON.stringify(c.datos)) : {campos: {}, base: {}, subidas: []}; }
 function generadoDe(id) { const g = W().generado('carteles'); return g && g.carteles.find(c => c.id === id); }
 function guardar(id, datos, nombre, era, ahora, por) {
@@ -206,7 +198,7 @@ function editar(c) {
     '<label>Condición<select name="vivo">' + opciones([['', 'Vivo o muerto'], ['1', 'Solo vivo']], v.soloVivo ? '1' : '') + '</select></label>' +
     '<label>Estado<select name="estado">' + opciones([['activa', 'Activa'], ['cobrada', 'Cobrada'], ['retirada', 'Retirada']], v.estado || 'activa') + '</select></label>' +
     '<label>Nota<textarea name="nota" rows="2" maxlength="300">' + esc(v.nota || '') + '</textarea></label>' +
-    '<label>Retrato (opcional)<input name="foto" type="file" accept="image/*"></label>' + (c && c.foto ? '<label class="check"><input name="sinfoto" type="checkbox"> Quitar el retrato subido</label>' : '') + motivo + pie('Guardar'), f => {
+    '<label>Retrato (opcional)<input name="foto" type="file" accept="image/*"></label>' + (c && !c.e && c.foto ? '<label class="check"><input name="sinfoto" type="checkbox"> Quitar el retrato subido</label>' : '') + motivo + pie('Guardar'), f => {
       const q = Number(f.recompensa.value);
       if (!Number.isInteger(q) || q < 0) return false;
       const nuevos = {recompensa: q, alias: f.alias.value.trim(), emisor: f.emisor.value.trim(), soloVivo: !!f.vivo.value, estado: f.estado.value, nota: f.nota.value.trim()};
@@ -230,8 +222,13 @@ function editar(c) {
       const fin = () => guardar(id, datos, nombre, c ? cifra(c.recompensa) : 'sin cartel', cifra(q), f.motivo.value.trim());
       if (f.sinfoto && f.sinfoto.checked) datos.campos.foto = '';
       const archivo = f.foto.files[0];
-      if (archivo) reducir(archivo).then(u => { datos.campos.foto = u; fin(); }, e => alert(e.message));
-      else fin();
+      if (!archivo) return void fin();
+      const quien = c ? c.e : datos.personaje && W().D.ent[datos.personaje];
+      setTimeout(() => window.Retratos.recortar(archivo).then(u => {      // primero se cierra este diálogo
+        if (!u) return void fin();
+        if (quien) { fin(); window.Correcciones.guardarRetrato(quien.id, quien.nombre, u, quien.retrato || ''); }
+        else { datos.campos.foto = u; fin(); }
+      }, e => alert(e.message)), 0);
     });
   return d;
 }

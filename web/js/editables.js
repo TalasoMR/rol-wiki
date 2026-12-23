@@ -475,7 +475,7 @@ function vistaInventarios($app, arg) {
   function cabecera() {
     const caja = $('.cab-inv', $app); if (!caja) return;
     const p = pj && S.datos.personajes.get(pj);
-    caja.innerHTML = p ? '<div class="pj-cab">' + retratoDe(p, 'md') + '<div><h2>Inventario de ' + esc(nombreDe(p)) + '</h2><a href="#/tripulaciones/' + crew + '/' + esc(pj) + '">📋 Ver su hoja en la tripulación</a></div></div>'
+    caja.innerHTML = p ? '<div class="pj-cab">' + retratoCab(p) + '<div><h2>Inventario de ' + esc(nombreDe(p)) + '</h2><a href="#/tripulaciones/' + crew + '/' + esc(pj) + '">📋 Ver su hoja en la tripulación</a></div></div>'
       : '<h2>Inventario general · ' + esc(tituloCrew(crew)) + '</h2>';
   }
   function franja() {
@@ -744,7 +744,15 @@ function tablasStats(caja, pid) {
 /* ================= tripulaciones ================= */
 const fichaWiki = p => p.wikiId && W().D.ent[p.wikiId];
 const nombreDe = p => fichaWiki(p) ? W().nom(fichaWiki(p)) : p.nombre;
-const retratoDe = (p, clase) => fichaWiki(p) ? W().avatar(fichaWiki(p), clase) : '<span class="avatar ' + (clase || '') + '">🧑</span>';
+const idPj = p => { for (const [id, x] of S.datos.personajes) if (x === p) return id; return ''; };
+const claveRetrato = p => fichaWiki(p) ? p.wikiId : 'pj-' + idPj(p);
+function retratoDe(p, clase) {
+  if (fichaWiki(p)) return W().avatar(fichaWiki(p), clase);
+  const f = window.Retratos.de(claveRetrato(p));
+  return f ? '<img class="avatar ' + (clase || '') + '" src="' + esc(f) + '" alt="">' : '<span class="avatar ' + (clase || '') + '">🧑</span>';
+}
+/* el retrato grande de la cabecera, con el botón para cambiarlo */
+const retratoCab = p => window.Retratos.marco(claveRetrato(p), fichaWiki(p) ? fichaWiki(p).nombre : p.nombre, retratoDe(p, 'md'));
 const miembros = crew => [...S.datos.personajes].filter(([, p]) => p.crew === crew).sort((a, b) => (a[1].orden || 0) - (b[1].orden || 0));
 const personajesWiki = () => Object.values(W().D.ent).filter(e => e.tipo === 'personaje' || e.tipo === 'dios').sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
 
@@ -846,7 +854,7 @@ function vistaTripulaciones($app, arg) {
     accionesSesion(raiz);
     const cab = () => {
       const q = S.datos.personajes.get(pid); if (!q) return;
-      $('.pj-cab', raiz).innerHTML = retratoDe(q, 'md') + '<div><h2>' + esc(nombreDe(q)) + '</h2>' +
+      $('.pj-cab', raiz).innerHTML = retratoCab(q) + '<div><h2>' + esc(nombreDe(q)) + '</h2>' +
         (fichaWiki(q) ? '<a href="#/ficha/' + q.wikiId + '">Ver su ficha en la wiki</a>' : '<span class="apagado">Solo en esta tripulación</span>') +
         '<p><a class="btn" href="#/inventarios/' + crew + '/' + esc(pid) + '">🎒 Su inventario</a></p>' +
         (S.editor ? '<div class="pj-ctl"><button type="button" data-edita>✎ Editar</button><button type="button" data-borra>✕ Eliminar</button></div>' : '') + '</div>';

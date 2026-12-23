@@ -659,9 +659,12 @@ let entidades = null;
 async function cargarPersonas(k) {
   try {
     if (!entidades) entidades = fetch('data/entities.json').then(r => r.json()).then(j => j.entidades || {}).catch(() => ({}));
+    const carteles = await fetch('data/carteles.json').then(r => r.json()).catch(() => null);
+    await window.Correcciones.cargar();                  // retratos subidos o quitados desde la web
     const [lista, ent] = await Promise.all([datos.personajes(k), entidades]);
     if (k !== crew) return;
-    personas = new Map(lista.map(p => [p.id, {nombre: (ent[p.wikiId] && ent[p.wikiId].nombre) || p.nombre || 'Sin nombre', retrato: (ent[p.wikiId] && ent[p.wikiId].retrato) || ''}]));
+    window.Retratos.aplicar({ent}, carteles);
+    personas = new Map(lista.map(p => [p.id, {nombre: (ent[p.wikiId] && ent[p.wikiId].nombre) || p.nombre || 'Sin nombre', retrato: window.Retratos.de(ent[p.wikiId] ? p.wikiId : 'pj-' + p.id)}]));
   } catch (er) { personas = new Map(); }
   personasListas = true; sucioInt = true; if (inter) inter.ui();
 }

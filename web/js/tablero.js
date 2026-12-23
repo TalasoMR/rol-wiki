@@ -63,7 +63,7 @@ function vista($app, N) {
     const p = tipo === 'pj' && N.S.datos.personajes.get(id);
     if (!p) return null;
     const e = N.fichaWiki(p);
-    return {nombre: N.nombreDe(p), retrato: e ? e.retrato : null};
+    return {nombre: N.nombreDe(p), retrato: e ? e.retrato : window.Retratos.de('pj-' + id)};
   }
   function disco(f, clase) {
     const v = vinculado(f.vinculo), color = colorValido(f.color);
@@ -147,6 +147,7 @@ function vista($app, N) {
       '<optgroup label="Personajes de la wiki">' + wiki.map(e => '<option value="wiki:' + esc(e.id) + '">' + esc(N.W().nom(e)) + '</option>').join('') + '</optgroup></select></label>' +
       '<label>Nombre<input name="nombre" required maxlength="30" autocomplete="off" value="' + esc(p.nombre) + '"></label>' +
       '<label>Color<input name="color" type="color" value="' + colorValido(p.color) + '"></label>' +
+      '<p><button type="button" class="btn sec" data-ret hidden>📷 Retrato del personaje</button></p>' +
       '<div class="pie-form">' + (id ? '<button type="button" class="btn peligro" data-borrar>Eliminar</button>' : '') + '<button data-cerrar class="btn sec">Cancelar</button><button class="btn">Guardar</button></div>',
       f => {
         const nombre = f.nombre.value.trim();
@@ -161,7 +162,16 @@ function vista($app, N) {
       });
     const f = d.querySelector('form');
     f.vinculo.value = p.vinculo || '';
-    f.vinculo.onchange = () => { const v = vinculado(f.vinculo.value); if (v) f.nombre.value = v.nombre.slice(0, 30); };
+    const ret = d.querySelector('[data-ret]');
+    /* a quién pertenece el retrato del vínculo elegido */
+    const duenio = () => {
+      const [tipo, i] = String(f.vinculo.value).split(':');
+      const q = tipo === 'pj' && N.S.datos.personajes.get(i), e = tipo === 'wiki' ? N.W().D.ent[i] : q && N.fichaWiki(q);
+      return e ? [e.id, e.nombre] : q ? ['pj-' + i, q.nombre] : null;
+    };
+    ret.hidden = !duenio();
+    ret.onclick = () => { const q = duenio(); if (q) { d.close(); window.Retratos.editar(q[0], q[1]); } };
+    f.vinculo.onchange = () => { const v = vinculado(f.vinculo.value); if (v) f.nombre.value = v.nombre.slice(0, 30); ret.hidden = !duenio(); };
     const b = d.querySelector('[data-borrar]');
     if (b) b.onclick = () => { if (borrar(id)) d.close(); };
   }
