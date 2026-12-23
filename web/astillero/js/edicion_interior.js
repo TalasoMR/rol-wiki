@@ -5,10 +5,11 @@ import {construirInterior, liberarInterior, contextoInt, salaCabe, sitioLibre, a
 import {HABITACIONES, salaDe, cabeMueble, huellaM, porMueble, casillasM, moverPared, recolocar, LIMITE_SALA} from './habitaciones.js';
 import {MUEBLES} from './muebles.js';
 import {CAT_MUEBLES, SUGERIDOS} from './catalogo.js';
+import {MAX_SALAS} from './barco.js';
 import {crearCatalogo} from './catalogo_ui.js';
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-const MAX_SALAS = 60;
+const sinTildes = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
 export function iniciarInterior(X) {
   const lienzo = X.lienzo, zona = document.getElementById('escena'), barra = document.getElementById('acciones-int');
@@ -17,6 +18,7 @@ export function iniciarInterior(X) {
   const salas = () => X.est().salas;
   let catalogo = null;                       // se crea la primera vez que un editor abre una habitación
   let enVista = null;                        // habitación a cuyo catálogo ya se ha bajado el panel (móvil)
+  let filtro = '', dibujado = null;         // buscador de habitaciones y zona dibujada con detalle (barcos gigantes)
   const nuevoId = () => (Date.now().toString(36).slice(-5) + Math.random().toString(36).slice(2, 6)).replace(/[^a-z0-9]/g, 'x');
   const ctx = () => contextoInt(X.est());
   const cubActual = () => { const c = ctx(), ok = c.decks.some(d => d.c === cub); if (!ok) cub = c.decks[0].c; return cub; };
@@ -47,7 +49,7 @@ export function iniciarInterior(X) {
   function anadirSala(clave) {
     if (!X.editor()) return;
     if (Object.keys(salas()).length >= MAX_SALAS) return X.aviso('Ya hay demasiadas habitaciones.');
-    const h = HABITACIONES[clave], c = cubActual(), sitio = sitioLibre(ctx(), c, h.w, h.h);
+    const h = HABITACIONES[clave], c = cubActual(), sitio = sitioLibre(ctx(), c, h.w, h.h, X.foco());
     if (!sitio) return X.aviso('No queda sitio libre en esta cubierta para «' + h.nombre + '».');
     const id = nuevoId();
     X.tocarInt(e => { e.salas[id] = salaDe(clave, c, sitio.i, sitio.j); });
@@ -176,6 +178,30 @@ export function iniciarInterior(X) {
     } else medida.hidden = true;
   }
 
+  /* ---------- barcos gigantes: detalle alrededor de donde se mira, y viajar hasta una habitación ---------- */
+  function revisarFoco() {
+    if (!activo || !dibujado || arr) return;
+    const f = X.foco();
+    if (Math.hypot(f.x - dibujado.x, f.z - dibujado.z) > dibujado.r / 3 || Math.abs(f.r - dibujado.r) > dibujado.r / 3) { dibujado = f; X.marcarSucioInt(); }
+  }
+  function elegirSala(id, viajar) {
+    const s = salas()[id]; if (!s) return;
+    if (s.c !== cubActual()) { cub = s.c; X.cambioCubierta(); }
+    sala = id; mueble = null; colocando = null; refrescar();
+    if (viajar && X.barco().userData.medidas.g) X.irPunto(s.i - 0.5 + s.w / 2, s.j - 0.5 + s.h / 2, Math.max(22, Math.max(s.w, s.h) * 2.5));
+  }
+  const chipSala = ([id, x]) => '<button type="button" class="chip' + (id === sala ? ' on' : '') + '" data-isala="' + id + '">' + esc(x.n || 'Sin nombre') +
+    (x.p.length ? ' <small>·' + x.p.length + '👤</small>' : '') + '</button>';
+  /* con pocas habitaciones, todas las de la cubierta; con muchas, un buscador que mira en todo el barco */
+  function listaSalas(c, cu) {
+    const todas = Object.entries(X.est().salas), mias = todas.filter(([, s]) => s.c === cu);
+    if (!filtro) return (mias.slice(0, 40).map(chipSala).join('') || '<span class="apagado">Ninguna todavía.</span>') +
+      (mias.length > 40 ? '<span class="apagado">… y ' + (mias.length - 40) + ' más: búscalas por nombre.</span>' : '');
+    const q = sinTildes(filtro), nombre = n => (c.decks.find(d => d.c === n) || {nombre: ''}).nombre;
+    const hay = todas.filter(([, s]) => c.decks.some(d => d.c === s.c) && sinTildes(s.n || 'sin nombre').includes(q));
+    return hay.slice(0, 40).map(([id, s]) => chipSala([id, s]).replace('</button>', ' <small>' + esc(nombre(s.c)) + '</small></button>')).join('') || '<span class="apagado">No hay ninguna con ese nombre.</span>';
+  }
+
   function quitarSala() {
     const s = salas()[sala]; if (!s) return;
     if (!confirm('¿Quitar la habitación «' + (s.n || 'sin nombre') + '» con sus muebles? Los personajes no se borran. Se puede deshacer con ↶.')) return;
@@ -275,7 +301,7 @@ export function iniciarInterior(X) {
   function ui() {
     const el = raiz(); if (!el) return;
     if (document.activeElement && document.activeElement.matches && document.activeElement.matches('[data-iname]') && el.contains(document.activeElement)) return;   // no se pisa lo que se escribe
-    const ed = X.editor(), e = X.est(), c = ctx(), cu = cubActual(), mias = Object.entries(e.salas).filter(([, s]) => s.c === cu);
+    const ed = X.editor(), e = X.est(), c = ctx(), cu = cubActual();
     const sinCubierta = Object.values(e.salas).filter(s => !c.decks.some(d => d.c === s.c)).length;
     const s = e.salas[sala];
     if (sala && !s) sala = null;
@@ -283,10 +309,12 @@ export function iniciarInterior(X) {
     if (!el.querySelector('.int-arriba')) el.innerHTML = '<div class="int-arriba"></div><div class="int-cat"></div><div class="int-abajo"></div>';
     const [arriba, hueco, abajo] = el.children;
     const previo = arriba.querySelector('.int-add'), abierto = previo && previo.dataset.sala === (sala || '') ? previo.open : !s;
-    let h = '<div class="int-cubs">' + c.decks.map(d => '<button type="button" class="chip' + (d.c === cu ? ' on' : '') + '" data-icub="' + d.c + '">' + esc(d.nombre) + '</button>').join('') + '</div>';
+    let h = c.decks.length <= 8 ? '<div class="int-cubs">' + c.decks.map(d => '<button type="button" class="chip' + (d.c === cu ? ' on' : '') + '" data-icub="' + d.c + '">' + esc(d.nombre) + '</button>').join('') + '</div>'
+      : '<div class="int-cubs"><button type="button" class="chip" data-ipaso="-1" aria-label="Cubierta de arriba">▲</button><select data-icubsel aria-label="Cubierta">' + c.decks.map(d => '<option value="' + d.c + '"' + (d.c === cu ? ' selected' : '') + '>' + esc(d.nombre) + '</option>').join('') + '</select><button type="button" class="chip" data-ipaso="1" aria-label="Cubierta de abajo">▼</button></div>';
     if (sinCubierta) h += '<p class="ast-nota">Hay ' + sinCubierta + ' habitación(es) en cubiertas que este barco ya no tiene; no se pierden: vuelve a subir las cubiertas para verlas.</p>';
-    h += '<h4>Habitaciones de esta cubierta</h4><div class="int-lista">' + (mias.map(([id, x]) => '<button type="button" class="chip' + (id === sala ? ' on' : '') + '" data-isala="' + id + '">' + esc(x.n || 'Sin nombre') +
-      (x.p.length ? ' <small>·' + x.p.length + '👤</small>' : '') + '</button>').join('') || '<span class="apagado">Ninguna todavía.</span>') + '</div>';
+    h += '<h4>Habitaciones de esta cubierta</h4>';
+    if (filtro || Object.keys(e.salas).length > 12) h += '<input type="search" data-ibusca placeholder="Buscar habitación en todo el barco…" value="' + esc(filtro) + '">';
+    h += '<div class="int-lista">' + listaSalas(c, cu) + '</div>';
     if (ed) {
       h += '<details class="int-add" data-sala="' + (sala || '') + '"' + (abierto ? ' open' : '') + '><summary>＋ Añadir habitación</summary><div class="int-presets">' +
         Object.entries(HABITACIONES).map(([k, x]) => '<button type="button" class="chip" data-ihab="' + k + '" title="' + x.w + '×' + x.h + ' casillas' + (x.m.length ? ', con muebles' : '') + '">' + esc(x.nombre) + '</button>').join('') + '</div></details>';
@@ -341,23 +369,28 @@ export function iniciarInterior(X) {
     const b = (a) => t.closest('[' + a + ']');
     let x;
     if ((x = b('data-icub'))) { cub = +x.dataset.icub; sala = null; mueble = null; colocando = null; X.cambioCubierta(); refrescar(); return; }
-    if ((x = b('data-isala'))) { sala = x.dataset.isala; mueble = null; colocando = null; refrescar(); return; }
+    if ((x = b('data-isala'))) { elegirSala(x.dataset.isala, true); return; }
     if (!X.editor()) return;
     if ((x = b('data-ihab'))) return anadirSala(x.dataset.ihab);
     if ((x = b('data-itam'))) { const [a, c] = x.dataset.itam.split(',').map(Number); return tamano(a, c); }
     if ((x = b('data-imov'))) { const [a, c] = x.dataset.imov.split(',').map(Number); return mover(a, c); }
     if ((x = b('data-imue'))) { colocando = colocando === x.dataset.imue ? null : x.dataset.imue; giroNuevo = 0; mueble = null; refrescar(); if (colocando) X.aviso('Toca la habitación para colocar: ' + porMueble[colocando].nombre); return; }
+    if (b('data-ipaso')) { const l = ctx().decks, i = l.findIndex(d => d.c === cubActual()) + +b('data-ipaso').dataset.ipaso; if (l[i]) irCubierta(l[i].c); return; }
     if (b('data-ivaciar')) return vaciarSala();
     if (b('data-iquitar')) return quitarSala();
   });
+  function irCubierta(c) { cub = c; sala = null; mueble = null; colocando = null; X.cambioCubierta(); ui(); }
   pan().addEventListener('input', ev => {
-    const t = ev.target; if (!X.editor() || !sala) return;
+    const t = ev.target;
+    if (t.matches('[data-ibusca]')) { filtro = t.value; raiz().querySelector('.int-lista').innerHTML = listaSalas(ctx(), cubActual()); return; }
+    if (!X.editor() || !sala) return;
     if (t.matches('[data-iname]')) X.tocarInt(e => { e.salas[sala].n = t.value.slice(0, 40); });
     else if (t.matches('[data-icol]')) X.tocarInt(e => { e.salas[sala][t.dataset.icol] = t.value; });
   });
   pan().addEventListener('change', ev => {
     const t = ev.target;
-    if (t.matches('[data-iname],[data-icol]')) { X.confirmar(); ui(); }
+    if (t.matches('[data-icubsel]')) irCubierta(+t.value);
+    else if (t.matches('[data-iname],[data-icol]')) { X.confirmar(); ui(); }
     else if (t.matches('[data-ipj]') && X.editor() && sala) {
       const id = t.dataset.ipj, on = t.checked;
       X.tocarInt(e => { const p = e.salas[sala].p, k = p.indexOf(id); if (on && k < 0) p.push(id); else if (!on && k >= 0) p.splice(k, 1); });
@@ -374,12 +407,13 @@ export function iniciarInterior(X) {
   return {
     activo: () => activo,
     activar(v) { activo = !!v; if (!activo) { colocando = null; arr = null; X.control.enabled = true; barra.hidden = true; cerrarDialogo(); cuadro(); } else { cubActual(); } ui(); },
-    cuadro,
+    cuadro, revisarFoco, elegirSala, seleccionada: () => sala,
     cubierta: () => cubActual(),
     ui,
     /* grupo del interior de la cubierta elegida (lo añade main al barco) */
     construir() {
-      return construirInterior(vistaPrevia(), {c: cubActual(), sala, mueble: arr && arr.tipo === 'pared' ? null : mueble, pared: arr && arr.tipo === 'pared' ? {sala: arr.id, lado: arr.lado, roja: arr.roja} : null, personas: X.personas(), alCargar: X.marcarSucioInt});
+      dibujado = X.barco().userData.medidas.g ? X.foco() : null;
+      return construirInterior(vistaPrevia(), {foco: dibujado, c: cubActual(), sala, mueble: arr && arr.tipo === 'pared' ? null : mueble, pared: arr && arr.tipo === 'pared' ? {sala: arr.id, lado: arr.lado, roja: arr.roja} : null, personas: X.personas(), alCargar: X.marcarSucioInt});
     },
     liberar: liberarInterior,
     alReconstruir() { if (sala && !salas()[sala]) { sala = null; mueble = null; } }

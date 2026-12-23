@@ -5,8 +5,12 @@ import {Sopa, color} from './sopa.js';
 import {anadirElementos, TIPOS_CUBIERTA} from './cubierta.js';
 import {crearBandera} from './banderas.js';
 import {poner, matriz, paleta, anclaDe} from './piezas.js';
+import {esGigante, medidasG, semiG, corteG, mastilesG, piezasG, construirG} from './gigante.js';
 
-export const LIMITES = {eslora: [12, 30], manga: [5, 13], cubiertas: [0, 4], mastiles: [1, 4]};
+export const LIMITES = {eslora: [12, 1500], manga: [5, 650], cubiertas: [0, 60], mastiles: [1, 36]};
+/* lo máximo crece con la eslora (hasta 30 m, igual que siempre) */
+export const maxManga = L => Math.max(13, Math.round(L * 13 / 30));
+export const maxCubiertas = L => L <= 30 ? 4 : Math.min(60, 4 + Math.floor((L - 30) / 25));
 export const COLORES = [['casco', 'Casco'], ['franjas', 'Franjas y detalles'], ['madera', 'Madera de cubierta'],
   ['velas', 'Velas'], ['barandillas', 'Barandillas'], ['adornos', 'Adornos']];
 export const POR_DEFECTO = () => ({
@@ -16,7 +20,7 @@ export const POR_DEFECTO = () => ({
   mascaron: {tipo: 'sirena', color: ''}, elementos: {}, salas: {}
 });
 /* por debajo de 15 m no caben cuatro mástiles: las velas y las cofas se pisan */
-export const maxMastiles = L => L < 15 ? 3 : 4;
+export const maxMastiles = L => L < 15 ? 3 : L <= 30 ? 4 : Math.min(36, 4 + Math.floor((L - 30) / 45));
 export const CLAVES = ['nombre', 'eslora', 'manga', 'cubiertas', 'mastiles', 'colores', 'bandera', 'mascaron', 'elementos', 'salas'];
 
 const mate = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -28,8 +32,8 @@ export function normalizar(d) {
   const e = POR_DEFECTO(), n = (v, k, def) => { const [a, b] = LIMITES[k]; return Number.isFinite(+v) ? Math.round(mate(+v, a, b)) : def; };
   d = d || {};
   e.nombre = String(d.nombre || '');
-  e.eslora = n(d.eslora, 'eslora', e.eslora); e.manga = n(d.manga, 'manga', e.manga);
-  e.cubiertas = n(d.cubiertas, 'cubiertas', e.cubiertas); e.mastiles = Math.min(n(d.mastiles, 'mastiles', e.mastiles), maxMastiles(e.eslora));
+  e.eslora = n(d.eslora, 'eslora', e.eslora); e.manga = Math.min(n(d.manga, 'manga', e.manga), maxManga(e.eslora));
+  e.cubiertas = Math.min(n(d.cubiertas, 'cubiertas', e.cubiertas), maxCubiertas(e.eslora)); e.mastiles = Math.min(n(d.mastiles, 'mastiles', e.mastiles), maxMastiles(e.eslora));
   for (const [k] of COLORES) e.colores[k] = hex((d.colores || {})[k]) || e.colores[k];
   const b = d.bandera || {};
   e.bandera = {icono: typeof b.icono === 'string' && b.icono ? b.icono : e.bandera.icono, color: hex(b.color) || e.bandera.color,
@@ -44,7 +48,7 @@ const TIPOS_EL = () => TIPOS_CUBIERTA;
 function elementosValidos(m) {
   const out = {};
   if (!m || typeof m !== 'object') return out;
-  for (const [id, v] of Object.entries(m).slice(0, 200)) {
+  for (const [id, v] of Object.entries(m).slice(0, 400)) {
     if (!/^[A-Za-z0-9]{1,16}$/.test(id) || !v || !TIPOS_EL().includes(v.t) || !['p', 'a', 'c'].includes(v.z)) continue;
     const i = Math.round(+v.i), j = Math.round(+v.j), g = ((Math.round(+v.g) % 4) + 4) % 4;
     if (Number.isFinite(i) && Number.isFinite(j)) out[id] = {t: v.t, z: v.z, i, j, g};
@@ -52,18 +56,19 @@ function elementosValidos(m) {
   return out;
 }
 
+export const MAX_SALAS = 500;
 /* habitaciones: solo se comprueba la forma de los datos; que quepan en el casco se comprueba al dibujarlas */
 const HEX = v => hex(v);
 function salasValidas(m) {
   const out = {};
   if (!m || typeof m !== 'object') return out;
   const n = (v, a, b, def) => Number.isFinite(+v) ? Math.round(mate(+v, a, b)) : def;
-  for (const [id, s] of Object.entries(m).slice(0, 80)) {
+  for (const [id, s] of Object.entries(m).slice(0, MAX_SALAS)) {
     if (!/^[A-Za-z0-9]{1,16}$/.test(id) || !s || typeof s !== 'object') continue;
-    const w = n(s.w, 1, 12, 3), h = n(s.h, 1, 12, 3);
-    out[id] = {t: String(s.t || 'vacia').slice(0, 30), n: String(s.n || '').slice(0, 40), c: n(s.c, 0, 4, 1), i: n(s.i, -60, 60, 0), j: n(s.j, -30, 30, 0), w, h,
+    const w = n(s.w, 1, 40, 3), h = n(s.h, 1, 40, 3);
+    out[id] = {t: String(s.t || 'vacia').slice(0, 30), n: String(s.n || '').slice(0, 40), c: n(s.c, 0, 60, 1), i: n(s.i, -800, 800, 0), j: n(s.j, -340, 340, 0), w, h,
       cp: HEX(s.cp) || '#8a6a48', cs: HEX(s.cs) || '#b08a5a', cd: HEX(s.cd) || '#a33b3b',
-      m: (Array.isArray(s.m) ? s.m : []).slice(0, 120).filter(o => o && typeof o.t === 'string').map(o => ({t: o.t.slice(0, 30), i: n(o.i, 0, 12, 0), j: n(o.j, 0, 12, 0), g: ((n(o.g, -8, 8, 0) % 4) + 4) % 4})),
+      m: (Array.isArray(s.m) ? s.m : []).slice(0, 200).filter(o => o && typeof o.t === 'string').map(o => ({t: o.t.slice(0, 30), i: n(o.i, 0, 39, 0), j: n(o.j, 0, 39, 0), g: ((n(o.g, -8, 8, 0) % 4) + 4) % 4})),
       p: (Array.isArray(s.p) ? s.p : []).slice(0, 40).filter(x => typeof x === 'string').map(x => x.slice(0, 80))};
   }
   return out;
@@ -73,7 +78,8 @@ function salasValidas(m) {
 /* Alturas en proporción a la eslora, como las piezas del casco: cada cubierta interior mide 1,7 m de suelo a suelo (0,6 sobre el agua y 1,1 bajo ella);
    bajo la más baja queda la bodega (la base del casco), de 1,8 + 0,07·eslora. Alcázar (1,80 m) y castillo (1,40 m) tienen altura fija. */
 export function medidas(e) {
-  const L = e.eslora, B = e.manga, deckY = 1.0 + 0.04 * L + 0.6 * e.cubiertas, keelY = -(0.8 + 0.03 * L + 1.1 * e.cubiertas), hb = 1.8 + 0.07 * L, borda = 0.7 + 0.02 * L;
+  if (esGigante(e)) return medidasG(e);
+  const L = e.eslora, B = e.manga, deckY = 1.0 + 0.04 * L + 0.6 * e.cubiertas, keelY = -(0.8 + 0.03 * L + 1.1 * e.cubiertas), hb = 1.8 + 0.07 * L, borda = 0.7 + 0.02 * Math.min(L, 30);
   const n = Math.max(1, Math.round((L - 10) / 2));
   return {L, B, borda, H: deckY - keelY, keelY, deckY, hb, fb: hb / 3.2, fo: borda / 1.1, sy: B / 8, n, fx: (L - 10) / (2 * n),
     mastil: 4 + 0.36 * L + 0.2 * B, hp: 1.8, hf: 1.4,
@@ -114,13 +120,15 @@ function semiBodega(d, x, z) {
 /* semianchura interior del casco en ship-local (x a lo largo, y altura): 0 si ahí no hay casco */
 export function corteCasco(e, x, y) {
   const d = medidas(e);
+  if (d.g) return corteG(d, x, y);
   if (y < d.keelY || y > d.deckY + 0.05) return 0;
   const yb = d.keelY + d.hb;
   return d.sy * (y >= yb ? semiPiso(d, x) : semiBodega(d, x, (y - d.keelY) / d.fb));
 }
 /* semianchura útil de la cubierta (principal, alcázar y castillo) a lo largo del barco, para colocar elementos */
 export function semiancho(e, x) {
-  const d = medidas(normalizar(e));
+  const d = medidas(e);
+  if (d.g) return Math.max(0, semiG(d, x) - 0.4);
   if (x >= d.xP - 0.55 && x <= d.xF + 0.55) return d.sy * 3.80;
   if (x < d.xP) return d.sy * (d.xP - x > 3.39 ? 0 : interp([0, 2.66, 3.39], [3.86, 3.22, 3.0], d.xP - x));
   return d.sy * semiPiso(d, x);
@@ -132,6 +140,7 @@ const RM0 = 0.25, RM1 = 0.15, RV0 = 0.13, INC = 18 * Math.PI / 180;
 /* posición y altura de los mástiles (de proa a popa). El de proa sube al castillo y el de popa al alcázar si caerían en una escalera o en las bitas;
    los de en medio se quedan en la cubierta principal sin pisar las escaleras. Los usa también la cubierta para saber qué casillas ocupan. */
 export function mastilesDe(e, d) {
+  if (d.g) return mastilesG(e, d);
   const n = e.mastiles, rm = 0.14 + 0.012 * d.L, a = d.xP + 0.9 + rm, b = d.xF - 0.9 - rm, r = [];
   POS[n - 1].forEach((t, i) => {
     let x = (t - 0.5) * d.L;
@@ -199,6 +208,7 @@ function obenques(d, m, poner1) {
 
 /* piezas que necesita el barco (para pedirlas todas de una vez) */
 export function piezasDe(e) {
+  if (esGigante(e)) return piezasG(e);
   const l = ['casco/alcazar_popa', 'casco/castillo_proa', 'casco/casco_popa_base', 'casco/casco_proa_base', 'casco/casco_medio_base', 'casco/casco_medio_borda',
     'aparejo/mastil', 'aparejo/verga', 'aparejo/vela_cuadra', 'aparejo/cofa', 'aparejo/asta_bandera', 'aparejo/bauspres', 'aparejo/vela_foque', 'aparejo/timon_pala', 'aparejo/obenques'];
   if (e.cubiertas > 0) l.push('casco/casco_popa_piso', 'casco/casco_proa_piso', 'casco/casco_medio_piso');
@@ -208,7 +218,9 @@ export function piezasDe(e) {
 }
 
 export function construir(est, opc = {}) {
-  const e = normalizar(est), d = medidas(e), pal = paleta(e.colores), S = new Sopa(), V = new Sopa(), grupo = new THREE.Group(), banderas = [];
+  const e = normalizar(est);
+  if (esGigante(e)) return construirG(e, opc, anadirElementos);
+  const d = medidas(e), pal = paleta(e.colores), S = new Sopa(), V = new Sopa(), grupo = new THREE.Group(), banderas = [];
   const dk = d.deckY, sy = d.sy;
 
   /* ---- casco modular: base (quilla), pisos apilados y borda; popa y proa fijas, el tramo central se estira ---- */
@@ -290,5 +302,5 @@ export function construir(est, opc = {}) {
 }
 
 export function liberar(grupo) {
-  grupo.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+  grupo.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
 }

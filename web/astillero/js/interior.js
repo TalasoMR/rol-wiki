@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import {Sopa, color, caja} from './sopa.js';
 import {poner, matriz, paleta} from './piezas.js';
 import {medidas, normalizar, corteCasco} from './barco.js';
+import {sueloG} from './gigante.js';
 import {porMueble, casillasM, huellaM, giroPared} from './habitaciones.js';
 
 export const PISO = 1.7;
@@ -42,17 +43,25 @@ export function casillasCubierta(ctx, c) {
 /* ¿cabe la sala s (con id) en su cubierta? dentro del casco y sin pisar otra */
 export function salaCabe(ctx, s, id) {
   if (!ctx.decks.some(x => x.c === s.c) || s.w < 1 || s.h < 1) return false;
-  const cs = celdasDe(s);
-  if (!cs.every(([i, j]) => ctx.valida(s.c, i, j))) return false;
-  const mias = new Set(cs.map(([i, j]) => i + ',' + j));
+  /* el casco es simétrico y sin entrantes: basta mirar las dos casillas de cada fila más alejadas de la crujía */
+  for (let a = 0; a < s.w; a++) if (!ctx.valida(s.c, s.i + a, s.j) || !ctx.valida(s.c, s.i + a, s.j + s.h - 1)) return false;
   for (const [oid, o] of Object.entries(ctx.e.salas)) {
     if (oid === id || o.c !== s.c) continue;
-    if (celdasDe(o).some(([i, j]) => mias.has(i + ',' + j))) return false;
+    if (s.i < o.i + o.w && o.i < s.i + s.w && s.j < o.j + o.h && o.j < s.j + s.h) return false;
   }
   return true;
 }
 /* primer sitio libre de la cubierta para una sala de w×h (de popa a proa) */
-export function sitioLibre(ctx, c, w, h) {
+export function sitioLibre(ctx, c, w, h, cerca) {
+  if (ctx.d.g) {          // barcos gigantes: en anillos alrededor de donde se está mirando
+    const x = Math.round((cerca ? cerca.x : 0) - w / 2), z = Math.round((cerca ? cerca.z : 0) - h / 2);
+    for (let r = 0; r <= 400; r += r < 40 ? 1 : 4) {
+      const paso = r < 40 ? 1 : 4;
+      for (let a = -r; a <= r; a += paso) for (const [i, j] of [[x + a, z - r], [x + a, z + r], [x - r, z + a], [x + r, z + a]])
+        if (salaCabe(ctx, {c, i, j, w, h}, null)) return {i, j};
+    }
+    return null;
+  }
   const L = Math.ceil(ctx.d.L / 2) + 1, B = Math.ceil(ctx.d.B / 2);
   const cand = [];
   for (let i = -L; i <= L; i++) for (let j = -B; j <= B; j++) cand.push([i, j]);
@@ -129,15 +138,27 @@ export function construirInterior(est, o) {
   const ocupadas = new Set();
   const salas = Object.entries(e.salas).filter(([, s]) => s.c === dk.c);
   for (const [, s] of salas) for (const [i, j] of celdasDe(s)) ocupadas.add(i + ',' + j);
-  for (const [i, j] of casillasCubierta(ctx, dk.c)) if (!ocupadas.has(i + ',' + j)) caja(S, [i, dk.y - 0.03, j], [0.95, 0.06, 0.95], sueloLibre);
+  const foco = ctx.d.g ? o.foco || {x: 0, z: 0, r: 40} : null;
+  if (!foco) for (const [i, j] of casillasCubierta(ctx, dk.c)) if (!ocupadas.has(i + ',' + j)) caja(S, [i, dk.y - 0.03, j], [0.95, 0.06, 0.95], sueloLibre);
+  if (foco) {          // suelo entero de una pieza y casillas solo alrededor de donde se mira
+    sueloG(S, ctx.d, dk.y - 0.09, sueloLibre);
+    const claro = color(e.colores.madera, -0.02), R = Math.min(foco.r, 40);
+    for (let i = Math.floor(foco.x - R); i <= foco.x + R; i++) for (let j = Math.floor(foco.z - R); j <= foco.z + R; j++)
+      if (!ocupadas.has(i + ',' + j) && ctx.valida(dk.c, i, j)) caja(S, [i, dk.y - 0.05, j], [0.92, 0.04, 0.92], claro);
+  }
+  /* lejos de donde se mira, las habitaciones son rectángulos con su color */
+  const lejania = s => foco ? Math.hypot(Math.max(s.i - foco.x, 0, foco.x - s.i - s.w), Math.max(s.j - foco.z, 0, foco.z - s.j - s.h)) : 0;
+  let detalladas = 0;
+  const conDetalle = new Set(salas.slice().sort((a, b) => lejania(a[1]) - lejania(b[1])).filter(([id, s]) => !foco || id === o.sala || (lejania(s) < foco.r && detalladas++ < 60)).map(x => x[0]));
   for (const [id, s0] of salas) {
     const s = {...s0, y0: dk.y}, ok = salaCabe(ctx, s0, id);
     const K = {suelo: color(s.cs), pared: color(s.cp)}, pal = paleta(e.colores, {detalle: s.cd});
     const x0 = s.i - 0.5, z0 = s.j - 0.5, x1 = x0 + s.w, z1 = z0 + s.h;
     caja(S, [(x0 + x1) / 2, dk.y - 0.02, (z0 + z1) / 2], [s.w, 0.08, s.h], ok ? K.suelo : color('#a04040'));
+    const cerca = conDetalle.has(id);
     for (const [cx, cz, sx, sz] of [[(x0 + x1) / 2, z0, s.w + 0.14, 0.14], [(x0 + x1) / 2, z1, s.w + 0.14, 0.14], [x0, (z0 + z1) / 2, 0.14, s.h], [x1, (z0 + z1) / 2, 0.14, s.h]])
-      caja(S, [cx, dk.y + MURO / 2, cz], [sx, MURO, sz], K.pared);
-    amueblar(S, e, s, pal);
+      caja(S, [cx, dk.y + (cerca ? MURO : 0.2) / 2, cz], [sx, cerca ? MURO : 0.2, sz], K.pared);
+    if (cerca) amueblar(S, e, s, pal);
     info.salas.push({id, caja: new THREE.Box3(new THREE.Vector3(x0, dk.y, z0), new THREE.Vector3(x1, dk.y + 1.5, z1)), valida: ok});
     (s.m || []).forEach((m, idx) => {
       const p = porMueble[m.t]; if (!p) return;
@@ -156,6 +177,7 @@ export function construirInterior(est, o) {
   grupo.add(malla);
   /* nombres y retratos */
   for (const [id, s] of salas) {
+    if (!conDetalle.has(id)) continue;
     const cx = s.i - 0.5 + s.w / 2, cz = s.j - 0.5 + s.h / 2, tx = textoTextura(s.n || 'Sin nombre');
     grupo.add(sprite(tx.t, 0.42 * tx.ratio, 0.42, dk.y + 1.3, cx, cz));
     const gente = (s.p || []).filter(pid => o.personas && o.personas.has(pid));
@@ -173,6 +195,6 @@ export function construirInterior(est, o) {
   grupo.userData = {info, ctx};
   return grupo;
 }
-export function liberarInterior(g) {
+export function liberarInterior(g) {   // las texturas de nombres y retratos se guardan para reutilizarlas
   g.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material && !o.isSprite) o.material.dispose(); });
 }

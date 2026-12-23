@@ -1,7 +1,8 @@
 /* Astillero 3D: escena, panel de edición, deshacer/rehacer y guardado en Firebase. */
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/OrbitControls.js';
-import {construir, liberar, normalizar, medidas, piezasDe, maxMastiles, POR_DEFECTO, LIMITES, COLORES, CLAVES} from './barco.js';
+import {construir, liberar, normalizar, medidas, piezasDe, maxMastiles, maxManga, maxCubiertas, POR_DEFECTO, LIMITES, COLORES, CLAVES} from './barco.js';
+import {iniciarMinimapa} from './minimapa.js';
 import {FORMAS, cuandoCargue} from './banderas.js';
 import {CATALOGO} from './mascarones.js';
 import {cuandoLleguen, pedirTodas, listas, colorOriginal} from './piezas.js';
@@ -65,7 +66,28 @@ let mar = null;
   escena.add(m); mar = m;
 }
 
-let barco = null, banderas = [], claveTamano = '', autoVista = true;
+let barco = null, banderas = [], claveTamano = '', autoVista = true, version = 0, pintar = true, ultimaObra = 0;
+/* niebla, mar, cámara y sombras según el tamaño del barco; en los de siempre, los valores de siempre */
+let esGrande = false;
+function ambiente(d) {
+  esGrande = !!d.g;
+  control.maxDistance = d.g ? d.L * 4 : 400; control.zoomToCursor = esGrande; control.screenSpacePanning = !esGrande;
+  mar.scale.set(d.g ? Math.max(1, d.L * 8 / 700) : 1, 1, d.g ? Math.max(1, d.L * 8 / 700) : 1);
+  if (!d.g) { camara.near = 0.5; camara.far = 1200; camara.updateProjectionMatrix(); escena.fog.near = 90; escena.fog.far = 320; sol.position.set(30, 50, 22); sol.target.position.set(0, 0, 0); }
+}
+/* en los gigantes, lo cercano y lo lejano de la cámara siguen a la distancia, y las sombras solo se calculan de cerca */
+function ajustarLejania() {
+  const d = barco.userData.medidas, dist = camara.position.distanceTo(control.target);
+  camara.near = Math.max(0.5, dist * 0.01); camara.far = dist * 3 + d.L * 6; camara.updateProjectionMatrix();
+  escena.fog.near = dist + d.L * 0.8; escena.fog.far = dist * 2 + d.L * 4;
+  const sombras = vistaActual !== 'interior' && dist < 220;
+  sol.castShadow = sombras;
+  if (sombras) {
+    const r = 70; sol.target.position.copy(control.target); sol.position.copy(control.target).add(new THREE.Vector3(60, 100, 44));
+    sol.shadow.camera.left = -r; sol.shadow.camera.right = r; sol.shadow.camera.top = r; sol.shadow.camera.bottom = -r;
+    sol.shadow.camera.near = 1; sol.shadow.camera.far = 320; sol.shadow.camera.updateProjectionMatrix();
+  }
+}
 function reconstruir() {
   /* con piezas .glb por llegar se espera a tenerlas todas (cuandoLleguen vuelve a llamar) y mientras tanto se deja el barco que había */
   const faltan = piezasDe(normalizar(est));
@@ -74,6 +96,7 @@ function reconstruir() {
   barco = construir(est, edic ? edic.opciones : {});
   banderas = barco.userData.banderas;
   escena.add(barco);
+  version++; pintar = true; ambiente(barco.userData.medidas);
   interiorNuevo();
   velasFantasma();
   if (edic) edic.alReconstruir();
@@ -81,11 +104,13 @@ function reconstruir() {
   const clave = JSON.stringify([est.eslora, est.manga, est.cubiertas, est.mastiles]);
   if (clave !== claveTamano) { claveTamano = clave; if (autoVista) irA(vistaActual, true); }
   const d = barco.userData.medidas, r = d.L * 0.85;
+  if (d.g) return;
   sol.shadow.camera.left = -r; sol.shadow.camera.right = r; sol.shadow.camera.top = r; sol.shadow.camera.bottom = -r;
   sol.shadow.camera.near = 1; sol.shadow.camera.far = 160; sol.shadow.camera.updateProjectionMatrix();
 }
 function interiorNuevo() {
   if (!barco) return;
+  version++; pintar = true;
   if (barco.userData.interior) { barco.remove(barco.userData.interior); liberar(barco.userData.interior); barco.userData.interior = null; }
   if (vistaActual === 'interior' && inter) { barco.userData.interior = inter.construir(); barco.add(barco.userData.interior); }
 }
@@ -104,14 +129,14 @@ function aplicarVista() {
   if (inter) inter.activar(dentro);
   if (dentro && edic) edic.activar(false);
 }
-cuandoCargue(() => { sucio = true; });
+cuandoCargue(() => { sucio = true; pintar = true; });
 cuandoLleguen(() => { sucio = true; pintarColorMascaron(); });
 let sucio = false;
 
 function ajustar() {
   const c = $('#escena'), w = c.clientWidth, h = c.clientHeight;
   if (!w || !h) return;
-  renderer.setSize(w, h, false); camara.aspect = w / h; camara.updateProjectionMatrix();
+  renderer.setSize(w, h, false); camara.aspect = w / h; camara.updateProjectionMatrix(); pintar = true;
   if (autoVista && barco) irA(vistaActual, true);
 }
 new ResizeObserver(ajustar).observe($('#escena'));
@@ -128,7 +153,8 @@ function encuadrar(caja, dir, margen, puntos) {
     cam.position.copy(c).addScaledVector(v, dist); cam.lookAt(c); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
     return esq.every(p => { const q = p.clone().project(cam); return q.z < 1 && Math.abs(q.x) <= margen && Math.abs(q.y) <= margen; });
   };
-  let lo = 2, hi = 600;
+  let lo = 2, hi = esGrande ? medidas(est).L * 8 : 600;
+  if (esGrande) cam.far = hi * 4;
   for (let i = 0; i < 28; i++) { const m = (lo + hi) / 2; if (cabe(m)) hi = m; else lo = m; }
   return {p: c.clone().addScaledVector(v, hi), t: c};
 }
@@ -146,6 +172,10 @@ function posicionesVista(nombre) {
   if (nombre === 'proa') {
     const pr = new THREE.Box3(new THREE.Vector3(d.L / 2 - 2, 0.3, -d.B * 0.35), new THREE.Vector3(d.L / 2 + d.B * 0.4 + d.L * 0.08 + 1, d.deckY + d.hf + 3, d.B * 0.35));
     return encuadrar(pr, [0.55, 0.15, 1.0], m);
+  }
+  if (d.g) {
+    const x = d.L / 2 + d.B * 0.05, arriba = d.deckY + Math.min(d.mastil, d.L * 0.3);
+    return encuadrar(new THREE.Box3(new THREE.Vector3(-x, 0, -d.B / 2), new THREE.Vector3(x, arriba, d.B / 2)), DIR[nombre] || DIR.exterior, m);
   }
   /* se usan los vértices reales (no la caja) para que el barco llene la pantalla; el centro es el de la caja sobre el agua */
   const pts = [], caja = new THREE.Box3();
@@ -174,12 +204,29 @@ function velasFantasma() {
   const m = barco.userData.velas.material, f = vistaActual === 'cubierta' || vistaActual === 'planta';
   m.transparent = f; m.opacity = f ? 0.14 : 1; m.depthWrite = !f; m.needsUpdate = true;
   barco.userData.velas.castShadow = !f;
+  pintar = true;
 }
 document.addEventListener('click', ev => {
   const b = ev.target.closest('[data-vista]');
   if (b && !b.disabled) irA(b.dataset.vista);
 });
 control.addEventListener('start', () => { baja = null; autoVista = false; });
+control.addEventListener('change', () => { pintar = true; });
+/* llevar la cámara a un punto de la cubierta que se ve (minimapa y buscador de habitaciones) */
+function moverA(x, z, dist) {
+  const d = barco.userData.medidas;
+  const y = vistaActual === 'interior' ? (contextoInt(est).decks.find(k => k.c === inter.cubierta()) || {y: d.deckY}).y : d.deckY;
+  const t = new THREE.Vector3(Math.max(-d.L / 2, Math.min(d.L / 2, x)), y, Math.max(-d.B / 2, Math.min(d.B / 2, z)));
+  const v = camara.position.clone().sub(control.target);
+  if (dist) v.setLength(dist);
+  autoVista = false; baja = null; pintar = true;
+  if (dist) baja = {ini: [camara.position.clone(), control.target.clone()], fin: [t.clone().add(v), t], t0: performance.now(), dur: 600};
+  else { camara.position.copy(t).add(v); control.target.copy(t); }
+}
+function foco() {
+  const dist = camara.position.distanceTo(control.target);
+  return {x: control.target.x, z: control.target.z, r: Math.round(Math.max(30, Math.min(90, dist * 0.7)))};
+}
 
 /* ---- bucle ---- */
 const reloj = new THREE.Clock();
@@ -192,17 +239,27 @@ function bucle() {
     camara.position.lerpVectors(baja.ini[0], baja.fin[0], e); control.target.lerpVectors(baja.ini[1], baja.fin[1], e);
     if (k >= 1) baja = null;
   }
-  if (sucio) { sucio = false; sucioInt = false; reconstruir(); }
+  /* un gigante tarda en rehacerse: mientras se arrastra un deslizador, como mucho unas veces por segundo */
+  if (sucio && !(esGrande && base != null && performance.now() - ultimaObra < 250)) { sucio = false; sucioInt = false; reconstruir(); ultimaObra = performance.now(); }
   else if (sucioInt) { sucioInt = false; interiorNuevo(); }
   if (barco) {
-    const k = (edic && edic.activo()) || vistaActual === 'interior' ? 0 : 1;      // al editar la cubierta el barco no se balancea
+    const k = (edic && edic.activo()) || vistaActual === 'interior' || esGrande ? 0 : 1;      // al editar la cubierta el barco no se balancea
     barco.position.y = Math.sin(t * 1.1) * 0.05 * k; barco.rotation.x = Math.sin(t * 0.7) * 0.012 * k; barco.rotation.z = Math.sin(t * 0.9) * 0.008 * k;
     for (const b of banderas) b.actualizar(t);
   }
   control.update();
-  renderer.render(escena, camara);
+  if (barco && esGrande) {
+    ajustarLejania();
+    if (barco.userData.actualizar(camara, lienzo.clientHeight, movil, vistaActual === 'interior' ? planoCorte.constant : null)) pintar = true;
+    if (inter) inter.revisarFoco();
+    if (edic) edic.cuadro();
+  }
+  /* un barco gigante no se balancea: solo se redibuja si algo cambia (y unas veces por segundo, por las banderas) */
+  if (!esGrande || pintar || performance.now() - ultimoDibujo > 120) { renderer.render(escena, camara); ultimoDibujo = performance.now(); pintar = false; }
   if (inter) inter.cuadro();
+  if (mini && barco) mini.dibujar();
 }
+let ultimoDibujo = 0, mini = null;
 
 /* ================= guardado, deshacer y rehacer ================= */
 function estadoGuardado(txt, clase) { const e = $('#estado'); e.textContent = txt; e.className = 'ast-estado ' + (clase || ''); }
@@ -210,6 +267,7 @@ let avisoT = null;
 function aviso(txt) { estadoGuardado(txt); clearTimeout(avisoT); avisoT = setTimeout(() => { if (!sinGuardar) estadoGuardado(''); }, 3500); }
 function programarGuardado() {
   sinGuardar = true; estadoGuardado('Guardando…');
+  pintar = true;
   clearTimeout(temporizador);
   temporizador = setTimeout(async () => {
     temporizador = null;
@@ -288,11 +346,14 @@ function pintarPanel() {
   const p = $('#panel'), ed = editor();
   if (!p.dataset.crew || p.dataset.crew !== crew + (ed ? 1 : 0)) {
     p.dataset.crew = crew + (ed ? 1 : 0);
-    const ctl = (k, nombre, extra) => '<label class="fila"><span>' + nombre + '</span><input type="range" data-n="' + k + '" min="' + LIMITES[k][0] + '" max="' + LIMITES[k][1] + '" step="1"><output data-o="' + k + '"></output></label>';
+    const ctl = (k, nombre) => '<label class="fila"><span>' + nombre + '</span><input type="range" data-n="' + k + '" min="' + LIMITES[k][0] + '" max="' + LIMITES[k][1] + '" step="1"><output data-o="' + k + '"></output></label>';
+    /* eslora y manga: deslizador logarítmico (preciso en los pequeños y en los enormes), con −/+ y casilla de 1 en 1 m */
+    const ctlLog = (k, nombre) => '<div class="fila larga"><span>' + nombre + '</span><input type="range" data-n="' + k + '" data-log min="0" max="1000" step="1" aria-label="' + nombre + '">' +
+      '<span class="paso"><button type="button" data-paso="' + k + ',-1" aria-label="Un metro menos">−</button><input type="number" data-num="' + k + '" min="' + LIMITES[k][0] + '" max="' + LIMITES[k][1] + '" step="1" inputmode="numeric" aria-label="' + nombre + ' en metros"><button type="button" data-paso="' + k + ',1" aria-label="Un metro más">+</button></span></div>';
     p.innerHTML = (ed ? '' : '<p class="ast-nota">Solo lectura: puedes girar la cámara, pero para cambiar el barco hay que iniciar sesión con una cuenta de editor.</p>') +
       '<fieldset ' + (ed ? '' : 'disabled') + '>' +
       '<details open><summary>Barco</summary><label class="fila"><span>Nombre</span><input type="text" data-n="nombre" maxlength="60" placeholder="Nombre del barco"></label></details>' +
-      '<details open><summary>Tamaño</summary>' + ctl('eslora', 'Eslora (largo)') + ctl('manga', 'Manga (ancho)') + ctl('cubiertas', 'Cubiertas interiores') + ctl('mastiles', 'Mástiles') + '</details>' +
+      '<details open><summary>Tamaño</summary>' + ctlLog('eslora', 'Eslora (largo)') + ctlLog('manga', 'Manga (ancho)') + ctl('cubiertas', 'Cubiertas interiores') + ctl('mastiles', 'Mástiles') + '</details>' +
       '<details open><summary>Colores</summary><div class="colores">' + COLORES.map(([k, n]) => '<label><input type="color" data-c="' + k + '"><span>' + n + '</span></label>').join('') + '</div></details>' +
       '<details open><summary>Bandera</summary><div class="bandera"><button type="button" class="simbolo" data-a="simbolo" title="Elegir símbolo"></button>' +
       '<label><input type="color" data-b="color"><span>Símbolo</span></label><label><input type="color" data-b="fondo"><span>Fondo</span></label>' +
@@ -311,18 +372,37 @@ function pintarPanel() {
       p.querySelector('.cat-cub').append(catCub.el);
     }
   }
-  p.querySelectorAll('input[data-n]').forEach(i => { if (document.activeElement !== i) i.value = est[i.dataset.n]; });
+  pintarTamano();
+  p.querySelectorAll('input[data-n]:not([data-log])').forEach(i => { if (document.activeElement !== i) i.value = est[i.dataset.n]; });
   p.querySelectorAll('[data-o]').forEach(o => { o.textContent = est[o.dataset.o]; });
   p.querySelectorAll('input[data-c]').forEach(i => { i.value = est.colores[i.dataset.c]; });
   p.querySelectorAll('[data-b]').forEach(i => { i.value = est.bandera[i.dataset.b]; });
   p.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', b.dataset.m === est.mascaron.tipo));
   pintarColorMascaron();
-  const sm = p.querySelector('input[data-n=mastiles]'); if (sm) sm.max = maxMastiles(est.eslora);
   const bo = p.querySelector('[data-a=mc-orig]'); bo.disabled = !est.mascaron.color; bo.style.opacity = est.mascaron.color ? 1 : 0.5;
   if (edic) edic.ui();
   if (inter) inter.ui();
   pintarHerencia();
   p.querySelector('.simbolo').innerHTML = window.Iconos ? Iconos.casilla(est.bandera.icono, 'tropas', 'ico-grande') : '';
+}
+const aLog = (k, v) => Math.round(1000 * Math.log(v / LIMITES[k][0]) / Math.log(LIMITES[k][1] / LIMITES[k][0]));
+const deLog = (k, p) => Math.round(LIMITES[k][0] * Math.pow(LIMITES[k][1] / LIMITES[k][0], p / 1000));
+/* los topes dependen de la eslora */
+function pintarTamano() {
+  const p = $('#panel');
+  for (const i of p.querySelectorAll('input[data-log]')) if (document.activeElement !== i) i.value = aLog(i.dataset.n, est[i.dataset.n]);
+  for (const i of p.querySelectorAll('input[data-num]')) if (document.activeElement !== i) i.value = est[i.dataset.num];
+  const sm = p.querySelector('input[data-n=mastiles]'); if (sm) { sm.max = maxMastiles(est.eslora); sm.value = est.mastiles; }
+  const sc = p.querySelector('input[data-n=cubiertas]'); if (sc) { sc.max = maxCubiertas(est.eslora); sc.value = est.cubiertas; }
+  p.querySelectorAll('[data-o]').forEach(o => { o.textContent = est[o.dataset.o]; });
+}
+/* cambia una medida y recorta las que dependen de la eslora, partiendo de cómo estaban al empezar el gesto (al volver atrás, vuelven) */
+function ponerMedida(e, k, v) {
+  const antes = base ? JSON.parse(base) : e;
+  e[k] = Math.max(LIMITES[k][0], Math.min(LIMITES[k][1], v));
+  e.manga = Math.min(k === 'manga' ? e.manga : antes.manga, maxManga(e.eslora));
+  e.cubiertas = Math.min(k === 'cubiertas' ? e.cubiertas : antes.cubiertas, maxCubiertas(e.eslora));
+  e.mastiles = Math.min(k === 'mastiles' ? e.mastiles : antes.mastiles, maxMastiles(e.eslora));
 }
 const panel = $('#panel');
 /* el color propio del modelo solo se sabe cuando ha llegado: se vuelve a poner al cargar cada pieza */
@@ -332,17 +412,19 @@ function pintarColorMascaron() {
 }
 panel.addEventListener('input', ev => {
   const i = ev.target;
-  if (i.dataset.n) tocar(e => { e[i.dataset.n] = i.type === 'range' ? +i.value : i.value; e.mastiles = Math.min(e.mastiles, maxMastiles(e.eslora)); });
+  if (i.dataset.n) tocar(e => { if (i.type === 'range') ponerMedida(e, i.dataset.n, i.hasAttribute('data-log') ? deLog(i.dataset.n, +i.value) : +i.value); else e[i.dataset.n] = i.value; });
   else if (i.dataset.c) tocar(e => { e.colores[i.dataset.c] = i.value; });
   else if (i.dataset.b) tocar(e => { e.bandera[i.dataset.b] = i.value; });
   else if (i.dataset.mc) tocar(e => { e.mascaron.color = i.value; });
   else return;
-  panel.querySelectorAll('[data-o]').forEach(o => { o.textContent = est[o.dataset.o]; });
+  pintarTamano();
 });
-panel.addEventListener('change', ev => { if (ev.target.dataset.n || ev.target.dataset.c || ev.target.dataset.b || ev.target.dataset.mc) { confirmar(); pintarPanel(); } });
+panel.addEventListener('change', ev => { if (ev.target.dataset.num && editor()) { const v = Math.round(+ev.target.value); if (v) { tocar(e => { ponerMedida(e, ev.target.dataset.num, v); }); confirmar(); } pintarPanel(); return; } if (ev.target.dataset.n || ev.target.dataset.c || ev.target.dataset.b || ev.target.dataset.mc) { confirmar(); pintarPanel(); } });
 panel.addEventListener('click', async ev => {
   const m = ev.target.closest('[data-m]');
   if (m && editor()) { tocar(e => { e.mascaron.tipo = m.dataset.m; }); confirmar(); pintarPanel(); return; }
+  const paso = ev.target.closest('[data-paso]');
+  if (paso && editor()) { const [k, n] = paso.dataset.paso.split(','); tocar(e => { ponerMedida(e, k, e[k] + +n); }); confirmar(); pintarPanel(); return; }
   const el = ev.target.closest('[data-el]');
   if (el && editor()) { edic.elegirTipo(el.dataset.el); return; }
   const ac = ev.target.closest('[data-a]');
@@ -498,7 +580,8 @@ function convertirAntiguas() {
 edic = iniciarEdicion({lienzo, camara, control, barco: () => barco, est: () => est, tocar, confirmar, editor, irA, aviso, vista: () => vistaActual,
   marcarSucio: () => { sucio = true; }, usado: t => { if (catCub) catCub.usado(t); }});
 inter = iniciarInterior({lienzo, camara, control, barco: () => barco, est: () => est, tocarInt, confirmar, editor, aviso, personas: () => personas, personasListas: () => personasListas,
-  marcarSucioInt: () => { sucioInt = true; }, cambioCubierta: () => { aplicarVista(); sucioInt = true; irA('interior'); }});
+  marcarSucioInt: () => { sucioInt = true; }, cambioCubierta: () => { aplicarVista(); sucioInt = true; irA('interior'); }, foco, irPunto: moverA});
+mini = iniciarMinimapa({zona: $('#escena'), camara, control, est: () => est, vista: () => vistaActual, cubierta: () => inter.cubierta(), sala: () => inter.seleccionada(), version: () => version, mover: moverA});
 await pedirTodas(piezasDe(normalizar(est)));
 pintarTripus(); pintarPanel(); botones(); ajustar(); reconstruir(); irA(new URLSearchParams(location.search).get('vista') || 'exterior', true); bucle();
 datos.iniciar(() => { pintarSesion(); cambiarCrew(crew); })

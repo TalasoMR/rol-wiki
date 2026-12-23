@@ -32,8 +32,8 @@ export function zonas(e) {
   /* el alcázar y el castillo tienen el frente retranqueado 0,55 m, y la cubierta principal gana ese espacio (NOTAS_CASCO.md) */
   return {
     p: {id: 'p', y: d.deckY, ancla: d.xP, min: d.xP - 0.55, max: d.xF + 0.55},
-    a: {id: 'a', y: d.deckY + d.hp, ancla: d.xP, min: d.xP - 3.39, max: d.xP - 0.55},
-    c: {id: 'c', y: d.deckY + d.hf, ancla: d.xF, min: d.xF + 0.55, max: d.xF + 4.0}
+    a: {id: 'a', y: d.deckY + d.hp, ancla: d.xP, min: d.xP - (d.g ? 3.1 * d.kx : 3.39), max: d.xP - 0.55},
+    c: {id: 'c', y: d.deckY + d.hf, ancla: d.xF, min: d.xF + 0.55, max: d.xF + (d.g ? 4.0 * d.kx : 4.0)}
   };
 }
 /* casillas en las que no se puede colocar nada: escaleras (metidas en las cubiertas altas), mástiles y bitas del bauprés */
@@ -41,15 +41,15 @@ function bloqueos(e, d, Z) {
   const r = [];                                     // rectángulos {zona, x0, x1, z0, z1}
   r.push({z: 'a', x0: d.xP - 1.56, x1: d.xP, z0: -0.8, z1: 0.8}, {z: 'c', x0: d.xF, x1: d.xF + 1.30, z0: -0.8, z1: 0.8});
   for (const m of mastilesDe(e, d)) {
-    const rm = 0.5, zona = m.x < d.xP ? 'a' : m.x > d.xF ? 'c' : 'p';
-    r.push({z: zona, x0: m.x - rm, x1: m.x + rm, z0: -rm, z1: rm});
+    const rm = d.g ? m.rm + 0.2 : 0.5, zona = m.x < d.xP ? 'a' : m.x > d.xF ? 'c' : 'p', mz = m.z || 0;
+    r.push({z: zona, x0: m.x - rm, x1: m.x + rm, z0: mz - rm, z1: mz + rm});
   }
-  r.push({z: 'c', x0: d.xF + 2.4, x1: d.L, z0: -0.5, z1: 0.5});    // bitas y raíz del bauprés
+  r.push({z: 'c', x0: d.g ? d.xF + 3.05 * d.kx - 1 : d.xF + 2.4, x1: d.L, z0: -0.5, z1: 0.5});    // bitas y raíz del bauprés
   return r;
 }
 export function contexto(est) {
   const e = normalizar(est), d = medidas(e), Z = zonas(e), B = bloqueos(e, d, Z);
-  const util = x => semiancho(e, x) * 0.93;
+  const util = d.g ? x => semiancho(e, x) : x => semiancho(e, x) * 0.93;
   /* ¿cabe la casilla (i, j) de la zona? */
   const casilla = (zona, i, j) => {
     const z = Z[zona], x0 = z.ancla + i, x1 = x0 + 1;
@@ -78,11 +78,16 @@ export function centro(ctx, el) {
   const [wx, wz] = huella(el.t, el.g), z = ctx.Z[el.z];
   return new THREE.Vector3(z.ancla + el.i + wx / 2, z.y, el.j + wz / 2);
 }
-/* todas las casillas válidas de una zona (para dibujar la cuadrícula) */
-export function casillasValidas(ctx, zona) {
+/* todas las casillas válidas de una zona (para dibujar la cuadrícula); en los barcos gigantes, solo las de alrededor de `cerca` {x, z, r} */
+export function casillasValidas(ctx, zona, cerca) {
   const z = ctx.Z[zona], out = [];
-  for (let i = Math.floor(z.min - z.ancla) - 1; i <= Math.ceil(z.max - z.ancla) + 1; i++)
-    for (let j = -Math.ceil(ctx.d.B / 2) - 1; j <= Math.ceil(ctx.d.B / 2); j++) if (ctx.casilla(zona, i, j)) out.push([i, j]);
+  let i0 = Math.floor(z.min - z.ancla) - 1, i1 = Math.ceil(z.max - z.ancla) + 1, j0 = -Math.ceil(ctx.d.B / 2) - 1, j1 = Math.ceil(ctx.d.B / 2);
+  if (cerca) {
+    i0 = Math.max(i0, Math.floor(cerca.x - cerca.r - z.ancla)); i1 = Math.min(i1, Math.ceil(cerca.x + cerca.r - z.ancla));
+    j0 = Math.max(j0, Math.floor(cerca.z - cerca.r)); j1 = Math.min(j1, Math.ceil(cerca.z + cerca.r));
+  }
+  for (let i = i0; i <= i1; i++)
+    for (let j = j0; j <= j1; j++) if (ctx.casilla(zona, i, j)) out.push([i, j]);
   return out;
 }
 

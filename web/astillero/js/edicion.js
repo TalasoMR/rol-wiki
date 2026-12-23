@@ -60,7 +60,7 @@ export function iniciarEdicion(X) {
       const ctx = contexto(X.est()), v = [];
       for (const zid of ['a', 'p', 'c']) {
         const z = ctx.Z[zid], y = z.y + 0.04;
-        for (const [i, j] of casillasValidas(ctx, zid)) {
+        for (const [i, j] of casillasValidas(ctx, zid, centroRejilla())) {
           const x0 = z.ancla + i, x1 = x0 + 1;
           v.push(x0, y, j, x1, y, j, x1, y, j, x1, y, j + 1, x1, y, j + 1, x0, y, j + 1, x0, y, j + 1, x0, y, j);
         }
@@ -78,6 +78,17 @@ export function iniciarEdicion(X) {
   }
   function quitarCapa() {
     if (capa) { capa.parent && capa.parent.remove(capa); capa.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); capa = null; }
+  }
+
+  /* en los barcos gigantes la cuadrícula solo se dibuja alrededor de donde se mira, y se rehace al desplazarse */
+  let rejilla = null;
+  function centroRejilla() {
+    if (!X.barco().userData.medidas.g) return rejilla = null;
+    return rejilla = {x: X.control.target.x, z: X.control.target.z, r: 30};
+  }
+  function cuadro() {
+    if (!activo || !rejilla || arr) return;
+    if (Math.hypot(X.control.target.x - rejilla.x, X.control.target.z - rejilla.z) > 10) dibujarCapa();
   }
 
   /* ---------- fantasma (lo que se va a colocar o se está arrastrando) ---------- */
@@ -233,7 +244,7 @@ export function iniciarEdicion(X) {
   });
 
   return {
-    opciones, activar, elegirTipo, vaciar, ui, rotar, borrar,
+    opciones, activar, elegirTipo, vaciar, ui, rotar, borrar, cuadro,
     activo: () => activo,
     colocando: () => colocando,
     alReconstruir() {

@@ -5,7 +5,7 @@ import {MUEBLES} from './muebles.js';
 export const porMueble = Object.fromEntries(MUEBLES.map(m => [m.tipo, m]));
 export const PLANOS = new Set(['alfombra_2x2', 'alfombra_3x2']);                        // se pisan con todo
 export const ENCIMA = new Set(['farol_mesa', 'lampara_techo']);                          // cuelgan o van sobre otro mueble
-export const LIMITE_SALA = 12;
+export const LIMITE_SALA = 40;
 
 /* tamaño en casillas según el giro (0-3) */
 export const huellaM = (t, g) => { const m = porMueble[t]; return m.pared ? [1, 1] : (g % 2 ? [m.fz, m.fx] : [m.fx, m.fz]); };
