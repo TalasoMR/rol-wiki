@@ -481,6 +481,10 @@
    "clase": "Guerrero, Estratega, Ladrón",
    "duda": true
   },
+  "p-gemma": {
+   "clase": "Aldeana",
+   "duda": false
+  },
   "p-genny": {
    "clase": "Boticaria, Clérigo",
    "duda": false
@@ -665,6 +669,10 @@
    "clase": "Comandante de guerra, Estratega",
    "duda": false
   },
+  "p-kaneli": {
+   "clase": "Erudito, Estratega",
+   "duda": false
+  },
   "p-karlach": {
    "clase": "Guerrera, Tanque, Cocinera, Herrera",
    "duda": false
@@ -841,6 +849,10 @@
    "clase": "Montura",
    "duda": false
   },
+  "p-medlii": {
+   "clase": "Erudita, Unidad aérea",
+   "duda": false
+  },
   "p-melia": {
    "clase": "Maga, Support",
    "duda": false
@@ -875,6 +887,10 @@
   },
   "p-miyabi": {
    "clase": "Curandera, Bailarina",
+   "duda": false
+  },
+  "p-mogamett": {
+   "clase": "Erudito, Mago, Maestro",
    "duda": false
   },
   "p-monica": {
@@ -1203,6 +1219,10 @@
   },
   "p-tauro": {
    "clase": "Erudito, Cartógrafo",
+   "duda": false
+  },
+  "p-teba": {
+   "clase": "Arquero, Unidad aérea",
    "duda": false
   },
   "p-teddie": {

@@ -175,6 +175,12 @@
       "tipo": "grupo",
       "hijos": [
        {
+        "id": "p-mogamett",
+        "nombre": "Mogamett",
+        "tipo": "persona",
+        "retrato": "img/p-mogamett.webp"
+       },
+       {
         "id": "p-valda",
         "nombre": "Valda",
         "tipo": "persona",
@@ -1246,6 +1252,12 @@
         "retrato": "img/p-dunban.webp"
        },
        {
+        "id": "p-gemma",
+        "nombre": "Gemma",
+        "tipo": "persona",
+        "retrato": "img/p-gemma.webp"
+       },
+       {
         "id": "p-reyn",
         "nombre": "Reyn",
         "tipo": "persona",
@@ -1670,10 +1682,10 @@
         "retrato": "img/p-long.webp"
        },
        {
-        "id": "p-zeon",
-        "nombre": "Zeon",
+        "id": "p-zenon",
+        "nombre": "Zenon",
         "tipo": "persona",
-        "retrato": "img/p-zeon.webp"
+        "retrato": "img/p-zenon.webp"
        }
       ]
      },
@@ -2343,6 +2355,13 @@
       "tipo": "grupo",
       "hijos": [
        {
+        "id": "p-castti",
+        "nombre": "Castti",
+        "tipo": "persona",
+        "retrato": "img/p-castti.webp",
+        "estado": "muerta"
+       },
+       {
         "id": "p-kasumi",
         "nombre": "Kasumi",
         "tipo": "persona",
@@ -2487,16 +2506,40 @@
         "retrato": "img/p-harth.webp"
        },
        {
+        "id": "p-kaneli",
+        "nombre": "Kaneli",
+        "tipo": "persona",
+        "retrato": "img/p-kaneli.webp"
+       },
+       {
+        "id": "p-medlii",
+        "nombre": "Medlii",
+        "tipo": "persona",
+        "retrato": "img/p-medlii.webp"
+       },
+       {
         "id": "p-nyel",
         "nombre": "Nyel",
         "tipo": "persona",
         "retrato": "img/p-nyel.webp"
        },
        {
+        "id": "p-pinnec",
+        "nombre": "Pinnec",
+        "tipo": "persona",
+        "retrato": "img/p-pinnec.webp"
+       },
+       {
         "id": "p-revali",
         "nombre": "Revali",
         "tipo": "persona",
         "retrato": "img/p-revali.webp"
+       },
+       {
+        "id": "p-teba",
+        "nombre": "Teba",
+        "tipo": "persona",
+        "retrato": "img/p-teba.webp"
        }
       ]
      }
@@ -5323,6 +5366,12 @@
    {
     "id": "p-termi",
     "nombre": "Termi",
+    "tipo": "persona",
+    "retrato": null
+   },
+   {
+    "id": "p-thalia",
+    "nombre": "Thalía",
     "tipo": "persona",
     "retrato": null
    },

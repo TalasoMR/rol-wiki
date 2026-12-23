@@ -312,6 +312,18 @@
     "Linhart",
     "Adrestia"
    ]
+  },
+  {
+   "nombre": "Pueblo Peña Labria",
+   "alias": ["Peñalabria"],
+   "fuente": "Apuntes German",
+   "resumen": "Donde estaban los recuerdos que un abuelo de Dasu dejó para él, Jassy y Dago. Ahora está destruida, aunque algunas cosas han cambiado.",
+   "datos": {},
+   "relacionados": [
+    "Dasu",
+    "Jassy",
+    "Dago"
+   ]
   }
  ],
  "objetos": [
@@ -452,6 +464,40 @@
    "relacionados": [
     "Capitán Sanada",
     "Talaso"
+   ]
+  },
+  {
+   "nombre": "Libro de la Sonrisa Dorada",
+   "alias": [],
+   "fuente": "Apuntes German",
+   "resumen": "Libro que Dago buscaba. En apariencia es un cuento infantil medieval: un superhombre de sonrisa dorada, algo torpe, y un personaje oscuro, Ñeñoño, que lo atormenta. Al final entra en un huevo blanco y ve pantallas con un ovni y la firma «Zenon». Con él venía un blog de notas que solo debe abrir Osvald.",
+   "datos": {},
+   "relacionados": [
+    "Dago",
+    "Dasu",
+    "Osvald"
+   ]
+  },
+  {
+   "nombre": "Anillo del cofre de Dago",
+   "alias": [],
+   "fuente": "Apuntes German",
+   "resumen": "Anillo que, al parecer, podría controlar el poder del fragmento de la fuerza (?).",
+   "datos": {},
+   "relacionados": [
+    "Dago",
+    "Dasu"
+   ]
+  },
+  {
+   "nombre": "Pendientes de Rauru",
+   "alias": [],
+   "fuente": "Apuntes German",
+   "resumen": "Diez pendientes de Rauru, el dios del tiempo ya fallecido, que Dasu recibe en Peñalabria.",
+   "datos": {},
+   "relacionados": [
+    "Rauru",
+    "Dasu"
    ]
   }
  ],
@@ -780,6 +826,39 @@
     "Linhart",
     "Arundel"
    ]
+  },
+  {
+   "nombre": "Zenobia sale a matar a Judal",
+   "alias": [],
+   "fecha": "",
+   "arco": "c3-despues",
+   "arco_orden": 1,
+   "fuente": "Apuntes Tala y German",
+   "resumen": "Talaso reúne a su tripulación porque son demasiados. Adenine vuelve con los Piratas Xandria y Zenobia acepta ir a matar a Judal a condición de llevarse a Donnel.",
+   "datos": {},
+   "relacionados": [
+    "Talaso",
+    "Zenobia",
+    "Donnel",
+    "Adenine",
+    "Judal"
+   ]
+  },
+  {
+   "nombre": "Los cofres de Peñalabria",
+   "alias": [],
+   "fecha": "",
+   "arco": "c3-despues",
+   "arco_orden": 2,
+   "fuente": "Apuntes German",
+   "resumen": "Dasu abre los cofres que les dejaron: conoce su nombre real y el origen de Jassy y de Dago.",
+   "datos": {},
+   "relacionados": [
+    "Dasu",
+    "Jassy",
+    "Dago",
+    "Peñalabria"
+   ]
   }
  ],
  "dioses": [
@@ -896,22 +975,22 @@
   {
    "id": "talaso",
    "nombre": "Talaso",
-   "resumen": "Uno de los cuatro protagonistas, capitán de los Revolucionarios de las Sombras. Portador de un fragmento heredado, lucha con dos katanas. Estudia en las Águilas Negras, se alía con Adrestia, despierta su fragmento al escapar de su ejecución en Galópolis y busca el Elíseo, como quiso su padre. En los Juegos de Zenobia atraviesa el laberinto del minotauro y suma a Zenobia a su tripulación."
+   "resumen": "Uno de los cuatro protagonistas, capitán de los Revolucionarios de las Sombras. Portador de un fragmento heredado, lucha con dos katanas. Estudia en las Águilas Negras, se alía con Adrestia, despierta su fragmento al escapar de su ejecución en Galópolis y busca el Elíseo, como quiso su padre. En los Juegos de Zenobia atraviesa el laberinto del minotauro y suma a Zenobia a su tripulación. Después despide por un tiempo a Adenine y manda a Zenobia a matar a Judal."
   },
   {
    "id": "dago",
    "nombre": "Dago",
-   "resumen": "Uno de los cuatro protagonistas, capitán de la Sonrisa Dorada y nieto de Osvald. Gana la Rama Iris en Octagonia, reúne a Alibaba, Servando, Tressa, Ringabel y Dave, pasa por los Ciervos Dorados, lucha por Faerghus en la guerra, se casa con Lysithea y firma un contrato con Efreet. Despierta su forma final contra los Torna; muere en la prueba del Gigante y su tripulación quiere revivirlo."
+   "resumen": "Uno de los cuatro protagonistas, capitán de la Sonrisa Dorada y nieto de Osvald. Gana la Rama Iris en Octagonia, reúne a Alibaba, Servando, Tressa, Ringabel y Dave, pasa por los Ciervos Dorados, lucha por Faerghus en la guerra, se casa con Lysithea y firma un contrato con Efreet. Despierta su forma final contra los Torna; muere en la prueba del Gigante y su tripulación quiere revivirlo. Una carta de su cofre habla de Dave como su padre (?), de su madre Castti y de una hermana."
   },
   {
    "id": "dasu",
    "nombre": "Dasu",
-   "resumen": "Uno de los cuatro protagonistas, al frente del Reino de Cuernoburgo. Príncipe de Cuernoburgo (?) y portador del fragmento del tiempo, puede leer el pasado de otros. Levanta de nuevo su reino con ayuda de los tieflings, estudia en los Leones Azules, lucha por Faerghus, libera gladiadores en Brodia y regresa solo de las pruebas de Zenobia."
+   "resumen": "Uno de los cuatro protagonistas, al frente del Reino de Cuernoburgo. Príncipe de Cuernoburgo (?) y portador del fragmento del tiempo, puede leer el pasado de otros. Levanta de nuevo su reino con ayuda de los tieflings, estudia en los Leones Azules, lucha por Faerghus, libera gladiadores en Brodia y regresa solo de las pruebas de Zenobia. En Peñalabria descubre que su nombre real es Dasu Wolfort y que su padre sigue vivo."
   },
   {
    "id": "jassy",
    "nombre": "Jassy",
-   "resumen": "Uno de los cuatro protagonistas, capitán de la Tripulación del Sol. Pacta con Aladdin, aprende a curar, rescata a Jade y a Drake, salva a la Sonrisa Dorada en la revuelta de Galópolis y consigue con Dasu la Rama Iris. En los Juegos de Zenobia unos piratas lo matan (?) y Takaya se queda su fragmento."
+   "resumen": "Uno de los cuatro protagonistas, capitán de la Tripulación del Sol. Pacta con Aladdin, aprende a curar, rescata a Jade y a Drake, salva a la Sonrisa Dorada en la revuelta de Galópolis y consigue con Dasu la Rama Iris. En los Juegos de Zenobia unos piratas lo matan (?) y Takaya se queda su fragmento. Una carta de su cofre revela que no es humano y que es nieto de Aladdin."
   }
  ],
  "tripulaciones": [
@@ -921,7 +1000,7 @@
     "Revolucionarios de las Sombras"
    ],
    "fuente": "Apuntes Tala y German",
-   "resumen": "Los Revolucionarios de las Sombras, una de las cuatro tripulaciones protagonistas, capitaneada por Talaso. Nacen como grupo en Trophop, navegan en el barco que fue del capitán Sanada y acaban los Juegos de Zenobia con Zelkov, Revali y Zenobia junto a su capitán."
+   "resumen": "Los Revolucionarios de las Sombras, una de las cuatro tripulaciones protagonistas, capitaneada por Talaso. Nacen como grupo en Trophop, navegan en el barco que fue del capitán Sanada y acaban los Juegos de Zenobia con Zelkov, Revali y Zenobia junto a su capitán. Luego Adenine vuelve con los Xandria y Zenobia se marcha con Donnel a matar a Judal."
   },
   {
    "nombre": "Tripulación de Dago (Sonrisa Dorada)",

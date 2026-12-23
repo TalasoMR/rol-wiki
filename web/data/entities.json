@@ -19,13 +19,13 @@
      "subgrupo_id": null
     }
    ],
-   "resumen": "Uno de los cuatro protagonistas, capitán de los Revolucionarios de las Sombras. Portador de un fragmento heredado, lucha con dos katanas. Estudia en las Águilas Negras, se alía con Adrestia, despierta su fragmento al escapar de su ejecución en Galópolis y busca el Elíseo, como quiso su padre. En los Juegos de Zenobia atraviesa el laberinto del minotauro y suma a Zenobia a su tripulación.",
+   "resumen": "Uno de los cuatro protagonistas, capitán de los Revolucionarios de las Sombras. Portador de un fragmento heredado, lucha con dos katanas. Estudia en las Águilas Negras, se alía con Adrestia, despierta su fragmento al escapar de su ejecución en Galópolis y busca el Elíseo, como quiso su padre. En los Juegos de Zenobia atraviesa el laberinto del minotauro y suma a Zenobia a su tripulación. Después despide por un tiempo a Adenine y manda a Zenobia a matar a Judal.",
    "datos": {
     "Raza/clase": "Espadachín de dos katanas (Apuntes Tala); portador de fragmento (velocidad (?), Apuntes German)",
     "Rol": "Capitán de los Revolucionarios de las Sombras; protagonista",
     "Relaciones": "Hermano de Sinbad (Apuntes German); padre Bard (Apuntes German); amigo de Zelkov; aliado de Edelgard; Águilas Negras; pareja de Dorothea (Apuntes German)",
     "Primera aparición": "Apuntes German: Cap 0",
-    "Datos clave": "6 vida, 5 daño, evasión 13, armadura ligera, katanas de Hoshido, Trueno/Sobrecarga eléctrica (fuente antigua). De Megalópolis; a los 9 años recibe el fragmento heredado; a los 16 va a Nebal con Kassim y Zainab, entra en el escuadrón del Kan Azor y lo descubren como fragmento; huye (Apuntes German). Padre venció a un fragmento intentando llegar al Elíseo; su última voluntad fue llegar. Objetivos: conquistar Nebal (fuente antigua) y llegar al Elíseo. Despierta fragmento en Remire y en Galópolis. Visión: pelo blanco, katanas moradas, decidir matar a Edelgard o Aedelgard"
+    "Datos clave": "6 vida, 5 daño, evasión 13, armadura ligera, katanas de Hoshido, Trueno/Sobrecarga eléctrica (fuente antigua). De Megalópolis; a los 9 años recibe el fragmento heredado; a los 16 va a Nebal con Kassim y Zainab, entra en el escuadrón del Kan Azor y lo descubren como fragmento; huye (Apuntes German). Padre venció a un fragmento intentando llegar al Elíseo; su última voluntad fue llegar. Objetivos: conquistar Nebal (fuente antigua) y llegar al Elíseo. Despierta fragmento en Remire y en Galópolis. Visión: pelo blanco, katanas moradas, decidir matar a Edelgard o Aedelgard. Reúne a su gente porque son demasiados: despide por un tiempo a Adenine y manda a Zenobia a matar a Judal con Donnel"
    },
    "secciones_apuntes": [
     "Tripulación de Talaso — Revolucionarios de las Sombras",
@@ -37,6 +37,9 @@
    "relacionados": [
     "p-zelkov",
     "p-dorothea",
+    "p-donnel",
+    "p-adenine",
+    "p-zenobia",
     "p-bard",
     "p-sinbad",
     "p-zainab",
@@ -44,6 +47,7 @@
     "p-kan-azor",
     "p-edelgard",
     "p-aedelgard",
+    "d-judal",
     "g-tripulacion-de-talaso",
     "g-hoshido",
     "g-galopolis",
@@ -257,7 +261,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 6Talaso se situa en Entida, entrena magia gracias a Adenine a Tala. Vuelve a entrenar y le sale mal. Deciden por irse a Glaucoburgo, Heliodor. Contiene minas potentes, es un minipais dentro de un país. Decide ir, dentro de Glaucoburgo, Territorio Wolfort. Se escuchan rumores de una boda en el castillo. Hay un puerto. …"
+     "t": "- 7Talaso se situa en Entida, entrena magia gracias a Adenine a Tala. Vuelve a entrenar y le sale mal. Deciden por irse a Glaucoburgo, Heliodor. Contiene minas potentes, es un minipais dentro de un país. Decide ir, dentro de Glaucoburgo, Territorio Wolfort. Se escuchan rumores de una boda en el castillo. Hay un puerto. …"
     },
     {
      "f": "Apuntes Tala",
@@ -419,6 +423,11 @@
      "t": "… Drake dice que su deuda está salvada, solo se escuchan llantos. Parte de su tripulación se van, se quedan Linfan, Juniper y Drake. Talaso, Zelkov, Revali y Zenobia, al fin llega con su tripulación, genera mucho revuelo la entrada de Zenobia, en especial de Revali. La tripulación de Dago, Dave, sin brazo, y el resto. Comunica la noticia Alibaba. Dave abandona la tripulación. Alibaba se desmaya, y …"
     },
     {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… les conviene investigar esto para descubrir el verdadero origen de esta raza. Talaso organiza una charla con su tripulación, habla con Zelkov. Le comenta que hay mucha gente en la tripulación, deberían de echar temporalmente a Zenobia y Adenine, en caso de Zenobia, mandarla como misión a matar al Dios Judal, quien anteriormente casi decapita a Talaso. Ella accede pero decide que Donel irá con …"
+    },
+    {
      "f": "Apuntes Tala",
      "sec": "INFO GENERAL",
      "t": "… está capturado en el poblado goblin con la hija Eracus es el padre de YanLong Millard se ha unido a los Piratas de Dagas (Clérigo Cap 1 Zelkov)"
@@ -482,11 +491,21 @@
      "f": "Apuntes Tala",
      "sec": "LECTURA CAZADOR",
      "t": "Zelkov se lee el libro de cazador y sale bien"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CHARLA GENERAL",
+     "t": "Empiezo hablando con Zelkov. Le digo que somos demasiados, que se me ha ido la cabeza y le cuento mis planes de mandar a Adenine de nuevo con los Piratas Xandria para que siga avanzando con su cometido y de mandar a Zenobia a pelearse contra Judal. Me da su aprobación Luego voy a …"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CHARLA GENERAL",
+     "t": "Thalía le dice a Zelkov que Lirio está con la hermana de la gobernadora en Éntida Capital."
     }
    ],
-   "n_apariciones": 31,
+   "n_apariciones": 34,
    "primera": 2,
-   "ultima": 214
+   "ultima": 218
   },
   "p-lirio": {
    "id": "p-lirio",
@@ -525,7 +544,7 @@
     "Rol": "Tripulación; busca fortalecerse",
     "Relaciones": "Maestro/pacto: Arsene; ahijado: Levan; jefa: Apollyon (Legión, Apuntes German); servidor: Juanito",
     "Primera aparición": "Apuntes German: Cap 0 (Octagonia)",
-    "Datos clave": "4 vida; Nigromancia, Marca del cazador (fuente antigua). Le quedan 6 años de vida: debe absorber la energía de un fragmento/arma legendaria/dios (Arsene). Con Benedikta tras ser secuestrado (Cap 3) (Apuntes Tala). Sin ligar con Manuela: la acompaña (Apuntes German)"
+    "Datos clave": "4 vida; Nigromancia, Marca del cazador (fuente antigua). Le quedan 6 años de vida: debe absorber la energía de un fragmento/arma legendaria/dios (Arsene). Con Benedikta tras ser secuestrado (Cap 3) (Apuntes Tala). Sin ligar con Manuela: la acompaña (Apuntes German). Thalía dice que está con la hermana de la gobernadora en la capital de Éntida (Apuntes Tala)"
    },
    "secciones_apuntes": [
     "Tripulación de Talaso — Revolucionarios de las Sombras",
@@ -543,8 +562,18 @@
     "p-levan",
     "p-manuela",
     "p-benedikta",
+    "p-thalia",
     "p-iris",
+    "g-entida",
     "g-brodia-octagonia",
+    "g-altena-capital",
+    "g-plegia-capital",
+    "g-ylisse-capital",
+    "g-ignea-capital",
+    "g-hoshido-capital",
+    "g-heliodor-capital",
+    "g-nohr-capital",
+    "g-uraya-capital",
     "o-rama-iris",
     "o-fragmentos",
     "o-armas-legendarias"
@@ -659,7 +688,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "Cap 1 Dorothea",
-     "t": "Entrenar baile de Dorothea (Podría tener una habilidad MUY GUAPA) Me tengo que comprar disfraces y máscaras Tunear el barco Buscar a Lirio Leer libro de Cazador"
+     "t": "Entrenar baile de Dorothea (Podría tener una habilidad MUY GUAPA) Me tengo que comprar disfraces y máscaras Tunear el barco Buscar a Lirio"
     },
     {
      "f": "Apuntes Tala",
@@ -700,11 +729,16 @@
      "f": "Apuntes Tala",
      "sec": "CAP 3",
      "t": "En las noticias pone que el poblado Orni está en crisis. No pone nada de Lirio en las noticias. Lirio no está entregado a la marina, está con Benedikta."
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CHARLA GENERAL",
+     "t": "Thalía le dice a Zelkov que Lirio está con la hermana de la gobernadora en Éntida Capital."
     }
    ],
-   "n_apariciones": 29,
+   "n_apariciones": 30,
    "primera": 5,
-   "ultima": 199
+   "ultima": 218
   },
   "p-dorothea": {
    "id": "p-dorothea",
@@ -797,7 +831,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "Cap 1 Dorothea",
-     "t": "Entrenar baile de Dorothea (Podría tener una habilidad MUY GUAPA) Me tengo que comprar disfraces y máscaras Tunear el barco Buscar a Lirio Leer libro de Cazador"
+     "t": "Entrenar baile de Dorothea (Podría tener una habilidad MUY GUAPA) Me tengo que comprar disfraces y máscaras Tunear el barco Buscar a Lirio"
     },
     {
      "f": "Apuntes Tala",
@@ -859,7 +893,7 @@
     "Rol": "Tripulación",
     "Relaciones": "Casado con Bernadetta (Apuntes German)",
     "Primera aparición": "Apuntes German: Cap 0",
-    "Datos clave": "Olla de oro; Cebolla asada (cura envenenamiento) y Sopa de cebolla (mejora la relación entre dos personajes) (fuente antigua). Consigue una habilidad nueva con la lectura, sin especificar cuál (Apuntes Tala). Objetivo: 7 samuráis de Hoshido para su pueblo (fuente antigua). Recompensa 30.000 → 50.000, \"traidor de la marina\". Se lleva bien con Zenobia"
+    "Datos clave": "Olla de oro; Cebolla asada (cura envenenamiento) y Sopa de cebolla (mejora la relación entre dos personajes) (fuente antigua). Consigue una habilidad nueva con la lectura, sin especificar cuál (Apuntes Tala). Objetivo: 7 samuráis de Hoshido para su pueblo (fuente antigua). Recompensa 30.000 → 50.000, \"traidor de la marina\". Se lleva bien con Zenobia. Se marcha con Zenobia a matar a Judal; se despide trágicamente y deja su diario"
    },
    "secciones_apuntes": [
     "Tripulación de Talaso — Revolucionarios de las Sombras"
@@ -872,6 +906,7 @@
     "p-zelkov",
     "p-zenobia",
     "p-bernadetta",
+    "d-judal",
     "g-ylisse",
     "g-hoshido"
    ],
@@ -928,6 +963,11 @@
      "t": "… 5Témenos. Unos remolinos nos separan. Zenobia nos da la bienvenida, y las pruebas comienzan. Se mezclan los equipos. Dasu, Skull, Donel, Adenine, Zelkov. El Grupo del hambre. El grupo de Dago, 2 semanas más tarde, se mueren del hambre, les sale mal la jugada, pero ven a las ovejas dirigirse a una cueva. Allí hay mucha comida, y se la comen. Aparece un cíclope, y los ataca. Se come a unos …"
     },
     {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… en caso de Zenobia, mandarla como misión a matar al Dios Judal, quien anteriormente casi decapita a Talaso. Ella accede pero decide que Donel irá con ella. Se despide tragicamente tras asumir su muerte."
+    },
+    {
      "f": "Apuntes Tala",
      "sec": "CARTELES SE BUSCA",
      "t": "- Talaso: 500k. Fragmento Revelado - Lirio: 150k - Donnel 50k junto a mensaje de traidor de la marina - Dago: 700k - Zeke: 200k. Ha revelado que es el fragmento de la electricidad. - Kora: 100k - Newt: 60k - Jin: 8B - Mahlos: 7B - Dagas: 9B - Tytos: 1.6M - Noctis: 50k - Sinbad: por 40k. Está en la cárcel - Skull: …"
@@ -961,11 +1001,16 @@
      "f": "Apuntes Tala",
      "sec": "LECTURA COCINA Y MAGIA TRUENO",
      "t": "Hago conversación para que la gente lea sus libros Zelkov no lo consigue Donnel consigue una habilidad nueva Dorothea me iguala en habilidades mágicas"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CHARLA GENERAL",
+     "t": "… Me da dos opciones, o se lleva a alguien, o cuando vuelva, mata a uno de mis hijos para obtener parte del poder del fragmento. Le doy a Donnel para que vaya con ella. Donnel se despide trágicamente, y aparece su diario que refleja el aprecio por sus compañeros. Se le echará de menos."
     }
    ],
-   "n_apariciones": 16,
+   "n_apariciones": 18,
    "primera": 14,
-   "ultima": 213
+   "ultima": 217
   },
   "p-adenine": {
    "id": "p-adenine",
@@ -1009,7 +1054,7 @@
     "Rol": "Tripulación; reconstruir Garreg March",
     "Relaciones": "Falco la acogió; Piratas Xandria",
     "Primera aparición": "Apuntes Tala",
-    "Datos clave": "6 vida, magia de trueno/viento (fuente antigua). Barco volador. Con su viento liberó a Talaso. Talaso planea pedirle que vuelva con los Xandria y reclutarla más adelante (Apuntes Tala)"
+    "Datos clave": "6 vida, magia de trueno/viento (fuente antigua). Barco volador. Con su viento liberó a Talaso. Talaso planea pedirle que vuelva con los Xandria y reclutarla más adelante (Apuntes Tala). Vuelve con los suyos; no sabe si sus caminos volverán a juntarse"
    },
    "secciones_apuntes": [
     "Tripulación de Talaso — Revolucionarios de las Sombras"
@@ -1061,7 +1106,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 6Talaso se situa en Entida, entrena magia gracias a Adenine a Tala. Vuelve a entrenar y le sale mal. Deciden por irse a Glaucoburgo, Heliodor. Contiene minas potentes, es un minipais dentro de un país. Decide ir, dentro de Glaucoburgo, Territorio Wolfort. Se escuchan rumores de una boda en el castillo. Hay un puerto. …"
+     "t": "- 7Talaso se situa en Entida, entrena magia gracias a Adenine a Tala. Vuelve a entrenar y le sale mal. Deciden por irse a Glaucoburgo, Heliodor. Contiene minas potentes, es un minipais dentro de un país. Decide ir, dentro de Glaucoburgo, Territorio Wolfort. Se escuchan rumores de una boda en el castillo. Hay un puerto. …"
     },
     {
      "f": "Apuntes Tala",
@@ -1117,11 +1162,21 @@
      "f": "Apuntes Tala",
      "sec": "OCTAGONIA",
      "t": "Van Revali, Adenine y Tauro Compro muchas cosas Está habiendo revuelo en la ciudad. Se está hablando de un cambio de capital Están hablando dos capitanes de guardia, Nathan y Creek Se está liando en Octagonia. Llegó un samurai y la lió El hermano pequeño del rey, Leoxes, estaba …"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CHARLA GENERAL",
+     "t": "Empiezo hablando con Zelkov. Le digo que somos demasiados, que se me ha ido la cabeza y le cuento mis planes de mandar a Adenine de nuevo con los Piratas Xandria para que siga avanzando con su cometido y de mandar a Zenobia a pelearse contra Judal. Me da su aprobación Luego voy a hablar con Revali para contarle también los planes. Le pido perdón por haber metido a Zenobia en el …"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CHARLA GENERAL",
+     "t": "Hablo con Adenine y le digo que no puedo ofrecerle seguir con sus planes actualmente y que es mejor que vuelva con los suyos durante un tiempo y que en un futuro, cuando esté más preparado, volveré a por ella. Ella me dice que no sabe si nuestros caminos volverán a juntarse y …"
     }
    ],
-   "n_apariciones": 18,
+   "n_apariciones": 20,
    "primera": 50,
-   "ultima": 212
+   "ultima": 216
   },
   "p-tauro": {
    "id": "p-tauro",
@@ -1248,11 +1303,16 @@
      "f": "Apuntes Tala",
      "sec": "OCTAGONIA",
      "t": "Van Revali, Adenine y Tauro Compro muchas cosas Está habiendo revuelo en la ciudad. Se está hablando de un cambio de capital Están hablando dos capitanes de guardia, Nathan y Creek Se está liando en Octagonia. Llegó un samurai y la lió El hermano pequeño del rey, Leoxes, estaba a cargo …"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CHARLA GENERAL",
+     "t": "Tauro es el único que está en contra de ponernos en contra de Zenobia."
     }
    ],
-   "n_apariciones": 16,
+   "n_apariciones": 17,
    "primera": 28,
-   "ultima": 212
+   "ultima": 220
   },
   "p-revali": {
    "id": "p-revali",
@@ -1282,7 +1342,7 @@
     "Rol": "Se une en Cap 3",
     "Relaciones": "Poblado Orni (Vah Medoh)",
     "Primera aparición": "Apuntes German: Cap 3",
-    "Datos clave": "7 vida (fuente antigua). Derrotaron al pájaro/mekhon gigante (¿Ganon (?)); Bóreas murió"
+    "Datos clave": "7 vida (fuente antigua). Derrotaron al pájaro/mekhon gigante (¿Ganon (?)); Bóreas murió. Cree que Talaso le ha cogido demasiada confianza; quiere matar a Zenobia (Apuntes Tala)"
    },
    "secciones_apuntes": [
     "Tripulación de Talaso — Revolucionarios de las Sombras"
@@ -1291,7 +1351,9 @@
    "duda_drive": "",
    "datos_compartidos": false,
    "relacionados": [
+    "p-talaso",
     "p-zelkov",
+    "p-zenobia",
     "p-boreas",
     "g-entida-poblado-orni"
    ],
@@ -1336,11 +1398,21 @@
      "f": "Apuntes Tala",
      "sec": "OCTAGONIA",
      "t": "Van Revali, Adenine y Tauro Compro muchas cosas Está habiendo revuelo en la ciudad. Se está hablando de un cambio de capital Están hablando dos capitanes de guardia, Nathan y Creek Se está liando en Octagonia. Llegó un samurai y la lió El hermano pequeño del rey, …"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CHARLA GENERAL",
+     "t": "… Xandria para que siga avanzando con su cometido y de mandar a Zenobia a pelearse contra Judal. Me da su aprobación Luego voy a hablar con Revali para contarle también los planes. Le pido perdón por haber metido a Zenobia en el equipo. Me dice que le he cogido demasiada confianza y se va volando"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CHARLA GENERAL",
+     "t": "Revali quiere matar a Zenobia y casi que todos estamos a favor."
     }
    ],
-   "n_apariciones": 8,
+   "n_apariciones": 10,
    "primera": 115,
-   "ultima": 212
+   "ultima": 219
   },
   "p-zenobia": {
    "id": "p-zenobia",
@@ -1373,7 +1445,7 @@
     "Rol": "Preside los Juegos de Zenobia; se une a Talaso",
     "Relaciones": "Revali y Adenine la rechazan; Donnel y Tauro la aceptan",
     "Primera aparición": "Apuntes German: Cap 2 (martillo legendario) / Cap 3",
-    "Datos clave": "27 vida, 8 daño (fuente antigua). Su arma legendaria es un martillo (Apuntes German). Intentó ahogar a Donnel. Talaso planea que se vaya y mandarla a pelearse con algún dios (Apuntes Tala)"
+    "Datos clave": "27 vida, 8 daño (fuente antigua). Su arma legendaria es un martillo (Apuntes German). Intentó ahogar a Donnel. Talaso planea que se vaya y mandarla a pelearse con algún dios (Apuntes Tala). Accede a ir a matar a Judal, pero exige llevarse a alguien (Donnel); si no, mataría a un hijo de Talaso. Revali quiere matarla y casi todos están de acuerdo; Tauro es el único en contra"
    },
    "secciones_apuntes": [
     "Tripulación de Talaso — Revolucionarios de las Sombras"
@@ -1388,6 +1460,7 @@
     "p-adenine",
     "p-tauro",
     "p-revali",
+    "d-judal",
     "o-armas-legendarias",
     "s-juegos-de-zenobia"
    ],
@@ -1419,6 +1492,11 @@
      "t": "… deuda está salvada, solo se escuchan llantos. Parte de su tripulación se van, se quedan Linfan, Juniper y Drake. Talaso, Zelkov, Revali y Zenobia, al fin llega con su tripulación, genera mucho revuelo la entrada de Zenobia, en especial de Revali. La tripulación de Dago, Dave, sin brazo, y el resto. Comunica la noticia Alibaba. Dave abandona la tripulación. Alibaba se desmaya, y recuerda sus primeros …"
     },
     {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… una charla con su tripulación, habla con Zelkov. Le comenta que hay mucha gente en la tripulación, deberían de echar temporalmente a Zenobia y Adenine, en caso de Zenobia, mandarla como misión a matar al Dios Judal, quien anteriormente casi decapita a Talaso. Ella accede pero decide que Donel irá con ella. Se despide tragicamente tras asumir su muerte."
+    },
+    {
      "f": "Apuntes Tala",
      "sec": "Cap 1 Dorothea",
      "t": "Hablar con todos para hacer que Zenobia se vaya y Adenine vaya con los Xandria y luego reclutarla. Con Adenine hablaré para decirle que ahora mismo no creo que podamos ayudarla a mejorar en sus habilidades para conseguir sus logros. Que vuelva con los Xandria y cuando estemos capacitados …"
@@ -1437,14 +1515,34 @@
      "f": "Apuntes Tala",
      "sec": "ACCIONES",
      "t": "Llegamos al barco Adenine, Revali, Zelkov, Zenobia y yo Revali se encara con Zenobia y ella le demuestra que tiene mucho poder, tanto como para dejarle sin poder volar cuando quiera Donnel se empieza a llevar bien con ella y le hace de comer, no le sale tan bien y esta intenta matarlo ahogandolo en la olla …"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CHARLA GENERAL",
+     "t": "… cabeza y le cuento mis planes de mandar a Adenine de nuevo con los Piratas Xandria para que siga avanzando con su cometido y de mandar a Zenobia a pelearse contra Judal. Me da su aprobación Luego voy a hablar con Revali para contarle también los planes. Le pido perdón por haber metido a Zenobia en el equipo. Me dice que le he cogido demasiada confianza y se va volando"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CHARLA GENERAL",
+     "t": "Después hablo con Zenobia. Le comento que tengo una misión para ella, matar al dios Judal ya que quiso eliminarme. Me da dos opciones, o se lleva a alguien, o cuando vuelva, mata a uno de mis hijos para obtener parte del poder del fragmento. Le doy a Donnel para que vaya con ella. …"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CHARLA GENERAL",
+     "t": "Revali quiere matar a Zenobia y casi que todos estamos a favor."
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CHARLA GENERAL",
+     "t": "Tauro es el único que está en contra de ponernos en contra de Zenobia."
     }
    ],
-   "n_apariciones": 9,
+   "n_apariciones": 14,
    "armas": [
     "a-martillo-de-zenobia"
    ],
    "primera": 69,
-   "ultima": 207
+   "ultima": 220
   },
   "p-juanito": {
    "id": "p-juanito",
@@ -1674,6 +1772,11 @@
      "t": "… salvan a Tora. 14-sep Dasu y los suyos están en una avioneta camino al torneo. Tala se reúne con su tripulación y da la noticia de que Bóreas ha fallecido. Gronzo se va a buscar a su padre. Y presentan a Revali, muestra indiferencia con el grupo. Llegamos a las puertas de piedra, allí nos encontramos con los Piratas Joker, Piratas Colmillo, Piratas Estrega, Raphael y Owen, y la Tripulación de …"
     },
     {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… Combate con Ringabell y se acaba marchando repentinamente. Más tarde se encuentran con Medlii , una chica horni que hablan del cadaver de Bóreas, encuentran su núcleo, apagado, hay posibilidades de poder volver a darle vida. Se encuentra a Kaneli, Harth y Teba. Tras ver unos nuevos escritos del diario de Ringabel, tras ver a la niña orni, Medlii, lee que debe restaurar el viento de Megalopolis. Más …"
+    },
+    {
      "f": "Apuntes Tala",
      "sec": "CAP 3",
      "t": "Aparecen Dorothea, Boreas, Gronzo y Ricky porque Dorothea está de parto. Eunie nos ayuda y nos acoge en su casa para el parto. Sale todo bien. Son mellizos: un niño, Shez y una niña, Sindria."
@@ -1689,7 +1792,7 @@
      "t": "Cuando llegamos al barco, cuento que Boreas ha muerto y Gronzo se va del barco a buscar a Boreas. Revali dice un par de cosas a la tripulación y, por primera vez, a Zelkov le gusta el nuevo integrante. Llegamos al campeonato de Zenobia y, al entrar, unos torbellinos hacen que los equipos se dispersen. …"
     }
    ],
-   "n_apariciones": 11,
+   "n_apariciones": 12,
    "estado": "muerto",
    "muerte": {
     "detalle": "Muere al caer del pájaro gigante del poblado Orni.",
@@ -3979,12 +4082,12 @@
      "subgrupo_id": null
     }
    ],
-   "resumen": "Uno de los cuatro protagonistas, al frente del Reino de Cuernoburgo. Príncipe de Cuernoburgo (?) y portador del fragmento del tiempo, puede leer el pasado de otros. Levanta de nuevo su reino con ayuda de los tieflings, estudia en los Leones Azules, lucha por Faerghus, libera gladiadores en Brodia y regresa solo de las pruebas de Zenobia.",
+   "resumen": "Uno de los cuatro protagonistas, al frente del Reino de Cuernoburgo. Príncipe de Cuernoburgo (?) y portador del fragmento del tiempo, puede leer el pasado de otros. Levanta de nuevo su reino con ayuda de los tieflings, estudia en los Leones Azules, lucha por Faerghus, libera gladiadores en Brodia y regresa solo de las pruebas de Zenobia. En Peñalabria descubre que su nombre real es Dasu Wolfort y que su padre sigue vivo.",
    "datos": {
     "Raza/clase": "Fragmento del tiempo",
     "Rol": "Capitán del Reino de Cuernoburgo; protagonista",
     "Relaciones": "Hijo de Saymon (Wolfort); hermano adoptivo: Serinoa (Apuntes German); primo de Noctis y Klife; \"Dsu\"; pacto de ayuda mutua con Dimitri (Apuntes German)",
-    "Datos clave": "Salvado de niño por Jade y Rob junto a Jassy y Dago (Apuntes German). Leones Azules; lucha por Faerghus. Lee el pasado de otros (Minthara, Byleth). Consigue con Jassy la Rama Iris; levanta Cuernoburgo con los tieflings y libera 60 gladiadores (Apuntes German). Se ve a sí mismo en visiones. Cree su padre que está muerto hasta que Talaso le dice que vive (Apuntes Tala y German). Vuelve solo de las pruebas de Zenobia; después, entrena y va a Gestralia (Apuntes German)"
+    "Datos clave": "Salvado de niño por Jade y Rob junto a Jassy y Dago (Apuntes German). Leones Azules; lucha por Faerghus. Lee el pasado de otros (Minthara, Byleth). Consigue con Jassy la Rama Iris; levanta Cuernoburgo con los tieflings y libera 60 gladiadores (Apuntes German). Se ve a sí mismo en visiones. Cree su padre que está muerto hasta que Talaso le dice que vive (Apuntes Tala y German). Vuelve solo de las pruebas de Zenobia; después, entrena y va a Gestralia (Apuntes German). En Peñalabria abre los cofres: su nombre real es Dasu Wolfort, pertenece a Cuernoburgo, su madre no vive y su padre sí; a su abuelo biológico, el anterior gobernador de Cuernoburgo, lo asesinaron. Recibe la armadura oxidada de su abuelo y 10 pendientes de Rauru, y lee el libro de la Sonrisa Dorada (Apuntes German)"
    },
    "secciones_apuntes": [
     "Tripulación de Dasu — Reino de Cuernoburgo (Apuntes German salvo indicación)",
@@ -4007,14 +4110,19 @@
     "p-dimitri",
     "p-saymon",
     "p-serinoa",
+    "d-rauru",
     "p-iris",
     "g-tripulacion-de-dasu",
     "g-faerghus",
+    "g-tripulacion-de-dago-sonrisa-dorada",
+    "g-heliodor-pueblo-pena-labria",
     "g-faerindell-gestralia",
     "g-cuernoburgo",
     "g-leones-azules",
     "o-rama-iris",
-    "o-fragmentos"
+    "o-fragmentos",
+    "o-libro-de-la-sonrisa-dorada",
+    "o-pendientes-de-rauru"
    ],
    "arboles": [
     {
@@ -4216,7 +4324,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 5Dasu se situa en Fierolia. Entrena daño con Agnea y Dasu. Tiene conversación sobre objetivos. Se deciden por ir a Gestralia, Faerindell. Habitados por gestrales, aquí se sitúa un casino, una arena, una casa misteriosa en una zona nevada y el hogar del aparente gobernador. Se tiran una rule y se van, pero ganan …"
+     "t": "- 7Dasu se situa en Fierolia. Entrena daño con Agnea y Dasu. Tiene conversación sobre objetivos. Se deciden por ir a Gestralia, Faerindell. Habitados por gestrales, aquí se sitúa un casino, una arena, una casa misteriosa en una zona nevada y el hogar del aparente gobernador. Se tiran una rule y se van, pero ganan …"
     },
     {
      "f": "Apuntes Tala",
@@ -4802,7 +4910,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 5Dasu se situa en Fierolia. Entrena daño con Agnea y Dasu. Tiene conversación sobre objetivos. Se deciden por ir a Gestralia, Faerindell. Habitados por gestrales, aquí se sitúa un casino, una arena, una casa misteriosa en una zona nevada y el hogar del aparente gobernador. Se tiran una rule y se van, pero …"
+     "t": "- 7Dasu se situa en Fierolia. Entrena daño con Agnea y Dasu. Tiene conversación sobre objetivos. Se deciden por ir a Gestralia, Faerindell. Habitados por gestrales, aquí se sitúa un casino, una arena, una casa misteriosa en una zona nevada y el hogar del aparente gobernador. Se tiran una rule y se van, pero …"
     },
     {
      "f": "Apuntes Tala",
@@ -5182,7 +5290,7 @@
     "Raza/clase": "Estratega",
     "Rol": "Se une momentáneamente",
     "Relaciones": "Octagonia",
-    "Datos clave": "Ayuda en el torneo subterráneo"
+    "Datos clave": "Ayuda en el torneo subterráneo. Se despide camino de Leicester para seguir con su misión (Apuntes German)"
    },
    "secciones_apuntes": [
     "Tripulación de Dasu — Reino de Cuernoburgo (Apuntes German salvo indicación)"
@@ -5192,6 +5300,7 @@
    "datos_compartidos": false,
    "relacionados": [
     "p-aguila",
+    "g-leicester",
     "g-brodia-octagonia"
    ],
    "arboles": [],
@@ -5202,12 +5311,17 @@
      "t": "… Hoshido, Ryoma, y a la reina Valda, de Altena. Pierdo dinero en el casino. Finalmente llegan a Brodia. Waver, Dasu y Hikari, buscando a El Águila de Ku. Brodia tiene armas, armaduras super buenas, mucho torneo, y hay un barrio oculto y nos dirigimos, vemos a Yuzu y pasamos juntos a un pasadizo donde hay una batalla. Allí encontramos la verdadera Octagonia, subsuelo de batalla, combates a muerte, Hikari …"
     },
     {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… fuera de la ciencia del momento, en el que se mostraba un ovni. Abajo de la pantalla se veía una firma, Zenon. Van hacia Leicester, antes, Yusuke se despide para seguir con su misión. Llegan a Myrdinn, une el puente de Heliodor y Adrestia, eso lo hace un sitio importante. Parece ser un sitio facil de robar."
+    },
+    {
      "f": "Apuntes Tala",
      "sec": "OCTAGONIA",
      "t": "… liando en Octagonia. Llegó un samurai y la lió El hermano pequeño del rey, Leoxes, estaba a cargo del mercado negro El samurai junto a Yusuke hicieron una revuelta El hijo de Leoxes, Spartos, se ha tenido que meter a la milicia Nathan tiene más rango que Spartos El rey Morion está pensando en cambiar la capital. Sin embargo, se está enfrentado a la disruptiva de su hermano, el ministro de la …"
     }
    ],
-   "n_apariciones": 2,
+   "n_apariciones": 3,
    "primera": 94,
    "ultima": 212
   },
@@ -5788,11 +5902,11 @@
      "subgrupo_id": null
     }
    ],
-   "resumen": "Uno de los cuatro protagonistas, capitán de la Sonrisa Dorada y nieto de Osvald. Gana la Rama Iris en Octagonia, reúne a Alibaba, Servando, Tressa, Ringabel y Dave, pasa por los Ciervos Dorados, lucha por Faerghus en la guerra, se casa con Lysithea y firma un contrato con Efreet. Despierta su forma final contra los Torna; muere en la prueba del Gigante y su tripulación quiere revivirlo.",
+   "resumen": "Uno de los cuatro protagonistas, capitán de la Sonrisa Dorada y nieto de Osvald. Gana la Rama Iris en Octagonia, reúne a Alibaba, Servando, Tressa, Ringabel y Dave, pasa por los Ciervos Dorados, lucha por Faerghus en la guerra, se casa con Lysithea y firma un contrato con Efreet. Despierta su forma final contra los Torna; muere en la prueba del Gigante y su tripulación quiere revivirlo. Una carta de su cofre habla de Dave como su padre (?), de su madre Castti y de una hermana.",
    "datos": {
     "Rol": "Capitán de la Sonrisa Dorada; protagonista; fragmento de la fuerza (?)",
-    "Relaciones": "Nieto de Osvald; pariente de Dave (Apuntes German); casado con Lysithea (Apuntes German); Alibaba, Servando",
-    "Datos clave": "Salvado de niño por Jade y Rob junto a Jassy y Dasu (Apuntes German). Gana la Rama Iris en Octagonia; Ciervos Dorados; lucha por Faerghus; contrato con Efreet; despierta su forma final contra los Torna (Apuntes German). Muere en la prueba del Gigante (Cap 3); Alibaba intenta revivirlo. Recompensa 5.000 → 700.000"
+    "Relaciones": "Nieto de Osvald; hijo de Dave (?) y de Castti; tiene una hermana (Apuntes German); casado con Lysithea (Apuntes German); Alibaba, Servando",
+    "Datos clave": "Salvado de niño por Jade y Rob junto a Jassy y Dasu (Apuntes German). Gana la Rama Iris en Octagonia; Ciervos Dorados; lucha por Faerghus; contrato con Efreet; despierta su forma final contra los Torna (Apuntes German). Muere en la prueba del Gigante (Cap 3); Alibaba intenta revivirlo. Recompensa 5.000 → 700.000. La carta de su cofre dice que Dave lo salvó de un secuestro de pequeño (Apuntes German)"
    },
    "secciones_apuntes": [
     "Tripulación de Dago — Sonrisa Dorada (Apuntes German salvo indicación)",
@@ -5809,6 +5923,7 @@
     "p-lysithea",
     "p-jassy",
     "p-jade",
+    "p-castti",
     "d-efreet",
     "p-osvald",
     "p-iris",
@@ -6019,12 +6134,12 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… Vince se ha unido a la tripulacion de Kora. Deciden cortar la rivalidad de las tripulaciones y se despiden. Suben sus recompensas. Dago entra a la posada, Nyel estaba dando su particular espectáculo. Combate con Ringabell y se acaba marchando repentinamente. Más tarde se encuentran con Medii, una chica horni que hablan del cadaver de"
+     "t": "… de pequeños, él mismo de pequeño le pide ayuda para coger el pañuelo, le dice que su abuelo lo recompensará con un pescado. Ve a Jassy y a Dago de chicos, llora. Dasu le revela la realidad, ahora todos están muertos. Le ha dejado en el peñon un recuerdo de sus padres. Abre los cofres. Por parte de Dasu, la armadura oxidada de su abuelo, una carta del abuelo de peñalabria, le dice que su nombre real …"
     },
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 4La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio …"
+     "t": "- 6La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio …"
     }
    ],
    "n_apariciones": 46,
@@ -6192,7 +6307,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… del hermano de Vetustel, era la Diosa de los Rossé, ahora les conviene investigar esto para descubrir el verdadero origen de esta raza. Alibaba y los suyos se van al Poblado Goblin, allí se encuentra a Nyel. Alguien reconoce a Alibaba, la tripulación de Kora. Se llevan la decepción de la muerte de su capitan. Vince se ha unido a la tripulacion de Kora. Deciden cortar la rivalidad de las …"
+     "t": "… de Juniper, para quitar a Z’aanta del poder. Más tarde, Ringabel habla con Z’aanta para irse de caza con él, conoce a su hija H’aanit. Alibaba y los suyos se van al Poblado Orni, allí se encuentra a Nyel. Alguien reconoce a Alibaba, la tripulación de Kora. Se llevan la decepción de la muerte de su capitan. Vince se ha unido a la tripulacion de Kora. Deciden cortar la rivalidad de las tripulaciones …"
     },
     {
      "f": "Apuntes Tala",
@@ -6453,12 +6568,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… las tripulaciones y se despiden. Suben sus recompensas. Dago entra a la posada, Nyel estaba dando su particular espectáculo. Combate con Ringabell y se acaba marchando repentinamente. Más tarde se encuentran con Medii, una chica horni que hablan del cadaver de"
-    },
-    {
-     "f": "Apuntes German",
-     "sec": "CAPITULO 3",
-     "t": "… transformación y que le daba mucha pena, su nombre era Peredir. Se deciden por ir a S`wakii, allí se encuentra a Inyoni, que sin querer Ringabel empieza a ligársela. Más tarde se encontraron a Archivald, un pervertido. Ha conseguido un nuevo maestro Ringabell, consiguiendo una paloma. Kain les dice que vivir en Fierolia es un regalo y que el gobernador, Z’aanta no respeta a los híbridos. Hirk es su …"
+     "t": "… transformación y que le daba mucha pena, su nombre era Peredir. Se deciden por ir a S`wakii, allí se encuentra a Inyoni, que sin querer Ringabel empieza a ligársela. Más tarde se encontraron a Archivald, un pervertido. Ha conseguido un nuevo maestro Ringabel, consiguiendo una paloma. Kain les dice que vivir en Fierolia es un regalo y que el gobernador, Z’aanta no respeta a los híbridos. Hirk es su …"
     },
     {
      "f": "Apuntes Tala",
@@ -6491,7 +6601,7 @@
      "t": "… de Dasu es la del barco Llegan a donde el monstruo y escoge a Skull Skull ha muerto. En mi última prueba, hablo con Arsene y elijo que Ringabel vive y que Servando y Ansia Oscura mueren definitivamente."
     }
    ],
-   "n_apariciones": 21,
+   "n_apariciones": 20,
    "primera": 32,
    "ultima": 205
   },
@@ -6527,7 +6637,7 @@
    "resumen": "Boticario de Eir",
    "datos": {
     "Rol": "Boticario de Eir",
-    "Relaciones": "Padre de Narr (?); suegro de Osvald (?)",
+    "Relaciones": "Padre de Narr (?); suegro de Osvald (?); padre de Dago (?)",
     "Datos clave": "Pierde un brazo; abandona la tripulación"
    },
    "secciones_apuntes": [
@@ -6537,6 +6647,7 @@
    "duda_drive": "",
    "datos_compartidos": false,
    "relacionados": [
+    "p-dago",
     "p-narr",
     "p-osvald"
    ],
@@ -6544,10 +6655,6 @@
     {
      "id": "f-charlotte-y-heath",
      "titulo": "Charlotte y Heath"
-    },
-    {
-     "id": "f-jassy-rob-y-jade",
-     "titulo": "Jassy, Rob y Jade"
     }
    ],
    "apariciones": [
@@ -6575,11 +6682,16 @@
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
      "t": "… y Zenobia, al fin llega con su tripulación, genera mucho revuelo la entrada de Zenobia, en especial de Revali. La tripulación de Dago, Dave, sin brazo, y el resto. Comunica la noticia Alibaba. Dave abandona la tripulación. Alibaba se desmaya, y recuerda sus primeros recuerdos con Dago. Se hace con la capitanía de la tripulación. A Azurda le suena escuchar algo del libro de la sonrisa dorada. Se …"
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… una capa de Dundrasil (+1 de carisma) y la espada de su padre de procedencia misteriosa. Abre el cofre de Dago, lee una carta, le habla de Dave, su padre, estuvo en la carcel, Dunalgida, en Puerto Santo se enamoró y tuvo 2 hijos, es decir, Dago tiene una hermana. Le habla de Osvald, estuvo en prisión por un crimen que no cometió, lo hizo su alumno, Mogamett. Dave consiguió salvar a Dago de pequeño, …"
     }
    ],
-   "n_apariciones": 5,
+   "n_apariciones": 6,
    "primera": 37,
-   "ultima": 118
+   "ultima": 124
   },
   "p-narr": {
    "id": "p-narr",
@@ -7528,10 +7640,10 @@
      "subgrupo_id": null
     }
    ],
-   "resumen": "Uno de los cuatro protagonistas, capitán de la Tripulación del Sol. Pacta con Aladdin, aprende a curar, rescata a Jade y a Drake, salva a la Sonrisa Dorada en la revuelta de Galópolis y consigue con Dasu la Rama Iris. En los Juegos de Zenobia unos piratas lo matan (?) y Takaya se queda su fragmento.",
+   "resumen": "Uno de los cuatro protagonistas, capitán de la Tripulación del Sol. Pacta con Aladdin, aprende a curar, rescata a Jade y a Drake, salva a la Sonrisa Dorada en la revuelta de Galópolis y consigue con Dasu la Rama Iris. En los Juegos de Zenobia unos piratas lo matan (?) y Takaya se queda su fragmento. Una carta de su cofre revela que no es humano y que es nieto de Aladdin.",
    "datos": {
     "Rol": "Capitán de la Tripulación del Sol; protagonista; pacto con Aladdin; fragmento de la luz (?)",
-    "Datos clave": "Salvado de niño por Jade y por su abuelo Rob junto a Dago y Dasu; pariente de Jade (Apuntes German). Consigue con Dasu la Rama Iris; aprende a curar; rescata a Drake y salva a la Sonrisa Dorada en Galópolis (Apuntes German). Recompensa 50.000; Minthara. Unos piratas lo matan (?) en los Juegos de Zenobia y Takaya consigue su fragmento; después se pide un deseo para salvar a todos"
+    "Datos clave": "Salvado de niño por Jade y por su abuelo materno Rob junto a Dago y Dasu; pariente de Jade (Apuntes German). Consigue con Dasu la Rama Iris; aprende a curar; rescata a Drake y salva a la Sonrisa Dorada en Galópolis (Apuntes German). Recompensa 50.000; Minthara. Unos piratas lo matan (?) en los Juegos de Zenobia y Takaya consigue su fragmento; después se pide un deseo para salvar a todos. Según la carta de su cofre no es humano: su padre era hijo de Aladdin y le destruyeron su reino, Dundrasil, por miedo; su abuelo materno, Rob, sigue vivo. Le dejan la capa de Dundrasil y la espada de su padre (Apuntes German)"
    },
    "secciones_apuntes": [
     "Tripulación de Jassy — Tripulación del Sol (Apuntes German salvo indicación)"
@@ -7680,6 +7792,11 @@
      "t": "20-dic Dasu vuelve solo, llega a su barco en el que le esperan el resto de la tripulación. Llantos y vomitos los rodean. La tripulación de Jassy, Drake dice que su deuda está salvada, solo se escuchan llantos. Parte de su tripulación se van, se quedan Linfan, Juniper y Drake. Talaso, Zelkov, Revali y Zenobia, al fin llega con su tripulación, genera mucho revuelo la entrada de Zenobia, en especial de …"
     },
     {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… ellos dos de pequeños, él mismo de pequeño le pide ayuda para coger el pañuelo, le dice que su abuelo lo recompensará con un pescado. Ve a Jassy y a Dago de chicos, llora. Dasu le revela la realidad, ahora todos están muertos. Le ha dejado en el peñon un recuerdo de sus padres. Abre los cofres. Por parte de Dasu, la armadura oxidada de su abuelo, una carta del abuelo de peñalabria, le dice que su …"
+    },
+    {
      "f": "Apuntes Tala",
      "sec": "Inicio",
      "t": "Habilidad fragmento inventada (preguntar a jassy): Girar muy rápido y hacer de taladro, meterme bajo tierra y atacar desde abajo"
@@ -7710,7 +7827,7 @@
      "t": "Misión de Jassy en Faerghus Me van a leer el futuro Se divide en tres partes Se me ve a mi, con pelo blanco y katanas con electricidad morada mirando adelante tomando una decisión: matar a Edelgard o Aedelgar (Futuro incierto, no del todo definido) En un estado parecido al …"
     }
    ],
-   "n_apariciones": 29,
+   "n_apariciones": 30,
    "estado": "muerto?",
    "muerte": {
     "detalle": "«Unos piratas han matado a Jassy» y Takaya consigue su fragmento; justo después se pide un deseo para «salvarnos a todos», así que no está claro si sigue muerto.",
@@ -7918,7 +8035,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… en Fierolia es un regalo y que el gobernador, Z’aanta no respeta a los híbridos. Hirk es su mano derecha. Quieren contar con la ayuda de Juniper, para quitar a Z’aanta del poder. Más tarde, Ringabel habla con Z’aanta para irse de caza con él, conoce a su hija H’aanit."
+     "t": "… en Fierolia es un regalo y que el gobernador, Z’aanta no respeta a los híbridos. Hirk es su mano derecha. Quieren contar con la ayuda de Juniper, para quitar a Z’aanta del poder. Más tarde, Ringabel habla con Z’aanta para irse de caza con él, conoce a su hija H’aanit. Alibaba y los suyos se van al Poblado Orni, allí se encuentra a Nyel. Alguien reconoce a Alibaba, la tripulación de Kora. Se llevan la …"
     },
     {
      "f": "Apuntes Tala",
@@ -8355,11 +8472,16 @@
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
      "t": "… allí los amenazan. Aceptan el trato de ganar el campeonato de Zenobia para darles su deseo, ahora van a prepararse, Dave estaría curando a Rob. Alibaba se mete en una cueva y ve a Azurda y a Rex en una cueva, Azurda muy malherido. Azurda muere, reencarna en un mini Azurda. Aparece Zeke con un cristal incrustado en el pecho, para recuperar el fragmento de Dago. Zeke despierta el fragmento conectando …"
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… no es humano, el padre de Jassy, le destruyeron su reino (Dundrasil) por miedo. El padre de Jassy es hijo de Aladdin. Su abuelo materno, Rob, sigue vivo. Le obsequian, una capa de Dundrasil (+1 de carisma) y la espada de su padre de procedencia misteriosa. Abre el cofre de Dago, lee una carta, le habla de Dave, su padre, estuvo en la carcel, Dunalgida, en Puerto Santo se enamoró y tuvo 2 hijos, …"
     }
    ],
-   "n_apariciones": 3,
+   "n_apariciones": 4,
    "primera": 7,
-   "ultima": 116
+   "ultima": 124
   },
   "p-kisara": {
    "id": "p-kisara",
@@ -11881,11 +12003,26 @@
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
      "t": "… a Megalópolis, hacia el centro de salud, está Yeela, recuperamos a Hikari. Sphintus en el torreón. En el palacio real veo a Sharrkan y Judal. Para comprar protección de fuego para el volcán, Awasaki, Ignea, o cerca de la Iglesia del fuego, o un amuleto de fuego mejorable por un herrero. Empiezan a sonar gritos en el campamento, Partitio sin dedos por Ansia Oscura. Aparece el enano del que hablan, …"
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… gente en la tripulación, deberían de echar temporalmente a Zenobia y Adenine, en caso de Zenobia, mandarla como misión a matar al Dios Judal, quien anteriormente casi decapita a Talaso. Ella accede pero decide que Donel irá con ella. Se despide tragicamente tras asumir su muerte."
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CHARLA GENERAL",
+     "t": "… de mandar a Adenine de nuevo con los Piratas Xandria para que siga avanzando con su cometido y de mandar a Zenobia a pelearse contra Judal. Me da su aprobación Luego voy a hablar con Revali para contarle también los planes. Le pido perdón por haber metido a Zenobia en el equipo. Me dice que le he cogido demasiada confianza y se va volando"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CHARLA GENERAL",
+     "t": "Después hablo con Zenobia. Le comento que tengo una misión para ella, matar al dios Judal ya que quiso eliminarme. Me da dos opciones, o se lleva a alguien, o cuando vuelva, mata a uno de mis hijos para obtener parte del poder del fragmento. Le doy a Donnel para que vaya con ella. Donnel se despide trágicamente, y aparece su diario que refleja el …"
     }
    ],
-   "n_apariciones": 2,
+   "n_apariciones": 5,
    "primera": 92,
-   "ultima": 94
+   "ultima": 217
   },
   "p-sphintus": {
    "id": "p-sphintus",
@@ -13780,7 +13917,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… su propia familia, un hermano con su propia descendencia, hay más dioses, y se rumorea que su hermano Vetustel está en esta misma ciudad. Centurio está organizando el plan de reconstruir la ciudad, no se sabía el paradero de estos dioses, porque una de las hijas del hermano de Vetustel, era la Diosa de los Rossé, ahora les conviene investigar esto para descubrir el verdadero origen de esta raza. …"
+     "t": "… su propia familia, un hermano con su propia descendencia, hay más dioses, y se rumorea que su hermano Vetustel está en esta misma ciudad. Centurio está organizando el plan de reconstruir la ciudad, no se sabía el paradero de estos dioses, porque una de las hijas del hermano de Vetustel, era la Diosa de los Rossé, ahora les conviene investigar esto para descubrir el verdadero origen de esta raza. Talaso …"
     },
     {
      "f": "Apuntes Tala",
@@ -15860,7 +15997,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… origen de esta raza. Alibaba y los suyos se van al Poblado Goblin, allí se encuentra a Nyel. Alguien reconoce a Alibaba, la tripulación de Kora. Se llevan la decepción de la muerte de su capitan. Vince se ha unido a la tripulacion de Kora. Deciden cortar la rivalidad de las tripulaciones y se despiden. Suben sus recompensas. Dago entra a la posada, Nyel estaba dando su particular espectáculo. …"
+     "t": "… a su hija H’aanit. Alibaba y los suyos se van al Poblado Orni, allí se encuentra a Nyel. Alguien reconoce a Alibaba, la tripulación de Kora. Se llevan la decepción de la muerte de su capitan. Vince se ha unido a la tripulacion de Kora. Deciden cortar la rivalidad de las tripulaciones y se despiden. Suben sus recompensas. Alibaba entra a la posada, Nyel estaba dando su particular espectáculo. …"
     },
     {
      "f": "Apuntes Tala",
@@ -16455,7 +16592,7 @@
    ],
    "resumen": "",
    "datos": {
-    "Rol / relaciones": "Está en el Poblado Goblin (Apuntes German)",
+    "Rol / relaciones": "Está en el Poblado Orni (Apuntes German)",
     "Datos clave": "Da un espectáculo en la posada, combate con Ringabel y se marcha de repente"
    },
    "secciones_apuntes": [
@@ -16466,7 +16603,7 @@
    "datos_compartidos": false,
    "relacionados": [
     "p-ringabel",
-    "g-faerindell-poblado-goblin"
+    "g-entida-poblado-orni"
    ],
    "arboles": [],
    "apariciones": [
@@ -16478,12 +16615,378 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… investigar esto para descubrir el verdadero origen de esta raza. Alibaba y los suyos se van al Poblado Goblin, allí se encuentra a Nyel. Alguien reconoce a Alibaba, la tripulación de Kora. Se llevan la decepción de la muerte de su capitan. Vince se ha unido a la tripulacion de Kora. Deciden cortar la rivalidad de las tripulaciones y se despiden. Suben sus recompensas. Dago entra a la posada, …"
+     "t": "… habla con Z’aanta para irse de caza con él, conoce a su hija H’aanit. Alibaba y los suyos se van al Poblado Orni, allí se encuentra a Nyel. Alguien reconoce a Alibaba, la tripulación de Kora. Se llevan la decepción de la muerte de su capitan. Vince se ha unido a la tripulacion de Kora. Deciden cortar la rivalidad de las tripulaciones y se despiden. Suben sus recompensas. Alibaba entra a la …"
     }
    ],
    "n_apariciones": 2,
    "primera": 70,
-   "ultima": 123
+   "ultima": 125
+  },
+  "p-medlii": {
+   "id": "p-medlii",
+   "nombre": "Medlii",
+   "tipo": "personaje",
+   "alias": [],
+   "retrato": "img/p-medlii.webp",
+   "clasificacion": [
+    {
+     "categoria": "Reinos",
+     "grupo": "Éntida",
+     "subgrupo": "Poblado Orni",
+     "grupo_id": "g-entida",
+     "subgrupo_id": "g-entida-poblado-orni"
+    }
+   ],
+   "resumen": "",
+   "datos": {
+    "Rol / relaciones": "Niña orni del Poblado Orni (Apuntes German)",
+    "Datos clave": "Habla del cadáver de Bóreas; encuentran su núcleo apagado"
+   },
+   "secciones_apuntes": [
+    "Más personajes de Apuntes German (sin ficha en versiones anteriores)"
+   ],
+   "duda": false,
+   "duda_drive": "",
+   "datos_compartidos": false,
+   "relacionados": [
+    "p-boreas",
+    "p-nina",
+    "g-entida-poblado-orni"
+   ],
+   "arboles": [],
+   "apariciones": [
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… Nyel estaba dando su particular espectáculo. Combate con Ringabell y se acaba marchando repentinamente. Más tarde se encuentran con Medlii , una chica horni que hablan del cadaver de Bóreas, encuentran su núcleo, apagado, hay posibilidades de poder volver a darle vida. Se encuentra a Kaneli, Harth y Teba. Tras ver unos nuevos escritos del diario de Ringabel, tras ver a la niña orni, Medlii, lee …"
+    }
+   ],
+   "n_apariciones": 1,
+   "primera": 125,
+   "ultima": 125
+  },
+  "p-kaneli": {
+   "id": "p-kaneli",
+   "nombre": "Kaneli",
+   "tipo": "personaje",
+   "alias": [],
+   "retrato": "img/p-kaneli.webp",
+   "clasificacion": [
+    {
+     "categoria": "Reinos",
+     "grupo": "Éntida",
+     "subgrupo": "Poblado Orni",
+     "grupo_id": "g-entida",
+     "subgrupo_id": "g-entida-poblado-orni"
+    }
+   ],
+   "resumen": "",
+   "datos": {
+    "Rol / relaciones": "Poblado Orni (Apuntes German)",
+    "Datos clave": "El grupo de Dago se la encuentra con Harth y Teba"
+   },
+   "secciones_apuntes": [
+    "Más personajes de Apuntes German (sin ficha en versiones anteriores)"
+   ],
+   "duda": false,
+   "duda_drive": "",
+   "datos_compartidos": false,
+   "relacionados": [
+    "p-dago",
+    "p-teba",
+    "p-harth",
+    "g-entida-poblado-orni"
+   ],
+   "arboles": [],
+   "apariciones": [
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… horni que hablan del cadaver de Bóreas, encuentran su núcleo, apagado, hay posibilidades de poder volver a darle vida. Se encuentra a Kaneli, Harth y Teba. Tras ver unos nuevos escritos del diario de Ringabel, tras ver a la niña orni, Medlii, lee que debe restaurar el viento de Megalopolis. Más tarden se encuentran a Pinnec, quien acceden a hacerle un favor, a cambio de 3 huevos de los suyos. Se …"
+    }
+   ],
+   "n_apariciones": 1,
+   "primera": 125,
+   "ultima": 125
+  },
+  "p-teba": {
+   "id": "p-teba",
+   "nombre": "Teba",
+   "tipo": "personaje",
+   "alias": [],
+   "retrato": "img/p-teba.webp",
+   "clasificacion": [
+    {
+     "categoria": "Reinos",
+     "grupo": "Éntida",
+     "subgrupo": "Poblado Orni",
+     "grupo_id": "g-entida",
+     "subgrupo_id": "g-entida-poblado-orni"
+    }
+   ],
+   "resumen": "",
+   "datos": {
+    "Rol / relaciones": "Poblado Orni (Apuntes German)",
+    "Datos clave": "Aparece junto a Kaneli y Harth"
+   },
+   "secciones_apuntes": [
+    "Más personajes de Apuntes German (sin ficha en versiones anteriores)"
+   ],
+   "duda": false,
+   "duda_drive": "",
+   "datos_compartidos": false,
+   "relacionados": [
+    "p-kaneli",
+    "p-harth",
+    "g-entida-poblado-orni"
+   ],
+   "arboles": [],
+   "apariciones": [
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… del cadaver de Bóreas, encuentran su núcleo, apagado, hay posibilidades de poder volver a darle vida. Se encuentra a Kaneli, Harth y Teba. Tras ver unos nuevos escritos del diario de Ringabel, tras ver a la niña orni, Medlii, lee que debe restaurar el viento de Megalopolis. Más tarden se encuentran a Pinnec, quien acceden a hacerle un favor, a cambio de 3 huevos de los suyos. Se dirigen hacia …"
+    }
+   ],
+   "n_apariciones": 1,
+   "primera": 125,
+   "ultima": 125
+  },
+  "p-pinnec": {
+   "id": "p-pinnec",
+   "nombre": "Pinnec",
+   "tipo": "personaje",
+   "alias": [],
+   "retrato": "img/p-pinnec.webp",
+   "clasificacion": [
+    {
+     "categoria": "Reinos",
+     "grupo": "Éntida",
+     "subgrupo": "Poblado Orni",
+     "grupo_id": "g-entida",
+     "subgrupo_id": "g-entida-poblado-orni"
+    }
+   ],
+   "resumen": "",
+   "datos": {
+    "Rol / relaciones": "Aparece de camino a Éntida (Apuntes German)",
+    "Datos clave": "El grupo de Dago accede a hacerle un favor a cambio de 3 huevos suyos (?)"
+   },
+   "secciones_apuntes": [
+    "Más personajes de Apuntes German (sin ficha en versiones anteriores)"
+   ],
+   "duda": false,
+   "duda_drive": "",
+   "datos_compartidos": false,
+   "relacionados": [
+    "p-dago",
+    "g-entida"
+   ],
+   "arboles": [],
+   "apariciones": [
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… del diario de Ringabel, tras ver a la niña orni, Medlii, lee que debe restaurar el viento de Megalopolis. Más tarden se encuentran a Pinnec, quien acceden a hacerle un favor, a cambio de 3 huevos de los suyos. Se dirigen hacia Éntida, pero de camino, un huevo se abre, sale un orni bebé."
+    }
+   ],
+   "n_apariciones": 1,
+   "primera": 125,
+   "ultima": 125
+  },
+  "p-gemma": {
+   "id": "p-gemma",
+   "nombre": "Gemma",
+   "tipo": "personaje",
+   "alias": [],
+   "retrato": "img/p-gemma.webp",
+   "clasificacion": [
+    {
+     "categoria": "Reinos",
+     "grupo": "Heliodor",
+     "subgrupo": "Pueblo Peña Labria",
+     "grupo_id": "g-heliodor",
+     "subgrupo_id": "g-heliodor-pueblo-pena-labria"
+    }
+   ],
+   "resumen": "",
+   "datos": {
+    "Rol / relaciones": "De la infancia de Dasu (Apuntes German)",
+    "Datos clave": "Dasu ve su pañuelo en una visión en Peñalabria"
+   },
+   "secciones_apuntes": [
+    "Más personajes de Apuntes German (sin ficha en versiones anteriores)"
+   ],
+   "duda": false,
+   "duda_drive": "",
+   "datos_compartidos": false,
+   "relacionados": [
+    "p-dasu",
+    "g-heliodor-pueblo-pena-labria"
+   ],
+   "arboles": [],
+   "apariciones": [
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… estaría completamente destruida, pero hay cosas que han cambiado aqui. Dasu tiene una visión al ver el arbol. Ve claramente el pañuelo de Gemma, y a ellos dos de pequeños, él mismo de pequeño le pide ayuda para coger el pañuelo, le dice que su abuelo lo recompensará con un pescado. Ve a Jassy y a Dago de chicos, llora. Dasu le revela la realidad, ahora todos están muertos. Le ha dejado en el peñon …"
+    }
+   ],
+   "n_apariciones": 1,
+   "primera": 124,
+   "ultima": 124
+  },
+  "p-mogamett": {
+   "id": "p-mogamett",
+   "nombre": "Mogamett",
+   "tipo": "personaje",
+   "alias": [],
+   "retrato": "img/p-mogamett.webp",
+   "clasificacion": [
+    {
+     "categoria": "Reinos",
+     "grupo": "Altena",
+     "subgrupo": "Capital",
+     "grupo_id": "g-altena",
+     "subgrupo_id": "g-altena-capital"
+    }
+   ],
+   "resumen": "",
+   "datos": {
+    "Rol / relaciones": "Alumno de Osvald (Apuntes German)",
+    "Datos clave": "Cometió el crimen por el que encarcelaron a Osvald"
+   },
+   "secciones_apuntes": [
+    "Más personajes de Apuntes German (sin ficha en versiones anteriores)"
+   ],
+   "duda": false,
+   "duda_drive": "",
+   "datos_compartidos": false,
+   "relacionados": [
+    "p-osvald"
+   ],
+   "arboles": [],
+   "apariciones": [
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… y tuvo 2 hijos, es decir, Dago tiene una hermana. Le habla de Osvald, estuvo en prisión por un crimen que no cometió, lo hizo su alumno, Mogamett. Dave consiguió salvar a Dago de pequeño, tras un secuestro. Pero su madre Castti no pudo sobrevivir. Los rossé son perseguidos por forma injustificada. Lo prueba el libro que tanto estaba buscando Dago. Consigue el libro de la Sonrisa Dorada, un blog de …"
+    }
+   ],
+   "n_apariciones": 1,
+   "primera": 124,
+   "ultima": 124
+  },
+  "p-castti": {
+   "id": "p-castti",
+   "nombre": "Castti",
+   "tipo": "personaje",
+   "alias": [
+    "muerta"
+   ],
+   "retrato": "img/p-castti.webp",
+   "clasificacion": [
+    {
+     "categoria": "Reinos",
+     "grupo": "Ylisse",
+     "subgrupo": "Puerto Santo",
+     "grupo_id": "g-ylisse",
+     "subgrupo_id": "g-ylisse-puerto-santo"
+    }
+   ],
+   "resumen": "",
+   "datos": {
+    "Rol / relaciones": "Madre de Dago (Apuntes German)",
+    "Datos clave": "No sobrevivió cuando secuestraron a Dago de pequeño"
+   },
+   "secciones_apuntes": [
+    "Más personajes de Apuntes German (sin ficha en versiones anteriores)"
+   ],
+   "duda": false,
+   "duda_drive": "",
+   "datos_compartidos": false,
+   "relacionados": [
+    "p-dago"
+   ],
+   "arboles": [],
+   "apariciones": [
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… culpan a los tieflings, piden una iglesia con un clérigo y un Dios correspondiente. Pero Rauru está muerto, pero tuvo dos hijos, Mineru ya muerta, Pandoria y Alier, fue derrotado por Judal, está en coma, en el Pretorio Indolino. Hace falta también una mano para Partitio, aquí costará 50 monedas, y también hace falta un mercader para comercializar el vinilo y generar impuestos en el pueblo. Hablamos …"
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… Aparece Kallian, hermano de Melia, Yumea y Sorean, sus padres. Agradecidos, se hacen aliados. Yumea es su madrastra y quiere a Melia muerta para que su hijo suba al trono. Le dice que para ser la reina debe de pasar la prueba antigua. Dorothea rompe aguas. Se presenta Eunie, se dirigen rápidamente a su casa. Tienen mellizos, niño y niña, Shez y Shindria. Llegan a hacer la prueba de los antiguos, …"
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… por un crimen que no cometió, lo hizo su alumno, Mogamett. Dave consiguió salvar a Dago de pequeño, tras un secuestro. Pero su madre Castti no pudo sobrevivir. Los rossé son perseguidos por forma injustificada. Lo prueba el libro que tanto estaba buscando Dago. Consigue el libro de la Sonrisa Dorada, un blog de notas que solo debe abrir Osvald y un anillo que al parecer podría controlar el poder …"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 3",
+     "t": "Estando con Ricky, me encuentro a una muchacha a los pies de una bestia y mucha gente muerta alrededor. La salvo de allí y me voy corriendo Viene con nosotros temporalmente hasta dejarla en su casa De camino a Éntida, llegamos al poblado Nopon y nos enteramos de que la muchacha es Melia, princesa de Éntida. Sin querer, mato a todos los Nopons (casi …"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 3",
+     "t": "… más formal, y el padre, Sorean, más senil, mayor. El padre nos agradece y tenemos nuevos aliados. Parece como que la madre la quiere muerta, porque mandaron a Melia a una misión muy difícil y cuando ha regresado en vez de alegrarse se ha medio enfadado. Quiere a Kallian como heredero ya que es su verdadero hijo, por eso quiere a Melia muerta."
+    }
+   ],
+   "n_apariciones": 5,
+   "estado": "muerta",
+   "muerte": {
+    "detalle": "Madre de Dago; no sobrevivió cuando secuestraron a Dago de pequeño.",
+    "fuente": "Apuntes German"
+   },
+   "primera": 94,
+   "ultima": 196
+  },
+  "p-thalia": {
+   "id": "p-thalia",
+   "nombre": "Thalía",
+   "tipo": "personaje",
+   "alias": [],
+   "retrato": null,
+   "clasificacion": [
+    {
+     "categoria": "Otros",
+     "grupo": null,
+     "subgrupo": null,
+     "grupo_id": null,
+     "subgrupo_id": null
+    }
+   ],
+   "resumen": "",
+   "datos": {
+    "Rol / relaciones": "Habla con Zelkov (Apuntes Tala)",
+    "Datos clave": "Le dice dónde está Lirio"
+   },
+   "secciones_apuntes": [
+    "Más personajes de Apuntes German (sin ficha en versiones anteriores)"
+   ],
+   "duda": false,
+   "duda_drive": "",
+   "datos_compartidos": false,
+   "relacionados": [
+    "p-talaso",
+    "p-zelkov",
+    "p-lirio"
+   ],
+   "arboles": [],
+   "apariciones": [
+    {
+     "f": "Apuntes Tala",
+     "sec": "CHARLA GENERAL",
+     "t": "Thalía le dice a Zelkov que Lirio está con la hermana de la gobernadora en Éntida Capital."
+    }
+   ],
+   "n_apariciones": 1,
+   "primera": 218,
+   "ultima": 218
   },
   "p-archivald": {
    "id": "p-archivald",
@@ -16526,7 +17029,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… Peredir. Se deciden por ir a S`wakii, allí se encuentra a Inyoni, que sin querer Ringabel empieza a ligársela. Más tarde se encontraron a Archivald, un pervertido. Ha conseguido un nuevo maestro Ringabell, consiguiendo una paloma. Kain les dice que vivir en Fierolia es un regalo y que el gobernador, Z’aanta no respeta a los híbridos. Hirk es su mano derecha. Quieren contar con la ayuda de Juniper, para …"
+     "t": "… Peredir. Se deciden por ir a S`wakii, allí se encuentra a Inyoni, que sin querer Ringabel empieza a ligársela. Más tarde se encontraron a Archivald, un pervertido. Ha conseguido un nuevo maestro Ringabel, consiguiendo una paloma. Kain les dice que vivir en Fierolia es un regalo y que el gobernador, Z’aanta no respeta a los híbridos. Hirk es su mano derecha. Quieren contar con la ayuda de Juniper, para …"
     }
    ],
    "n_apariciones": 1,
@@ -16568,7 +17071,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… ojos rojos debido a una transformación y que le daba mucha pena, su nombre era Peredir. Se deciden por ir a S`wakii, allí se encuentra a Inyoni, que sin querer Ringabel empieza a ligársela. Más tarde se encontraron a Archivald, un pervertido. Ha conseguido un nuevo maestro Ringabell, consiguiendo una paloma. Kain les dice que vivir en Fierolia es un regalo y que el gobernador, Z’aanta no respeta a …"
+     "t": "… ojos rojos debido a una transformación y que le daba mucha pena, su nombre era Peredir. Se deciden por ir a S`wakii, allí se encuentra a Inyoni, que sin querer Ringabel empieza a ligársela. Más tarde se encontraron a Archivald, un pervertido. Ha conseguido un nuevo maestro Ringabel, consiguiendo una paloma. Kain les dice que vivir en Fierolia es un regalo y que el gobernador, Z’aanta no respeta a …"
     }
    ],
    "n_apariciones": 1,
@@ -16611,7 +17114,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… a ligársela. Más tarde se encontraron a Archivald, un pervertido. Ha conseguido un nuevo maestro Ringabell, consiguiendo una paloma. Kain les dice que vivir en Fierolia es un regalo y que el gobernador, Z’aanta no respeta a los híbridos. Hirk es su mano derecha. Quieren contar con la ayuda de Juniper, para quitar a Z’aanta del poder. Más tarde, Ringabel habla con Z’aanta para irse de caza con …"
+     "t": "… a ligársela. Más tarde se encontraron a Archivald, un pervertido. Ha conseguido un nuevo maestro Ringabel, consiguiendo una paloma. Kain les dice que vivir en Fierolia es un regalo y que el gobernador, Z’aanta no respeta a los híbridos. Hirk es su mano derecha. Quieren contar con la ayuda de Juniper, para quitar a Z’aanta del poder. Más tarde, Ringabel habla con Z’aanta para irse de caza con …"
     }
    ],
    "n_apariciones": 1,
@@ -16659,7 +17162,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… Ha conseguido un nuevo maestro Ringabell, consiguiendo una paloma. Kain les dice que vivir en Fierolia es un regalo y que el gobernador, Z’aanta no respeta a los híbridos. Hirk es su mano derecha. Quieren contar con la ayuda de Juniper, para quitar a Z’aanta del poder. Más tarde, Ringabel habla con Z’aanta para irse de caza con él, conoce a su hija H’aanit."
+     "t": "… Ha conseguido un nuevo maestro Ringabel, consiguiendo una paloma. Kain les dice que vivir en Fierolia es un regalo y que el gobernador, Z’aanta no respeta a los híbridos. Hirk es su mano derecha. Quieren contar con la ayuda de Juniper, para quitar a Z’aanta del poder. Más tarde, Ringabel habla con Z’aanta para irse de caza con él, conoce a su hija H’aanit. Alibaba y los suyos se van al Poblado Orni, …"
     }
    ],
    "n_apariciones": 2,
@@ -16699,7 +17202,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… consiguiendo una paloma. Kain les dice que vivir en Fierolia es un regalo y que el gobernador, Z’aanta no respeta a los híbridos. Hirk es su mano derecha. Quieren contar con la ayuda de Juniper, para quitar a Z’aanta del poder. Más tarde, Ringabel habla con Z’aanta para irse de caza con él, conoce a su hija H’aanit."
+     "t": "… consiguiendo una paloma. Kain les dice que vivir en Fierolia es un regalo y que el gobernador, Z’aanta no respeta a los híbridos. Hirk es su mano derecha. Quieren contar con la ayuda de Juniper, para quitar a Z’aanta del poder. Más tarde, Ringabel habla con Z’aanta para irse de caza con él, conoce a su hija H’aanit. Alibaba y los suyos se van al Poblado Orni, allí se encuentra a Nyel. …"
     }
    ],
    "n_apariciones": 1,
@@ -16746,7 +17249,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… con la ayuda de Juniper, para quitar a Z’aanta del poder. Más tarde, Ringabel habla con Z’aanta para irse de caza con él, conoce a su hija H’aanit."
+     "t": "… con la ayuda de Juniper, para quitar a Z’aanta del poder. Más tarde, Ringabel habla con Z’aanta para irse de caza con él, conoce a su hija H’aanit. Alibaba y los suyos se van al Poblado Orni, allí se encuentra a Nyel. Alguien reconoce a Alibaba, la tripulación de Kora. Se llevan la decepción de la muerte de su capitan. Vince se ha unido a la tripulacion de Kora. Deciden cortar la rivalidad de las …"
     }
    ],
    "n_apariciones": 2,
@@ -18146,7 +18649,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… Goblin, allí se encuentra a Nyel. Alguien reconoce a Alibaba, la tripulación de Kora. Se llevan la decepción de la muerte de su capitan. Vince se ha unido a la tripulacion de Kora. Deciden cortar la rivalidad de las tripulaciones y se despiden. Suben sus recompensas. Dago entra a la posada, Nyel estaba dando su particular espectáculo. Combate con Ringabell y se acaba marchando repentinamente. Más …"
+     "t": "… Orni, allí se encuentra a Nyel. Alguien reconoce a Alibaba, la tripulación de Kora. Se llevan la decepción de la muerte de su capitan. Vince se ha unido a la tripulacion de Kora. Deciden cortar la rivalidad de las tripulaciones y se despiden. Suben sus recompensas. Alibaba entra a la posada, Nyel estaba dando su particular espectáculo. Combate con Ringabell y se acaba marchando repentinamente. …"
     },
     {
      "f": "Apuntes Tala",
@@ -18999,13 +19502,6 @@
     },
     {
      "categoria": "Reinos",
-     "grupo": "Mekhonis",
-     "subgrupo": "Huevo Blanco",
-     "grupo_id": "g-mekhonis",
-     "subgrupo_id": "g-mekhonis-huevo-blanco"
-    },
-    {
-     "categoria": "Reinos",
      "grupo": "Éntida",
      "subgrupo": "Alcamoth",
      "grupo_id": "g-entida",
@@ -19021,7 +19517,7 @@
     "Más personajes de Apuntes German (sin ficha en versiones anteriores)"
    ],
    "duda": true,
-   "duda_drive": "Zenon",
+   "duda_drive": "Zelon",
    "datos_compartidos": false,
    "relacionados": [
     "p-talaso",
@@ -19075,11 +19571,16 @@
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
      "t": "… y que en principio Lirio no ha sido entregado. Se encuentra a Zeon, tras seguir algunas pistas. No sirve de nada. Se encuentra a Harth, pidiendo ayuda al reino, por el Poblado Orni. Le dicen a Tala de ir de misión a cambio de armas y llevarlos al torneo. Llegan al poblado, encuentran al mekhon pájaro enorme. Conocen al líder del poblado. Se encuentran a Revali, les enseñan las corrientes de …"
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… que hablan del cadaver de Bóreas, encuentran su núcleo, apagado, hay posibilidades de poder volver a darle vida. Se encuentra a Kaneli, Harth y Teba. Tras ver unos nuevos escritos del diario de Ringabel, tras ver a la niña orni, Medlii, lee que debe restaurar el viento de Megalopolis. Más tarden se encuentran a Pinnec, quien acceden a hacerle un favor, a cambio de 3 huevos de los suyos. Se dirigen …"
     }
    ],
-   "n_apariciones": 1,
+   "n_apariciones": 2,
    "primera": 115,
-   "ultima": 115
+   "ultima": 125
   },
   "p-lars": {
    "id": "p-lars",
@@ -20349,7 +20850,12 @@
    "duda_drive": "",
    "datos_compartidos": false,
    "relacionados": [],
-   "arboles": [],
+   "arboles": [
+    {
+     "id": "f-jassy-rob-y-jade",
+     "titulo": "Jassy, Rob y Jade"
+    }
+   ],
    "apariciones": [
     {
      "f": "Apuntes German",
@@ -20375,11 +20881,16 @@
      "f": "Apuntes German",
      "sec": "CAPITULO 2",
      "t": "aprendiz a cambio de ser seguidor de Rhea. Pero ya ha cerrado pacto con Aladdin, Seteth extrañado de que sea Aladdin el que haya reclamado su llegada. Rhea le dice que le sirva como guerrero y sus compañeros incluidos en las clases mencionadas, Linfan no podría por razones obvias. Sinbad se quedaría con él. Dasu entra al mismo tiempo. …"
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… lee una carta, le informa que no es humano, el padre de Jassy, le destruyeron su reino (Dundrasil) por miedo. El padre de Jassy es hijo de Aladdin. Su abuelo materno, Rob, sigue vivo. Le obsequian, una capa de Dundrasil (+1 de carisma) y la espada de su padre de procedencia misteriosa. Abre el cofre de Dago, lee una carta, le habla de Dave, su padre, estuvo en la carcel, Dunalgida, en Puerto Santo se …"
     }
    ],
-   "n_apariciones": 5,
+   "n_apariciones": 6,
    "primera": 12,
-   "ultima": 48
+   "ultima": 124
   },
   "d-efreet": {
    "id": "d-efreet",
@@ -20945,12 +21456,17 @@
      "t": "… el agua del manantial, incendios, los aldeanos culpan a los tieflings, piden una iglesia con un clérigo y un Dios correspondiente. Pero Rauru está muerto, pero tuvo dos hijos, Mineru ya muerta, Pandoria y Alier, fue derrotado por Judal, está en coma, en el Pretorio Indolino. Hace falta también una mano para Partitio, aquí costará 50 monedas, y también hace falta un mercader para comercializar el …"
     },
     {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… de Cuernoburgo, su abuelo biológico, lo asesinaron. Tiene que recrear Cuernoburgo. Tambíen le deja 10 pendientes, pertenecientes a Rauru, el Dios del Tiempo, ya fallecido. Ahora abre el cofre de Jassy, lee una carta, le informa que no es humano, el padre de Jassy, le destruyeron su reino (Dundrasil) por miedo. El padre de Jassy es hijo de Aladdin. Su abuelo materno, Rob, sigue vivo. Le …"
+    },
+    {
      "f": "Apuntes Tala",
      "sec": "INFO GENERAL",
      "t": "Cuernoburgo es el inicio de la Tierra, donde se esconde el secreto del Elíseo. Sonia y Rauru (antiguo fragmento del tiempo)"
     }
    ],
-   "n_apariciones": 4,
+   "n_apariciones": 5,
    "estado": "muerto",
    "muerte": {
     "detalle": "«Rauru está muerto».",
@@ -21594,6 +22110,11 @@
      "t": "… le hace una foto y aparece un se busca de 30000 de Axel. - Brisia ha caído sobre Nebal, no se sabe el paradero de su princesa, Lis. - Osvald está en Lumenwald, siendo cuidado por Ophilia, hermana mayor de Linfan. Se dirigirá a"
     },
     {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… Dave, su padre, estuvo en la carcel, Dunalgida, en Puerto Santo se enamoró y tuvo 2 hijos, es decir, Dago tiene una hermana. Le habla de Osvald, estuvo en prisión por un crimen que no cometió, lo hizo su alumno, Mogamett. Dave consiguió salvar a Dago de pequeño, tras un secuestro. Pero su madre Castti no pudo sobrevivir. Los rossé son perseguidos por forma injustificada. Lo prueba el libro que tanto …"
+    },
+    {
      "f": "Apuntes Tala",
      "sec": "CARTELES SE BUSCA",
      "t": "… - Tytos: 1.6M - Noctis: 50k - Sinbad: por 40k. Está en la cárcel - Skull: 25k - Ann: 10k - Shinji: 70k - Hortensia: 20k - Takaya: 400k - Osvald: 650k - Reyna: 100k - Alibaba: 100k - Servando: 1k - Barth: 12k2 - Jassy: 50k - Linfan: 5k - Júniper: 15k - Drake: 20k - Maestro Kogg: 700k - Chidori: 120k - Lanz: 40k - Loveless: (mezcla de terio y gyoyi) 500k - Pandero: 100k - Aedelgard: 70k - Axel: 30k - …"
@@ -21609,7 +22130,7 @@
      "t": "… y se queda maravillado Hamil trabaja con BellaDonna y conquistan Brisia, matando a mucha gente, incluido la familia real, menos Lis. Osvald está en Lumenwald siendo cuidado por Ophilia, la hermana de Linfan"
     }
    ],
-   "n_apariciones": 7,
+   "n_apariciones": 8,
    "primera": 7,
    "ultima": 192
   },
@@ -22935,6 +23456,11 @@
      "t": "… reina debe de pasar la prueba antigua. Dorothea rompe aguas. Se presenta Eunie, se dirigen rápidamente a su casa. Tienen mellizos, niño y niña, Shez y Shindria. Llegan a hacer la prueba de los antiguos, a la sala de los espejos. Consiguen pasar la sala de los espejos imaginando la posible situación de pasar como si nada. Pasan a una sala con esqueletos, con mapas del palacio diferentes. Consiguen …"
     },
     {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… de poder volver a darle vida. Se encuentra a Kaneli, Harth y Teba. Tras ver unos nuevos escritos del diario de Ringabel, tras ver a la niña orni, Medlii, lee que debe restaurar el viento de Megalopolis. Más tarden se encuentran a Pinnec, quien acceden a hacerle un favor, a cambio de 3 huevos de los suyos. Se dirigen hacia Éntida, pero de camino, un huevo se abre, sale un orni bebé."
+    },
+    {
      "f": "Apuntes Tala",
      "sec": "Secundaria de Partitio",
      "t": "… y Byleth Mónica mata a Alois pero realmente no era ella, sino Kronya que la había poseído Meten a Byleth en un portal Se fusiona con una niña de pelo verde Al fusionarse, el color de pelo que se queda es como el de Flayn"
@@ -22950,7 +23476,7 @@
      "t": "… porque Dorothea está de parto. Eunie nos ayuda y nos acoge en su casa para el parto. Sale todo bien. Son mellizos: un niño, Shez y una niña, Sindria."
     }
    ],
-   "n_apariciones": 6,
+   "n_apariciones": 7,
    "primera": 20,
    "ultima": 197
   },
@@ -23857,6 +24383,40 @@
    "primera": 20,
    "ultima": 30
   },
+  "p-zenon": {
+   "id": "p-zenon",
+   "nombre": "Zenon",
+   "tipo": "personaje",
+   "alias": [],
+   "retrato": "img/p-zenon.webp",
+   "clasificacion": [
+    {
+     "categoria": "Reinos",
+     "grupo": "Mekhonis",
+     "subgrupo": "Huevo Blanco",
+     "grupo_id": "g-mekhonis",
+     "subgrupo_id": "g-mekhonis-huevo-blanco"
+    }
+   ],
+   "resumen": "Aparece en los apuntes (ver apariciones), pero personajes.md no reúne más datos.",
+   "datos": {},
+   "secciones_apuntes": [],
+   "duda": false,
+   "duda_drive": "",
+   "datos_compartidos": false,
+   "relacionados": [],
+   "arboles": [],
+   "apariciones": [
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… observó unas pantallas que estaban fuera de la ciencia del momento, en el que se mostraba un ovni. Abajo de la pantalla se veía una firma, Zenon. Van hacia Leicester, antes, Yusuke se despide para seguir con su misión. Llegan a Myrdinn, une el puente de Heliodor y Adrestia, eso lo hace un sitio importante. Parece ser un sitio facil de robar."
+    }
+   ],
+   "n_apariciones": 1,
+   "primera": 124,
+   "ultima": 124
+  },
   "p-arthur": {
    "id": "p-arthur",
    "nombre": "Arthur",
@@ -23918,7 +24478,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… a su maestro, que decia que a su maestro se le conocia como ojos rojos debido a una transformación y que le daba mucha pena, su nombre era Peredir. Se deciden por ir a S`wakii, allí se encuentra a Inyoni, que sin querer Ringabel empieza a ligársela. Más tarde se encontraron a Archivald, un pervertido. Ha conseguido un nuevo maestro Ringabell, consiguiendo una paloma. Kain les dice que vivir en Fierolia …"
+     "t": "… a su maestro, que decia que a su maestro se le conocia como ojos rojos debido a una transformación y que le daba mucha pena, su nombre era Peredir. Se deciden por ir a S`wakii, allí se encuentra a Inyoni, que sin querer Ringabel empieza a ligársela. Más tarde se encontraron a Archivald, un pervertido. Ha conseguido un nuevo maestro Ringabel, consiguiendo una paloma. Kain les dice que vivir en Fierolia …"
     }
    ],
    "n_apariciones": 1,
@@ -24929,7 +25489,7 @@
     "Revolucionarios de las Sombras"
    ],
    "retrato": null,
-   "resumen": "Los Revolucionarios de las Sombras, una de las cuatro tripulaciones protagonistas, capitaneada por Talaso. Nacen como grupo en Trophop, navegan en el barco que fue del capitán Sanada y acaban los Juegos de Zenobia con Zelkov, Revali y Zenobia junto a su capitán. 16 personaje(s) de los apuntes en este grupo.",
+   "resumen": "Los Revolucionarios de las Sombras, una de las cuatro tripulaciones protagonistas, capitaneada por Talaso. Nacen como grupo en Trophop, navegan en el barco que fue del capitán Sanada y acaban los Juegos de Zenobia con Zelkov, Revali y Zenobia junto a su capitán. Luego Adenine vuelve con los Xandria y Zenobia se marcha con Donnel a matar a Judal. 16 personaje(s) de los apuntes en este grupo.",
    "datos": {},
    "miembros": [
     "p-adenine",
@@ -25070,17 +25630,12 @@
      "t": "… Takaya 400000, Chidori 120000, Hortensia 50000, Lanz 40000, Loveless 500000. Bardon, los recibe, les dice que por 200 monedas ir al Nuevo Poblado Goblin y acabar con una clase de bandidos. Después van al palacio, les recibe Louis y Forden. En la plaza de mercado reconocemos en Batlin. En la posada del barrio bajo les roban y ven a Grius, exmiembro de la tripulación de la Espada. Después de esto se van al …"
     },
     {
-     "f": "Apuntes German",
-     "sec": "CAPITULO 3",
-     "t": "… la Diosa de los Rossé, ahora les conviene investigar esto para descubrir el verdadero origen de esta raza. Alibaba y los suyos se van al Poblado Goblin, allí se encuentra a Nyel. Alguien reconoce a Alibaba, la tripulación de Kora. Se llevan la decepción de la muerte de su capitan. Vince se ha unido a la tripulacion de Kora. Deciden cortar la rivalidad de las tripulaciones y se despiden. Suben sus …"
-    },
-    {
      "f": "Apuntes Tala",
      "sec": "INFO GENERAL",
      "t": "YanLong está capturado en el poblado goblin con la hija Eracus es el padre de YanLong Millard se ha unido a los Piratas de Dagas (Clérigo Cap 1 Zelkov)"
     }
    ],
-   "n_apariciones": 5,
+   "n_apariciones": 4,
    "primera": 28,
    "ultima": 133
   },
@@ -25154,7 +25709,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 5Dasu se situa en Fierolia. Entrena daño con Agnea y Dasu. Tiene conversación sobre objetivos. Se deciden por ir a Gestralia, Faerindell. Habitados por gestrales, aquí se sitúa un casino, una arena, una casa misteriosa en una zona nevada y el hogar del aparente gobernador. Se tiran una rule y se van, pero ganan mucho dinero. Se dirigen a los comercios, les regalan unas botas muy pesadas el …"
+     "t": "- 7Dasu se situa en Fierolia. Entrena daño con Agnea y Dasu. Tiene conversación sobre objetivos. Se deciden por ir a Gestralia, Faerindell. Habitados por gestrales, aquí se sitúa un casino, una arena, una casa misteriosa en una zona nevada y el hogar del aparente gobernador. Se tiran una rule y se van, pero ganan mucho dinero. Se dirigen a los comercios, les regalan unas botas muy pesadas el …"
     }
    ],
    "n_apariciones": 9,
@@ -25464,7 +26019,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 4La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se dirigen …"
+     "t": "- 6La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se dirigen …"
     },
     {
      "f": "Apuntes Tala",
@@ -25782,11 +26337,16 @@
      "f": "Apuntes Tala",
      "sec": "CAP 1 LIRIO",
      "t": "… volador Bella Donna ha mejorado las instalaciones y todo el mundo está contento con mejores negocios y locales. Falco es capitán de los Piratas Xandria Me he aliado con ellos para derrocar a Edelgard y poner en su lugar a Aedelgard. Tienen que reclutar más gente Adenine tiene que reconstruir Garreg March Tenemos que echar a la gente de Garreg March y reconstruirla"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CHARLA GENERAL",
+     "t": "… hablando con Zelkov. Le digo que somos demasiados, que se me ha ido la cabeza y le cuento mis planes de mandar a Adenine de nuevo con los Piratas Xandria para que siga avanzando con su cometido y de mandar a Zenobia a pelearse contra Judal. Me da su aprobación Luego voy a hablar con Revali para contarle también los planes. Le pido perdón por haber metido a Zenobia en el equipo. Me dice que le he cogido …"
     }
    ],
-   "n_apariciones": 2,
+   "n_apariciones": 3,
    "primera": 90,
-   "ultima": 188
+   "ultima": 215
   },
   "g-garreg-march": {
    "id": "g-garreg-march",
@@ -26008,13 +26568,17 @@
    "categoria": "Reinos",
    "alias": [],
    "retrato": null,
-   "resumen": "4 personaje(s) de los apuntes en este grupo.",
+   "resumen": "8 personaje(s) de los apuntes en este grupo.",
    "datos": {},
    "miembros": [
     "p-finch",
     "p-harth",
+    "p-kaneli",
+    "p-medlii",
     "p-nyel",
-    "p-revali"
+    "p-pinnec",
+    "p-revali",
+    "p-teba"
    ],
    "subgrupos": [],
    "origen": "drive",
@@ -26028,6 +26592,11 @@
      "t": "Nos situamos en Éntida, Tala y compañía, se dan cuenta de que Lirio no está. Un mensajero dice que el Poblado Orni está destruido, y que en principio Lirio no ha sido entregado. Se encuentra a Zeon, tras seguir algunas pistas. No sirve de nada. Se encuentra a Harth, pidiendo ayuda al reino, por el Poblado Orni. Le dicen a Tala de ir de misión a cambio de armas y …"
     },
     {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… Z’aanta del poder. Más tarde, Ringabel habla con Z’aanta para irse de caza con él, conoce a su hija H’aanit. Alibaba y los suyos se van al Poblado Orni, allí se encuentra a Nyel. Alguien reconoce a Alibaba, la tripulación de Kora. Se llevan la decepción de la muerte de su capitan. Vince se ha unido a la tripulacion de Kora. Deciden cortar la rivalidad de las tripulaciones y se despiden. Suben sus …"
+    },
+    {
      "f": "Apuntes Tala",
      "sec": "CAP 3",
      "t": "En las noticias pone que el poblado Orni está en crisis. No pone nada de Lirio en las noticias. Lirio no está entregado a la marina, está con Benedikta."
@@ -26038,7 +26607,7 @@
      "t": "En el castillo hay un Orni pidiendo ayuda porque un pájaro gigante no para de lanzar ráfagas de vientos. Llego al poblado Orni con Boreas, me dicen varias cosas y me mandan con Revali. Junto a él consigo subir al pájaro, pasamos por varias salas y derrotamos al jefe. Rompemos el pájaro gigante pero en la caída, Boreas no puede venir por su peso y acaba muriendo. Al final, Revali se …"
     }
    ],
-   "n_apariciones": 3,
+   "n_apariciones": 4,
    "primera": 115,
    "ultima": 200
   },
@@ -26102,7 +26671,12 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 6Talaso se situa en Entida, entrena magia gracias a Adenine a Tala. Vuelve a entrenar y le sale mal. Deciden por irse a Glaucoburgo, Heliodor. Contiene minas potentes, es un minipais dentro de un país. Decide ir, dentro de Glaucoburgo, Territorio Wolfort. Se escuchan rumores de una …"
+     "t": "- 7Talaso se situa en Entida, entrena magia gracias a Adenine a Tala. Vuelve a entrenar y le sale mal. Deciden por irse a Glaucoburgo, Heliodor. Contiene minas potentes, es un minipais dentro de un país. Decide ir, dentro de Glaucoburgo, Territorio Wolfort. Se escuchan rumores de una …"
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… de Megalopolis. Más tarden se encuentran a Pinnec, quien acceden a hacerle un favor, a cambio de 3 huevos de los suyos. Se dirigen hacia Éntida, pero de camino, un huevo se abre, sale un orni bebé."
     },
     {
      "f": "Apuntes Tala",
@@ -26128,11 +26702,16 @@
      "f": "Apuntes Tala",
      "sec": "CAP 3",
      "t": "Llegamos a Alcamoth, capital de Éntida. Vamos con Melia hacia el castillo y sale el hermano, Kallian, emocionado de verla. También aparece Yumea, su madrastra, de una manera más formal, y el padre, Sorean, más senil, mayor. El padre nos agradece y tenemos nuevos aliados. Parece …"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CHARLA GENERAL",
+     "t": "Thalía le dice a Zelkov que Lirio está con la hermana de la gobernadora en Éntida Capital."
     }
    ],
-   "n_apariciones": 11,
+   "n_apariciones": 13,
    "primera": 24,
-   "ultima": 196
+   "ultima": 218
   },
   "g-piratas-de-rrixxx": {
    "id": "g-piratas-de-rrixxx",
@@ -26291,12 +26870,12 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 5Dasu se situa en Fierolia. Entrena daño con Agnea y Dasu. Tiene conversación sobre objetivos. Se deciden por ir a Gestralia, Faerindell. Habitados por gestrales, aquí se sitúa un casino, una arena, una casa misteriosa en una zona nevada y el hogar del aparente gobernador. Se tiran …"
+     "t": "- 7Dasu se situa en Fierolia. Entrena daño con Agnea y Dasu. Tiene conversación sobre objetivos. Se deciden por ir a Gestralia, Faerindell. Habitados por gestrales, aquí se sitúa un casino, una arena, una casa misteriosa en una zona nevada y el hogar del aparente gobernador. Se tiran …"
     },
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 4La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. …"
+     "t": "- 6La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. …"
     },
     {
      "f": "Apuntes Tala",
@@ -26577,11 +27156,16 @@
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
      "t": "… para mejorar su pueblo para meter a los gladiadores y Yusuke se une a ellos momentáneamente. Después de lo ocurrido en Nebal, se dirigen a Megalópolis, hacia el centro de salud, está Yeela, recuperamos a Hikari. Sphintus en el torreón. En el palacio real veo a Sharrkan y Judal. Para comprar protección de fuego para el volcán, Awasaki, Ignea, o cerca de la Iglesia del fuego, o un amuleto de fuego mejorable …"
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… Harth y Teba. Tras ver unos nuevos escritos del diario de Ringabel, tras ver a la niña orni, Medlii, lee que debe restaurar el viento de Megalopolis. Más tarden se encuentran a Pinnec, quien acceden a hacerle un favor, a cambio de 3 huevos de los suyos. Se dirigen hacia Éntida, pero de camino, un huevo se abre, sale un orni bebé."
     }
    ],
-   "n_apariciones": 3,
+   "n_apariciones": 4,
    "primera": 1,
-   "ultima": 94
+   "ultima": 125
   },
   "g-tripulacion-de-jassy": {
    "id": "g-tripulacion-de-jassy",
@@ -26971,11 +27555,16 @@
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
      "t": "… a Diamant y Alcryst, la vendedora es Jade. Intentan robar la tienda de armas, en ese intento le pillan y lo arrestan. Lo llevan a la prisión de Galopolis, en una ejecución pública. Ahí se encontraban todos los importantes de la marina, el Almirante Dohalim y el primo de Dasu, Klife. Adenine consigue la llave, pero aparecen todos los nobles. Y lo liberan pero pillan a Lirio. Despierta su fragmento …"
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… estuvo en la carcel, Dunalgida, en Puerto Santo se enamoró y tuvo 2 hijos, es decir, Dago tiene una hermana. Le habla de Osvald, estuvo en prisión por un crimen que no cometió, lo hizo su alumno, Mogamett. Dave consiguió salvar a Dago de pequeño, tras un secuestro. Pero su madre Castti no pudo sobrevivir. Los rossé son perseguidos por forma injustificada. Lo prueba el libro que tanto estaba buscando …"
     }
    ],
-   "n_apariciones": 5,
+   "n_apariciones": 6,
    "primera": 2,
-   "ultima": 90
+   "ultima": 124
   },
   "g-sierpe-negra": {
    "id": "g-sierpe-negra",
@@ -27156,6 +27745,11 @@
      "t": "… a visitar a su amiga Jess. Entablan una conversación con Agnea y la convencen para recaudar dinero para su plan en Nueva Delsta, Leicester."
     },
     {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… que estaban fuera de la ciencia del momento, en el que se mostraba un ovni. Abajo de la pantalla se veía una firma, Zenon. Van hacia Leicester, antes, Yusuke se despide para seguir con su misión. Llegan a Myrdinn, une el puente de Heliodor y Adrestia, eso lo hace un sitio importante. Parece ser un sitio facil de robar."
+    },
+    {
      "f": "Apuntes Tala",
      "sec": "Cap 1 Dorothea",
      "t": "… PARA ARREGLAR BARCOS CON BARCO Y CARTÓGRAFO PUEDES HACER INSPECCIONES MARÍTIMAS RESISTENCIA HUMA CURA EN MEKONIS MERCANTIA CURA EN LEICESTER CAPITAL GALÓPOLIS CURA CAPITAL YLISSE SE VENDEN ESPADAS Y ESCUDOS GESTRALIA EL GRAN CASINO"
@@ -27176,7 +27770,7 @@
      "t": "Secreto nacional de Leicester Es el único país que acoge a los Rosé Un general de guerra es Rosé, hermano de Gilda"
     }
    ],
-   "n_apariciones": 14,
+   "n_apariciones": 15,
    "primera": 2,
    "ultima": 157
   },
@@ -28607,7 +29201,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "ACCIONES",
-     "t": "1. Entrenamiento 1 2. Entrenamiento 2 3. Wolfort, Glaucoburgo 4. Octagonia 5. Lectura Cocina y Magia Trueno 6. Lectura Cazador"
+     "t": "1. Entrenamiento 1 2. Entrenamiento 2 3. Wolfort, Glaucoburgo 4. Octagonia 5. Lectura Cocina y Magia Trueno 6. Lectura Cazador 7. Charla General"
     },
     {
      "f": "Apuntes Tala",
@@ -28878,11 +29472,16 @@
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
      "t": "… y recuerda sus primeros recuerdos con Dago. Se hace con la capitanía de la tripulación. A Azurda le suena escuchar algo del libro de la sonrisa dorada. Se deciden por intentar revivir a Dago."
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… sobrevivir. Los rossé son perseguidos por forma injustificada. Lo prueba el libro que tanto estaba buscando Dago. Consigue el libro de la Sonrisa Dorada, un blog de notas que solo debe abrir Osvald y un anillo que al parecer podría controlar el poder del fragmento de la fuerza. Dasu decide leer el libro de la Sonrisa Dorada. Aparentemente es un libro infantil medieval y común, en el que se cuenta la historia …"
     }
    ],
-   "n_apariciones": 4,
+   "n_apariciones": 5,
    "primera": 28,
-   "ultima": 118
+   "ultima": 124
   },
   "g-heliodor-glaucoburgo": {
    "id": "g-heliodor-glaucoburgo",
@@ -28929,7 +29528,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 6Talaso se situa en Entida, entrena magia gracias a Adenine a Tala. Vuelve a entrenar y le sale mal. Deciden por irse a Glaucoburgo, Heliodor. Contiene minas potentes, es un minipais dentro de un país. Decide ir, dentro de Glaucoburgo, Territorio Wolfort. Se escuchan rumores de una boda en el castillo. Hay un puerto. Hablando con una vieja nos dice que podría enseñar a cocinar a un …"
+     "t": "- 7Talaso se situa en Entida, entrena magia gracias a Adenine a Tala. Vuelve a entrenar y le sale mal. Deciden por irse a Glaucoburgo, Heliodor. Contiene minas potentes, es un minipais dentro de un país. Decide ir, dentro de Glaucoburgo, Territorio Wolfort. Se escuchan rumores de una boda en el castillo. Hay un puerto. Hablando con una vieja nos dice que podría enseñar a cocinar a un …"
     },
     {
      "f": "Apuntes Tala",
@@ -28939,7 +29538,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "ACCIONES",
-     "t": "1. Entrenamiento 1 2. Entrenamiento 2 3. Wolfort, Glaucoburgo 4. Octagonia 5. Lectura Cocina y Magia Trueno 6. Lectura Cazador"
+     "t": "1. Entrenamiento 1 2. Entrenamiento 2 3. Wolfort, Glaucoburgo 4. Octagonia 5. Lectura Cocina y Magia Trueno 6. Lectura Cazador 7. Charla General"
     },
     {
      "f": "Apuntes Tala",
@@ -29014,7 +29613,12 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 6Talaso se situa en Entida, entrena magia gracias a Adenine a Tala. Vuelve a entrenar y le sale mal. Deciden por irse a Glaucoburgo, Heliodor. Contiene minas potentes, es un minipais dentro de un país. Decide ir, dentro de Glaucoburgo, Territorio Wolfort. Se escuchan rumores de una boda en el castillo. Hay un puerto. Hablando con una vieja nos dice que podría enseñar a cocinar a un cocinero. Allí …"
+     "t": "- 7Talaso se situa en Entida, entrena magia gracias a Adenine a Tala. Vuelve a entrenar y le sale mal. Deciden por irse a Glaucoburgo, Heliodor. Contiene minas potentes, es un minipais dentro de un país. Decide ir, dentro de Glaucoburgo, Territorio Wolfort. Se escuchan rumores de una boda en el castillo. Hay un puerto. Hablando con una vieja nos dice que podría enseñar a cocinar a un cocinero. Allí …"
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… se veía una firma, Zenon. Van hacia Leicester, antes, Yusuke se despide para seguir con su misión. Llegan a Myrdinn, une el puente de Heliodor y Adrestia, eso lo hace un sitio importante. Parece ser un sitio facil de robar."
     },
     {
      "f": "Apuntes Tala",
@@ -29027,7 +29631,7 @@
      "t": "… magia flow ciencia Hubo experimentos en Adrestia, donde se crearon fragmentos artificiales. Sacó la información de los archivos de Héliodor En todos los archivos pone lo siguiente: “Si esto acaba dándose, los años de esperanza de vida disminuyen drásticamente. Le quedarían 10 años”. Alomejor habría una forma de revertirlo, quitarles el fragmento y devolverles los años de vida Carta de Linhart …"
     }
    ],
-   "n_apariciones": 10,
+   "n_apariciones": 11,
    "primera": 22,
    "ultima": 166
   },
@@ -29082,9 +29686,10 @@
    "categoria": "Reinos",
    "alias": [],
    "retrato": null,
-   "resumen": "5 personaje(s) de los apuntes en este grupo.",
+   "resumen": "6 personaje(s) de los apuntes en este grupo.",
    "datos": {},
    "miembros": [
+    "p-castti",
     "p-kasumi",
     "p-milo",
     "p-narr",
@@ -29121,11 +29726,16 @@
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
      "t": "Se reúnen los reyes del groso mundo. Cierran fronteras de los mismos, pero abren puertos. Puerto Valor, Heliodor Puerto Santo, Ylisse Solalulú, Valentia A excepción de los que tengan caballo."
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… su padre de procedencia misteriosa. Abre el cofre de Dago, lee una carta, le habla de Dave, su padre, estuvo en la carcel, Dunalgida, en Puerto Santo se enamoró y tuvo 2 hijos, es decir, Dago tiene una hermana. Le habla de Osvald, estuvo en prisión por un crimen que no cometió, lo hizo su alumno, Mogamett. Dave consiguió salvar a Dago de pequeño, tras un secuestro. Pero su madre Castti no pudo sobrevivir. …"
     }
    ],
-   "n_apariciones": 5,
+   "n_apariciones": 6,
    "primera": 14,
-   "ultima": 121
+   "ultima": 124
   },
   "g-galopolis-termalia": {
    "id": "g-galopolis-termalia",
@@ -29562,9 +30172,10 @@
    "categoria": "Reinos",
    "alias": [],
    "retrato": null,
-   "resumen": "2 personaje(s) de los apuntes en este grupo.",
+   "resumen": "3 personaje(s) de los apuntes en este grupo.",
    "datos": {},
    "miembros": [
+    "p-mogamett",
     "p-valda",
     "p-yamuraiha"
    ],
@@ -29602,7 +30213,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 4La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
+     "t": "- 6La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
     },
     {
      "f": "Apuntes Tala",
@@ -29633,11 +30244,16 @@
      "f": "Apuntes Tala",
      "sec": "OCTAGONIA",
      "t": "Van Revali, Adenine y Tauro Compro muchas cosas Está habiendo revuelo en la ciudad. Se está hablando de un cambio de capital Están hablando dos capitanes de guardia, Nathan y Creek Se está liando en Octagonia. Llegó un samurai y la lió El hermano pequeño del rey, Leoxes, estaba a cargo del mercado negro El samurai junto a Yusuke hicieron una revuelta El hijo de Leoxes, Spartos, se …"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CHARLA GENERAL",
+     "t": "Thalía le dice a Zelkov que Lirio está con la hermana de la gobernadora en Éntida Capital."
     }
    ],
-   "n_apariciones": 12,
+   "n_apariciones": 13,
    "primera": 4,
-   "ultima": 212
+   "ultima": 218
   },
   "g-iglesia-santa-curia": {
    "id": "g-iglesia-santa-curia",
@@ -29840,8 +30456,16 @@
    "relacionados": [],
    "arboles": [],
    "fuente": "",
-   "apariciones": [],
-   "n_apariciones": 0
+   "apariciones": [
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… un ovni. Abajo de la pantalla se veía una firma, Zenon. Van hacia Leicester, antes, Yusuke se despide para seguir con su misión. Llegan a Myrdinn, une el puente de Heliodor y Adrestia, eso lo hace un sitio importante. Parece ser un sitio facil de robar."
+    }
+   ],
+   "n_apariciones": 1,
+   "primera": 124,
+   "ultima": 124
   },
   "g-adrestia-canalsobre": {
    "id": "g-adrestia-canalsobre",
@@ -30055,7 +30679,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 4La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
+     "t": "- 6La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
     },
     {
      "f": "Apuntes Tala",
@@ -30086,11 +30710,16 @@
      "f": "Apuntes Tala",
      "sec": "OCTAGONIA",
      "t": "Van Revali, Adenine y Tauro Compro muchas cosas Está habiendo revuelo en la ciudad. Se está hablando de un cambio de capital Están hablando dos capitanes de guardia, Nathan y Creek Se está liando en Octagonia. Llegó un samurai y la lió El hermano pequeño del rey, Leoxes, estaba a cargo del mercado negro El samurai junto a Yusuke hicieron una revuelta El hijo de Leoxes, Spartos, se …"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CHARLA GENERAL",
+     "t": "Thalía le dice a Zelkov que Lirio está con la hermana de la gobernadora en Éntida Capital."
     }
    ],
-   "n_apariciones": 12,
+   "n_apariciones": 13,
    "primera": 4,
-   "ultima": 212
+   "ultima": 218
   },
   "g-mekhonis-barrio-secreto": {
    "id": "g-mekhonis-barrio-secreto",
@@ -30187,7 +30816,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 4La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
+     "t": "- 6La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
     },
     {
      "f": "Apuntes Tala",
@@ -30218,11 +30847,16 @@
      "f": "Apuntes Tala",
      "sec": "OCTAGONIA",
      "t": "Van Revali, Adenine y Tauro Compro muchas cosas Está habiendo revuelo en la ciudad. Se está hablando de un cambio de capital Están hablando dos capitanes de guardia, Nathan y Creek Se está liando en Octagonia. Llegó un samurai y la lió El hermano pequeño del rey, Leoxes, estaba a cargo del mercado negro El samurai junto a Yusuke hicieron una revuelta El hijo de Leoxes, Spartos, se …"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CHARLA GENERAL",
+     "t": "Thalía le dice a Zelkov que Lirio está con la hermana de la gobernadora en Éntida Capital."
     }
    ],
-   "n_apariciones": 12,
+   "n_apariciones": 13,
    "primera": 4,
-   "ultima": 212
+   "ultima": 218
   },
   "g-piratas-del-trueno": {
    "id": "g-piratas-del-trueno",
@@ -30299,21 +30933,36 @@
     "Pueblo Peña Labria"
    ],
    "categoria": "Reinos",
-   "alias": [],
+   "alias": [
+    "Peñalabria"
+   ],
    "retrato": null,
-   "resumen": "2 personaje(s) de los apuntes en este grupo.",
+   "resumen": "Donde estaban los recuerdos que un abuelo de Dasu dejó para él, Jassy y Dago. Ahora está destruida, aunque algunas cosas han cambiado. 3 personaje(s) de los apuntes en este grupo.",
    "datos": {},
    "miembros": [
     "p-dunban",
+    "p-gemma",
     "p-reyn"
    ],
    "subgrupos": [],
    "origen": "drive",
-   "relacionados": [],
+   "relacionados": [
+    "p-dasu",
+    "p-jassy",
+    "p-dago"
+   ],
    "arboles": [],
-   "fuente": "",
-   "apariciones": [],
-   "n_apariciones": 0
+   "fuente": "Apuntes German",
+   "apariciones": [
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… en ese momento se conseguirán reclutadores, que se dedican a reclutar perfiles concretos para el reino. FInalmente se deciden por ir a Peñalabria, estaría completamente destruida, pero hay cosas que han cambiado aqui. Dasu tiene una visión al ver el arbol. Ve claramente el pañuelo de Gemma, y a ellos dos de pequeños, él mismo de pequeño le pide ayuda para coger el pañuelo, le dice que su abuelo lo …"
+    }
+   ],
+   "n_apariciones": 1,
+   "primera": 124,
+   "ultima": 124
   },
   "g-mekhonis-resistencia-huma": {
    "id": "g-mekhonis-resistencia-huma",
@@ -30743,7 +31392,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… su maestro se le conocia como ojos rojos debido a una transformación y que le daba mucha pena, su nombre era Peredir. Se deciden por ir a S`wakii, allí se encuentra a Inyoni, que sin querer Ringabel empieza a ligársela. Más tarde se encontraron a Archivald, un pervertido. Ha conseguido un nuevo maestro Ringabell, consiguiendo una paloma. Kain les dice que vivir en Fierolia es un regalo y que el …"
+     "t": "… su maestro se le conocia como ojos rojos debido a una transformación y que le daba mucha pena, su nombre era Peredir. Se deciden por ir a S`wakii, allí se encuentra a Inyoni, que sin querer Ringabel empieza a ligársela. Más tarde se encontraron a Archivald, un pervertido. Ha conseguido un nuevo maestro Ringabel, consiguiendo una paloma. Kain les dice que vivir en Fierolia es un regalo y que el …"
     }
    ],
    "n_apariciones": 2,
@@ -31139,32 +31788,6 @@
    "apariciones": [],
    "n_apariciones": 0
   },
-  "g-mekhonis-huevo-blanco": {
-   "id": "g-mekhonis-huevo-blanco",
-   "nombre": "Huevo Blanco",
-   "tipo": "grupo",
-   "ruta": [
-    "Reinos",
-    "Mekhonis",
-    "Huevo Blanco"
-   ],
-   "categoria": "Reinos",
-   "alias": [],
-   "retrato": null,
-   "resumen": "2 personaje(s) de los apuntes en este grupo.",
-   "datos": {},
-   "miembros": [
-    "p-long",
-    "p-zeon"
-   ],
-   "subgrupos": [],
-   "origen": "drive",
-   "relacionados": [],
-   "arboles": [],
-   "fuente": "",
-   "apariciones": [],
-   "n_apariciones": 0
-  },
   "g-piratas-llave": {
    "id": "g-piratas-llave",
    "nombre": "Piratas Llave",
@@ -31436,7 +32059,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 4La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
+     "t": "- 6La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
     },
     {
      "f": "Apuntes Tala",
@@ -31467,11 +32090,16 @@
      "f": "Apuntes Tala",
      "sec": "OCTAGONIA",
      "t": "Van Revali, Adenine y Tauro Compro muchas cosas Está habiendo revuelo en la ciudad. Se está hablando de un cambio de capital Están hablando dos capitanes de guardia, Nathan y Creek Se está liando en Octagonia. Llegó un samurai y la lió El hermano pequeño del rey, Leoxes, estaba a cargo del mercado negro El samurai junto a Yusuke hicieron una revuelta El hijo de Leoxes, Spartos, se …"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CHARLA GENERAL",
+     "t": "Thalía le dice a Zelkov que Lirio está con la hermana de la gobernadora en Éntida Capital."
     }
    ],
-   "n_apariciones": 12,
+   "n_apariciones": 13,
    "primera": 4,
-   "ultima": 212
+   "ultima": 218
   },
   "g-hoshido-capital": {
    "id": "g-hoshido-capital",
@@ -31525,7 +32153,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 4La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
+     "t": "- 6La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
     },
     {
      "f": "Apuntes Tala",
@@ -31556,11 +32184,16 @@
      "f": "Apuntes Tala",
      "sec": "OCTAGONIA",
      "t": "Van Revali, Adenine y Tauro Compro muchas cosas Está habiendo revuelo en la ciudad. Se está hablando de un cambio de capital Están hablando dos capitanes de guardia, Nathan y Creek Se está liando en Octagonia. Llegó un samurai y la lió El hermano pequeño del rey, Leoxes, estaba a cargo del mercado negro El samurai junto a Yusuke hicieron una revuelta El hijo de Leoxes, Spartos, se …"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CHARLA GENERAL",
+     "t": "Thalía le dice a Zelkov que Lirio está con la hermana de la gobernadora en Éntida Capital."
     }
    ],
-   "n_apariciones": 12,
+   "n_apariciones": 13,
    "primera": 4,
-   "ultima": 212
+   "ultima": 218
   },
   "g-piratas-de-la-rosa-rencorosa": {
    "id": "g-piratas-de-la-rosa-rencorosa",
@@ -31716,7 +32349,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 4La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
+     "t": "- 6La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
     },
     {
      "f": "Apuntes Tala",
@@ -31747,11 +32380,16 @@
      "f": "Apuntes Tala",
      "sec": "OCTAGONIA",
      "t": "Van Revali, Adenine y Tauro Compro muchas cosas Está habiendo revuelo en la ciudad. Se está hablando de un cambio de capital Están hablando dos capitanes de guardia, Nathan y Creek Se está liando en Octagonia. Llegó un samurai y la lió El hermano pequeño del rey, Leoxes, estaba a cargo del mercado negro El samurai junto a Yusuke hicieron una revuelta El hijo de Leoxes, Spartos, se …"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CHARLA GENERAL",
+     "t": "Thalía le dice a Zelkov que Lirio está con la hermana de la gobernadora en Éntida Capital."
     }
    ],
-   "n_apariciones": 12,
+   "n_apariciones": 13,
    "primera": 4,
-   "ultima": 212
+   "ultima": 218
   },
   "g-faerghus-tantalia": {
    "id": "g-faerghus-tantalia",
@@ -31807,7 +32445,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 5Dasu se situa en Fierolia. Entrena daño con Agnea y Dasu. Tiene conversación sobre objetivos. Se deciden por ir a Gestralia, Faerindell. Habitados por gestrales, aquí se sitúa un casino, una arena, una casa misteriosa en una zona nevada y el hogar del aparente gobernador. Se tiran una rule y se van, pero ganan mucho dinero. Se dirigen a los comercios, les regalan unas botas muy …"
+     "t": "- 7Dasu se situa en Fierolia. Entrena daño con Agnea y Dasu. Tiene conversación sobre objetivos. Se deciden por ir a Gestralia, Faerindell. Habitados por gestrales, aquí se sitúa un casino, una arena, una casa misteriosa en una zona nevada y el hogar del aparente gobernador. Se tiran una rule y se van, pero ganan mucho dinero. Se dirigen a los comercios, les regalan unas botas muy …"
     },
     {
      "f": "Apuntes Tala",
@@ -31871,7 +32509,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 4La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
+     "t": "- 6La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
     },
     {
      "f": "Apuntes Tala",
@@ -31902,11 +32540,50 @@
      "f": "Apuntes Tala",
      "sec": "OCTAGONIA",
      "t": "Van Revali, Adenine y Tauro Compro muchas cosas Está habiendo revuelo en la ciudad. Se está hablando de un cambio de capital Están hablando dos capitanes de guardia, Nathan y Creek Se está liando en Octagonia. Llegó un samurai y la lió El hermano pequeño del rey, Leoxes, estaba a cargo del mercado negro El samurai junto a Yusuke hicieron una revuelta El hijo de Leoxes, Spartos, se …"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CHARLA GENERAL",
+     "t": "Thalía le dice a Zelkov que Lirio está con la hermana de la gobernadora en Éntida Capital."
     }
    ],
-   "n_apariciones": 12,
+   "n_apariciones": 13,
    "primera": 4,
-   "ultima": 212
+   "ultima": 218
+  },
+  "g-mekhonis-huevo-blanco": {
+   "id": "g-mekhonis-huevo-blanco",
+   "nombre": "Huevo Blanco",
+   "tipo": "grupo",
+   "ruta": [
+    "Reinos",
+    "Mekhonis",
+    "Huevo Blanco"
+   ],
+   "categoria": "Reinos",
+   "alias": [],
+   "retrato": null,
+   "resumen": "2 personaje(s) de los apuntes en este grupo.",
+   "datos": {},
+   "miembros": [
+    "p-long",
+    "p-zenon"
+   ],
+   "subgrupos": [],
+   "origen": "drive",
+   "relacionados": [],
+   "arboles": [],
+   "fuente": "",
+   "apariciones": [
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… esporádica, aparecía Ñeñoño, un personaje oscuro y tétrico. Quien simplemente atormentaba a lo lejos. En el último capítulo se mostraba un huevo blanco que se abría y se cerraba, el superhombre entró dentro del mismo y observó unas pantallas que estaban fuera de la ciencia del momento, en el que se mostraba un ovni. Abajo de la pantalla se veía una firma, Zenon. Van hacia Leicester, antes, Yusuke se despide …"
+    }
+   ],
+   "n_apariciones": 1,
+   "primera": 124,
+   "ultima": 124
   },
   "g-valentia-iglesia-portuaria": {
    "id": "g-valentia-iglesia-portuaria",
@@ -31968,11 +32645,16 @@
      "f": "Apuntes German",
      "sec": "31-mayo",
      "t": "… y su futuro, fusionándose con Sothis. Aturdido, Dasu aprovecha para huir. Dago habla con Rhea, le dice que su libro podría estar en Dunalgida. Acciones libres Alibaba entrena con Byleth."
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… y la espada de su padre de procedencia misteriosa. Abre el cofre de Dago, lee una carta, le habla de Dave, su padre, estuvo en la carcel, Dunalgida, en Puerto Santo se enamoró y tuvo 2 hijos, es decir, Dago tiene una hermana. Le habla de Osvald, estuvo en prisión por un crimen que no cometió, lo hizo su alumno, Mogamett. Dave consiguió salvar a Dago de pequeño, tras un secuestro. Pero su madre Castti no …"
     }
    ],
-   "n_apariciones": 3,
+   "n_apariciones": 4,
    "primera": 13,
-   "ultima": 77
+   "ultima": 124
   },
   "g-uraya-capital": {
    "id": "g-uraya-capital",
@@ -32023,7 +32705,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 4La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
+     "t": "- 6La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
     },
     {
      "f": "Apuntes Tala",
@@ -32054,11 +32736,16 @@
      "f": "Apuntes Tala",
      "sec": "OCTAGONIA",
      "t": "Van Revali, Adenine y Tauro Compro muchas cosas Está habiendo revuelo en la ciudad. Se está hablando de un cambio de capital Están hablando dos capitanes de guardia, Nathan y Creek Se está liando en Octagonia. Llegó un samurai y la lió El hermano pequeño del rey, Leoxes, estaba a cargo del mercado negro El samurai junto a Yusuke hicieron una revuelta El hijo de Leoxes, Spartos, se …"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CHARLA GENERAL",
+     "t": "Thalía le dice a Zelkov que Lirio está con la hermana de la gobernadora en Éntida Capital."
     }
    ],
-   "n_apariciones": 12,
+   "n_apariciones": 13,
    "primera": 4,
-   "ultima": 212
+   "ultima": 218
   },
   "g-ignea-awasaki": {
    "id": "g-ignea-awasaki",
@@ -32730,7 +33417,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "ACCIONES",
-     "t": "1. Entrenamiento 1 2. Entrenamiento 2 3. Wolfort, Glaucoburgo 4. Octagonia 5. Lectura Cocina y Magia Trueno 6. Lectura Cazador"
+     "t": "1. Entrenamiento 1 2. Entrenamiento 2 3. Wolfort, Glaucoburgo 4. Octagonia 5. Lectura Cocina y Magia Trueno 6. Lectura Cazador 7. Charla General"
     }
    ],
    "n_apariciones": 1,
@@ -32931,11 +33618,16 @@
      "f": "Apuntes Tala",
      "sec": "CAP 3",
      "t": "… encuentran en Éntida Hay que ir a Fierolia, que es donde se abren las puertas, pero necesitamos la rama iris Reyna es la capitana de los Piratas Colmillos, con cartel de se busca de 250k. Travis y Trish son muy poderosos de los piratas colmillos. Son padre e hija."
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CHARLA GENERAL",
+     "t": "… hablando con Zelkov. Le digo que somos demasiados, que se me ha ido la cabeza y le cuento mis planes de mandar a Adenine de nuevo con los Piratas Xandria para que siga avanzando con su cometido y de mandar a Zenobia a pelearse contra Judal. Me da su aprobación Luego voy a hablar con Revali para contarle también los planes. Le pido perdón por haber metido a Zenobia en el equipo. Me dice que le he …"
     }
    ],
-   "n_apariciones": 20,
+   "n_apariciones": 21,
    "primera": 13,
-   "ultima": 193
+   "ultima": 215
   },
   "o-rama-iris": {
    "id": "o-rama-iris",
@@ -33122,6 +33814,11 @@
      "t": "… Dasu. Al parecer Dasu ha dejado un mensaje para su padre pero ni él mismo lo recuerda. Tala, le habla de sus aliados y le revela que es el fragmento del tiempo. Deciden por ir a Octagonia, allí entra en la biblioteca y se encuentra con libros de clases en especialidad, para poder mejorar cualquier clase. Allí se compran tambien, túnicas y armaduras. Parece que en Octagonia se está hablando de un posible …"
     },
     {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… el libro de la Sonrisa Dorada, un blog de notas que solo debe abrir Osvald y un anillo que al parecer podría controlar el poder del fragmento de la fuerza. Dasu decide leer el libro de la Sonrisa Dorada. Aparentemente es un libro infantil medieval y común, en el que se cuenta la historia del superhombre de la sonrisa dorada, un chico normal pero algo torpe. En cada capítulo se mostraba al …"
+    },
+    {
      "f": "Apuntes Tala",
      "sec": "Inicio",
      "t": "Habilidad fragmento inventada (preguntar a jassy): Girar muy rápido y hacer de taladro, meterme bajo tierra y atacar desde abajo"
@@ -33195,11 +33892,16 @@
      "f": "Apuntes Tala",
      "sec": "CAP 3",
      "t": "… Dejamos a Ringabel en la sala, aparece el minotauro y le inserto las espadas por la espalda. Suelta a Ringabel y lo cojo con el fragmento. Salimos corriendo pero llegando a la salida, el minotauro nos alcanza y Servando no consigue llegar. Servando ha muerto."
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CHARLA GENERAL",
+     "t": "… que quiso eliminarme. Me da dos opciones, o se lleva a alguien, o cuando vuelva, mata a uno de mis hijos para obtener parte del poder del fragmento. Le doy a Donnel para que vaya con ella. Donnel se despide trágicamente, y aparece su diario que refleja el aprecio por sus compañeros. Se le echará de menos."
     }
    ],
-   "n_apariciones": 30,
+   "n_apariciones": 32,
    "primera": 2,
-   "ultima": 204,
+   "ultima": 217,
    "relacionados": [
     "p-linhart",
     "g-adrestia",
@@ -33345,7 +34047,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… de su capitan. Vince se ha unido a la tripulacion de Kora. Deciden cortar la rivalidad de las tripulaciones y se despiden. Suben sus recompensas. Dago entra a la posada, Nyel estaba dando su particular espectáculo. Combate con Ringabell y se acaba marchando repentinamente. Más tarde se encuentran con Medii, una chica horni que hablan del cadaver de"
+     "t": "… de su capitan. Vince se ha unido a la tripulacion de Kora. Deciden cortar la rivalidad de las tripulaciones y se despiden. Suben sus recompensas. Alibaba entra a la posada, Nyel estaba dando su particular espectáculo. Combate con Ringabell y se acaba marchando repentinamente. Más tarde se encuentran con Medlii , una chica horni que hablan del cadaver de Bóreas, encuentran su núcleo, apagado, hay …"
     },
     {
      "f": "Apuntes Tala",
@@ -33409,13 +34111,18 @@
    "fuente": "Apuntes German",
    "apariciones": [
     {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… su núcleo, apagado, hay posibilidades de poder volver a darle vida. Se encuentra a Kaneli, Harth y Teba. Tras ver unos nuevos escritos del diario de Ringabel, tras ver a la niña orni, Medlii, lee que debe restaurar el viento de Megalopolis. Más tarden se encuentran a Pinnec, quien acceden a hacerle un favor, a cambio de 3 huevos de los suyos. Se dirigen hacia Éntida, pero de camino, un huevo se abre, sale un orni …"
+    },
+    {
      "f": "Apuntes Tala",
      "sec": "Secundaria de Tauro",
      "t": "… de la guerra, Rhea, que realmente es la diosa Seiros, destruye Garreg March y genera un pedazo de maremoto (esto es lo que ponía en el diario de Ringabel). Salimos volando en una barquita y acabamos en Altena."
     }
    ],
-   "n_apariciones": 1,
-   "primera": 179,
+   "n_apariciones": 2,
+   "primera": 125,
    "ultima": 179,
    "relacionados": [
     "g-iglesia-garreg-march",
@@ -33540,6 +34247,79 @@
     "p-talaso",
     "p-capitan-sanada",
     "p-sanada"
+   ],
+   "arboles": [],
+   "retrato": null
+  },
+  "o-libro-de-la-sonrisa-dorada": {
+   "id": "o-libro-de-la-sonrisa-dorada",
+   "nombre": "Libro de la Sonrisa Dorada",
+   "tipo": "objeto",
+   "alias": [],
+   "resumen": "Libro que Dago buscaba. En apariencia es un cuento infantil medieval: un superhombre de sonrisa dorada, algo torpe, y un personaje oscuro, Ñeñoño, que lo atormenta. Al final entra en un huevo blanco y ve pantallas con un ovni y la firma «Zenon». Con él venía un blog de notas que solo debe abrir Osvald.",
+   "datos": {},
+   "fecha": "",
+   "fuente": "Apuntes German",
+   "apariciones": [
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… se desmaya, y recuerda sus primeros recuerdos con Dago. Se hace con la capitanía de la tripulación. A Azurda le suena escuchar algo del libro de la sonrisa dorada. Se deciden por intentar revivir a Dago."
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… no pudo sobrevivir. Los rossé son perseguidos por forma injustificada. Lo prueba el libro que tanto estaba buscando Dago. Consigue el libro de la Sonrisa Dorada, un blog de notas que solo debe abrir Osvald y un anillo que al parecer podría controlar el poder del fragmento de la fuerza. Dasu decide leer el libro de la Sonrisa Dorada. Aparentemente es un libro infantil medieval y común, en el que se cuenta la historia …"
+    }
+   ],
+   "n_apariciones": 2,
+   "primera": 118,
+   "ultima": 124,
+   "relacionados": [
+    "p-dago",
+    "p-osvald",
+    "p-zenon",
+    "g-tripulacion-de-dago-sonrisa-dorada",
+    "g-mekhonis-huevo-blanco",
+    "p-dasu"
+   ],
+   "arboles": [],
+   "retrato": null
+  },
+  "o-anillo-del-cofre-de-dago": {
+   "id": "o-anillo-del-cofre-de-dago",
+   "nombre": "Anillo del cofre de Dago",
+   "tipo": "objeto",
+   "alias": [],
+   "resumen": "Anillo que, al parecer, podría controlar el poder del fragmento de la fuerza (?).",
+   "datos": {},
+   "fecha": "",
+   "fuente": "Apuntes German",
+   "apariciones": [],
+   "n_apariciones": 0,
+   "relacionados": [
+    "o-fragmentos",
+    "p-dago",
+    "p-dasu"
+   ],
+   "arboles": [],
+   "retrato": null
+  },
+  "o-pendientes-de-rauru": {
+   "id": "o-pendientes-de-rauru",
+   "nombre": "Pendientes de Rauru",
+   "tipo": "objeto",
+   "alias": [],
+   "resumen": "Diez pendientes de Rauru, el dios del tiempo ya fallecido, que Dasu recibe en Peñalabria.",
+   "datos": {},
+   "fecha": "",
+   "fuente": "Apuntes German",
+   "apariciones": [],
+   "n_apariciones": 0,
+   "relacionados": [
+    "p-dasu",
+    "d-rauru",
+    "g-heliodor-pueblo-pena-labria"
    ],
    "arboles": [],
    "retrato": null
@@ -34106,6 +34886,53 @@
     "o-fragmentos",
     "p-linhart",
     "p-arundel"
+   ],
+   "arboles": [],
+   "retrato": null
+  },
+  "s-zenobia-sale-a-matar-a-judal": {
+   "id": "s-zenobia-sale-a-matar-a-judal",
+   "nombre": "Zenobia sale a matar a Judal",
+   "tipo": "suceso",
+   "alias": [],
+   "resumen": "Talaso reúne a su tripulación porque son demasiados. Adenine vuelve con los Piratas Xandria y Zenobia acepta ir a matar a Judal a condición de llevarse a Donnel.",
+   "datos": {},
+   "fecha": "",
+   "fuente": "Apuntes Tala y German",
+   "arco": "c3-despues",
+   "arco_orden": 1,
+   "apariciones": [],
+   "n_apariciones": 0,
+   "relacionados": [
+    "p-talaso",
+    "p-donnel",
+    "p-adenine",
+    "p-zenobia",
+    "d-judal",
+    "g-piratas-xandria",
+    "g-piratas"
+   ],
+   "arboles": [],
+   "retrato": null
+  },
+  "s-los-cofres-de-penalabria": {
+   "id": "s-los-cofres-de-penalabria",
+   "nombre": "Los cofres de Peñalabria",
+   "tipo": "suceso",
+   "alias": [],
+   "resumen": "Dasu abre los cofres que les dejaron: conoce su nombre real y el origen de Jassy y de Dago.",
+   "datos": {},
+   "fecha": "",
+   "fuente": "Apuntes German",
+   "arco": "c3-despues",
+   "arco_orden": 2,
+   "apariciones": [],
+   "n_apariciones": 0,
+   "relacionados": [
+    "p-dasu",
+    "p-dago",
+    "p-jassy",
+    "g-heliodor-pueblo-pena-labria"
    ],
    "arboles": [],
    "retrato": null
