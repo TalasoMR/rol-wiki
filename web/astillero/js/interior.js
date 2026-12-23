@@ -145,6 +145,13 @@ export function construirInterior(est, o) {
       info.muebles.push({sala: id, idx, caja: new THREE.Box3(new THREE.Vector3(s.i + m.i - 0.5, dk.y, s.j + m.j - 0.5), new THREE.Vector3(s.i + m.i - 0.5 + wx, dk.y + Math.max(0.4, p.alto), s.j + m.j - 0.5 + wz))});
     });
   }
+  /* la pared que se está arrastrando, en amarillo (en rojo si ya no puede ir más allá) */
+  const tirada = o.pared && salas.find(([id]) => id === o.pared.sala);
+  if (tirada) {
+    const s = tirada[1], x0 = s.i - 0.5, z0 = s.j - 0.5, x1 = x0 + s.w, z1 = z0 + s.h, l = o.pared.lado;
+    const pos = l[0] === 'x' ? [l === 'x0' ? x0 : x1, dk.y + MURO / 2 + 0.03, (z0 + z1) / 2] : [(x0 + x1) / 2, dk.y + MURO / 2 + 0.03, l === 'z0' ? z0 : z1];
+    caja(S, pos, l[0] === 'x' ? [0.2, MURO + 0.08, s.h + 0.16] : [s.w + 0.16, MURO + 0.08, 0.2], color(o.pared.roja ? '#e0392b' : '#ffd54a'));
+  }
   const malla = new THREE.Mesh(S.geometria(), new THREE.MeshLambertMaterial({vertexColors: true, flatShading: true, side: THREE.DoubleSide}));
   grupo.add(malla);
   /* nombres y retratos */

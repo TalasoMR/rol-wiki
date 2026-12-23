@@ -80,6 +80,40 @@ export const HABITACIONES = {
   vacia: {nombre: 'Habitación vacía', w: 4, h: 3, cp: '#8a6a48', cs: '#b08a5a', cd: '#a33b3b', m: []}
 };
 
+/* ================== mover una pared ================== */
+/* lados: x0 (popa), x1 (proa), z0 (babor), z1 (estribor). Con k > 0 la habitación crece por ese lado; el opuesto no se mueve */
+const PARED_DE = ['x0', 'z0', 'x1', 'z1'];                  // según giroPared (0 a 3)
+export function moverPared(s, lado, k) {
+  const n = {...s, w: s.w + (lado[0] === 'x' ? k : 0), h: s.h + (lado[0] === 'z' ? k : 0), i: s.i - (lado === 'x0' ? k : 0), j: s.j - (lado === 'z0' ? k : 0)};
+  const di = n.i - s.i, dj = n.j - s.j, dentro = [], fuera = [];
+  for (const m of s.m || []) {
+    const p = porMueble[m.t]; if (!p) { dentro.push(m); continue; }
+    const q = {...m, i: m.i - di, j: m.j - dj};             // los muebles no cambian de sitio en el barco
+    if (p.pared && PARED_DE[giroPared(s, m)] === lado) {    // las piezas de pared se van con su pared
+      if (lado[0] === 'x') q.i = lado === 'x0' ? 0 : n.w - 1; else q.j = lado === 'z0' ? 0 : n.h - 1;
+    }
+    (cabeMueble({...n, m: dentro}, q, -1) ? dentro : fuera).push(q);
+  }
+  return {sala: {...n, m: dentro}, fuera};
+}
+/* busca sitio dentro de la sala a los que se quedaron fuera (el más cercano a donde estaban) */
+export function recolocar(sala, fuera) {
+  const m = sala.m.slice(), sin = [];
+  const area = q => huellaM(q.t, q.g)[0] * huellaM(q.t, q.g)[1];
+  for (const q of fuera.slice().sort((a, b) => area(b) - area(a))) {
+    let mejor = null, coste = Infinity;
+    for (let giro = 0; giro < (porMueble[q.t].pared ? 1 : 4); giro++) {
+      const g = (q.g + giro) % 4;
+      for (let i = 0; i < sala.w; i++) for (let j = 0; j < sala.h; j++) {
+        const c = Math.abs(i - q.i) + Math.abs(j - q.j) + giro * 0.1, n = {...q, i, j, g};
+        if (c < coste && cabeMueble({...sala, m}, n, -1)) { mejor = n; coste = c; }
+      }
+    }
+    if (mejor) m.push(mejor); else sin.push(q);
+  }
+  return {sala: {...sala, m}, sin};
+}
+
 /* sala nueva a partir de una habitación ya amueblada */
 export function salaDe(clave, cubierta, i, j) {
   const h = HABITACIONES[clave];

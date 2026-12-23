@@ -133,3 +133,22 @@ body.en-interior .sec-int{order:-1}
 #int-herencia{margin:.4rem 0}
 
 .en-interior #int-nota{display:none}
+
+/* tiradores de las paredes, medida en directo y aviso al encoger */
+.ast-tiradores{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.ast-tiradores[hidden],.ast-medida[hidden]{display:none}
+.ast-tirador{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;padding:0;border:2px solid #2a1d10;border-radius:50%;background:#ffd54a;box-shadow:0 2px 8px #0007;pointer-events:auto;touch-action:none;cursor:grab;display:flex;align-items:center;justify-content:center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ast-tirador svg{width:22px;height:22px;fill:#2a1d10;pointer-events:none}
+.ast-tirador.activo{cursor:grabbing;transform:scale(1.18)}
+.ast-tirador.roja{background:#e0392b;border-color:#5e1c15}
+.ast-tirador.roja svg{fill:#fff}
+@media (pointer:coarse){.ast-tirador{width:46px;height:46px;margin:-23px 0 0 -23px}.ast-tirador svg{width:28px;height:28px}}
+.ast-medida{position:absolute;transform:translate(-50%,-50%);z-index:3;pointer-events:none;background:#0b1e2deb;color:#f6e3b0;border-radius:999px;padding:.3rem .8rem;font-weight:700;white-space:nowrap;max-width:96%;overflow:hidden;text-overflow:ellipsis}
+.ast-medida.roja{background:#8c2f25;color:#fff}
+.ast-dialogo{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:#0b1e2d88;padding:.6rem}
+.ast-dialogo>div{background:#f3e6c8;color:#2a1d10;border:2px solid #a9844a;border-radius:14px;padding:.8rem 1rem;max-width:26rem;max-height:100%;overflow:auto;box-shadow:0 8px 30px #0008}
+.ast-dialogo h4{margin:0 0 .4rem}
+.ast-dialogo p{margin:.3rem 0;font-size:.92rem}
+.ast-dialogo .botones{display:flex;flex-wrap:wrap;gap:.4rem}
+.ast-dialogo .botones button{min-height:40px}
+.ast-dialogo .botones .btn.sec{background:#fff8e6;color:#2a1d10;border:1px solid #8a7142;opacity:1}

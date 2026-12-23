@@ -201,6 +201,7 @@ function bucle() {
   }
   control.update();
   renderer.render(escena, camara);
+  if (inter) inter.cuadro();
 }
 
 /* ================= guardado, deshacer y rehacer ================= */

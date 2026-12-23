@@ -1,8 +1,8 @@
 /* Edición del interior: cubiertas, habitaciones (ya amuebladas o vacías), muebles y personajes asignados.
    Todo con ratón o dedo sobre la cuadrícula de 1 m de la cubierta elegida. */
 import * as THREE from 'three';
-import {construirInterior, liberarInterior, contextoInt, salaCabe, sitioLibre, archivoMueble} from './interior.js';
-import {HABITACIONES, salaDe, cabeMueble, huellaM, porMueble, casillasM} from './habitaciones.js';
+import {construirInterior, liberarInterior, contextoInt, salaCabe, sitioLibre, archivoMueble, MURO} from './interior.js';
+import {HABITACIONES, salaDe, cabeMueble, huellaM, porMueble, casillasM, moverPared, recolocar, LIMITE_SALA} from './habitaciones.js';
 import {MUEBLES} from './muebles.js';
 import {CAT_MUEBLES, SUGERIDOS} from './catalogo.js';
 import {crearCatalogo} from './catalogo_ui.js';
@@ -61,15 +61,121 @@ export function iniciarInterior(X) {
   }
   function tamano(dw, dh) {
     const s = salas()[sala]; if (!s) return;
-    const w = s.w + dw, h = s.h + dh;
-    if (w < 1 || h < 1 || w > 12 || h > 12) return;
-    const n = {...s, w, h};
-    if (!salaCabe(ctx(), n, sala)) return X.aviso('No hay sitio para agrandarla.');
-    const fuera = (s.m || []).filter(m => casillasM(m).some(([a, b]) => a >= w || b >= h)).length;
-    if (fuera && !confirm('Al hacerla más pequeña, ' + fuera + (fuera === 1 ? ' mueble quedaría fuera y se quitaría' : ' muebles quedarían fuera y se quitarían') + '. ¿Seguir? (Se puede deshacer con ↶.)')) return;
-    poner(sala, o => { o.w = w; o.h = h; o.m = (o.m || []).filter(m => !casillasM(m).some(([a, b]) => a >= w || b >= h)); });
-    X.confirmar(); mueble = null; refrescar();
+    const lado = dw ? 'x1' : 'z1', k = dw || dh;
+    if (s.w + dw < 1 || s.h + dh < 1 || s.w + dw > LIMITE_SALA || s.h + dh > LIMITE_SALA) return;
+    if (!puedeMedir(s, moverPared(s, lado, k).sala, sala, k)) return X.aviso('No hay sitio para agrandarla.');
+    cambiarPared(sala, lado, k);
   }
+  /* una habitación que ya no cabía (p. ej. al estrechar el barco) se puede encoger igualmente */
+  const puedeMedir = (antes, n, id, k) => salaCabe(ctx(), n, id) || (k < 0 && !salaCabe(ctx(), antes, id));
+
+  /* aplica el cambio de una pared; si algo queda fuera, pregunta antes */
+  function cambiarPared(id, lado, k) {
+    const s = salas()[id]; if (!s || !k) return refrescar();
+    const r = moverPared(s, lado, k);
+    const aplicar = n => {
+      if (!salas()[id]) return;
+      poner(id, o => { o.i = n.i; o.j = n.j; o.w = n.w; o.h = n.h; o.m = n.m; });
+      X.confirmar(); mueble = null; refrescar();
+    };
+    if (!r.fuera.length) return aplicar(r.sala);
+    const re = recolocar(r.sala, r.fuera), caben = r.fuera.length - re.sin.length;
+    const nombres = l => [...l.reduce((c, m) => c.set(m.t, (c.get(m.t) || 0) + 1), new Map())].map(([t, n]) => porMueble[t].nombre.toLowerCase() + (n > 1 ? ' (×' + n + ')' : '')).join(', ');
+    const opciones = [];
+    if (caben) opciones.push(['Recolocar dentro' + (re.sin.length ? ' (' + re.sin.length + ' no ' + (re.sin.length === 1 ? 'cabe y se quita' : 'caben y se quitan') + ')' : ''), () => aplicar(re.sala), 'btn']);
+    opciones.push([r.fuera.length === 1 ? 'Quitarlo' : 'Quitarlos', () => aplicar(r.sala), 'btn sec']);
+    opciones.push(['Cancelar', () => refrescar(), 'btn sec']);
+    preguntar('La habitación pasa a ' + r.sala.w + ' × ' + r.sala.h + ' m', (r.fuera.length === 1 ? 'Queda fuera: ' : 'Quedan fuera ' + r.fuera.length + ': ') + nombres(r.fuera) + '.' +
+      (!caben ? ' No hay sitio dentro para recolocar nada.' : re.sin.length ? ' No cabe dentro: ' + nombres(re.sin) + '.' : ''), opciones);
+  }
+  let dialogo = null;
+  function preguntar(titulo, texto, opciones) {
+    cerrarDialogo();
+    dialogo = document.createElement('div'); dialogo.className = 'ast-dialogo';
+    dialogo.innerHTML = '<div role="alertdialog" aria-modal="true"><h4>' + esc(titulo) + '</h4><p>' + esc(texto) + '</p><p class="botones"></p></div>';
+    for (const [rotulo, fn, clase] of opciones) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = clase; b.textContent = rotulo;
+      b.onclick = () => { cerrarDialogo(); fn(); };
+      dialogo.querySelector('.botones').append(b);
+    }
+    zona.append(dialogo);
+  }
+  function cerrarDialogo() { if (dialogo) { dialogo.remove(); dialogo = null; } }
+
+  /* ---------- tiradores de las paredes ---------- */
+  const LADOS = ['x0', 'x1', 'z0', 'z1'];
+  const capa = document.createElement('div'); capa.className = 'ast-tiradores'; capa.hidden = true; zona.append(capa);
+  const medida = document.createElement('div'); medida.className = 'ast-medida'; medida.hidden = true; zona.append(medida);
+  const tiradores = Object.fromEntries(LADOS.map(l => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'ast-tirador'; b.dataset.lado = l;
+    b.setAttribute('aria-label', 'Arrastra para mover la pared de ' + {x0: 'popa', x1: 'proa', z0: 'babor', z1: 'estribor'}[l]);
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12l6-6v4h8V6l6 6-6 6v-4H8v4z"/></svg>';
+    b.addEventListener('pointerdown', ev => empezarPared(ev, l));
+    b.addEventListener('contextmenu', ev => ev.preventDefault());
+    capa.append(b); return [l, b];
+  }));
+  function empezarPared(ev, lado) {
+    if (!X.editor() || !sala || arr || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+    const c = celdaBajo(ev); if (!c) return;
+    ev.preventDefault();
+    arr = {tipo: 'pared', id: sala, lado, x: c.x, z: c.z, k: 0, roja: false, fuera: 0, puntero: ev.pointerId};
+    X.control.enabled = false;
+    try { tiradores[lado].setPointerCapture(ev.pointerId); } catch (er) { /* sin captura */ }
+    refrescar(true);
+  }
+  function arrastrarPared(ev) {
+    const c = celdaBajo(ev), s = salas()[arr.id]; if (!c || !s) return;
+    const d = arr.lado[0] === 'x' ? c.x - arr.x : c.z - arr.z, quiere = Math.round(d) * (arr.lado[1] === '0' ? -1 : 1);
+    /* la pared avanza casilla a casilla hasta donde quepa */
+    const largo = arr.lado[0] === 'x' ? s.w : s.h;
+    let k = 0, roja = false;
+    for (let q = Math.sign(quiere); q && Math.abs(q) <= Math.abs(quiere); q += Math.sign(quiere)) {
+      if (largo + q < 1 || largo + q > LIMITE_SALA || !puedeMedir(s, moverPared(s, arr.lado, q).sala, arr.id, q)) { roja = true; break; }
+      k = q;
+    }
+    if (k === arr.k && roja === arr.roja) return;
+    arr.k = k; arr.roja = roja; arr.fuera = moverPared(s, arr.lado, k).fuera.length;
+    refrescar(true);
+  }
+  /* el barco tal y como quedaría, sin tocar el guardado */
+  function vistaPrevia() {
+    const e = X.est();
+    if (!arr || arr.tipo !== 'pared' || !e.salas[arr.id]) return e;
+    const r = moverPared(e.salas[arr.id], arr.lado, arr.k);
+    return {...e, salas: {...e.salas, [arr.id]: {...r.sala, m: r.sala.m.concat(r.fuera)}}};
+  }
+  /* cada cuadro: coloca los tiradores en el centro de cada pared y el rótulo con la medida */
+  const vA = new THREE.Vector3(), vB = new THREE.Vector3();
+  function cuadro() {
+    const e = activo && sala && X.editor() && !colocando && !dialogo ? vistaPrevia() : null, s = e && e.salas[sala], b = X.barco();
+    if (!s || !b || s.c !== cubActual()) { capa.hidden = true; medida.hidden = true; return; }
+    const y = ctx().decks.find(d => d.c === s.c).y + MURO, w = lienzo.clientWidth, h = lienzo.clientHeight;
+    const pantalla = (v, x, z) => { v.set(x, y, z).applyMatrix4(b.matrixWorld).project(X.camara); v.x = (v.x + 1) / 2 * w; v.y = (1 - v.y) / 2 * h; return v; };
+    const x0 = s.i - 0.5, z0 = s.j - 0.5, x1 = x0 + s.w, z1 = z0 + s.h, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+    const paredes = {x0: [x0, cz, -1, 0], x1: [x1, cz, 1, 0], z0: [cx, z0, 0, -1], z1: [cx, z1, 0, 1]};
+    const grande = matchMedia('(pointer: coarse)').matches, minimo = grande ? 56 : 42;
+    for (const l of LADOS) {
+      const [x, z, nx, nz] = paredes[l], [ox, oz] = paredes[{x0: 'x1', x1: 'x0', z0: 'z1', z1: 'z0'}[l]];
+      const p = pantalla(vA, x, z), px = p.x, py = p.y, fuera = pantalla(vB, x + nx, z + nz);
+      let dx = fuera.x - px, dy = fuera.y - py; const d = Math.hypot(dx, dy) || 1; dx /= d; dy /= d;
+      const otra = pantalla(vB, ox, oz), sep = Math.hypot(otra.x - px, otra.y - py);
+      const sale = (grande ? 22 : 12) + Math.max(0, (minimo - sep) / 2);       // en habitaciones pequeñas se separan hacia fuera
+      const t = tiradores[l];
+      t.style.left = px + dx * sale + 'px'; t.style.top = py + dy * sale + 'px';
+      t.firstElementChild.style.transform = 'rotate(' + Math.atan2(dy, dx) + 'rad)';
+      const mia = arr && arr.tipo === 'pared' && arr.lado === l;
+      t.classList.toggle('activo', !!mia); t.classList.toggle('roja', !!(mia && arr.roja));
+    }
+    capa.hidden = false;
+    if (arr && arr.tipo === 'pared') {
+      const p = pantalla(vA, cx, cz);
+      medida.textContent = s.w + ' × ' + s.h + ' m' + (arr.roja ? ' · no cabe más' : '') + (arr.fuera ? ' · ⚠ ' + arr.fuera + (arr.fuera === 1 ? ' pieza quedaría fuera' : ' piezas quedarían fuera') : '');
+      medida.classList.toggle('roja', arr.roja);
+      medida.style.left = Math.max(90, Math.min(w - 90, p.x)) + 'px'; medida.style.top = Math.max(70, p.y - 46) + 'px';
+      medida.hidden = false;
+    } else medida.hidden = true;
+  }
+
   function quitarSala() {
     const s = salas()[sala]; if (!s) return;
     if (!confirm('¿Quitar la habitación «' + (s.n || 'sin nombre') + '» con sus muebles? Los personajes no se borran. Se puede deshacer con ↶.')) return;
@@ -112,7 +218,7 @@ export function iniciarInterior(X) {
     punteros++;
     if (!activo || !X.editor() || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
     if (punteros > 1) { cancelar(); return; }
-    if (ev.target.closest('.ast-barra, .ast-acciones')) return;
+    if (ev.target.closest('.ast-barra, .ast-acciones, .ast-tiradores, .ast-dialogo')) return;
     const c = celdaBajo(ev); inicio = {x: ev.clientX, y: ev.clientY, c};
     if (!c || colocando) return;
     const hit = salaEn(c.i, c.j);
@@ -127,6 +233,7 @@ export function iniciarInterior(X) {
   }, true);
   window.addEventListener('pointermove', ev => {
     if (!activo || !arr) return;
+    if (arr.tipo === 'pared') { if (ev.pointerId === arr.puntero) arrastrarPared(ev); return; }
     const c = celdaBajo(ev); if (!c) return;
     const s = salas()[arr.id]; if (!s) return;
     if (arr.tipo === 'mueble') {
@@ -138,10 +245,15 @@ export function iniciarInterior(X) {
       if ((n.i !== s.i || n.j !== s.j) && salaCabe(ctx(), n, arr.id)) { arr.movido = true; poner(arr.id, o => { o.i = n.i; o.j = n.j; }); refrescar(true); }
     }
   });
-  function cancelar() { if (arr) { arr = null; X.control.enabled = true; } }
+  function cancelar() { if (arr) { arr = null; X.control.enabled = true; refrescar(); } }
   function soltar(ev) {
     punteros = Math.max(0, punteros - 1);
     if (!activo) return;
+    if (arr && arr.tipo === 'pared') {
+      const a = arr; arr = null; X.control.enabled = true; inicio = null;
+      if (ev.type === 'pointerup') cambiarPared(a.id, a.lado, a.k); else refrescar();
+      return;
+    }
     if (arr) { const m = arr.movido; arr = null; X.control.enabled = true; if (m) X.confirmar(); refrescar(); inicio = null; return; }
     if (inicio && ev.type === 'pointerup' && Math.hypot(ev.clientX - inicio.x, ev.clientY - inicio.y) < 7) {
       if (colocando && inicio.c) colocarMueble(inicio.c);
@@ -152,6 +264,7 @@ export function iniciarInterior(X) {
   window.addEventListener('pointerup', soltar); window.addEventListener('pointercancel', soltar);
   document.addEventListener('keydown', ev => {
     if (!activo || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+    if (dialogo || (arr && arr.tipo === 'pared')) { if (ev.key === 'Escape') { cerrarDialogo(); cancelar(); refrescar(); } return; }
     if (ev.key === 'r' || ev.key === 'R') rotar();
     else if (ev.key === 'Delete' || ev.key === 'Backspace') { ev.preventDefault(); if (mueble != null) quitarMueble(); }
     else if (ev.key === 'Escape') hecho();
@@ -203,7 +316,7 @@ export function iniciarInterior(X) {
         '<p><button type="button" class="btn sec" data-ivaciar>Quitar los muebles</button> <button type="button" class="btn sec" data-iquitar>🗑 Quitar la habitación</button></p>' +
         '<h4>Personajes</h4><div class="int-gente">' + gente(s) + '</div></div>';
     } else if (s) b = '<div class="int-sala"><h4>' + esc(s.n || 'Sin nombre') + '</h4><div class="int-gente">' + gente(s) + '</div></div>';
-    else b = '<p class="ast-nota">' + (ed ? 'Toca una habitación para amueblarla, o añade una. Arrástrala para moverla; arrastra un mueble para cambiarlo de sitio.' : 'Toca una habitación para ver quién está dentro.') + '</p>';
+    else b = '<p class="ast-nota">' + (ed ? 'Toca una habitación para amueblarla, o añade una. Arrástrala para moverla, tira de sus flechas para cambiar su tamaño y arrastra un mueble para cambiarlo de sitio.' : 'Toca una habitación para ver quién está dentro.') + '</p>';
     abajo.innerHTML = b; el.classList.toggle('lectura', !ed);
     if (activo && s && ed && enVista !== sala && matchMedia('(max-width:899px)').matches) {    // en el móvil, al elegir habitación se baja hasta sus muebles
       const panel = document.getElementById('panel');
@@ -260,12 +373,13 @@ export function iniciarInterior(X) {
 
   return {
     activo: () => activo,
-    activar(v) { activo = !!v; if (!activo) { colocando = null; arr = null; X.control.enabled = true; barra.hidden = true; } else { cubActual(); } ui(); },
+    activar(v) { activo = !!v; if (!activo) { colocando = null; arr = null; X.control.enabled = true; barra.hidden = true; cerrarDialogo(); cuadro(); } else { cubActual(); } ui(); },
+    cuadro,
     cubierta: () => cubActual(),
     ui,
     /* grupo del interior de la cubierta elegida (lo añade main al barco) */
     construir() {
-      return construirInterior(X.est(), {c: cubActual(), sala, mueble, personas: X.personas(), alCargar: X.marcarSucioInt});
+      return construirInterior(vistaPrevia(), {c: cubActual(), sala, mueble: arr && arr.tipo === 'pared' ? null : mueble, pared: arr && arr.tipo === 'pared' ? {sala: arr.id, lado: arr.lado, roja: arr.roja} : null, personas: X.personas(), alCargar: X.marcarSucioInt});
     },
     liberar: liberarInterior,
     alReconstruir() { if (sala && !salas()[sala]) { sala = null; mueble = null; } }
