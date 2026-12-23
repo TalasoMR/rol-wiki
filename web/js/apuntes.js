@@ -222,7 +222,7 @@ class Sesion {
 /* ================= la vista ================= */
 function vista($app, N) {
   const {F, S, esc} = N, W = () => window.Wiki;
-  let sel = null, sesion = null, ed = null, filtro = '', verPapelera = false, procesadas = null, cerrada = false, panelHistorial = null, avisoTxt = '', avisoMal = false;
+  let sel = null, sesion = null, ed = null, buscador = null, filtro = '', verPapelera = false, procesadas = null, cerrada = false, panelHistorial = null, avisoTxt = '', avisoMal = false;
   const datos = () => S.datos.apuntes || new Map(), carpetas = () => S.datos.apuntes_carpetas || new Map();
   const doc = id => datos().get(id);
   const norm = s => W().norm(s || '');
@@ -376,6 +376,7 @@ function vista($app, N) {
       '<div class="ap-papelera" id="ap-papelera-aviso" ' + (d.papelera ? '' : 'hidden') + '>Este documento está en la papelera.</div>' +
       '<div class="ap-menu">' +
       (edit ? '<select id="ap-carpeta" title="Mover a otra carpeta"><option value="">Sin carpeta</option>' + cs.map(([id, c]) => '<option value="' + id + '"' + (d.carpeta === id ? ' selected' : '') + '>' + esc(c.nombre) + '</option>').join('') + '</select>' : '') +
+      (edit ? '' : '<button type="button" class="btn sec" data-a="buscar-doc" title="Buscar en el documento (Ctrl+F)">🔍 Buscar</button>') +
       '<button type="button" class="btn sec" data-a="historial">🕘 Historial</button>' +
       '<button type="button" class="btn sec" data-a="enlace" title="Copiar el enlace del documento">🔗 Enlace</button>' +
       '<button type="button" class="btn sec" data-a="bajar-md" title="Descargar en Markdown">⬇ .md</button>' +
@@ -383,7 +384,7 @@ function vista($app, N) {
       (d.origen ? '<span class="ap-origen" title="' + esc(d.origen.archivo || '') + '">Origen: ' + esc(d.origen.tipo === 'notas.md' ? 'Google Docs (notas.md)' : d.origen.archivo || d.origen.tipo) + '</span>' : '') + '</div>' +
       (edit ? '<div id="ap-herr-ph"></div><div class="ap-herramientas" id="ap-herr">' +
         [['h1', 'H1', 'Título 1'], ['h2', 'H2', 'Título 2'], ['h3', 'H3', 'Título 3'], ['negrita', '<b>N</b>', 'Negrita'], ['cursiva', '<i>C</i>', 'Cursiva'], ['tachado', '<s>T</s>', 'Tachado'],
-          ['lista', '•', 'Lista'], ['numerada', '1.', 'Lista numerada'], ['cita', '❝', 'Cita'], ['enlace', '🔗', 'Enlace'], ['linea', '―', 'Separador'], ['arroba', '@', 'Mencionar una ficha'], ['deshacer', '↶', 'Deshacer'], ['rehacer', '↷', 'Rehacer']]
+          ['lista', '•', 'Lista'], ['numerada', '1.', 'Lista numerada'], ['cita', '❝', 'Cita'], ['enlace', '🔗', 'Enlace'], ['linea', '―', 'Separador'], ['arroba', '@', 'Mencionar una ficha'], ['deshacer', '↶', 'Deshacer'], ['rehacer', '↷', 'Rehacer'], ['buscar', '🔍', 'Buscar en el documento (Ctrl+F)']]
           .map(([k, t, ti]) => '<button type="button" data-h="' + k + '" title="' + ti + '">' + t + '</button>').join('') + '</div>' : '<p class="ap-solo">Solo lectura: para editar hay que iniciar sesión con una cuenta de editor.</p>') +
       '<div class="ap-editor" id="ap-editor"><p class="cargando">Abriendo el documento…</p></div><div id="ap-historial"></div>';
     $('#ap-historial').hidden = true;
@@ -403,6 +404,7 @@ function vista($app, N) {
       alCambiar: () => { s.estadoGuardado('Guardando…'); }});
     ed.on('transaction', actualizarHerramientas);
     ed.on('selectionUpdate', () => { actualizarHerramientas(); posBurbuja(); });
+    buscador = window.ApuntesBuscar.crear(ed, S.editor);
     if (S.editor) { crearBurbuja(); ed.on('blur', () => { setTimeout(() => { posBurbuja(); posBarra(); }, 50); }); ed.on('focus', () => { posBarra(); }); }
     s.awareness.on('change', pintarQuienes); pintarQuienes();
     if (avisoTxt) mostrarAviso(avisoTxt, avisoMal);
@@ -415,6 +417,7 @@ function vista($app, N) {
   }
   function cerrarSesion() {
     quitarBurbuja();
+    if (buscador) { buscador.destruir(); buscador = null; }
     if (ed) { try { ed.destroy(); } catch (e) { /* ya cerrado */ } ed = null; }
     if (sesion) { sesion.cerrar().catch(() => {}); sesion = null; }
   }
@@ -518,10 +521,13 @@ function vista($app, N) {
   async function alClic(ev) {
     const doc_ = ev.target.closest('[data-doc]');
     if (doc_) { abrirDoc(doc_.dataset.doc); return; }
-    const h = ev.target.closest('[data-h]'); if (h) { herramienta(h.dataset.h); return; }
+    const h = ev.target.closest('[data-h]');
+    if (h && h.dataset.h === 'buscar') { if (buscador) buscador.abrir(false); return; }
+    if (h) { herramienta(h.dataset.h); return; }
     const b = ev.target.closest('[data-a]'); if (!b) return;
     const a = b.dataset.a;
     if (a === 'volver') { sel = null; history.replaceState(null, '', '#/apuntes'); cerrarSesion(); pintarLista(); pintarDoc(); }
+    else if (a === 'buscar-doc') { if (buscador) buscador.abrir(false); }
     else if (a === 'nuevo-doc') nuevoDoc('');
     else if (a === 'doc-en') { ev.preventDefault(); nuevoDoc(b.dataset.c); }
     else if (a === 'nueva-carpeta') {
@@ -566,6 +572,7 @@ function vista($app, N) {
   let versiones = [], cacheVer = new Map();
   async function abrirHistorial() {
     const cont = $('#ap-historial'), id = sel; if (!cont) return;
+    if (buscador) buscador.cerrar();
     cont.hidden = false; $('#ap-editor').hidden = true; const hr = $('#ap-herr'); if (hr) hr.hidden = true;
     cont.innerHTML = '<p class="cargando">Cargando el historial…</p>';
     try {
