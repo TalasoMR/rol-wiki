@@ -22,16 +22,19 @@ export function iniciarEdicion(X) {
   /* punto de la cubierta (de la zona más cercana a la cámara) bajo el puntero */
   function bajoPuntero(ray) {
     const ctx = contexto(X.est()), hw = ctx.d.B / 2 + 0.5;
-    let mejor = null;
+    let mejor = null, cerca = null;       // mejor: la zona de más cerca cuyo rango contiene el punto; cerca: con 0,6 m de margen (por si se apunta al borde)
     for (const zid of ['a', 'p', 'c']) {
       const z = ctx.Z[zid];
       if (Math.abs(ray.direction.y) < 1e-6) continue;
       const t = (z.y - ray.origin.y) / ray.direction.y;
       if (t <= 0) continue;
       ray.at(t, tmp);
-      if (tmp.x < z.min - 0.6 || tmp.x > z.max + 0.6 || Math.abs(tmp.z) > hw) continue;
-      if (!mejor || t < mejor.t) mejor = {zona: zid, x: tmp.x, z: tmp.z, t, ctx};
+      if (Math.abs(tmp.z) > hw) continue;
+      const r = {zona: zid, x: tmp.x, z: tmp.z, t, ctx};
+      if (tmp.x >= z.min && tmp.x <= z.max && (!mejor || t < mejor.t)) mejor = r;
+      if (tmp.x >= z.min - 0.6 && tmp.x <= z.max + 0.6 && (!cerca || t < cerca.t)) cerca = r;
     }
+    if (!mejor) mejor = cerca;
     return mejor;
   }
   const celdaPara = (p, tipo, g, dx = 0, dz = 0) => {

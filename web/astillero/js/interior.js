@@ -1,10 +1,10 @@
 /* Interior del barco: cubiertas interiores (1,7 m de suelo a suelo), casillas válidas dentro del casco,
-   dibujo de habitaciones y muebles (hechos por código; los .glb del encargo los sustituirán con los mismos nombres). */
+   dibujo de habitaciones (suelo y paredes) y muebles (piezas .glb de modelos/interior/). */
 import * as THREE from 'three';
-import {Sopa, color, prisma, caja, G} from './sopa.js';
+import {Sopa, color, caja} from './sopa.js';
+import {poner, matriz, paleta} from './piezas.js';
 import {medidas, normalizar, corteCasco} from './barco.js';
-import {porMueble, casillasM, huellaM, giroPared, PLANOS} from './habitaciones.js';
-import {dibujar as dibujarCub} from './cubierta.js';
+import {porMueble, casillasM, huellaM, giroPared} from './habitaciones.js';
 
 export const PISO = 1.7;
 export const MURO = 0.9;           // altura de las paredes en el corte (para ver dentro)
@@ -62,117 +62,26 @@ export function sitioLibre(ctx, c, w, h) {
 }
 
 /* ================== muebles ================== */
-const HIERRO = color('#4a4d55'), BLANCO = color('#efe8d6'), ORO = color('#e0b43c'), FUEGO = color('#e8782a'), PIEDRA = color('#8b8a86'), AGUA = color('#4f95b5'),
-  HENO = color('#d6b95a'), ROJO = color('#a33b3b'), CRISTAL = color('#8fc3d8'), NEGRO = color('#26272b');
-const bx = (S, x, y, z, sx, sy, sz, col) => caja(S, [x, y + sy / 2, z], [sx, sy, sz], col);
-const cil = (S, x, y, z, r, h, col, n = 8) => prisma(S, [x, y, z], [x, y + h, z], r, r, n, col);
-function mesa(S, W, D, h, col, tapa) {
-  bx(S, 0, h - 0.1, 0, W - 0.1, 0.1, D - 0.1, tapa || col);
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) bx(S, sx * (W / 2 - 0.15), 0, sz * (D / 2 - 0.15), 0.1, h - 0.1, 0.1, col);
-}
-function armarioG(S, W, D, h, K) {                         // frente hacia +X
-  bx(S, -0.04, 0, 0, W - 0.1, h, D - 0.1, K.mad);
-  const n = Math.max(2, Math.round(h / 0.4));
-  for (let k = 0; k < n; k++) bx(S, W / 2 - 0.04, 0.1 + k * (h - 0.2) / n, 0, 0.05, (h - 0.2) / n - 0.06, D - 0.24, k % 2 ? K.det : K.mad2);
-}
-const BI = {
-  cama_simple(S, K, W, D) {
-    bx(S, 0, 0, 0, W, 0.3, D, K.mad); bx(S, 0.05, 0.3, 0, W - 0.1, 0.2, D - 0.12, K.det); bx(S, -W / 2 + 0.35, 0.5, 0, 0.45, 0.12, D - 0.3, BLANCO); bx(S, -W / 2 + 0.04, 0, 0, 0.08, 0.75, D, K.mad2);
-  },
-  litera(S, K, W, D) {
-    for (const y of [0, 0.75]) { bx(S, 0, y + 0.2, 0, W, 0.12, D, K.mad); bx(S, 0.05, y + 0.32, 0, W - 0.1, 0.14, D - 0.14, K.det); bx(S, -W / 2 + 0.35, y + 0.46, 0, 0.4, 0.1, D - 0.3, BLANCO); }
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) bx(S, sx * (W / 2 - 0.05), 0, sz * (D / 2 - 0.05), 0.1, 1.5, 0.1, K.mad2);
-  },
-  hamaca(S, K, W, D) {
-    for (const sx of [-1, 1]) prisma(S, [sx * (W / 2 - 0.1), 0, 0], [sx * (W / 2 - 0.1), 1.4, 0], 0.07, 0.07, 6, K.mad2);
-    bx(S, 0, 0.55, 0, W - 0.5, 0.12, D - 0.35, K.det); bx(S, 0, 0.67, 0, W - 0.9, 0.12, D - 0.45, K.det);
-  },
-  cama_capitan(S, K, W, D) {
-    bx(S, 0, 0, 0, W, 0.35, D, K.mad2); bx(S, 0.05, 0.35, 0, W - 0.1, 0.25, D - 0.12, K.det); bx(S, -W / 2 + 0.45, 0.6, 0, 0.5, 0.14, D - 0.5, BLANCO); bx(S, -W / 2 + 0.05, 0, 0, 0.1, 1.0, D, K.mad2);
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) bx(S, sx * (W / 2 - 0.06), 0, sz * (D / 2 - 0.06), 0.12, 1.5, 0.12, K.mad2);
-    bx(S, 0, 1.44, 0, W, 0.06, D, K.det);
-  },
-  mesa_comedor: (S, K, W, D) => mesa(S, W, D, 0.8, K.mad2, K.mad),
-  mesa: (S, K, W, D) => mesa(S, W, D, 0.8, K.mad2, K.mad),
-  mesa_redonda(S, K, W) { cil(S, 0, 0, 0, 0.12, 0.7, K.mad2); prisma(S, [0, 0.7, 0], [0, 0.8, 0], W / 2 - 0.1, W / 2 - 0.1, 10, K.mad); },
-  silla(S, K) { bx(S, 0, 0, 0, 0.55, 0.5, 0.55, K.mad2); bx(S, -0.25, 0.5, 0, 0.08, 0.5, 0.55, K.mad); },
-  banco: (S, K, W, D) => mesa(S, W, D * 0.6, 0.55, K.mad2, K.mad),
-  taburete(S, K) { cil(S, 0, 0, 0, 0.26, 0.45, K.mad2, 6); prisma(S, [0, 0.45, 0], [0, 0.5, 0], 0.3, 0.3, 6, K.mad); },
-  estanteria: (S, K, W, D) => armarioG(S, W, D, 1.5, K),
-  libreria(S, K, W, D) { armarioG(S, W, D, 1.5, K); for (let k = 0; k < 4; k++) bx(S, W / 2 - 0.02, 0.2 + k * 0.33, 0, 0.04, 0.22, D - 0.3, K.det); },
-  escritorio(S, K, W, D) { mesa(S, W, D, 0.8, K.mad2, K.mad); bx(S, -0.3, 0.8, 0, 0.4, 0.05, 0.3, BLANCO); bx(S, 0.4, 0.8, -0.2, 0.15, 0.2, 0.15, NEGRO); },
-  armario: (S, K, W, D) => armarioG(S, W, D, 1.5, K),
-  fogon_cocina(S, K, W, D) { bx(S, 0, 0, 0, W - 0.1, 0.8, D - 0.1, PIEDRA); bx(S, 0.3, 0.8, 0, 0.5, 0.1, D - 0.3, NEGRO); bx(S, W / 2 - 0.3, 0.2, 0, 0.3, 0.3, 0.3, FUEGO); bx(S, -W / 2 + 0.3, 0.8, 0, 0.5, 0.7, D - 0.2, PIEDRA); },
-  caldero(S) { prisma(S, [0, 0.1, 0], [0, 0.6, 0], 0.3, 0.42, 8, NEGRO); prisma(S, [0, 0.6, 0], [0, 0.62, 0], 0.4, 0.4, 8, AGUA); },
-  alacena: (S, K, W, D) => armarioG(S, W, D, 1.5, K),
-  celda(S, K, W, D) {
-    for (const [x, z, sx, sz] of [[0, -D / 2 + 0.03, W, 0.06], [0, D / 2 - 0.03, W, 0.06], [-W / 2 + 0.03, 0, 0.06, D]]) {
-      bx(S, x, 1.42, z, sx, 0.08, sz, HIERRO); bx(S, x, 0, z, sx, 0.08, sz, HIERRO);
-      const n = sx > sz ? Math.round(W / 0.28) : Math.round(D / 0.28);
-      for (let k = 0; k < n; k++) { const t = -0.5 + (k + 0.5) / n; bx(S, sx > sz ? t * W : x, 0, sx > sz ? z : t * D, 0.05, 1.45, 0.05, HIERRO); }
-    }
-    bx(S, W / 2 - 0.03, 1.42, 0, 0.06, 0.08, D, HIERRO);
-    for (let k = 0; k < 3; k++) bx(S, W / 2 - 0.03, 0, -D / 2 + 0.3 + k * 0.7, 0.05, 1.45, 0.05, HIERRO);
-  },
-  armero(S, K, W, D) { armarioG(S, W, D, 1.5, K); for (let k = 0; k < 3; k++) prisma(S, [W / 2 + 0.01, 0.5 + k * 0.3, -0.5 + k * 0.5], [W / 2 + 0.01, 1.3, -0.5 + k * 0.5], 0.04, 0.04, 4, HIERRO); },
-  armario_armas: (S, K, W, D) => armarioG(S, W, D, 1.5, K),
-  canon_interior(S, K) {
-    bx(S, -0.1, 0.15, 0, 1.2, 0.2, 0.6, K.mad2);
-    prisma(S, [-0.6, 0.5, 0], [0.9, 0.55, 0], 0.22, 0.17, 8, NEGRO);
-    for (const sz of [-1, 1]) prisma(S, [0, 0.22, sz * 0.36], [0, 0.22, sz * 0.4], 0.22, 0.22, 8, K.mad);
-  },
-  pila_balas(S) { for (const [x, z, y] of [[-0.18, -0.18, 0], [0.18, -0.18, 0], [-0.18, 0.18, 0], [0.18, 0.18, 0], [0, 0, 0.3]]) S.forma(G.ico(), [x, y + 0.17, z], [0.17, 0.17, 0.17], [0, 0, 0], NEGRO); },
-  barril_polvora(S, K) { prisma(S, [0, 0, 0], [0, 0.9, 0], 0.36, 0.36, 8, K.mad2); for (const y of [0.15, 0.7]) prisma(S, [0, y, 0], [0, y + 0.1, 0], 0.39, 0.39, 8, ROJO, false); },
-  alfombra_2x2(S, K, W, D) { bx(S, 0, 0, 0, W - 0.1, 0.04, D - 0.1, K.det); bx(S, 0, 0.04, 0, W - 0.5, 0.02, D - 0.5, K.suelo); },
-  alfombra_3x2(S, K, W, D) { bx(S, 0, 0, 0, W - 0.1, 0.04, D - 0.1, K.det); bx(S, 0, 0.04, 0, W - 0.5, 0.02, D - 0.5, K.suelo); },
-  lampara_techo(S) { prisma(S, [0, 1.35, 0], [0, 1.6, 0], 0.02, 0.02, 4, HIERRO, false); bx(S, 0, 1.15, 0, 0.3, 0.2, 0.3, HIERRO); S.forma(G.ico(), [0, 1.25, 0], [0.12, 0.12, 0.12], [0, 0, 0], ORO); },
-  farol_mesa(S) { bx(S, 0, 0, 0, 0.25, 0.08, 0.25, HIERRO); S.forma(G.ico(), [0, 0.22, 0], [0.11, 0.13, 0.11], [0, 0, 0], ORO); bx(S, 0, 0.36, 0, 0.2, 0.04, 0.2, HIERRO); },
-  mesa_cartas(S, K, W, D) { mesa(S, W, D, 1.0, K.mad2, K.mad); bx(S, 0, 1.0, 0, W - 0.4, 0.02, D - 0.4, color('#ead9a8')); },
-  yunque(S, K) { cil(S, 0, 0, 0, 0.3, 0.45, K.mad2, 6); bx(S, 0, 0.45, 0, 0.6, 0.2, 0.3, HIERRO); bx(S, 0.4, 0.5, 0, 0.3, 0.1, 0.16, HIERRO); },
-  fragua(S, K, W, D) { bx(S, -0.2, 0, 0, W - 0.5, 0.8, D - 0.2, PIEDRA); bx(S, -0.2, 0.8, 0, W - 0.7, 0.1, D - 0.4, FUEGO); bx(S, -0.7, 0.9, 0, 0.5, 0.6, D - 0.5, PIEDRA); bx(S, 0.8, 0.2, 0, 0.3, 0.7, 0.6, K.mad2); },
-  banco_trabajo(S, K, W, D) { mesa(S, W, D, 1.0, K.mad2, K.mad); for (let k = 0; k < 3; k++) bx(S, -0.5 + k * 0.5, 1.0, 0, 0.08, 0.05, 0.35, HIERRO); },
-  camilla(S, K, W, D) { mesa(S, W, D, 0.7, K.mad2, K.mad); bx(S, 0, 0.7, 0, W - 0.2, 0.15, D - 0.2, K.det); },
-  botiquin(S, K, W, D) { armarioG(S, W, D, 1.5, K); bx(S, W / 2 + 0.01, 0.8, 0, 0.03, 0.3, 0.1, ROJO); bx(S, W / 2 + 0.01, 0.8, 0, 0.03, 0.1, 0.3, ROJO); },
-  pila_monedas(S) { for (const [x, z, r, h] of [[0, 0, 0.55, 0.5], [0.4, 0.3, 0.35, 0.4], [-0.4, -0.3, 0.38, 0.45], [0.2, -0.5, 0.3, 0.3]]) S.forma(G.cono(7), [x, h / 2, z], [r, h, r], [0, 0, 0], ORO); S.forma(G.ico(), [0.3, 0.4, 0.4], [0.1, 0.1, 0.1], [0, 0, 0], ROJO); },
-  cofre_tesoro_abierto(S, K) { bx(S, 0, 0, 0, 0.8, 0.45, 0.6, K.mad2); bx(S, 0, 0.45, 0, 0.7, 0.1, 0.5, ORO); bx(S, -0.4, 0.5, 0, 0.06, 0.5, 0.6, K.mad); },
-  cuadra_establo(S, K, W, D) {
-    for (const [x, z, sx, sz] of [[0, -D / 2 + 0.04, W, 0.08], [0, D / 2 - 0.04, W, 0.08], [-W / 2 + 0.04, 0, 0.08, D]]) { bx(S, x, 0.35, z, sx, 0.1, sz, K.mad2); bx(S, x, 0.85, z, sx, 0.1, sz, K.mad2); }
-    for (const sx of [-1, 0, 1]) for (const sz of [-1, 1]) bx(S, sx * (W / 2 - 0.05), 0, sz * (D / 2 - 0.05), 0.1, 1.2, 0.1, K.mad);
-    bx(S, 0, 0, 0, W - 0.3, 0.12, D - 0.3, HENO);
-  },
-  pesebre(S, K, W, D) { bx(S, 0, 0, 0, W - 0.1, 0.4, D - 0.3, K.mad2); bx(S, 0, 0.4, 0, W - 0.3, 0.08, D - 0.5, HENO); },
-  heno(S) { bx(S, 0, 0, 0, 0.8, 0.6, 0.8, HENO); bx(S, 0, 0.6, 0, 0.7, 0.1, 0.7, color('#c9a846')); },
-  tina_bano(S, K, W, D) { bx(S, 0, 0, 0, W - 0.1, 0.6, D - 0.1, K.suelo); bx(S, 0, 0.58, 0, W - 0.3, 0.04, D - 0.3, AGUA); },
-  letrina(S, K) { bx(S, 0, 0, 0, 0.7, 0.5, 0.7, K.mad2); bx(S, 0, 0.5, 0, 0.5, 0.08, 0.5, K.mad); bx(S, -0.3, 0.5, 0, 0.08, 0.5, 0.7, K.mad2); },
-  lavabo(S, K) { bx(S, 0, 0, 0, 0.7, 0.7, 0.6, K.mad2); S.forma(G.ico(), [0, 0.8, 0], [0.25, 0.1, 0.25], [0, 0, 0], BLANCO); prisma(S, [0.25, 0.7, 0.15], [0.25, 0.95, 0.15], 0.07, 0.07, 6, BLANCO); },
-  columna(S, K) { prisma(S, [0, 0, 0], [0, 1.6, 0], 0.17, 0.14, 6, K.mad2); },
-  escalera_cubiertas(S, K, W, D) {
-    for (let k = 0; k < 6; k++) bx(S, -W / 2 + 0.2 + k * (W - 0.3) / 6, 0, 0, (W - 0.3) / 6 + 0.04, 0.3 + k * 0.3, D - 0.3, K.mad);
-    for (const sz of [-1, 1]) bx(S, 0, 0, sz * (D / 2 - 0.05), W - 0.1, 0.15, 0.08, K.mad2);
-  },
-  /* piezas de pared: la espalda está en x = -0,5 (el muro) y salen hacia +X */
-  lampara_pared(S) { bx(S, -0.4, 0.55, 0, 0.12, 0.2, 0.12, HIERRO); S.forma(G.ico(), [-0.3, 0.7, 0], [0.1, 0.1, 0.1], [0, 0, 0], ORO); },
-  ojo_buey(S) { S.forma(G.toro(), [-0.44, 0.6, 0], [0.34, 0.34, 0.34], [0, Math.PI / 2, 0], ORO); prisma(S, [-0.47, 0.6, 0], [-0.43, 0.6, 0], 0.26, 0.26, 8, CRISTAL); },
-  ventana_camarote(S, K) { bx(S, -0.44, 0.25, 0, 0.08, 0.6, 0.8, K.mad2); bx(S, -0.4, 0.3, 0, 0.04, 0.5, 0.7, CRISTAL); },
-  puerta_madera(S, K) { bx(S, -0.42, 0, 0, 0.1, 1.5, 0.8, K.mad2); bx(S, -0.35, 0.7, 0.25, 0.06, 0.08, 0.08, ORO); },
-  herramientas_pared(S) { bx(S, -0.44, 0.2, 0, 0.06, 0.5, 0.7, color('#5a4332')); for (const z of [-0.25, 0, 0.25]) prisma(S, [-0.38, 0.25, z], [-0.38, 0.7, z], 0.03, 0.03, 4, HIERRO); }
-};
+/* cada mueble es un .glb (modelos/interior/); nueve piezas de la cubierta (barriles, cajas, cofres...) se reutilizan como muebles */
+const PRESTADAS = new Set(['barril', 'pila_barriles', 'caja', 'pila_cajas', 'sacos', 'cofre', 'cofre_grande', 'rollo_cuerda', 'cubo_agua']);
+export const archivoMueble = t => (PRESTADAS.has(t) ? 'cubierta/' : 'interior/') + t;
+/* altura del tablero de las mesas, para subir el farol de mesa encima */
+const SOBRE = {mesa: 0.78, mesa_comedor: 0.78, mesa_redonda: 0.78, escritorio: 0.77, mesa_cartas: 0.80, banco_trabajo: 0.82};
+const PARED_X = -0.43;        // las piezas de pared tienen su plano X = 0 en la cara de la pared, a 7 cm del borde de la casilla
 
-function amueblar(S, e, s, C, K) {
-  const g0 = new THREE.Vector3();
+function amueblar(S, e, s, pal) {
   for (const m of s.m || []) {
     const p = porMueble[m.t]; if (!p) continue;
     const g = p.pared ? giroPared(s, m) : m.g, [wx, wz] = huellaM(m.t, m.g);
-    const cx = s.i + m.i - 0.5 + (p.pared ? 0.5 : wx / 2), cz = s.j + m.j - 0.5 + (p.pared ? 0.5 : wz / 2), y = s.y0 + 0.04;
-    const tmp = new Sopa();
-    if (BI[m.t]) BI[m.t](tmp, K, p.pared ? 1 : p.fx, p.pared ? 1 : p.fz);
-    else { try { dibujarCub(tmp, C, m.t, g0, 0); } catch (er) { /* pieza sin dibujo */ } }
-    const ang = -g * Math.PI / 2, cs = Math.cos(ang), sn = Math.sin(ang), a = tmp.p, c = tmp.c;
-    for (let k = 0; k < a.length; k += 3) {
-      const x = a[k], z = a[k + 2];
-      S.p.push(cx + x * cs + z * sn, y + a[k + 1], cz - x * sn + z * cs);
-      S.c.push(c[k], c[k + 1], c[k + 2]);
+    const cx = s.i + m.i - 0.5 + (p.pared ? 0.5 : wx / 2), cz = s.j + m.j - 0.5 + (p.pared ? 0.5 : wz / 2);
+    let y = s.y0 + 0.04;
+    if (m.t === 'farol_mesa') {                                   // va sobre el tablero de la mesa que tenga debajo
+      const bajo = (s.m || []).find(o => SOBRE[o.t] && casillasM(o).some(([i, j]) => i === m.i && j === m.j));
+      if (bajo) y += SOBRE[bajo.t];
     }
+    const M = matriz(cx, y, cz, -g * Math.PI / 2);
+    if (p.pared) M.multiply(new THREE.Matrix4().makeTranslation(PARED_X, 0, 0));
+    poner(S, null, archivoMueble(m.t), M, pal);
   }
 }
 
@@ -216,7 +125,6 @@ const sprite = (tex, w, h, y, x, z) => {
 export function construirInterior(est, o) {
   const ctx = contextoInt(est), e = ctx.e, dk = ctx.decks.find(x => x.c === o.c) || ctx.decks[0];
   const grupo = new THREE.Group(), S = new Sopa(), info = {salas: [], muebles: [], y0: dk.y, c: dk.c};
-  const C = Object.fromEntries(Object.entries(e.colores).map(([k, v]) => [k, color(v)]));
   const sueloLibre = color(e.colores.madera, -0.12);
   const ocupadas = new Set();
   const salas = Object.entries(e.salas).filter(([, s]) => s.c === dk.c);
@@ -224,12 +132,12 @@ export function construirInterior(est, o) {
   for (const [i, j] of casillasCubierta(ctx, dk.c)) if (!ocupadas.has(i + ',' + j)) caja(S, [i, dk.y - 0.03, j], [0.95, 0.06, 0.95], sueloLibre);
   for (const [id, s0] of salas) {
     const s = {...s0, y0: dk.y}, ok = salaCabe(ctx, s0, id);
-    const cp = color(s.cp), K = {mad: color(e.colores.madera, -0.3), mad2: color(e.colores.madera, -0.55), det: color(s.cd), suelo: color(s.cs), pared: cp};
+    const K = {suelo: color(s.cs), pared: color(s.cp)}, pal = paleta(e.colores, {detalle: s.cd});
     const x0 = s.i - 0.5, z0 = s.j - 0.5, x1 = x0 + s.w, z1 = z0 + s.h;
     caja(S, [(x0 + x1) / 2, dk.y - 0.02, (z0 + z1) / 2], [s.w, 0.08, s.h], ok ? K.suelo : color('#a04040'));
     for (const [cx, cz, sx, sz] of [[(x0 + x1) / 2, z0, s.w + 0.14, 0.14], [(x0 + x1) / 2, z1, s.w + 0.14, 0.14], [x0, (z0 + z1) / 2, 0.14, s.h], [x1, (z0 + z1) / 2, 0.14, s.h]])
       caja(S, [cx, dk.y + MURO / 2, cz], [sx, MURO, sz], K.pared);
-    amueblar(S, e, s, C, K);
+    amueblar(S, e, s, pal);
     info.salas.push({id, caja: new THREE.Box3(new THREE.Vector3(x0, dk.y, z0), new THREE.Vector3(x1, dk.y + 1.5, z1)), valida: ok});
     (s.m || []).forEach((m, idx) => {
       const p = porMueble[m.t]; if (!p) return;

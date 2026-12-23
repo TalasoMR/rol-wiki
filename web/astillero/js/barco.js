@@ -1,11 +1,10 @@
-/* Constructor del barco: a partir de los datos (eslora, manga, cubiertas, mástiles, colores, bandera, mascarón)
-   devuelve un grupo de three.js. Unidad = una casilla de la cuadrícula. Proa hacia +X, agua en y = 0. */
+/* Constructor del barco con las piezas .glb propias (casco modular, aparejo, obenques, mascarón, elementos de cubierta):
+   a partir de los datos (eslora, manga, cubiertas, mástiles, colores, bandera, mascarón) devuelve un grupo de three.js. Unidad = una casilla de la cuadrícula. Proa hacia +X, agua en y = 0. */
 import * as THREE from 'three';
-import {Sopa, color, prisma, caja, G} from './sopa.js';
-import {mascaron, ORIGINAL, AJUSTE} from './mascarones.js';
+import {Sopa, color} from './sopa.js';
 import {anadirElementos, TIPOS_CUBIERTA} from './cubierta.js';
 import {crearBandera} from './banderas.js';
-import {hayModelo, instancia, peanaDe, altoDe, propioDe, cargar as cargarModelo} from './modelos.js';
+import {poner, matriz, paleta, anclaDe} from './piezas.js';
 
 export const LIMITES = {eslora: [12, 30], manga: [5, 13], cubiertas: [0, 4], mastiles: [1, 4]};
 export const COLORES = [['casco', 'Casco'], ['franjas', 'Franjas y detalles'], ['madera', 'Madera de cubierta'],
@@ -16,6 +15,8 @@ export const POR_DEFECTO = () => ({
   bandera: {icono: 'pirate-skull', color: '#f3e6c8', fondo: '#1b1b22', forma: 'rect'},
   mascaron: {tipo: 'sirena', color: ''}, elementos: {}, salas: {}
 });
+/* por debajo de 15 m no caben cuatro mástiles: las velas y las cofas se pisan */
+export const maxMastiles = L => L < 15 ? 3 : 4;
 export const CLAVES = ['nombre', 'eslora', 'manga', 'cubiertas', 'mastiles', 'colores', 'bandera', 'mascaron', 'elementos', 'salas'];
 
 const mate = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -28,7 +29,7 @@ export function normalizar(d) {
   d = d || {};
   e.nombre = String(d.nombre || '');
   e.eslora = n(d.eslora, 'eslora', e.eslora); e.manga = n(d.manga, 'manga', e.manga);
-  e.cubiertas = n(d.cubiertas, 'cubiertas', e.cubiertas); e.mastiles = n(d.mastiles, 'mastiles', e.mastiles);
+  e.cubiertas = n(d.cubiertas, 'cubiertas', e.cubiertas); e.mastiles = Math.min(n(d.mastiles, 'mastiles', e.mastiles), maxMastiles(e.eslora));
   for (const [k] of COLORES) e.colores[k] = hex((d.colores || {})[k]) || e.colores[k];
   const b = d.bandera || {};
   e.bandera = {icono: typeof b.icono === 'string' && b.icono ? b.icono : e.bandera.icono, color: hex(b.color) || e.bandera.color,
@@ -68,254 +69,214 @@ function salasValidas(m) {
   return out;
 }
 
-/* medidas derivadas, también las usan la cámara y las fases siguientes */
+/* ============ medidas ============ */
+/* Alturas en proporción a la eslora, como las piezas del casco: cada cubierta interior mide 1,7 m de suelo a suelo (0,6 sobre el agua y 1,1 bajo ella);
+   bajo la más baja queda la bodega (la base del casco), de 1,8 + 0,07·eslora. Alcázar (1,80 m) y castillo (1,40 m) tienen altura fija. */
 export function medidas(e) {
-  /* cada cubierta interior mide 1,7 m de suelo a suelo (0,6 sobre el agua y 1,1 bajo ella); bajo la más baja queda la bodega, de 1,8 + 0,07·eslora. Alturas en proporción a la eslora: los barcos cortos no son cajas altas. k = cuán ancho es el barco para su largo (0 esbelto, 1 muy ancho) */
-  const L = e.eslora, B = e.manga, deckY = 1.0 + 0.04 * L + 0.6 * e.cubiertas, keelY = -(0.8 + 0.03 * L + 1.1 * e.cubiertas);
-  return {L, B, k: mate((B / L - 0.3) / 0.4, 0, 1), borda: 0.7 + 0.02 * L, H: deckY - keelY, keelY, deckY, mastil: 4 + 0.36 * L + 0.2 * B,
-    hp: 1.7 + 0.02 * L, hf: 1.3 + 0.015 * L,           // alturas del alcázar de popa y del castillo de proa sobre la cubierta principal
-    ...zonasDe(L)};
+  const L = e.eslora, B = e.manga, deckY = 1.0 + 0.04 * L + 0.6 * e.cubiertas, keelY = -(0.8 + 0.03 * L + 1.1 * e.cubiertas), hb = 1.8 + 0.07 * L, borda = 0.7 + 0.02 * L;
+  const n = Math.max(1, Math.round((L - 10) / 2));
+  return {L, B, borda, H: deckY - keelY, keelY, deckY, hb, fb: hb / 3.2, fo: borda / 1.1, sy: B / 8, n, fx: (L - 10) / (2 * n),
+    mastil: 4 + 0.36 * L + 0.2 * B, hp: 1.8, hf: 1.4,
+    lP: 4, lF: 6, xP: -L / 2 + 4, xF: L / 2 - 6};
 }
-/* alcázar (4 m) y castillo (6 m) de largo fijo; el tramo central de la cubierta principal es el que crece con la eslora */
-function zonasDe(L) {
-  const lP = 4, lF = 6, nW = Math.max(2, Math.round((L - 10) / 1.5));
-  return {lP, lF, nW, iP: 6, iF: 6 + nW, N: 6 + nW + 8, xP: -L / 2 + lP, xF: L / 2 - lF};
+
+/* ============ contorno interior del casco (tablas medidas en las piezas, ver NOTAS_CASCO.md) ============ */
+const interp = (X, W, x) => {
+  if (x <= X[0]) return W[0];
+  for (let i = 1; i < X.length; i++) if (x <= X[i]) return W[i - 1] + (W[i] - W[i - 1]) * (x - X[i - 1]) / (X[i] - X[i - 1]);
+  return W[W.length - 1];
+};
+const POPA = [[0, 1.38, 1.96, 2.40, 2.66], [3.86, 3.66, 3.51, 3.36, 3.22]], PROA = [[0, 1.35, 2.26, 2.99, 3.62, 4.02], [3.86, 3.61, 3.09, 2.28, 1.18, 0]];
+/* semianchura interior de un piso (constante de suelo a techo) con 8 m de manga; 0 donde no hay casco */
+function semiPiso(d, x) {
+  if (x >= d.xP && x <= d.xF) return 3.86;
+  if (x < d.xP) return d.xP - x > 2.66 ? 0 : interp(POPA[0], POPA[1], d.xP - x);
+  return x - d.xF > 4.02 ? 0 : interp(PROA[0], PROA[1], x - d.xF);
+}
+/* semianchura interior de la bodega según la altura (Z de la pieza sin estirar) */
+const BOD_Z = [0.2, 0.8, 1.6, 2.4, 3.1];
+const BOD = [[-2.9, [0, 0, 0, 0, 0]], [-2.25, [0, 0, 0, 2.44, 3.33]], [-1.75, [0, 0, 1.69, 2.95, 3.49]], [-1.25, [0, 0.27, 2.40, 3.29, 3.63]], [-0.75, [0, 0.94, 2.79, 3.39, 3.70]],
+  [-0.25, [0, 1.50, 3.04, 3.57, 3.78]], [0, [0, 1.81, 3.17, 3.67, 3.84]], [0.75, [0, 1.42, 2.92, 3.47, 3.69]], [1.75, [0, 0.28, 2.07, 2.93, 3.33]], [2.75, [0, 0, 0, 1.66, 2.47]],
+  [3.75, [0, 0, 0, 0, 0.58]], [4.4, [0, 0, 0, 0, 0]]];
+const BOD_C = [0, 1.81, 3.17, 3.67, 3.84];
+function semiBodega(d, x, z) {
+  z = mate(z, 0.2, 3.1);
+  let fila;
+  if (x >= d.xP && x <= d.xF) fila = BOD_C;
+  else {
+    const r = x < d.xP ? x - d.xP : x - d.xF;                                  // distancia a la unión (negativa a popa)
+    const filas = BOD.filter(f => (r < 0 ? f[0] <= 0 : f[0] >= 0));
+    if (r < 0 ? r < filas[0][0] : r > filas[filas.length - 1][0]) return 0;
+    fila = BOD_Z.map((_, k) => interp(filas.map(f => f[0]), filas.map(f => f[1][k]), r));
+  }
+  return interp(BOD_Z, fila, z);
 }
 /* semianchura interior del casco en ship-local (x a lo largo, y altura): 0 si ahí no hay casco */
 export function corteCasco(e, x, y) {
   const d = medidas(e);
-  let t = x / d.L + 0.5, r = null;
-  for (let k = 0; k < 3; k++) {
-    if (t <= 0.01 || t >= 0.99) return 0;
-    r = anillo(t, d); t = (x - r.vuelo(y)) / d.L + 0.5;
-  }
-  if (t <= 0.01 || t >= 0.99) return 0;
-  r = anillo(t, d);
-  if (y < r.yy[0] + 0.1 || y > r.R) return 0;
-  return r.w * r.zAt(y);
+  if (y < d.keelY || y > d.deckY + 0.05) return 0;
+  const yb = d.keelY + d.hb;
+  return d.sy * (y >= yb ? semiPiso(d, x) : semiBodega(d, x, (y - d.keelY) / d.fb));
 }
-export function semiancho(e, x) { const d = medidas(normalizar(e)); return d.B / 2 * perfil((x + d.L / 2) / d.L, d.k); }
-
-/* planta del casco: cuanto más ancho es el barco para su largo (k), antes empieza a cerrarse la proa y más afilada sale */
-function perfil(t, k = 0) {
-  const t0 = 0.5 - 0.12 * k;
-  if (t < 0.14) return 0.74 + 0.26 * suave(t / 0.14);
-  if (t < t0) return 1;
-  return Math.max(0.03, 1 - Math.pow((t - t0) / (1 - t0), 1.7 - 0.4 * k) * 0.97);
-}
-/* sección t (0 = popa, 1 = proa) */
-export function anillo(t, d) {
-  const w = d.B / 2 * perfil(t, d.k), x = (t - 0.5) * d.L, dk = d.deckY, tP = d.lP / d.L, tF = 1 - d.lF / d.L;
-  const alza = d.hp * (1 - suave((t - tP) / 0.07)) + d.hf * suave((t - tF + 0.07) / 0.07) + 1.0 * suave((t - 0.86) / 0.14) + 0.3 * suave((0.1 - t) / 0.1);
-  const R = dk + d.borda + alza;
-  const keel = d.keelY + d.H * 0.55 * Math.pow(Math.max(0, (t - 0.5) / 0.5), 1.7) + 0.1 * d.H * suave((0.2 - t) / 0.2);
-  const vuelo = y => {
-    const f = Math.pow(mate((y - d.keelY) / d.H, 0, 1.7), 1.5);
-    return d.L * (0.085 + 0.035 * d.k) * suave((t - 0.55) / 0.45) * f - d.L * 0.035 * suave((0.15 - t) / 0.15) * f;
-  };
-  const yy = [keel, keel + (dk - keel) * 0.2, keel + (dk - keel) * 0.55, R - 1.65, R - 1.1, R];
-  const zz = [0, 0.5, 0.92, 1, 1.04, 1.04];
-  const zAt = y => {                      // ancho del casco (como fracción de w) a una altura
-    for (let i = 1; i < yy.length; i++) if (y <= yy[i]) return zz[i - 1] + (zz[i] - zz[i - 1]) * (y - yy[i - 1]) / (yy[i] - yy[i - 1]);
-    return zz[5];
-  };
-  return {t, w, R, x, yy, zz, vuelo, zAt, pts: yy.map((y, i) => ({x: x + vuelo(y), y, z: w * zz[i]}))};
+/* semianchura útil de la cubierta (principal, alcázar y castillo) a lo largo del barco, para colocar elementos */
+export function semiancho(e, x) {
+  const d = medidas(normalizar(e));
+  if (x >= d.xP - 0.55 && x <= d.xF + 0.55) return d.sy * 3.80;
+  if (x < d.xP) return d.sy * (d.xP - x > 3.39 ? 0 : interp([0, 2.66, 3.39], [3.86, 3.22, 3.0], d.xP - x));
+  return d.sy * semiPiso(d, x);
 }
 
-/* posición y altura de los mástiles (de proa a popa); los usa también la cubierta para saber qué casillas ocupan */
+/* ============ mástiles ============ */
+const POS = [[0.52], [0.66, 0.38], [0.70, 0.52, 0.34], [0.72, 0.58, 0.45, 0.32]], ESC = [[1], [0.92, 1], [0.90, 1, 0.78], [0.86, 1, 0.94, 0.76]];
+const RM0 = 0.25, RM1 = 0.15, RV0 = 0.13, INC = 18 * Math.PI / 180;
+/* posición y altura de los mástiles (de proa a popa). El de proa sube al castillo y el de popa al alcázar si caerían en una escalera o en las bitas;
+   los de en medio se quedan en la cubierta principal sin pisar las escaleras. Los usa también la cubierta para saber qué casillas ocupan. */
 export function mastilesDe(e, d) {
-  const TM = [[0.52], [0.66, 0.38], [0.7, 0.52, 0.34], [0.72, 0.58, 0.45, 0.32]][e.mastiles - 1];
-  const ESC = e.mastiles === 1 ? [1] : e.mastiles === 2 ? [0.92, 1] : e.mastiles === 3 ? [0.9, 1, 0.78] : [0.86, 1, 0.94, 0.76];
-  return TM.map((t, i) => ({x: (t - 0.5) * d.L, h: d.mastil * ESC[i], i, esc: ESC[i]}));
+  const n = e.mastiles, rm = 0.14 + 0.012 * d.L, a = d.xP + 0.9 + rm, b = d.xF - 0.9 - rm, r = [];
+  POS[n - 1].forEach((t, i) => {
+    let x = (t - 0.5) * d.L;
+    if (i === 0 && n > 1 && ((b < x && x < d.xF + 1.35 + rm) || x > d.xF + 2.85 - rm)) x = d.xF + 2.10;
+    else if (i === n - 1 && n > 1 && d.xP - 1.60 - rm < x && x < a) x = d.xP - 2.25;
+    else if (!(i === 0 && n > 1 && x > b) && !(i === n - 1 && n > 1 && x < a)) x = a <= b ? mate(x, a, b) : (a + b) / 2;
+    if (n === 4 && i === 2 && r[1].x - x < 2.2) x = Math.max(a, r[1].x - 2.2);
+    r.push({x, h: d.mastil * ESC[n - 1][i], i, esc: ESC[n - 1][i], rm});
+  });
+  return r;
+}
+
+/* ============ obenques (escala de cuerda de la borda al mástil; montaje de NOTAS_APAREJO.md) ============ */
+const REG_POPA = [[-3.9952, 2.8128, 3.32], [-2.8662, 3.3278, 2.82], [-2.1151, 3.6894, 2.42], [-1.4288, 3.9330, 2.16], [-0.6212, 4.0626, 1.98], [0, 4.15, 1.10]];
+const REG_PROA = [[0, 4.15, 1.10], [0.6361, 3.9781, 1.52], [1.5066, 3.7968, 1.66], [2.6058, 3.2646, 1.84], [3.5317, 2.4221, 2.03], [4.3799, 1.3007, 2.22], [5.0220, 0.14, 2.40]];
+const interpR = (t, x, k) => { let i = 1; while (i < t.length - 1 && x > t[i][0]) i++; const a = t[i - 1], b = t[i], u = mate((x - a[0]) / (b[0] - a[0]), 0, 1); return a[k] + (b[k] - a[k]) * u; };
+const V3 = THREE.Vector3;
+function obenques(d, m, poner1) {
+  const semi = z => (0.25 - 0.10 * z / m.h) * m.rm / 0.25;
+  const regala = (x, lado) => {
+    let y = 4.15, z = d.borda;
+    if (x < d.xP) { y = interpR(REG_POPA, x - d.xP, 1); z = interpR(REG_POPA, x - d.xP, 2); }
+    else if (x > d.xF) { y = interpR(REG_PROA, x - d.xF, 1); z = interpR(REG_PROA, x - d.xF, 2); }
+    return new V3(x, d.deckY + z, lado * y * d.B / 8);
+  };
+  const base = (ex, arriba, fuera, o, sx = 1, sy = 1, sz = 1) =>
+    new THREE.Matrix4().makeBasis(ex.clone().multiplyScalar(sx), arriba.clone().multiplyScalar(sy), fuera.clone().multiplyScalar(-sz)).setPosition(o);
+  const mezcla = (a, b, t) => a.clone().lerp(b, t);
+  function escala(A, B, Q0, Q1, n, fuera, conVigota) {
+    const R = [], paso = 0.42;
+    for (let i = 0; i < n; i++) {
+      const P = mezcla(A, B, i / (n - 1)), Q = mezcla(Q0, Q1, i / (n - 1)), ar = Q.clone().sub(P).normalize();
+      const fu = fuera.clone().addScaledVector(ar, -fuera.dot(ar)).normalize(), ex = ar.clone().cross(fu).negate();
+      if (conVigota) poner1('obenques_vigota', base(ex, ar, fu, P));
+      const c = P.clone().addScaledVector(ar, conVigota ? 0.50 : 0);
+      R.push([c, Q]); poner1('obenques_cabo', base(ex, ar, fu, c, 1, Q.distanceTo(c), 1));
+    }
+    const [a0, a1] = R[0], [b0, b1] = R[n - 1], lar = mezcla(a0, b0, 0.5).distanceTo(mezcla(a1, b1, 0.5));
+    for (let k = 0; (k + 0.9) * paso < lar; k++) {
+      const t = (k + 0.9) * paso / lar, a = mezcla(a0, a1, t), b = mezcla(b0, b1, t), an = a.distanceTo(b);
+      if (an < 0.30) break;
+      const ex = a.clone().sub(b).normalize(), ar = a1.clone().sub(a0).normalize(); ar.addScaledVector(ex, -ex.dot(ar)).normalize();
+      poner1('obenques_peldano', base(ex, ar, ar.clone().cross(ex), mezcla(a, b, 0.5), an + 0.16));
+    }
+  }
+  const {x, zt} = m, ancho = mate(0.17 * zt, 0.95, 2.0), x0 = x + (x < d.xP - 1.8 ? 0.30 : 0.04);
+  let x1 = Math.max(x0 - ancho, d.xP - 3.02);
+  if (x > d.xF + 1.2) x1 = Math.max(x1, d.xF + 0.66); else if (x > d.xP + 0.8) x1 = Math.max(x1, d.xP + 0.30);
+  const vuelo = Math.max(1, d.B / 8) * (x < d.xP - 0.8 ? 1.9 : x > d.xF + 1.2 ? 1.25 : 1), s = semi(zt) - 0.02;
+  for (const lado of [-1, 1]) {
+    const A = regala(x0, lado), B = regala(x1, lado), t = A.clone().sub(B).normalize();
+    const f = new V3(-t.z, 0, t.x).normalize(); if (f.z * lado < 0) f.negate();
+    const ar = t.clone().cross(f).normalize(); if (ar.y < 0) ar.negate();
+    const ex = lado < 0 ? t : t.clone().negate();
+    const baja = new V3(0, -0.05, 0);
+    poner1('obenques_mesa', base(ex, ar, f, mezcla(A, B, 0.5).add(baja), A.distanceTo(B) + 0.30, 1, vuelo));
+    const pie = P => P.clone().add(baja).addScaledVector(f, 0.22 * vuelo), top = dx => new V3(x + dx, d.deckY + zt, lado * s);
+    escala(pie(A), pie(B), top(0.04), top(-0.12), 4, f, true);
+    const z2 = 0.885 * m.h;
+    if (m.zc && z2 - m.zc - 1 >= 1.1)
+      escala(new V3(x + 0.24, d.deckY + m.zc + 0.99, lado * 0.90), new V3(x - 0.40, d.deckY + m.zc + 0.99, lado * 0.90),
+        new V3(x + 0.05, d.deckY + z2, lado * (semi(z2) - 0.02)), new V3(x - 0.05, d.deckY + z2, lado * (semi(z2) - 0.02)), 3, new V3(0, 0, lado), false);
+  }
+}
+
+/* piezas que necesita el barco (para pedirlas todas de una vez) */
+export function piezasDe(e) {
+  const l = ['casco/alcazar_popa', 'casco/castillo_proa', 'casco/casco_popa_base', 'casco/casco_proa_base', 'casco/casco_medio_base', 'casco/casco_medio_borda',
+    'aparejo/mastil', 'aparejo/verga', 'aparejo/vela_cuadra', 'aparejo/cofa', 'aparejo/asta_bandera', 'aparejo/bauspres', 'aparejo/vela_foque', 'aparejo/timon_pala', 'aparejo/obenques'];
+  if (e.cubiertas > 0) l.push('casco/casco_popa_piso', 'casco/casco_proa_piso', 'casco/casco_medio_piso');
+  if (e.mascaron && e.mascaron.tipo !== 'ninguno') l.push('mascarones/mascaron_' + e.mascaron.tipo);
+  for (const el of Object.values(e.elementos || {})) l.push('cubierta/' + el.t);
+  return l;
 }
 
 export function construir(est, opc = {}) {
-  const e = normalizar(est), d = medidas(e), C = Object.fromEntries(Object.entries(e.colores).map(([k, v]) => [k, color(v)]));
-  const S = new Sopa(), V = new Sopa(), grupo = new THREE.Group(), banderas = [];
-  const N = d.N, dk = d.deckY;
-  const tOf = i => {
-    const x = i <= d.iP ? -d.L / 2 + i * d.lP / d.iP : i <= d.iF ? d.xP + (i - d.iP) * (d.xF - d.xP) / (d.iF - d.iP) : d.xF + (i - d.iF) * d.lF / (N - d.iF);
-    return x / d.L + 0.5;
-  };
-  const anillos = Array.from({length: N + 1}, (_, i) => anillo(tOf(i), d));
-  const madera = color(e.colores.madera), claro = color(e.colores.madera, 0.06), oscuro = color(e.colores.madera, -0.12), escalon = color(e.colores.madera, -0.22);
-  const CRISTAL = color('#1b2a38'), PUERTA = color('#2a1a10');
+  const e = normalizar(est), d = medidas(e), pal = paleta(e.colores), S = new Sopa(), V = new Sopa(), grupo = new THREE.Group(), banderas = [];
+  const dk = d.deckY, sy = d.sy;
 
-  /* ---- casco ---- */
-  const COL_SEG = [C.casco, C.casco, C.casco, C.franjas, C.casco];
-  const lado = (r, s) => r.pts.map(p => [p.x, p.y, p.z * s]);
-  const perimetro = r => {
-    const iz = lado(r, -1), de = lado(r, 1);
-    return {pts: iz.slice(1).reverse().concat([iz[0]], de.slice(1)), seg: COL_SEG.slice().reverse().concat(COL_SEG)};
-  };
-  for (let i = 0; i < N; i++) {
-    const A = perimetro(anillos[i]), B = perimetro(anillos[i + 1]);
-    for (let k = 0; k < A.pts.length - 1; k++) S.quad(A.pts[k], A.pts[k + 1], B.pts[k + 1], B.pts[k], A.seg[k]);
+  /* ---- casco modular: base (quilla), pisos apilados y borda; popa y proa fijas, el tramo central se estira ---- */
+  for (let k = -1; k <= e.cubiertas; k++) {
+    const capa = k < 0 ? 'base' : k < e.cubiertas ? 'piso' : 'borda';
+    const y = k < 0 ? d.keelY : d.keelY + d.hb + 1.7 * k, sz = capa === 'base' ? d.fb : capa === 'borda' ? d.fo : 1;
+    for (let i = 0; i < d.n; i++) poner(S, V, 'casco/casco_medio_' + capa, matriz(d.xP + d.fx * (2 * i + 1), y, 0, 0, d.fx, sz, sy), pal);
+    poner(S, V, capa === 'borda' ? 'casco/alcazar_popa' : 'casco/casco_popa_' + capa, matriz(d.xP, y, 0, 0, 1, capa === 'borda' ? 1 : sz, sy), pal);
+    poner(S, V, capa === 'borda' ? 'casco/castillo_proa' : 'casco/casco_proa_' + capa, matriz(d.xF, y, 0, 0, 1, capa === 'borda' ? 1 : sz, sy), pal);
   }
-  /* quilla */
-  for (let i = 0; i < N; i++) {
-    const a = anillos[i], b = anillos[i + 1];
-    prisma(S, [a.x + a.vuelo(a.yy[0]), a.yy[0] - 0.05, 0], [b.x + b.vuelo(b.yy[0]), b.yy[0] - 0.05, 0], 0.17, 0.17, 4, C.barandillas, false);
-  }
-  /* espejo de popa */
-  const a0 = anillos[0], popa = perimetro(a0), medio = [a0.x, (a0.yy[0] + a0.yy[5]) / 2, 0];
-  for (let k = 0; k < popa.pts.length - 1; k++) S.tri(medio, popa.pts[k + 1], popa.pts[k], popa.seg[k]);
-  const xt = y => a0.x + a0.vuelo(y) - 0.04;                 // x del espejo a una altura
-  /* ventanas del camarote del capitán: una hilera bajo el alcázar */
+  /* ---- cubierta principal: las piezas del casco no traen suelo, así que se entabla aquí (tablones a lo largo, dos tonos); alcázar y castillo traen el suyo ---- */
   {
-    const y0 = dk + 0.45, y1 = dk + d.hp - 0.2, paso = a0.w * 0.4, ancho = Math.min(0.55, paso * 0.34);
-    for (let j = -2; j <= 2; j++) {
-      const zc = j * paso;
-      S.quad([xt(y0) - 0.02, y0 - 0.1, zc - ancho - 0.1], [xt(y0) - 0.02, y0 - 0.1, zc + ancho + 0.1], [xt(y1) - 0.02, y1 + 0.1, zc + ancho + 0.1], [xt(y1) - 0.02, y1 + 0.1, zc - ancho - 0.1], C.adornos);
-      S.quad([xt(y0) - 0.05, y0, zc - ancho], [xt(y0) - 0.05, y0, zc + ancho], [xt(y1) - 0.05, y1, zc + ancho], [xt(y1) - 0.05, y1, zc - ancho], CRISTAL);
+    const x0 = d.xP - 0.55, x1 = d.xF + 0.55, w = 3.80 * sy, T = 10, claro = color(e.colores.madera, 0.06), oscuro = color(e.colores.madera, -0.12);
+    for (let j = 0; j < T; j++) {
+      const za = -w + 2 * w * j / T, zb = -w + 2 * w * (j + 1) / T;
+      S.quad([x0, dk - 0.02, za], [x1, dk - 0.02, za], [x1, dk - 0.02, zb], [x0, dk - 0.02, zb], j % 2 ? claro : oscuro);
     }
-    caja(S, [xt(dk) - 0.35, dk - 0.1, 0], [0.7, 0.16, a0.w * 1.7], C.barandillas);                 // balcón de popa
-    caja(S, [xt(dk) - 0.68, dk + 0.3, 0], [0.06, 0.6, a0.w * 1.7], C.barandillas);
   }
-  /* timón */
-  caja(S, [xt(dk) - 0.25, a0.yy[0] + (dk - a0.yy[0]) * 0.28, 0], [0.22, (dk - a0.yy[0]) * 0.62, 0.2], C.barandillas);
-
-  /* ---- cañoneras ---- */
+  /* ---- timón: cuelga del canto alto de la base y se inclina como el codaste ---- */
   {
-    const filas = [dk - 1.25].concat(e.cubiertas >= 2 ? [dk - 2.9] : []).filter(y => y > 0.9);
-    const x0 = (anillos[d.iP].x) + 1.2, x1 = anillos[d.iF].x - 1.2, n = Math.max(2, Math.floor((x1 - x0) / 2.3));
-    for (const y of filas) for (let k = 0; k < n; k++) {
-      const x = x0 + (x1 - x0) * (k + 0.5) / n, t = x / d.L + 0.5, r = anillo(t, d);
-      for (const s of [-1, 1]) {
-        const ya = y - 0.3, yb = y + 0.3, za = r.w * r.zAt(ya) + 0.03, zb = r.w * r.zAt(yb) + 0.03;
-        S.quad([x - 0.38, ya, s * za], [x + 0.38, ya, s * za], [x + 0.38, yb, s * zb], [x - 0.38, yb, s * zb], PUERTA);
-      }
-    }
+    const th = Math.atan(1.36 / (3.2 * d.fb));
+    poner(S, V, 'aparejo/timon_pala', new THREE.Matrix4().makeTranslation(d.xP - 3.40, d.keelY + d.hb, 0).multiply(new THREE.Matrix4().makeRotationZ(th)).multiply(new THREE.Matrix4().makeScale(1, d.fb, 1)), pal);
   }
 
-  /* ---- borda: cara interior y remate ---- */
-  for (let i = 0; i < N; i++) {
-    const r0 = anillos[i], r1 = anillos[i + 1];
-    for (const s of [-1, 1]) {
-      const f = (r, y, kz) => [r.x + r.vuelo(y), y, r.w * kz * s];
-      S.quad(f(r0, dk, 0.95), f(r1, dk, 0.95), f(r1, r1.R, 0.95), f(r0, r0.R, 0.95), C.barandillas);
-      S.quad(f(r0, r0.R, 0.95), f(r1, r1.R, 0.95), f(r1, r1.R, 1.04), f(r0, r0.R, 1.04), C.barandillas);
-    }
-  }
-  /* ---- cubierta principal y cubiertas elevadas: tablones a lo largo, dos tonos ---- */
-  const T = 10;
-  const entablar = (i0, i1, y, c1, c2) => {
-    for (let i = i0; i < i1; i++) {
-      const r0 = anillos[i], r1 = anillos[i + 1];
-      for (let j = 0; j < T; j++) {
-        const a = -0.95 + 1.9 * j / T, b = -0.95 + 1.9 * (j + 1) / T, x0 = r0.x + r0.vuelo(y), x1 = r1.x + r1.vuelo(y);
-        S.quad([x0, y, r0.w * a], [x1, y, r1.w * a], [x1, y, r1.w * b], [x0, y, r0.w * b], j % 2 ? c1 : c2);
-      }
-    }
-  };
-  entablar(0, N, dk, claro, oscuro);
-  entablar(0, d.iP, dk + d.hp, claro, oscuro);                  // alcázar de popa
-  entablar(d.iF, N, dk + d.hf, claro, oscuro);                  // castillo de proa
-  /* frentes de las cubiertas elevadas, con puerta, barandilla y escalera central */
-  const elevada = (i, alto, sentido) => {
-    const r = anillos[i], x = r.x, w = r.w * 0.95;
-    S.quad([x, dk, -w], [x, dk, w], [x, dk + alto, w], [x, dk + alto, -w], C.barandillas);
-    S.quad([x - 0.02 * sentido, dk, -0.5], [x - 0.02 * sentido, dk, 0.5], [x - 0.02 * sentido, dk + Math.min(1.5, alto - 0.2), 0.5], [x - 0.02 * sentido, dk + Math.min(1.5, alto - 0.2), -0.5], PUERTA);
-    const n = 4, sd = 0.55, ancho = 1.7;
-    for (let k = 0; k < n; k++) {                                // escalera hacia la cubierta principal
-      const h = alto * (n - k) / n;
-      caja(S, [x + sentido * sd * (k + 0.5), dk + h / 2, 0], [sd, h, ancho], k % 2 ? escalon : madera);
-    }
-    const xr = x - sentido * 0.05, ya = dk + alto;                // barandilla del borde, con hueco para la escalera
-    for (const s of [-1, 1]) {
-      const z0 = s * 1.05, z1 = s * w, pasos = Math.max(2, Math.round(Math.abs(z1 - z0) / 0.9));
-      for (let p = 0; p <= pasos; p++) { const z = z0 + (z1 - z0) * p / pasos; prisma(S, [xr, ya, z], [xr, ya + 0.75, z], 0.05, 0.05, 4, C.barandillas, false); }
-      prisma(S, [xr, ya + 0.75, z0], [xr, ya + 0.75, z1], 0.06, 0.06, 4, C.barandillas);
-    }
-  };
-  elevada(d.iP, d.hp, 1);
-  elevada(d.iF, d.hf, -1);
-
-  /* ---- farolas de popa sobre el alcázar ---- */
-  for (const s of [-1, 1]) {
-    const x = a0.x + 0.6, z = a0.w * 0.85 * s, y0 = a0.R + 0.0;
-    prisma(S, [x, y0, z], [x, y0 + 1.1, z], 0.07, 0.07, 4, C.barandillas);
-    caja(S, [x, y0 + 1.35, z], [0.34, 0.36, 0.34], C.adornos);
-    S.forma(G.cono(4), [x, y0 + 1.68, z], [0.26, 0.24, 0.26], [0, Math.PI / 4, 0], C.barandillas);
-  }
-  /* friso dorado en la proa */
-  const proa = anillos[N], tp = proa.pts[5], dkF = dk + d.hf;
-  prisma(S, [tp.x - d.L * 0.1, dkF + 0.5, 0], [tp.x + 0.05, proa.R - 0.5, 0], 0.15, 0.1, 5, C.adornos);
-
-  /* ---- bauprés ---- */
-  const raiz = [tp.x - d.L * 0.2, dkF + 0.6, 0], punta = [tp.x + d.B * 0.3 + d.L * 0.06, proa.R + 0.6 + d.L * 0.015, 0];
-  prisma(S, raiz, punta, 0.22, 0.09, 6, C.barandillas);
-
-  /* ---- mástiles repartidos por toda la eslora útil (entre alcázar y castillo) ---- */
-  const mastiles = mastilesDe(e, d), ESC = mastiles.map(m => m.esc);
-  const velas = color(e.colores.velas);
-  const rm = 0.14 + 0.012 * d.L;
-  const principal = mastiles.reduce((a, b) => b.h > a.h ? b : a);
+  /* ---- mástiles, vergas, velas, cofa, obenques y bandera ---- */
+  const mastiles = mastilesDe(e, d), principal = mastiles.reduce((a, b) => b.h > a.h ? b : a);
   for (const m of mastiles) {
-    const top = dk + m.h;
-    prisma(S, [m.x, dk - 0.3, 0], [m.x, top, 0], rm, rm * 0.55, 6, C.barandillas);
-    const tiers = m.h > 9 ? [[0.3, 0.34, 1.0], [0.66, 0.26, 0.78]] : [[0.38, 0.4, 0.95]];
-    tiers.forEach(([fy, fh, fw], ti) => {
-      const y = dk + m.h * (fy + fh), semi = d.B * 0.5 * fw * (0.88 + 0.12 * ESC[m.i]);
-      prisma(S, [m.x + 0.02, y, -semi - 0.3], [m.x + 0.02, y, semi + 0.3], rm * 0.5, rm * 0.5, 5, C.barandillas);
-      vela(V, m.x + 0.12, y - 0.1, y - m.h * fh, semi, 0.07 * semi * 2, velas, ti);
-    });
-    if (m === principal) {                                        // cofa (puesto de vigía) del palo mayor
-      const y = dk + m.h * 0.655;
-      prisma(S, [m.x, y, 0], [m.x, y + 0.7, 0], 0.55, 0.95, 8, C.barandillas);
-      prisma(S, [m.x, y + 0.7, 0], [m.x, y + 0.78, 0], 0.98, 0.98, 8, C.adornos);
-      prisma(S, [m.x, y - 0.05, 0], [m.x, y, 0], 0.7, 0.7, 8, C.barandillas);
+    const h = m.h, k = m.rm / RM0, top = dk + h, semi = z => (RM0 + (RM1 - RM0) * z / h) * k;
+    poner(S, V, 'aparejo/mastil', matriz(m.x, dk, 0, 0, k, h / 10, k), pal);
+    const doble = h > 9, zc = (doble ? 0.655 : 0.80) * h, alto = m.x < d.xP ? 3.15 : m.x > d.xF ? 3.05 : 0, esPrin = m === principal;
+    const filas = doble ? [[Math.max(0.30, alto / h), 0.635, 1.0], [esPrin ? Math.max(0.715, (zc + 0.92) / h) : 0.715, 0.925, 0.78]] : [[Math.max(0.38, alto / h), 0.78, 0.95]];
+    const delante = m.i ? mastiles[m.i - 1] : null, sep = delante ? delante.x - m.x : 99;
+    for (const [a, b, w] of filas) {
+      const y = b * h, an = d.B * w * (0.88 + 0.12 * m.esc), xv = m.x + semi(y) + RV0 - 0.03;
+      poner(S, V, 'aparejo/verga', matriz(xv, dk + y, 0, 0, 1, 1, (an + 0.7) / 6), pal);
+      poner(S, V, 'aparejo/vela_cuadra', matriz(xv, dk + y, 0, 0, Math.min(1, Math.max(0.55, (sep - 1.45) / 1.27)), (b - a) * h / 4, an / 6), pal);
     }
-    const hF = m === principal ? 1.5 + 0.06 * d.L : 0.9 + 0.04 * d.L, b = crearBandera(e.bandera, hF);
-    prisma(S, [m.x, top, 0], [m.x, top + hF * 1.1, 0], 0.05, 0.03, 4, C.barandillas);
+    if (esPrin) poner(S, V, 'aparejo/cofa', matriz(m.x, dk + zc, 0), pal);
+    obenques(d, {x: m.x, h, rm: m.rm, zt: esPrin ? zc - 0.06 : 0.885 * h, zc: esPrin ? zc : 0}, (nodo, mat) => poner(S, V, 'aparejo/obenques', mat, pal, nodo));
+    const hF = esPrin ? 1.5 + 0.06 * d.L : 0.9 + 0.04 * d.L, hf = hF * 1.1;
+    poner(S, V, 'aparejo/asta_bandera', matriz(m.x, top - 0.02, 0, 0, 1.3, hf / 1.6, 1.3), pal);
+    const b = crearBandera(e.bandera, hF);
     b.malla.position.set(m.x, top + 0.2 + hF / 2, 0);
     grupo.add(b.malla); banderas.push(b);
   }
-  /* foque pequeño, atado entre el bauprés y el estay del palo de proa */
+  /* ---- bauprés y foque (sus tres esquinas se llevan a tres puntos con una matriz) ---- */
+  const bau = new V3(d.xF + 3.05, dk + 2.06, 0);
+  poner(S, V, 'aparejo/bauspres', matriz(bau.x, bau.y, 0), pal);
   {
-    const pr = mastiles.reduce((a, b) => b.x > a.x ? b : a), cabeza = [pr.x + 0.1, dk + pr.h * 0.82, 0];
-    const A = punta, lerp = (p, q, k) => [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k, p[2] + (q[2] - p[2]) * k];
-    prisma(S, A, cabeza, 0.04, 0.04, 4, C.barandillas, false);   // estay
-    const Bp = lerp(A, cabeza, 0.42), Cp = lerp(A, raiz, 0.45);
-    const pm = [(A[0] + Bp[0] + Cp[0]) / 3 - 0.15, (A[1] + Bp[1] + Cp[1]) / 3, 0.22];
-    V.tri(A, Bp, pm, color(e.colores.velas, 0.05)); V.tri(Bp, Cp, pm, color(e.colores.velas, 0)); V.tri(Cp, A, pm, color(e.colores.velas, -0.06));
-    prisma(S, Cp, Bp, 0.03, 0.03, 4, C.barandillas, false);
+    const pu = [bau.x + Math.cos(INC) * 6.40, bau.y + Math.sin(INC) * 6.40], pr = mastiles.reduce((a, b) => b.x > a.x ? b : a);
+    const to = [pr.x + RM1 * pr.rm / RM0, dk + 0.99 * pr.h], vx = to[0] - pu[0], vy = to[1] - pu[1], ls = Math.hypot(vx, vy);
+    const am = [pu[0] + vx * 0.09, pu[1] + vy * 0.09], dr = [pu[0] + vx * 0.65, pu[1] + vy * 0.65];
+    const pie = 0.40 * ls, c10 = Math.cos(10 * Math.PI / 180), s10 = Math.sin(10 * Math.PI / 180), es = [am[0] - c10 * pie, am[1] - s10 * pie];
+    const [qa, qb, qc, qd] = [-1.5, -3.0, 3.5, 0.3], det = qa * qd - qb * qc;           // driza y escota del modelo (x, altura)
+    const Da = dr[0] - am[0], Db = es[0] - am[0], Dc = dr[1] - am[1], Dd = es[1] - am[1];
+    const a00 = (Da * qd - Db * qc) / det, a01 = (-Da * qb + Db * qa) / det, a10 = (Dc * qd - Dd * qc) / det, a11 = (-Dc * qb + Dd * qa) / det;
+    const sz = 0.56 * ls / Math.hypot(1.5, 3.5);
+    poner(S, V, 'aparejo/vela_foque', new THREE.Matrix4().makeBasis(new V3(a00, a10, 0), new V3(a01, a11, 0), new V3(0, 0, sz)).setPosition(am[0], am[1], 0), pal);
   }
 
   /* ---- elementos de la cubierta superior ---- */
-  const infoEl = anadirElementos(S, C, e, d, opc);
+  const infoEl = anadirElementos(S, pal, e, d, opc);
 
-  /* ---- mascarón: apoyado en el tajamar, bajo el bauprés, inclinado hacia delante y siempre sobre el agua ---- */
-  const esc = 0.7 + 0.04 * d.L;
+  /* ---- mascarón: en su ancla del castillo (los modelos ya traen su pose; solo se escalan con la eslora) ---- */
   if (e.mascaron.tipo !== 'ninguno') {
-    const y = Math.max(proa.R - 0.7 - altoDe(e.mascaron.tipo) * esc, 1.0 + 0.2 * esc);
-    /* x del tajamar a esa altura (la proa es la última sección) */
-    const xAt = yy => {
-      for (let i = 1; i < proa.pts.length; i++) {
-        const a = proa.pts[i - 1], b = proa.pts[i];
-        if (yy <= b.y) return a.x + (b.x - a.x) * (yy - a.y) / (b.y - a.y);
-      }
-      return tp.x;
-    };
-    /* los modelos propios tienen la espalda recta: se apoyan en el tajamar a media altura de la pieza */
-    const propio = propioDe(e.mascaron.tipo), h = altoDe(e.mascaron.tipo) * esc;
-    const xs = propio ? xAt(y) : xAt(y + h * 0.5);
-    /* modelos propios: se inclinan hasta seguir la pendiente del tajamar, para que queden siempre apoyados */
-    const incl = propio ? mate(Math.atan2(xAt(y + h * 0.8) - xs, h * 0.8), 0, 0.6) : null;
-    const modelo = hayModelo(e.mascaron.tipo) ? instancia(e.mascaron.tipo, e.mascaron.color, esc, [xs - 0.1 * esc, y, 0], incl, e.colores) : null;
-    if (modelo) {
-      grupo.add(modelo);
-      const pe = peanaDe(e.mascaron.tipo);
-      if (pe) {                                                  // peana sobre el tajamar, con su ménsula
-        caja(S, [xs + pe * esc / 2 - 0.1 * esc, y - 0.1, 0], [pe * esc + 0.3 * esc, 0.2, 0.9 * esc], C.barandillas);
-        prisma(S, [xs + pe * esc * 0.45, y - 0.2, 0], [xAt(y - 1.3 * esc) - 0.1, y - 1.3 * esc, 0], 0.13, 0.13, 4, C.barandillas);
-      }
-    } else {
-      if (hayModelo(e.mascaron.tipo)) cargarModelo(e.mascaron.tipo);
-      const aj = AJUSTE[e.mascaron.tipo] || {esc: 1, alto: 2, dx: 0, giro: -0.3}, ep = esc * aj.esc;
-      const yp = Math.max(proa.R - 0.7 - aj.alto * ep, 1.0 + 0.2 * esc), xp = xAt(yp + aj.alto * ep * 0.4);
-      mascaron(S, e.mascaron.tipo, e.mascaron.color || ORIGINAL[e.mascaron.tipo] || '#d9a441', [xp - 0.1 * esc + aj.dx * ep, yp, 0], ep, aj.giro);
-    }
+    const nombre = 'mascarones/mascaron_' + e.mascaron.tipo, ancla = anclaDe('casco/castillo_proa', 'ANCLA_MASCARON') || new V3(5.14, -0.42, 0);
+    const esc = Math.min(1.1, (0.7 + 0.04 * d.L) / 1.5), pm = paleta(e.colores, e.mascaron.color ? {mascaron: e.mascaron.color} : {});
+    poner(S, V, nombre, matriz(d.xF + ancla.x, dk + ancla.y, 0, 0, esc, esc, esc), pm);
   }
 
   const mat = {vertexColors: true, flatShading: true, side: THREE.DoubleSide};
@@ -324,24 +285,8 @@ export function construir(est, opc = {}) {
   const vmesh = new THREE.Mesh(V.geometria(), new THREE.MeshLambertMaterial(mat));
   vmesh.castShadow = true; vmesh.receiveShadow = true; vmesh.name = 'velas';
   grupo.add(casco, vmesh);
-  grupo.userData = {banderas, medidas: d, elementos: infoEl, velas: vmesh, altura: Math.max(...mastiles.map(m => m.h)) + dk + 2.5 + 0.06 * d.L};
+  grupo.userData = {banderas, medidas: d, elementos: infoEl, velas: vmesh, triangulos: (S.p.length + V.p.length) / 9, altura: Math.max(...mastiles.map(m => m.h)) + dk + 2.5 + 0.06 * d.L};
   return grupo;
-}
-
-/* vela cuadra con barriga hacia la proa (+X) */
-function vela(S, x, yAlto, yBajo, semiancho, barriga, col, fila) {
-  const NU = 6, NV = 4, P = [];
-  for (let v = 0; v <= NV; v++) {
-    P.push([]);
-    for (let u = 0; u <= NU; u++) {
-      const uu = u / NU * 2 - 1, vv = v / NV;
-      P[v].push([x + barriga * (1 - uu * uu) * Math.sin(Math.PI * (0.05 + 0.9 * vv)), yAlto - vv * (yAlto - yBajo) + 0.08 * uu * uu * vv * 0 + 0.25 * uu * uu * vv, uu * semiancho * (1 - 0.06 * vv)]);
-    }
-  }
-  for (let v = 0; v < NV; v++) for (let u = 0; u < NU; u++) {
-    const tono = ((u + v) % 2 ? 0.035 : -0.02) - fila * 0.015;
-    S.quad(P[v][u], P[v][u + 1], P[v + 1][u + 1], P[v + 1][u], color(col, 0).lerp(new THREE.Color(tono > 0 ? '#fff' : '#000'), Math.abs(tono) * 2));
-  }
 }
 
 export function liberar(grupo) {

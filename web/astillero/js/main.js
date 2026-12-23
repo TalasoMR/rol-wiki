@@ -1,10 +1,12 @@
 /* Astillero 3D: escena, panel de edición, deshacer/rehacer y guardado en Firebase. */
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/OrbitControls.js';
-import {construir, liberar, normalizar, medidas, POR_DEFECTO, LIMITES, COLORES, CLAVES} from './barco.js';
+import {construir, liberar, normalizar, medidas, piezasDe, maxMastiles, POR_DEFECTO, LIMITES, COLORES, CLAVES} from './barco.js';
 import {FORMAS, cuandoCargue} from './banderas.js';
-import {CATALOGO, ORIGINAL} from './mascarones.js';
-import {cuandoLleguen} from './modelos.js';
+import {CATALOGO} from './mascarones.js';
+import {cuandoLleguen, pedirTodas, listas, colorOriginal} from './piezas.js';
+import {MUEBLES} from './muebles.js';
+import {archivoMueble} from './interior.js';
 import {CATALOGO as CAT_CUB} from './cubierta.js';
 import {iniciarEdicion} from './edicion.js';
 import {iniciarInterior} from './edicion_interior.js';
@@ -63,6 +65,9 @@ let mar = null;
 
 let barco = null, banderas = [], claveTamano = '', autoVista = true;
 function reconstruir() {
+  /* con piezas .glb por llegar se espera a tenerlas todas (cuandoLleguen vuelve a llamar) y mientras tanto se deja el barco que había */
+  const faltan = piezasDe(normalizar(est));
+  if (!listas(faltan)) { pedirTodas(faltan); if (barco) return; }
   if (barco) { escena.remove(barco); liberar(barco); }
   barco = construir(est, edic ? edic.opciones : {});
   banderas = barco.userData.banderas;
@@ -302,7 +307,8 @@ function pintarPanel() {
   p.querySelectorAll('input[data-c]').forEach(i => { i.value = est.colores[i.dataset.c]; });
   p.querySelectorAll('[data-b]').forEach(i => { i.value = est.bandera[i.dataset.b]; });
   p.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', b.dataset.m === est.mascaron.tipo));
-  p.querySelector('[data-mc]').value = est.mascaron.color || ORIGINAL[est.mascaron.tipo] || '#d9a441';
+  p.querySelector('[data-mc]').value = est.mascaron.color || colorOriginal('mascarones/mascaron_' + est.mascaron.tipo, 'Mascaron') || '#d9a441';
+  const sm = p.querySelector('input[data-n=mastiles]'); if (sm) sm.max = maxMastiles(est.eslora);
   const bo = p.querySelector('[data-a=mc-orig]'); bo.disabled = !est.mascaron.color; bo.style.opacity = est.mascaron.color ? 1 : 0.5;
   if (edic) edic.ui();
   if (inter) inter.ui();
@@ -312,7 +318,7 @@ function pintarPanel() {
 const panel = $('#panel');
 panel.addEventListener('input', ev => {
   const i = ev.target;
-  if (i.dataset.n) tocar(e => { e[i.dataset.n] = i.type === 'range' ? +i.value : i.value; });
+  if (i.dataset.n) tocar(e => { e[i.dataset.n] = i.type === 'range' ? +i.value : i.value; e.mastiles = Math.min(e.mastiles, maxMastiles(e.eslora)); });
   else if (i.dataset.c) tocar(e => { e.colores[i.dataset.c] = i.value; });
   else if (i.dataset.b) tocar(e => { e.bandera[i.dataset.b] = i.value; });
   else if (i.dataset.mc) tocar(e => { e.mascaron.color = i.value; });
@@ -348,7 +354,15 @@ $('#tripus').addEventListener('click', ev => {
   if (b && b.dataset.crew !== crew) { location.hash = b.dataset.crew; cambiarCrew(b.dataset.crew); }
 });
 addEventListener('hashchange', () => { const k = location.hash.slice(1); if (TRIPULACIONES.some(t => t[0] === k) && k !== crew) cambiarCrew(k); });
+/* los editores necesitan ya todas las piezas de cubierta y de interior (paletas y fantasmas al arrastrar); quien solo mira las pide cuando se usan */
+let precargado = false;
+function precargarEdicion() {
+  if (precargado || !datos.sesion.editor) return;
+  precargado = true;
+  pedirTodas([...CAT_CUB.map(c => 'cubierta/' + c.tipo), ...MUEBLES.map(m => archivoMueble(m.tipo))]);
+}
 function pintarSesion() {
+  precargarEdicion();
   const s = datos.sesion, e = $('#sesion');
   e.innerHTML = !s.listo ? '' : s.usuario
     ? '<span class="quien">' + esc(s.usuario.displayName || s.usuario.email || '') + (s.editor ? ' · editor' : ' · solo lectura') + '</span><button type="button" class="btn sec" data-s="salir">Salir</button>'
@@ -467,6 +481,7 @@ edic = iniciarEdicion({lienzo, camara, control, barco: () => barco, est: () => e
   marcarSucio: () => { sucio = true; }});
 inter = iniciarInterior({lienzo, camara, control, barco: () => barco, est: () => est, tocarInt, confirmar, editor, aviso, personas: () => personas, personasListas: () => personasListas,
   marcarSucioInt: () => { sucioInt = true; }, cambioCubierta: () => { aplicarVista(); sucioInt = true; irA('interior'); }});
+await pedirTodas(piezasDe(normalizar(est)));
 pintarTripus(); pintarPanel(); botones(); ajustar(); reconstruir(); irA(new URLSearchParams(location.search).get('vista') || 'exterior', true); bucle();
 datos.iniciar(() => { pintarSesion(); cambiarCrew(crew); })
   .catch(e => estadoGuardado('No se pudo conectar con Firebase: ' + (e.message || e), 'mal'));
