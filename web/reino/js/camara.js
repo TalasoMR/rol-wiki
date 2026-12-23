@@ -7,7 +7,7 @@ export function crearCamara(lienzo, mapa, alCambiar) {
   const v = {x: 100, z: 101, y: 9, dist: 115, giro: Math.PI / 4, incl: 0.68};
   const lim = () => {
     v.x = Math.max(2, Math.min(N - 2, v.x)); v.z = Math.max(2, Math.min(N - 2, v.z));
-    v.dist = Math.max(14, Math.min(520, v.dist)); v.incl = Math.max(0.17, Math.min(1.45, v.incl));
+    v.dist = Math.max(14, Math.min(300, v.dist)); v.incl = Math.max(0.17, Math.min(1.45, v.incl));
   };
   function colocar() {
     lim();

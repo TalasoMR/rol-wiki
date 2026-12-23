@@ -48,3 +48,12 @@ export function alturaEn(m, x, z) {
   const h00 = m.h[a], h10 = m.h[a + 1], h01 = m.h[a + V], h11 = m.h[a + V + 1];
   return ((h00 * (1 - u) + h10 * u) * (1 - v) + (h01 * (1 - u) + h11 * u) * v) * ESCALON;
 }
+
+/* huella de un reino guardado (terreno y edificios), sin depender del orden de las claves */
+export function huella(trozos, edificios) {
+  const orden = o => JSON.stringify(o, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map(c => [c, v[c]])) : v);
+  const t = orden(trozos) + orden(edificios);
+  let h = 2166136261;
+  for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619) >>> 0;
+  return h.toString(16);
+}

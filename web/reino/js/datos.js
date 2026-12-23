@@ -1,6 +1,6 @@
 /* Firebase (mismo proyecto y sesión de Google que la wiki). Colección `reino`:
    documento `principal` {nombre, edificios{id:…}} y 25 documentos `t_X_Z` {h, t, d} con el terreno. */
-import {cortar, pegar, vacio, idTrozo, trozoC, trozoV, N, V} from './mundo.js';
+import {cortar, pegar, vacio, huella, idTrozo, trozoC, trozoV, N, V} from './mundo.js';
 
 const VER = '13.5.1', CDN = 'https://www.gstatic.com/firebasejs/' + VER + '/';
 let F = null, db = null, auth = null;
@@ -44,8 +44,21 @@ export function escuchar(alRecibir, alFallar) {
 export const crearSiFalta = inicial => F.runTransaction(db, async t => {
   if ((await t.get(ref('principal'))).exists()) return false;
   for (const [id, d] of Object.entries(inicial.trozos)) t.set(ref(id), d);
-  t.set(ref('principal'), {version: 1, nombre: inicial.nombre, edificios: inicial.edificios, creado: Date.now(), editor: quien()});
+  t.set(ref('principal'), {version: inicial.version, nombre: inicial.nombre, edificios: inicial.edificios, creado: Date.now(), editor: quien()});
   return true;
+});
+
+/* cambia el reino guardado por un inicial más nuevo. Sin `decision`, solo lo hace si nadie lo ha tocado */
+export const renovar = (inicial, decision) => F.runTransaction(db, async t => {
+  const p = await t.get(ref('principal'));
+  if (!p.exists() || (p.data().version || 1) >= inicial.version) return 'al-dia';
+  const trozos = {};
+  for (const id of Object.keys(inicial.trozos)) { const s = await t.get(ref(id)); if (s.exists()) { const {h, t: suelo, d} = s.data(); trozos[id] = {h, t: suelo, d}; } }
+  if (!decision && !(inicial.sustituye || []).includes(huella(trozos, p.data().edificios || {}))) return 'cambiado';
+  if (decision === 'conservar') { t.set(ref('principal'), {version: inicial.version}, {merge: true}); return 'conservado'; }
+  for (const [id, d] of Object.entries(inicial.trozos)) t.set(ref(id), d);
+  t.set(ref('principal'), {version: inicial.version, nombre: inicial.nombre, edificios: inicial.edificios, creado: Date.now(), editor: quien()});
+  return 'sustituido';
 });
 
 /* edificios uno a uno: {id: objeto | null} */

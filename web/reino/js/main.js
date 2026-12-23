@@ -1,6 +1,6 @@
 /* Constructor del reino: escena, herramientas, deshacer/rehacer y guardado. */
 import * as THREE from 'three';
-import {N, V, ESCALON, SUELOS, ADORNOS, AGUA, CAMINO, vacio, pegar, alturaEn} from './mundo.js';
+import {N, V, ESCALON, SUELOS, ADORNOS, AGUA, CAMINO, NT, vacio, pegar, alturaEn} from './mundo.js';
 import {EDIFICIOS, medidas} from './catalogo.js';
 import {geoEdificio} from './modelos.js';
 import {crearTerreno} from './terreno.js';
@@ -50,24 +50,28 @@ const esMuro = (i, j) => { const id = enCelda.get(i + ',' + j); return !!id && !
 function montaEdificios() {
   for (const x of [...grupoEd.children]) { grupoEd.remove(x); x.dispose(); }
   const piezas = new Map();
-  const pon = (modelo, id, x, y, z, giro) => { if (!piezas.has(modelo)) piezas.set(modelo, []); piezas.get(modelo).push({id, x, y, z, giro}); };
+  const pon = (modelo, id, x, y, z, giro, largo) => { if (!piezas.has(modelo)) piezas.set(modelo, []); piezas.get(modelo).push({id, x, y, z, giro, largo: largo || 1}); };
   for (const [id, e] of Object.entries(edificios)) {
     if (!EDIFICIOS[e.t]) continue;
     const [w, h] = medidas(e.t, e.g), x = e.i + w / 2, z = e.j + h / 2, y = alturaEn(mapa, x, z);
     if (!EDIFICIOS[e.t].muro) { pon(e.t, id, x, y, z, -e.g * Math.PI / 2); continue; }
-    const vecinos = [[1, 0, 0], [0, -1, Math.PI / 2], [-1, 0, Math.PI], [0, 1, -Math.PI / 2]].filter(([a, b]) => esMuro(e.i + a, e.j + b));
+    /* también en diagonal (si no hay ya un camino en ángulo recto), para seguir bordes irregulares */
+    const vecinos = [[1, 0], [0, -1], [-1, 0], [0, 1], [1, -1], [-1, -1], [-1, 1], [1, 1]]
+      .filter(([a, b]) => esMuro(e.i + a, e.j + b) && !(a && b && (esMuro(e.i + a, e.j) || esMuro(e.i, e.j + b))));
     if (e.t === 'puerta') {
-      const ew = vecinos.some(v => v[0]), ns = vecinos.some(v => v[1]);
-      pon('puerta', id, x, y, z, ew && !ns ? 0 : ns && !ew ? Math.PI / 2 : -e.g * Math.PI / 2);
+      /* la hoja va en la dirección en que corre la muralla */
+      const v = vecinos[0], otro = vecinos.find(w => w !== v && v && (w[0] * v[0] + w[1] * v[1]) < 0) || v;
+      const dx = v ? v[0] - (otro === v ? 0 : otro[0]) : 0, dz = v ? v[1] - (otro === v ? 0 : otro[1]) : 0;
+      pon('puerta', id, x, y, z, v ? Math.atan2(-dz, dx) : -e.g * Math.PI / 2);
     } else {
       pon('poste', id, x, y, z, 0);
-      for (const v of vecinos) pon('tramo', id, x, y, z, v[2]);
+      for (const [a, b] of vecinos) pon('tramo', id, x, y, z, Math.atan2(-b, a), Math.hypot(a, b));
     }
   }
-  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(1, 1, 1), EJE = new THREE.Vector3(0, 1, 0);
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(), EJE = new THREE.Vector3(0, 1, 0);
   for (const [modelo, lista] of piezas) {
     const malla = new THREE.InstancedMesh(geoEdificio(modelo), terreno.material, lista.length);
-    lista.forEach((p, k) => malla.setMatrixAt(k, M.compose(P.set(p.x, p.y, p.z), Q.setFromAxisAngle(EJE, p.giro), S)));
+    lista.forEach((p, k) => malla.setMatrixAt(k, M.compose(P.set(p.x, p.y, p.z), Q.setFromAxisAngle(EJE, p.giro), S.set(p.largo, 1, 1))));
     malla.castShadow = malla.receiveShadow = true; malla.userData.ids = lista.map(p => p.id);
     malla.computeBoundingSphere(); grupoEd.add(malla);
   }
@@ -433,11 +437,11 @@ $('#sesion').addEventListener('click', e => {
 });
 
 /* ================= datos ================= */
-let remoto = false, inicial = null;
-const pideInicial = () => inicial || (inicial = fetch('reino/data/inicial.json').then(r => r.json()));
+let remoto = false, inicial = null, version = 0, revisando = false;
+const pideInicial = () => inicial || (inicial = fetch('reino/data/inicial.json?v=2').then(r => r.json()));
 function carga(docs) {
   for (const [id, d] of docs) {
-    if (id === 'principal') edificios = d.edificios || {};
+    if (id === 'principal') { edificios = d.edificios || {}; version = d.version || 1; }
     else { const m = /^t_(\d+)_(\d+)$/.exec(id); if (m) { pegar(mapa, +m[1], +m[2], d); terreno.todo(); } }
   }
   for (const lote of pendientes) for (const [k, i, v] of lote) mapa[k][i] = v;      // lo mío aún sin confirmar manda
@@ -452,15 +456,29 @@ async function muestraInicial() {
   if (remoto) return;
   carga(new Map(Object.entries(x.trozos).concat([['principal', {edificios: x.edificios}]])));
 }
+/* un pueblo inicial nuevo solo sustituye al guardado si nadie lo ha tocado, o si un editor lo confirma */
+async function renovar() {
+  if (!remoto || !editor() || revisando) return;
+  revisando = true;
+  try {
+    const x = await pideInicial();
+    if (version >= x.version) return;
+    let r = await datos.renovar(x);
+    if (r === 'cambiado') r = await datos.renovar(x, confirm('Hay un terreno y un pueblo inicial nuevos, pero el reino guardado tiene cambios vuestros.\n\nAceptar: sustituirlo por el nuevo (se pierden esos cambios).\nCancelar: conservar el que tenéis.') ? 'sustituir' : 'conservar');
+    if (r === 'sustituido') { deshacer = []; rehacer = []; pintaBotones(); estado('Terreno y pueblo nuevos guardados ✓'); }
+  } catch (e) { estado('No se ha podido actualizar el reino: ' + (e.code || e.message), true); }
+  finally { revisando = false; }
+}
 async function sembrar() {
-  if (remoto || !editor()) return;
+  if (remoto) return renovar();
+  if (!editor()) return;
   try { if (await datos.crearSiFalta(await pideInicial())) estado('Pueblo inicial creado ✓'); }
   catch (e) { estado('No se ha podido crear el pueblo: ' + (e.code || e.message), true); }
 }
 datos.iniciar(() => { pintaSesion(); pintaBotones(); pintaPanel(); claveRejilla = ''; sembrar(); })
   .then(() => datos.escuchar((docs, total, deCache) => {
     if (total && docs.has('principal')) remoto = true;
-    if (remoto) carga(docs); else if (!deCache) { muestraInicial(); sembrar(); }
+    if (remoto) { carga(docs); renovar(); } else if (!deCache) { muestraInicial(); sembrar(); }
   }, e => { estado('No se puede leer el reino guardado (' + (e.code || e.message) + '); se ve el pueblo inicial.', true); muestraInicial(); }))
   .catch(e => { estado('Sin conexión con la base de datos; se ve el pueblo inicial.', true); muestraInicial(); });
 
@@ -482,7 +500,7 @@ function cuadro() {
   const v = cam.v, r = Math.max(20, Math.min(70, v.dist * 0.45));
   sol.target.position.set(v.x, v.y, v.z); sol.position.set(v.x + 35, v.y + 60, v.z + 22);
   Object.assign(sol.shadow.camera, {left: -r, right: r, top: r, bottom: -r, near: 5, far: 180}); sol.shadow.camera.updateProjectionMatrix();
-  escena.fog.near = v.dist + 90; escena.fog.far = v.dist + 520;
+  escena.fog.near = v.dist + 60; escena.fog.far = v.dist + 400;
   renderer.render(escena, cam.camara);
   mini.dibujar();
 }
