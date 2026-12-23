@@ -594,7 +594,7 @@ dialog.form .asignar-tropa input[type=number]{width:5.2rem;flex:none}
 .ap-aviso{background:#5a4a14;border:1px solid var(--oro);color:#fff3cf;border-radius:10px;padding:.55rem .8rem;margin:0 0 .6rem;font-size:.9rem}
 .ap-aviso.mal{background:#6a2418;border-color:#ff9b8a;color:#ffe3dd}
 .ap-cuerpo{display:grid;grid-template-columns:19rem minmax(0,1fr);gap:1rem;align-items:start}
-.ap-lista{background:#0b1e2dcc;border:1px solid #ffffff22;border-radius:14px;padding:.7rem;position:sticky;top:4.2rem;max-height:calc(100vh - 5rem);overflow-y:auto}
+.ap-lista{background:#0b1e2dcc;border:1px solid #ffffff22;border-radius:14px;padding:.7rem;position:sticky;top:calc(var(--cab-h,3.4rem) + .6rem);max-height:calc(100vh - var(--cab-h,3.4rem) - 1.4rem);overflow-y:auto}
 .ap-herr{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.6rem}
 .ap-buscar{width:100%;height:2.4rem;border-radius:999px;border:1px solid #ffffff44;background:#ffffff14;color:#fff;padding:0 .9rem;font-size:16px;margin-bottom:.6rem}
 .ap-buscar::placeholder{color:#e9dcc09a}
@@ -626,7 +626,7 @@ dialog.form .asignar-tropa input[type=number]{width:5.2rem;flex:none}
 .ap-menu select{height:2.2rem;border:1px solid #8a7442;border-radius:999px;background:#fff8e6;padding:0 .6rem;font-size:.9rem;max-width:11rem}
 .ap-origen{font-size:.78rem;color:var(--tinta2);margin-left:auto}
 .ap-solo{font-size:.85rem;color:var(--tinta2);margin:.3rem 0}
-.ap-herramientas{display:flex;gap:.25rem;flex-wrap:wrap;position:sticky;top:3.6rem;z-index:5;background:var(--perg);padding:.4rem 0;border-bottom:1px solid #b99a5a;margin-bottom:.6rem}
+.ap-herramientas{display:flex;gap:.25rem;flex-wrap:wrap;position:sticky;top:var(--cab-h,3.4rem);z-index:15;background:var(--perg);padding:.4rem 0;border-bottom:1px solid #b99a5a;margin-bottom:.6rem}
 .ap-herramientas button{min-width:2.3rem;height:2.3rem;border:1px solid #8a7442;background:#fff8e6;border-radius:8px;cursor:pointer;font-size:.95rem;color:var(--tinta)}
 .ap-herramientas button.on{background:var(--oro);border-color:#2a1d10}
 .ap-texto{outline:0;min-height:50vh;font-size:1.02rem;line-height:1.65;overflow-wrap:anywhere}
@@ -664,10 +664,20 @@ dialog.form .asignar-tropa input[type=number]{width:5.2rem;flex:none}
   .ap:not(.ap-lista-visible) .ap-lista{display:none}
   .ap.ap-lista-visible .ap-doc{display:none}
   .ap-volver{display:inline-flex}
-  .ap-herramientas{flex-wrap:nowrap;overflow-x:auto;top:3.4rem}
+  .ap-herramientas{flex-wrap:nowrap;overflow-x:auto}
   .ap-herramientas button{min-width:2.6rem;height:2.6rem;flex:none}
   .ap-hist{grid-template-columns:1fr}
   .ap-hist-lista{max-height:30vh}
   .ap-origen{margin-left:0;width:100%}
   .ap-item{padding:.65rem .5rem}
 }
+
+.ap-herramientas.ap-flotante{position:fixed;left:0;right:0;top:auto;z-index:60;padding:.4rem .6rem;border-top:1px solid #8a7442;box-shadow:0 -4px 12px #0004}
+.ap-burbuja{position:fixed;z-index:70;display:flex;gap:.15rem;background:#1c1206f2;border-radius:10px;padding:.25rem;box-shadow:0 6px 18px #0007}
+.ap-burbuja[hidden]{display:none}
+.ap-burbuja button{min-width:2.4rem;height:2.4rem;border:0;background:none;color:#f3e6c8;border-radius:7px;cursor:pointer;font-size:.95rem}
+.ap-burbuja button:hover,.ap-burbuja button.on{background:var(--oro);color:#2a1d10}
+.ap-menciones button.nueva{border-top:1px dashed #8a7442;color:#7a3b12}
+dialog.form label{display:block;font-weight:700;margin:.6rem 0 .2rem}
+dialog.form label select,dialog.form label input,dialog.form label textarea{display:block;width:100%;margin-top:.2rem;font:inherit;font-weight:400;border:1px solid #8a7442;border-radius:8px;padding:.45rem .6rem;background:#fff8e6}
+dialog.form .botones{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.8rem}

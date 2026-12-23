@@ -6,7 +6,7 @@ const VER = '13.5.1', CDN = 'https://www.gstatic.com/firebasejs/' + VER + '/';
 const INVENTARIOS = [['talaso', 'Talaso'], ['dasu', 'Dasu'], ['dago', 'Dago'], ['jassy', 'Jassy']];
 const TRIPULACIONES = [['talaso', 'Revolucionarios de las Sombras'], ['dasu', 'Reino de Cuernoburgo'],
   ['dago', 'Sonrisa Dorada'], ['jassy', 'Tripulación del Sol']];
-const COLECCIONES = ['inventarios', 'objetos', 'tripulaciones', 'personajes', 'tablero', 'fichas', 'correcciones', 'barcos', 'astillero', 'apuntes', 'apuntes_carpetas'];
+const COLECCIONES = ['inventarios', 'objetos', 'tripulaciones', 'personajes', 'tablero', 'fichas', 'correcciones', 'barcos', 'astillero', 'apuntes', 'apuntes_carpetas', 'fichas_wiki'];
 const BASICAS = ['inventarios', 'objetos', 'tripulaciones', 'personajes'];   // las que traen las copias antiguas
 const PLANTILLA = () => ({
   cols: [{id: 'c1', n: 'Valor'}, {id: 'c2', n: 'Bonus'}, {id: 'c3', n: 'Total'}],
@@ -46,6 +46,7 @@ function conectar() {
         S.listas.add(c);
         // las correcciones cambian lo que se ve en la wiki
         if (c === 'correcciones') { window.Correcciones.poner([...S.datos[c].values()]); window.Wiki.refrescar(); }
+        if (c === 'fichas_wiki') window.Wiki.ponerFichas([...S.datos[c].values()]);
         if (vista) vista.actualizar();
       }, e => fallo(e));
     }

@@ -213,7 +213,9 @@ function miembrosGrupo(g, profundidad) {
 }
 
 function vistaFicha(id) {
-  const e = D.ent[id];
+  let e = D.ent[id];
+  if (!e && FN.redir[id] && D.ent[FN.redir[id]]) { location.replace('#/ficha/' + FN.redir[id]); return; }
+  if (!e && /^n-/.test(id) && !FN.cargadas) { $app.innerHTML = '<p class="cargando">Buscando la ficha nueva…</p>'; cargarFichasNuevas(); return; }
   if (!e) { $app.innerHTML = '<div class="perg"><h2>Ficha no encontrada</h2><p>No hay nada con ese enlace en los apuntes. <a href="#/">Volver al buscador</a></p></div>'; return; }
   const esPers = e.tipo === 'personaje' || e.tipo === 'dios';
   let h = '<div class="perg"><div class="ficha-cab">';
@@ -231,6 +233,7 @@ function vistaFicha(id) {
       return partes.join(' › ');
     }).join(' &nbsp;|&nbsp; ') + '</p>';
   }
+  if (e.provisional) h += '<div class="aviso"><b>Ficha nueva:</b> creada desde los apuntes como ' + esc(TIPOS_FICHA[e.tipoFicha] || e.tipo) + '. Todavía no se ha procesado en la wiki: aquí solo está lo que se escribió al crearla.</div>';
   if (e.fecha) h += '<p class="migas"><b>Cuándo:</b> ' + esc(e.fecha) + '</p>';
   if (e.tipo === 'arma') h += '<p>' + (e.portador ? '<b>Portador actual:</b> ' + portadorHtml(e.portador) + ' ' + lap(e.m.portador) : '<b>Portador actual desconocido</b>') + '</p>';
   else if (e.resumen) h += '<p>' + enlazar(e.resumen, id) + ' ' + lap(e.m.res) + '</p>';
@@ -548,9 +551,43 @@ function ruta() {
 }
 
 /* aplica las correcciones sobre lo generado y rehace el buscador y los enlaces */
+/* fichas nuevas creadas desde los apuntes (Firestore, colección fichas_wiki): se ven como provisionales hasta que /actualizar-wiki las genere */
+const FN = {lista: [], cargadas: false, redir: {}};
+const TIPOS_FICHA = {personaje: 'personaje', ciudad: 'ciudad', reino: 'reino', pais: 'país', tripulacion: 'tripulación', organizacion: 'organización', dios: 'dios', lugar: 'lugar', objeto: 'objeto', suceso: 'suceso'};
+function anadirProvisionales() {
+  FN.redir = {};
+  const reales = new Map(Object.values(D.ent).filter(e => !e.provisional).map(e => [norm(e.nombre.replace(/\s*\(\?\)/g, '')), e.id]));
+  for (const f of FN.lista) {
+    if (!f || !f.id || !f.nombre) continue;
+    const ya = reales.get(norm(f.nombre));
+    if (ya) { FN.redir[f.id] = ya; continue; }              // la wiki ya la tiene: el enlace antiguo lleva a la ficha de verdad
+    const g = f.grupoId && D.ent[f.grupoId], t = f.tipo;
+    const tipoE = ['personaje', 'dios', 'lugar', 'objeto', 'suceso'].includes(t) ? t : 'grupo';
+    const e = {id: f.id, nombre: f.nombre, tipo: tipoE, alias: [], retrato: null, resumen: f.nota || 'Ficha creada desde los apuntes. Todavía no se ha procesado en la wiki.', datos: {}, duda: false,
+      relacionados: g ? [g.id] : [], arboles: [], n_apariciones: 0, provisional: true, tipoFicha: t, m: {}, fuente: '', fecha: ''};
+    if (tipoE === 'grupo') {
+      const cat = t === 'tripulacion' ? 'Piratas' : t === 'organizacion' ? 'Organizaciones' : 'Reinos';
+      Object.assign(e, {categoria: cat, ruta: g && g.ruta ? g.ruta.concat(f.nombre) : [cat, f.nombre], miembros: [], subgrupos: [], origen: 'web'});
+    } else if (tipoE === 'personaje' || tipoE === 'dios') e.clasificacion = g ? [{categoria: g.categoria || (g.ruta || [''])[0], grupo: g.nombre, grupo_id: g.id}] : [];
+    D.ent[f.id] = e;
+  }
+}
+const valorFS = v => { const [t, x] = Object.entries(v)[0]; return t === 'mapValue' ? Object.fromEntries(Object.entries(x.fields || {}).map(([k, y]) => [k, valorFS(y)])) : t === 'arrayValue' ? (x.values || []).map(valorFS) : t === 'integerValue' ? +x : t === 'nullValue' ? null : x; };
+/* quien no es editor no carga Firebase en la wiki: las fichas nuevas se piden (lectura pública) solo cuando un enlace las necesita */
+async function cargarFichasNuevas() {
+  if (FN.cargadas) return;
+  FN.cargadas = true;
+  try {
+    const r = await fetch('https://firestore.googleapis.com/v1/projects/rol-wiki/databases/(default)/documents/fichas_wiki?pageSize=300&key=' + encodeURIComponent(window.FIREBASE_CONFIG.apiKey));
+    const j = await r.json();
+    FN.lista = (j.documents || []).map(d => Object.fromEntries(Object.entries(d.fields || {}).map(([k, v]) => [k, valorFS(v)])));
+  } catch (e) { console.warn(e); }
+  montar(); ruta();
+}
 function montar() {
   const C = Correcciones.aplicar(CRUDO);
   Object.assign(D, C);
+  anadirProvisionales();
   const docs = Object.values(D.ent).map(e => ({
     id: e.id, nombre: e.nombre, alias: e.alias || [], tipo: e.tipo, resumen: e.resumen, retrato: e.retrato,
     clasificacion: e.clasificacion, ruta: e.ruta, origen: e.origen, fecha: e.fecha,
@@ -596,7 +633,8 @@ async function inicio() {
     $app.innerHTML = '<div class="perg"><h2>No se han podido cargar los datos</h2><p>' + esc(e.message || e) + '</p><p>Si abres el archivo directamente desde el disco, el navegador lo bloquea: usa la dirección publicada de la web.</p></div>';
   }
 }
-window.Wiki = {D, esc, norm, nom, avatar, refrescar};
+function ponerFichas(lista) { FN.lista = lista || []; FN.cargadas = true; refrescar(); }
+window.Wiki = {D, esc, norm, nom, avatar, refrescar, ponerFichas};
 window.addEventListener('hashchange', () => { if (D.ent) ruta(); });
 inicio();
 })();

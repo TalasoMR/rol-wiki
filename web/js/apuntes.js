@@ -229,6 +229,52 @@ function vista($app, N) {
   const nuevoId = () => N.nuevoId();
   const orden = (a, b) => String(a).localeCompare(String(b), 'es', {numeric: true, sensitivity: 'base'});
 
+  /* --- altura real de la cabecera de la web: la barra de formato se pega justo debajo, aunque la cabecera cambie de tamaño --- */
+  const cab = document.querySelector('.cabecera'); let ro = null;
+  const medirCab = () => { if (cab) document.documentElement.style.setProperty('--cab-h', Math.round(cab.getBoundingClientRect().height) + 'px'); };
+  medirCab(); if (cab && window.ResizeObserver) { ro = new ResizeObserver(medirCab); ro.observe(cab); }
+  addEventListener('resize', medirCab);
+  const vv = window.visualViewport;
+  /* en el móvil, con el teclado abierto, la barra se sube justo encima del teclado */
+  function posBarra() {
+    const bar = $('#ap-herr'), ph = $('#ap-herr-ph'); if (!bar || !ph) return;
+    const h = bar.offsetHeight, movil = matchMedia('(max-width:820px)').matches;
+    const teclado = !!(vv && movil && ed && ed.isFocused && innerHeight - vv.height > 120);
+    if (teclado) { ph.style.height = h + 'px'; bar.classList.add('ap-flotante'); bar.style.top = Math.max(0, vv.offsetTop + vv.height - h) + 'px'; }
+    else { bar.classList.remove('ap-flotante'); bar.style.top = ''; ph.style.height = '0'; }
+    posBurbuja();
+  }
+  if (vv) { vv.addEventListener('resize', posBarra); vv.addEventListener('scroll', posBarra); }
+  /* --- menú flotante junto a la selección --- */
+  let burbuja = null;
+  function crearBurbuja() {
+    quitarBurbuja();
+    burbuja = document.createElement('div'); burbuja.className = 'ap-burbuja'; burbuja.hidden = true;
+    burbuja.innerHTML = [['negrita', '<b>N</b>', 'Negrita'], ['cursiva', '<i>C</i>', 'Cursiva'], ['h2', 'H2', 'Título'], ['lista', '•', 'Lista'], ['enlace', '🔗', 'Enlace']]
+      .map(([k, t, ti]) => '<button type="button" data-h="' + k + '" title="' + ti + '">' + t + '</button>').join('');
+    burbuja.addEventListener('pointerdown', ev => { ev.preventDefault(); const b = ev.target.closest('[data-h]'); if (b) herramienta(b.dataset.h); });
+    document.body.appendChild(burbuja);
+  }
+  function quitarBurbuja() { if (burbuja) { burbuja.remove(); burbuja = null; } }
+  function posBurbuja() {
+    if (!burbuja) return;
+    if (!ed || !S.editor || ed.state.selection.empty || !ed.isFocused) { burbuja.hidden = true; return; }
+    const {from, to} = ed.state.selection, a = ed.view.coordsAtPos(from), b = ed.view.coordsAtPos(to);
+    burbuja.hidden = false;
+    const w = burbuja.offsetWidth, h = burbuja.offsetHeight, tactil = matchMedia('(pointer:coarse)').matches;
+    const tope = (cab ? cab.getBoundingClientRect().height : 0) + ($('#ap-herr') ? $('#ap-herr').offsetHeight : 0);
+    const centro = a.top === b.top ? (a.left + b.right) / 2 : a.left + 40;
+    let y = tactil ? b.bottom + 36 : a.top - h - 8;
+    if (!tactil && y < tope + 4) y = b.bottom + 8;
+    const alto = vv ? vv.offsetTop + vv.height : innerHeight, barra = $('#ap-herr');
+    if (tactil && barra && barra.classList.contains('ap-flotante') && y + h > barra.getBoundingClientRect().top - 4) y = a.top - h - 8;   // no tapar la barra que sube con el teclado
+    y = Math.min(y, alto - h - 8);
+    burbuja.style.left = Math.max(4, Math.min(centro - w / 2, innerWidth - w - 4)) + 'px'; burbuja.style.top = Math.max(tope + 2, y) + 'px';
+    const act = {negrita: ed.isActive('bold'), cursiva: ed.isActive('italic'), h2: ed.isActive('heading', {level: 2}), lista: ed.isActive('bulletList'), enlace: ed.isActive('link')};
+    burbuja.querySelectorAll('[data-h]').forEach(x => x.classList.toggle('on', !!act[x.dataset.h]));
+  }
+  addEventListener('scroll', () => posBurbuja(), true);
+
   /* --- la wiki: cuándo se actualizó y qué documentos esperan --- */
   const pendiente = (id, d) => !d.papelera && procesadas && (procesadas[id] !== d.huella) && ((d.texto || '').trim().length > 0 || procesadas[id] !== undefined);
   fetch('data/apuntes_procesados.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => { procesadas = j || {}; if (!cerrada) pintarBanner(); pintarLista(); });
@@ -335,7 +381,7 @@ function vista($app, N) {
       '<button type="button" class="btn sec" data-a="bajar-md" title="Descargar en Markdown">⬇ .md</button>' +
       (edit ? '<button type="button" class="btn sec" data-a="a-papelera">🗑 Papelera</button>' : '') +
       (d.origen ? '<span class="ap-origen" title="' + esc(d.origen.archivo || '') + '">Origen: ' + esc(d.origen.tipo === 'notas.md' ? 'Google Docs (notas.md)' : d.origen.archivo || d.origen.tipo) + '</span>' : '') + '</div>' +
-      (edit ? '<div class="ap-herramientas" id="ap-herr">' +
+      (edit ? '<div id="ap-herr-ph"></div><div class="ap-herramientas" id="ap-herr">' +
         [['h1', 'H1', 'Título 1'], ['h2', 'H2', 'Título 2'], ['h3', 'H3', 'Título 3'], ['negrita', '<b>N</b>', 'Negrita'], ['cursiva', '<i>C</i>', 'Cursiva'], ['tachado', '<s>T</s>', 'Tachado'],
           ['lista', '•', 'Lista'], ['numerada', '1.', 'Lista numerada'], ['cita', '❝', 'Cita'], ['enlace', '🔗', 'Enlace'], ['linea', '―', 'Separador'], ['arroba', '@', 'Mencionar una ficha'], ['deshacer', '↶', 'Deshacer'], ['rehacer', '↷', 'Rehacer']]
           .map(([k, t, ti]) => '<button type="button" data-h="' + k + '" title="' + ti + '">' + t + '</button>').join('') + '</div>' : '<p class="ap-solo">Solo lectura: para editar hay que iniciar sesión con una cuenta de editor.</p>') +
@@ -353,10 +399,11 @@ function vista($app, N) {
     await s.abrir();
     if (cerrada || sesion !== s) { s.cerrar(); return; }
     dest.innerHTML = '';
-    ed = AE().crearEditor({el: dest, ydoc: s.ydoc, awareness: s.awareness, usuario: {name: s.nombre || 'Anónimo', color: s.color}, editable: S.editor, buscar: buscarFichas,
+    ed = AE().crearEditor({el: dest, ydoc: s.ydoc, awareness: s.awareness, usuario: {name: s.nombre || 'Anónimo', color: s.color}, editable: S.editor, buscar: buscarFichas, crear: crearFicha,
       alCambiar: () => { s.estadoGuardado('Guardando…'); }});
     ed.on('transaction', actualizarHerramientas);
-    ed.on('selectionUpdate', actualizarHerramientas);
+    ed.on('selectionUpdate', () => { actualizarHerramientas(); posBurbuja(); });
+    if (S.editor) { crearBurbuja(); ed.on('blur', () => { setTimeout(() => { posBurbuja(); posBarra(); }, 50); }); ed.on('focus', () => { posBarra(); }); }
     s.awareness.on('change', pintarQuienes); pintarQuienes();
     if (avisoTxt) mostrarAviso(avisoTxt, avisoMal);
     sesion.estadoGuardado(S.editor ? 'Guardado' : '');
@@ -367,6 +414,7 @@ function vista($app, N) {
     el.innerHTML = u.map(x => '<span class="ap-chip" style="background:' + x.color + '" title="' + esc(x.name) + ' está escribiendo">' + esc((x.name || '?').slice(0, 1).toUpperCase()) + '</span>').join('');
   }
   function cerrarSesion() {
+    quitarBurbuja();
     if (ed) { try { ed.destroy(); } catch (e) { /* ya cerrado */ } ed = null; }
     if (sesion) { sesion.cerrar().catch(() => {}); sesion = null; }
   }
@@ -380,6 +428,41 @@ function vista($app, N) {
       if (r.length > 400) break;
     }
     return r.sort((a, b) => a[0] - b[0] || a[1].nombre.length - b[1].nombre.length).slice(0, 8).map(([, e]) => ({id: e.id, nombre: e.nombre.replace(/\s*\(\?\)/, ''), tipo: e.tipo}));
+  }
+  /* --- crear una ficha nueva de la wiki desde una mención --- */
+  const TIPOS_FICHA = [['personaje', 'Personaje'], ['ciudad', 'Ciudad'], ['reino', 'Reino'], ['pais', 'País'], ['tripulacion', 'Tripulación'], ['organizacion', 'Organización'], ['dios', 'Dios'], ['lugar', 'Lugar'], ['objeto', 'Objeto'], ['suceso', 'Suceso']];
+  /* qué grupo puede tener cada tipo: reino (ciudades), organización (suborganizaciones), cualquiera, o ninguno */
+  const PADRE = {personaje: 'cualquiera', ciudad: 'reino', reino: null, pais: null, tripulacion: null, organizacion: 'organizacion', dios: 'cualquiera', lugar: 'cualquiera', objeto: 'cualquiera', suceso: 'cualquiera'};
+  function crearFicha(nombre) {
+    return new Promise(ok => {
+      const grupos = Object.values(W().D.ent || {}).filter(e => e.tipo === 'grupo' && e.ruta).sort((a, b) => a.ruta.join('›').localeCompare(b.ruta.join('›'), 'es'));
+      const opciones = tipo => {
+        const p = PADRE[tipo];
+        const l = grupos.filter(g => p === 'reino' ? g.ruta[0] === 'Reinos' && g.ruta.length === 2 : p === 'organizacion' ? g.ruta[0] === 'Organizaciones' && g.ruta.length === 2 : true);
+        return '<option value="">(ninguno)</option>' + l.map(g => '<option value="' + esc(g.id) + '">' + esc(g.ruta.join(' › ')) + '</option>').join('');
+      };
+      let hecha = null;
+      const d = N.dialogo('<h2>Crear ficha nueva</h2><p class="ap-nota">Se creará ya enlazada a esta mención. La próxima vez que lances <code>/actualizar-wiki</code> se generará con esta clasificación.</p>' +
+        '<label>Nombre<input name="nombre" maxlength="80" required value="' + esc(nombre) + '"></label>' +
+        '<label>Tipo<select name="tipo">' + TIPOS_FICHA.map(([k, n]) => '<option value="' + k + '">' + n + '</option>').join('') + '</select></label>' +
+        '<label id="ap-lg">Pertenece a <small id="ap-lg-ay"></small><select name="grupo"></select></label>' +
+        '<label>Nota (opcional)<textarea name="nota" rows="3" maxlength="500" placeholder="Qué se sabe de ella, si quieres"></textarea></label>' +
+        '<div class="botones"><button class="btn" type="submit">Crear ficha</button><button class="btn sec" type="button" data-cerrar>Cancelar</button></div>', form => {
+        const nom = form.nombre.value.trim().replace(/\s+/g, ' ');
+        if (nom.length < 2) return false;
+        const g = form.grupo.value, ge = g && (W().D.ent || {})[g], id = 'n-' + N.nuevoId();
+        N.escribir(F.setDoc(N.ref('fichas_wiki', id), {id, nombre: nom, tipo: form.tipo.value, grupoId: g || '', grupoNombre: ge ? ge.nombre : '', grupoRuta: ge && ge.ruta ? ge.ruta : [], nota: form.nota.value.trim(),
+          doc: sel || '', autor: sesionNombre(), creado: ahora()}));
+        hecha = {id, nombre: nom};
+      });
+      const sel_ = d.querySelector('[name=tipo]'), gr = d.querySelector('[name=grupo]'), lg = d.querySelector('#ap-lg');
+      const ajustar = () => {
+        const t = sel_.value, p = PADRE[t]; lg.hidden = p === null; gr.innerHTML = opciones(t);
+        d.querySelector('#ap-lg-ay').textContent = t === 'ciudad' ? '(el reino)' : t === 'personaje' ? '(tripulación, organización, ciudad…)' : t === 'organizacion' ? '(la organización de la que es parte, si es una suborganización)' : '';
+      };
+      sel_.onchange = ajustar; ajustar();
+      d.addEventListener('close', () => ok(hecha));
+    });
   }
   function actualizarHerramientas() {
     const b = $('#ap-herr'); if (!b || !ed) return;
@@ -542,6 +625,8 @@ function vista($app, N) {
 
   function salir() {
     cerrada = true; cerrarSesion();
+    if (ro) ro.disconnect(); removeEventListener('resize', medirCab);
+    if (vv) { vv.removeEventListener('resize', posBarra); vv.removeEventListener('scroll', posBarra); }
     $app.classList.remove('ancho');
     document.querySelectorAll('.ap-menciones').forEach(x => x.remove());
   }
