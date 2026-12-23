@@ -141,11 +141,26 @@ async function dibujar(div, codigo, opciones) {
     div.innerHTML = '<p class="aviso">No se pudo dibujar este árbol: ' + esc(e.message || e) + '</p>';
   }
 }
+/* dibuja un árbol con las correcciones hechas desde la web aplicadas; los editores tienen además el botón «Editar árbol» */
+async function pintarArbol(div, id, titulo, mermaid, general, opciones) {
+  const pre = ArbolUI.preparar(id, titulo, mermaid, general);
+  await dibujar(div, pre.codigo, opciones);
+  const sig = div.nextElementSibling;
+  if (sig && sig.classList.contains('arb-caduca')) sig.remove();
+  if (pre.caducadas.length) div.insertAdjacentHTML('afterend', '<div class="aviso arb-caduca"><b>Los apuntes han cambiado ' + (pre.caducadas.length === 1 ? 'algo que se había corregido' : pre.caducadas.length + ' cosas que se habían corregido') + ' en este árbol</b> y esas correcciones ya no se aplican (salen en «Por revisar»): ' +
+    pre.caducadas.map(c => esc(c.etiqueta.replace(/^Árbol «[^»]*» › /, '')) + ' (' + esc(c.motivo) + ')').join('; ') + '.</div>');
+  ArbolUI.enganchar(div, () => pintarArbol(div, id, titulo, mermaid, general, opciones));
+}
+let _pn = null;
+function porNombreWiki(t) {
+  if (!_pn || _pn.n !== Object.keys(D.ent).length) { _pn = {n: Object.keys(D.ent).length, m: new Map()}; for (const e of Object.values(D.ent)) if ((e.tipo === 'personaje' || e.tipo === 'dios') && !_pn.m.has(norm(e.nombre.replace(/\s*\(.*$/, '')))) _pn.m.set(norm(e.nombre.replace(/\s*\(.*$/, '')), e.id); }
+  return _pn.m.get(norm(t));
+}
 function hacerClicables(div) {
   const et = (D.arboles && D.arboles.etiquetas) || {};
   div.querySelectorAll('g.node').forEach(g => {
     const t = (g.textContent || '').replace(/†/g, '').replace(/\(.*?\)/g, '').trim();
-    const id = et[norm(t)];
+    const id = et[norm(t)] || porNombreWiki(t);
     if (id && D.ent[id]) {
       g.addEventListener('click', ev => { ev.stopPropagation(); location.hash = '#/ficha/' + id; });
       g.setAttribute('title', 'Abrir la ficha de ' + nom(D.ent[id]));
@@ -424,7 +439,7 @@ async function vistaArboles(sel) {
         '<div class="diagrama grande" id="dg"><p class="cargando">Dibujando el árbol general…</p></div></div>' +
         '<div class="perg"><h3>Leyenda de colores</h3><div class="diagrama" id="dl"></div></div>';
       const dg = document.getElementById('dg');
-      await dibujar(dg, g.mermaid, {zoom: true});
+      await pintarArbol(dg, 'general', g.titulo, g.mermaid, true, {zoom: true});
       if (dg._pz) {
         const nodos = [...dg.querySelectorAll('g.node')].map(n => ({n, t: (n.textContent || '').replace(/†/g, '').trim()})).filter(x => x.t && x.t.length > 1 && x.t !== '⚭' && x.t !== '·');
         document.getElementById('lista-ira').innerHTML = [...new Set(nodos.map(x => x.t))].sort().map(t => '<option value="' + esc(t) + '">').join('');
@@ -452,7 +467,7 @@ async function vistaArboles(sel) {
         av.innerHTML = '<p><a href="#/arboles/familias">← Todas las familias</a></p><div class="perg"><h2>' + esc(f.titulo) + '</h2>' +
           '<div class="diagrama" id="df"><p class="cargando">Dibujando…</p></div>' +
           (f.personajes && f.personajes.length ? '<p style="margin-top:.8rem">' + f.personajes.map(i => D.ent[i]).filter(Boolean).map(p => '<a class="chip" href="#/ficha/' + p.id + '">' + esc(nom(p)) + '</a>').join(' ') + '</p>' : '') + '</div>';
-        await dibujar(document.getElementById('df'), f.mermaid);
+        await pintarArbol(document.getElementById('df'), f.id, f.titulo, f.mermaid, false);
       }
     }
   }
@@ -588,6 +603,7 @@ function montar() {
   const C = Correcciones.aplicar(CRUDO);
   Object.assign(D, C);
   anadirProvisionales();
+  try { D.avisos = (C.avisos || []).concat(ArbolUI.avisos()); } catch (e) { console.warn(e); }
   const docs = Object.values(D.ent).map(e => ({
     id: e.id, nombre: e.nombre, alias: e.alias || [], tipo: e.tipo, resumen: e.resumen, retrato: e.retrato,
     clasificacion: e.clasificacion, ruta: e.ruta, origen: e.origen, fecha: e.fecha,
@@ -607,12 +623,19 @@ function refrescar() {
   if (!CRUDO) return;
   montar();
   if (DE_EDITABLES.test(location.hash)) return;
+  if (/^#\/arboles/.test(location.hash) && ArbolUI.activo()) { ArbolUI.redibujar(); return; }
   const y = window.scrollY;
   const abiertos = [...document.querySelectorAll('#app details[open] > summary')].map(x => x.textContent);
   ruta();
   document.querySelectorAll('#app details > summary').forEach(x => { if (abiertos.includes(x.textContent)) x.parentNode.open = true; });
   window.scrollTo(0, y);
 }
+/* altura real de la cabecera (cambia con el ancho): lo usan las barras y paneles que se pegan justo debajo */
+(function () {
+  const cab = document.querySelector('.cabecera'); if (!cab) return;
+  const medir = () => document.documentElement.style.setProperty('--cab-h', Math.round(cab.getBoundingClientRect().height) + 'px');
+  medir(); if (window.ResizeObserver) new ResizeObserver(medir).observe(cab); addEventListener('resize', medir);
+})();
 async function inicio() {
   try {
     D.meta = await cargar('meta.json');

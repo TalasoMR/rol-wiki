@@ -313,10 +313,10 @@ function lapiz(meta) {
 }
 const idDe = clave => encodeURIComponent(clave).replace(/\./g, '%2E').replace(/\*/g, '%2A').slice(0, 1400);
 
-function escribirCambio(m, op, nuevo, motivo, antes) {
+function escribirCambio(m, op, nuevo, motivo, antes, extra) {
   const n = N(), F = n.F, lote = F.writeBatch(n.db);
   if (op === 'restaurar') lote.update(n.ref('correcciones', idDe(m.k)), {activa: false, fecha: Date.now()});
-  else lote.set(n.ref('correcciones', idDe(m.k)), {clave: m.k, tipo: m.t, op, h: m.h, nuevo: nuevo || '', etiqueta: m.e, activa: true, fecha: Date.now()});
+  else lote.set(n.ref('correcciones', idDe(m.k)), Object.assign({clave: m.k, tipo: m.t, op, h: m.h, nuevo: nuevo || '', etiqueta: m.e, activa: true, fecha: Date.now()}, extra || {}));
   lote.set(n.ref('registro', n.nuevoId()), {fecha: Date.now(), quien: (n.S.usuario && n.S.usuario.email) || '', clave: m.k, accion: op, etiqueta: m.e,
     antes: String(antes == null ? '' : antes).slice(0, 3000), despues: String(nuevo || '').slice(0, 3000), motivo: motivo || ''});
   n.escribir(lote.commit());
@@ -376,7 +376,7 @@ document.addEventListener('click', ev => {
 function vista($app, n) {
   const fecha = f => new Date(f).toLocaleString('es-ES', {day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit'});
   const lista = () => [...(n.S.datos.correcciones || new Map()).values()].filter(c => c.activa).sort((a, b) => b.fecha - a.fecha);
-  const fila = c => '<li><div><b>' + esc(c.etiqueta) + '</b>' + (c.nuevo ? '<span>' + esc(c.nuevo) + '</span>' : '') + '<small>' + esc(fecha(c.fecha)) + '</small></div>' +
+  const fila = c => '<li><div><b>' + esc(c.etiqueta) + '</b>' + (c.texto || c.nuevo ? '<span>' + esc(c.texto || c.nuevo) + '</span>' : '') + '<small>' + esc(fecha(c.fecha)) + '</small></div>' +
     '<button type="button" class="btn sec" data-restaurar="' + esc(c.clave) + '">' + (c.op === 'ocultar' ? 'Restaurar' : c.op === 'resuelto' ? 'Reabrir' : 'Deshacer') + '</button></li>';
   const bloque = (titulo, l) => '<div class="perg"><h2>' + titulo + ' <span class="cnt">(' + l.length + ')</span></h2>' + (l.length ? '<ul class="papelera">' + l.map(fila).join('') + '</ul>' : '<p class="apagado">Nada.</p>') + '</div>';
   function cuerpo() {
@@ -404,5 +404,18 @@ function vista($app, n) {
   return {pintar, actualizar: cuerpo};
 }
 
-return {cargar, poner, aplicar, lapiz, vista, esEditor, huella, podar, limpiarLapices: () => { metas = []; }};
+/* ---------- árboles genealógicos: cada edición es una corrección más (papelera, registro, caducidad) ---------- */
+const claveArbol = (arbol, k) => 'arbol~' + arbol + '~' + k;
+/* correcciones activas de un árbol: [{k, op, etiqueta, texto, fecha}] */
+function deArbol(arbol) {
+  const pre = 'arbol~' + arbol + '~', r = [];
+  for (const c of mapa.values()) if (c.clave.startsWith(pre)) { try { r.push({k: c.clave.slice(pre.length), op: JSON.parse(c.nuevo), etiqueta: c.etiqueta, texto: c.texto || '', fecha: c.fecha}); } catch (e) { /* corrupta: se ignora */ } }
+  return r;
+}
+function guardarArbol(arbol, k, op, etiqueta, texto, antes) {
+  escribirCambio({k: claveArbol(arbol, k), t: 'arbol', h: '', e: etiqueta}, 'corregir', JSON.stringify(op), '', antes || '', {texto: texto || ''});
+}
+function quitarArbol(arbol, k, etiqueta) { if (mapa.has(claveArbol(arbol, k))) escribirCambio({k: claveArbol(arbol, k), t: 'arbol', h: '', e: etiqueta || ''}, 'restaurar', '', '', ''); }
+const hayArbol = (arbol, k) => mapa.has(claveArbol(arbol, k));
+return {cargar, poner, aplicar, lapiz, vista, esEditor, huella, podar, deArbol, guardarArbol, quitarArbol, hayArbol, limpiarLapices: () => { metas = []; }};
 })();
