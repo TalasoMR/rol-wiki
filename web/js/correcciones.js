@@ -368,6 +368,8 @@ function abrir(m) {
   if (ficha && ficha.k.startsWith('ent~')) {
     const id = ficha.k.slice(4), e = window.Wiki.D.ent[id];
     if (e && (e.tipo === 'personaje' || e.tipo === 'dios')) {
+      opciones.push(['⚔ Cambiar clase', () => window.Clases.dialogo(id)]);
+      if (mapa.has('clase~' + id)) opciones.push(['↺ Volver a la clase del documento', () => escribirCambio({k: 'clase~' + id, t: 'clase', h: '', e: 'Clase de ' + e.nombre}, 'restaurar', '', '', '')]);
       opciones.push(['👥 Cambiar pertenencia', () => window.Pertenencia.dialogo(id)]);
       if (mapa.has('pert~' + id)) opciones.push(['↺ Volver a la pertenencia original', () => escribirCambio({k: 'pert~' + id, t: 'pert', h: '', e: 'Pertenencia de ' + e.nombre}, 'restaurar', '', '', '')]);
     }
@@ -439,6 +441,16 @@ function tipos() {
 function guardarTipo(id, cambio, nombre, texto, antes, motivo) {
   escribirCambio({k: 'tipo~' + id, t: 'tipo', h: '', e: 'Tipo de ' + nombre}, 'corregir', JSON.stringify(cambio), motivo, texto.split(' → ')[0], {texto, antes});
 }
+/* ---------- clase de rol (la aplica js/clases.js) ---------- */
+function clases() {
+  const r = [];
+  for (const c of mapa.values()) if (c.clave.startsWith('clase~')) r.push({id: c.clave.slice(6), clase: c.nuevo || '', antes: c.antes || ''});
+  return r;
+}
+function guardarClase(id, clase, nombre, era, doc, motivo) {
+  escribirCambio({k: 'clase~' + id, t: 'clase', h: '', e: 'Clase de ' + nombre}, 'corregir', clase, motivo, era, {texto: (era || 'sin clase') + ' → ' + (clase || 'sin clase'), antes: doc});
+}
+
 /* ---------- cambios de pertenencia (los aplica js/pertenencia.js) ---------- */
 function pertenencias() {
   const r = [];
@@ -449,5 +461,5 @@ function guardarPert(id, lista, nombre, era, ahora, antes, motivo) {
   escribirCambio({k: 'pert~' + id, t: 'pert', h: '', e: 'Pertenencia de ' + nombre}, 'corregir', JSON.stringify(lista), motivo, era, {texto: era + ' → ' + ahora, antes});
 }
 const fueraDelMenu = id => (mapa.get('menu~' + id) || {}).op === 'ocultar';
-return {pertenencias, guardarPert, fueraDelMenu, tipos, guardarTipo, cargar, poner, aplicar, lapiz, vista, esEditor, huella, podar, deArbol, guardarArbol, quitarArbol, hayArbol, limpiarLapices: () => { metas = []; }};
+return {clases, guardarClase, pertenencias, guardarPert, fueraDelMenu, tipos, guardarTipo, cargar, poner, aplicar, lapiz, vista, esEditor, huella, podar, deArbol, guardarArbol, quitarArbol, hayArbol, limpiarLapices: () => { metas = []; }};
 })();

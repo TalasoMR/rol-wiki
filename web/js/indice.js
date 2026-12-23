@@ -118,12 +118,12 @@ function vista($app, w, r, arg) {
   function fila(x) {
     if (x.cab) return '<h2 class="ind-cab">' + esc(x.cab) + ' <span>(' + x.n + ')</span></h2>';
     const e = x.e, fecha = e.tipo === 'suceso' && e.fecha ? '<span class="chip">' + esc(e.fecha) + '</span>' : '';
-    return '<a class="ind" href="#/ficha/' + e.id + '">' + avatar(e) + '<span class="txt"><b>' + esc(nom(e)) + '</b>' + fecha +
+    return '<a class="ind" href="#/ficha/' + e.id + '">' + avatar(e) + '<span class="txt"><b>' + esc(nom(e)) + '</b>' + fecha + Clases.chip(e) +
       '<small>' + esc(linea(e)) + '</small></span></a>';
   }
   function tarjeta(e) {
     return '<a class="res" href="#/ficha/' + e.id + '">' + avatar(e) + '<div class="txt"><h3>' + esc(nom(e)) + '</h3>' +
-      chipTipo(Tipos.clase(e)) + (lugarTxt(e) ? '<span class="chip">' + esc(lugarTxt(e).split(' · ')[0]) + '</span>' : '') +
+      chipTipo(Tipos.clase(e)) + Clases.chip(e) + (lugarTxt(e) ? '<span class="chip">' + esc(lugarTxt(e).split(' · ')[0]) + '</span>' : '') +
       (e.resumen ? '<p>' + esc(e.tipo === 'arma' ? linea(e) : e.resumen) + '</p>' : '') + '</div></a>';
   }
 

@@ -1,0 +1,1411 @@
+{
+ "fuente": "Documento sin título (Drive)",
+ "clases": {
+  "d-aladdin": {
+   "clase": "Mago, Sanador",
+   "duda": false
+  },
+  "d-arsene": {
+   "clase": "Mago, Totem oscuridad",
+   "duda": false
+  },
+  "d-byleth": {
+   "clase": "Maestro, Aldeano",
+   "duda": false
+  },
+  "d-edea": {
+   "clase": "Aldeana",
+   "duda": false
+  },
+  "d-efreet": {
+   "clase": "Cocinero, Mago",
+   "duda": false
+  },
+  "d-flayn": {
+   "clase": "Clériga, Boticaria",
+   "duda": false
+  },
+  "d-izanagi": {
+   "clase": "Tanque, Herrero, Totem electricidad",
+   "duda": false
+  },
+  "d-jill": {
+   "clase": "Maga, Artillera, Totem hielo",
+   "duda": false
+  },
+  "d-judal": {
+   "clase": "Mago",
+   "duda": false
+  },
+  "d-lumiere": {
+   "clase": "Unidad aérea, Totem dragón",
+   "duda": false
+  },
+  "d-mikoto": {
+   "clase": "Arquera, Totem agua, Estratega, Maestra",
+   "duda": false
+  },
+  "d-mila": {
+   "clase": "Clérigo, Totem planta",
+   "duda": false
+  },
+  "d-mineru": {
+   "clase": "Erudita, Herrera",
+   "duda": false
+  },
+  "d-nemesis": {
+   "clase": "Guerrero",
+   "duda": false
+  },
+  "d-rauru": {
+   "clase": "Erudito, Mago",
+   "duda": false
+  },
+  "d-rhea": {
+   "clase": "Clériga, Guerrera",
+   "duda": false
+  },
+  "d-seteth": {
+   "clase": "Unidad aérea, Guerrero",
+   "duda": false
+  },
+  "p-abad-francisco": {
+   "clase": "Clérigo",
+   "duda": false
+  },
+  "p-acheron": {
+   "clase": "Mercader, Estratega",
+   "duda": false
+  },
+  "p-addam": {
+   "clase": "Guerrero, Clérigo",
+   "duda": false
+  },
+  "p-adelle": {
+   "clase": "Aldeana",
+   "duda": false
+  },
+  "p-adenine": {
+   "clase": "Totem aire, Erudita, Maestra",
+   "duda": false
+  },
+  "p-aedelgard": {
+   "clase": "Guerrera, Herrera",
+   "duda": false
+  },
+  "p-agnea": {
+   "clase": "Bailarina, Barda",
+   "duda": false
+  },
+  "p-aguila": {
+   "clase": "Guerrero, Tanque",
+   "duda": false
+  },
+  "p-aigis": {
+   "clase": "Tanque, Support positivo",
+   "duda": false
+  },
+  "p-akane": {
+   "clase": "Support negativo, Positivo",
+   "duda": false
+  },
+  "p-akechi": {
+   "clase": "Estratega, Guerrero",
+   "duda": false
+  },
+  "p-akhos": {
+   "clase": "Arquero, Estratega",
+   "duda": false
+  },
+  "p-akira": {
+   "clase": "Guerrero, Estratega",
+   "duda": false
+  },
+  "p-alcryst": {
+   "clase": "Arquero, Estratega",
+   "duda": false
+  },
+  "p-alfin": {
+   "clase": "Boticario",
+   "duda": true
+  },
+  "p-alfred": {
+   "clase": "Comandante de guerra, Guerrero",
+   "duda": false
+  },
+  "p-alibaba": {
+   "clase": "Guerrero, Pícaro",
+   "duda": false
+  },
+  "p-alice": {
+   "clase": "Bardo, Guerrera",
+   "duda": false
+  },
+  "p-alonzo": {
+   "clase": "Mercader, Support negativo",
+   "duda": false
+  },
+  "p-anette": {
+   "clase": "Maga, Boticaria",
+   "duda": true
+  },
+  "p-anna": {
+   "clase": "Mercader, Cocinera / Pícara, Cartógrafa",
+   "duda": true
+  },
+  "p-ansia-oscura": {
+   "clase": "Mago, Boticario",
+   "duda": false
+  },
+  "p-artemina": {
+   "clase": "Guerrera, Maga, Estratega, Comandante de guerra",
+   "duda": true
+  },
+  "p-arthur": {
+   "clase": "Guerrero, Tanque, Timonel, Buceador",
+   "duda": false
+  },
+  "p-arundel": {
+   "clase": "Estratega",
+   "duda": false
+  },
+  "p-ashe": {
+   "clase": "Arquero, Boticario, Cazador",
+   "duda": false
+  },
+  "p-ashera": {
+   "clase": "Tanque, Guerrera",
+   "duda": false
+  },
+  "p-aster": {
+   "clase": "Mago",
+   "duda": false
+  },
+  "p-axel": {
+   "clase": "Totem fuego, Guerrero, Pícaro",
+   "duda": false
+  },
+  "p-bardon": {
+   "clase": "Comandante de guerra, Tanque, Estratega",
+   "duda": false
+  },
+  "p-bargello": {
+   "clase": "Mago, Pícaro",
+   "duda": false
+  },
+  "p-barnabas": {
+   "clase": "Comandante de guerra, Mago",
+   "duda": false
+  },
+  "p-batlin": {
+   "clase": "Mercader, Bardo",
+   "duda": false
+  },
+  "p-benedict": {
+   "clase": "Estratega, Support",
+   "duda": true
+  },
+  "p-benedikta": {
+   "clase": "Estratega, Maga, Unidad aérea",
+   "duda": false
+  },
+  "p-bernadetta": {
+   "clase": "Arquera, Boticaria",
+   "duda": false
+  },
+  "p-boey": {
+   "clase": "Mago, Cocinero",
+   "duda": false
+  },
+  "p-boreas": {
+   "clase": "Curandero, Tanque",
+   "duda": false
+  },
+  "p-boucheron": {
+   "clase": "Guerrero, Herrero",
+   "duda": false
+  },
+  "p-brigitta": {
+   "clase": "Mercader, Estratega, Erudita, Herrera",
+   "duda": false
+  },
+  "p-caeldori": {
+   "clase": "Unidad aérea, Herrera",
+   "duda": false
+  },
+  "p-caspar": {
+   "clase": "Guerrero, Tanque",
+   "duda": false
+  },
+  "p-catherine": {
+   "clase": "Clérigo, Guerrera",
+   "duda": false
+  },
+  "p-cedric": {
+   "clase": "Clérigo, Pícaro",
+   "duda": false
+  },
+  "p-celica": {
+   "clase": "Maga, Guerrera, Clérigo",
+   "duda": false
+  },
+  "p-centurio": {
+   "clase": "Tanque, Guerrero",
+   "duda": false
+  },
+  "p-charlotte": {
+   "clase": "Totem de luz, Curandera",
+   "duda": false
+  },
+  "p-chidori": {
+   "clase": "Sanadora, Guerrera",
+   "duda": false
+  },
+  "p-chrome": {
+   "clase": "Comandante de guerra, Guerrero",
+   "duda": true
+  },
+  "p-cindy": {
+   "clase": "Herrera, Cocinera",
+   "duda": false
+  },
+  "p-claive": {
+   "clase": "Guerrero, Comandante de guerra",
+   "duda": false
+  },
+  "p-claude": {
+   "clase": "Arquero, Comandante de guerra, Estratega",
+   "duda": false
+  },
+  "p-cless": {
+   "clase": "Ladrón, Maestro",
+   "duda": false
+  },
+  "p-cloe": {
+   "clase": "Cocinera, Unidad aérea",
+   "duda": false
+  },
+  "p-creek": {
+   "clase": "Comandante de guerra, Guerrero, Estratega",
+   "duda": false
+  },
+  "p-cyrus": {
+   "clase": "Erudito, Mago, Maestro",
+   "duda": false
+  },
+  "p-darunia": {
+   "clase": "Guerrero, Herrero, Tanque, Cocinero",
+   "duda": false
+  },
+  "p-dave": {
+   "clase": "Boticario, Artillero",
+   "duda": false
+  },
+  "p-dedu": {
+   "clase": "Guerrero, Tanque",
+   "duda": false
+  },
+  "p-desaix": {
+   "clase": "Tanque, Estratega",
+   "duda": false
+  },
+  "p-devin": {
+   "clase": "Mercader, Bardo",
+   "duda": false
+  },
+  "p-diamant": {
+   "clase": "Tanque, Guerrero, Estratega",
+   "duda": false
+  },
+  "p-dimitri": {
+   "clase": "Guerrero, Comandante de guerra, Estratega",
+   "duda": false
+  },
+  "p-dohalim": {
+   "clase": "Mago, Estratega",
+   "duda": false
+  },
+  "p-donnel": {
+   "clase": "Aldeano",
+   "duda": false
+  },
+  "p-dorothea": {
+   "clase": "Maga, Barda, Bailarina",
+   "duda": false
+  },
+  "p-dragris": {
+   "clase": "Unidad aérea, Artillero",
+   "duda": false
+  },
+  "p-drake": {
+   "clase": "Guerrero",
+   "duda": false
+  },
+  "p-drakon": {
+   "clase": "Guerrero, Estratega",
+   "duda": false
+  },
+  "p-dromarch": {
+   "clase": "Totem de agua, Cazador",
+   "duda": false
+  },
+  "p-dunban": {
+   "clase": "Guerrero, Maestro",
+   "duda": false
+  },
+  "p-duran": {
+   "clase": "Tanque, Guerrero, Herrero",
+   "duda": false
+  },
+  "p-dyle": {
+   "clase": "Timonel, Cartógrafo, Buceador, Cazador",
+   "duda": false
+  },
+  "p-edelgard": {
+   "clase": "Guerrera, Tanque, Comandante de guerra",
+   "duda": false
+  },
+  "p-efrain": {
+   "clase": "Clérigo, Guerrero",
+   "duda": false
+  },
+  "p-electra": {
+   "clase": "Totem electrica, Guerrera",
+   "duda": false
+  },
+  "p-elvis": {
+   "clase": "Erudito, Mago, Bardo",
+   "duda": false
+  },
+  "p-erador": {
+   "clase": "Tanque, Herrero, Cocinero, Timonel",
+   "duda": false
+  },
+  "p-eraqus": {
+   "clase": "Guerrero, Maestro de armas",
+   "duda": false
+  },
+  "p-erdhart": {
+   "clase": "Guerrero",
+   "duda": true
+  },
+  "p-eunie": {
+   "clase": "Curandera, Support negativo",
+   "duda": false
+  },
+  "p-eve": {
+   "clase": "Estratega, Unidad aérea",
+   "duda": false
+  },
+  "p-fabio": {
+   "clase": "Bailarín, Guerrero, Ladrón",
+   "duda": false
+  },
+  "p-fafnir": {
+   "clase": "Unidad aérea",
+   "duda": false
+  },
+  "p-falco": {
+   "clase": "Pícaro, Artillero",
+   "duda": false
+  },
+  "p-faris": {
+   "clase": "Guerrero, Aldeano",
+   "duda": false
+  },
+  "p-fatuo": {
+   "clase": "Aldeano",
+   "duda": false
+  },
+  "p-felix": {
+   "clase": "Guerrero, Pícaro",
+   "duda": false
+  },
+  "p-ferdinand": {
+   "clase": "Guerrero, Estratega",
+   "duda": false
+  },
+  "p-finch": {
+   "clase": "Totem aire, Guerrera",
+   "duda": false
+  },
+  "p-floren": {
+   "clase": "Totem planta, Maga",
+   "duda": false
+  },
+  "p-fogado": {
+   "clase": "Arquero, Bardo",
+   "duda": false
+  },
+  "p-forden": {
+   "clase": "Clérigo, Estratega",
+   "duda": false
+  },
+  "p-frederica": {
+   "clase": "Maga, Estratega, Erudita",
+   "duda": false
+  },
+  "p-frederick": {
+   "clase": "Estratega, Comandante de guerra, Maestro",
+   "duda": false
+  },
+  "p-fuga": {
+   "clase": "Guerrero, Boticario, Maestro",
+   "duda": false
+  },
+  "p-futaba": {
+   "clase": "Cartógrafa, Support positivo",
+   "duda": false
+  },
+  "p-gaius": {
+   "clase": "Pícaro, Guerrero, Cocinero",
+   "duda": false
+  },
+  "p-gale": {
+   "clase": "Mago, Erudito",
+   "duda": false
+  },
+  "p-ganabelt": {
+   "clase": "Mago, Estratega",
+   "duda": false
+  },
+  "p-gangrell": {
+   "clase": "Guerrero, Estratega, Ladrón",
+   "duda": true
+  },
+  "p-genny": {
+   "clase": "Boticaria, Clérigo",
+   "duda": false
+  },
+  "p-gilchris": {
+   "clase": "Comandante de guerra, Artillero",
+   "duda": false
+  },
+  "p-gilderoy": {
+   "clase": "Mercader, Herrero",
+   "duda": false
+  },
+  "p-giovanna": {
+   "clase": "Maga, Erudita, Herrera",
+   "duda": false
+  },
+  "p-glodell": {
+   "clase": "Mago, Cazador",
+   "duda": false
+  },
+  "p-goremand": {
+   "clase": "Bardo, Artillero",
+   "duda": false
+  },
+  "p-gray": {
+   "clase": "Aldeano",
+   "duda": false
+  },
+  "p-grey": {
+   "clase": "Artillero, Pícaro",
+   "duda": false
+  },
+  "p-grius": {
+   "clase": "Maestro guerra, Tanque",
+   "duda": false
+  },
+  "p-gronzo": {
+   "clase": "Aldeano",
+   "duda": false
+  },
+  "p-gunter": {
+   "clase": "Tanque, Estratega",
+   "duda": false
+  },
+  "p-gustadolph": {
+   "clase": "Estratega, Guerrero",
+   "duda": false
+  },
+  "p-hakuryuu": {
+   "clase": "Guerrero, Boticario",
+   "duda": false
+  },
+  "p-hammy": {
+   "clase": "Maga, Guerrera",
+   "duda": false
+  },
+  "p-harley": {
+   "clase": "Bardo, Mago",
+   "duda": false
+  },
+  "p-harth": {
+   "clase": "Arquero, Unidad aérea, Cazador",
+   "duda": false
+  },
+  "p-hays": {
+   "clase": "Tanque, Guerrero, Herrero",
+   "duda": false
+  },
+  "p-heath": {
+   "clase": "Mago, Guerrero, Clérigo, Curandero",
+   "duda": false
+  },
+  "p-herakles": {
+   "clase": "Guerrero, Tanque",
+   "duda": false
+  },
+  "p-heralda": {
+   "clase": "Artillera, Unidad aérea",
+   "duda": false
+  },
+  "p-hikari": {
+   "clase": "Guerrero",
+   "duda": false
+  },
+  "p-hilda": {
+   "clase": "Guerrera, Cocinera",
+   "duda": false
+  },
+  "p-hisame": {
+   "clase": "Guerrero, Herrero",
+   "duda": false
+  },
+  "p-hortensia": {
+   "clase": "Unidad aérea, Maga, Support negativo",
+   "duda": false
+  },
+  "p-hubert": {
+   "clase": "Mago, Estratega, Support negativo",
+   "duda": false
+  },
+  "p-ignatz": {
+   "clase": "Arquero, Mago, Cartógrafo",
+   "duda": false
+  },
+  "p-ignis": {
+   "clase": "Cocinero, Timonel, Guerrero",
+   "duda": false
+  },
+  "p-ingrid": {
+   "clase": "Unidad aérea, Guerrera",
+   "duda": false
+  },
+  "p-inyoni": {
+   "clase": "Cazadora, Arquera",
+   "duda": false
+  },
+  "p-iris": {
+   "clase": "Bailarina, Maga, Maestra",
+   "duda": false
+  },
+  "p-iskandar": {
+   "clase": "Comandante de guerra",
+   "duda": false
+  },
+  "p-isurd": {
+   "clase": "Estratega, Curandero",
+   "duda": false
+  },
+  "p-jade": {
+   "clase": "Guerrera, Estratega / Tanque, Bardo",
+   "duda": true
+  },
+  "p-jaspe": {
+   "clase": "Comandante de guerra, Mago, Guerrero",
+   "duda": false
+  },
+  "p-jean": {
+   "clase": "Aldeano",
+   "duda": false
+  },
+  "p-jeritza": {
+   "clase": "Guerrero",
+   "duda": false
+  },
+  "p-jessica": {
+   "clase": "Cocinera, Boticaria",
+   "duda": false
+  },
+  "p-jorn": {
+   "clase": "Guerrero, Cazador",
+   "duda": false
+  },
+  "p-judith": {
+   "clase": "Guerrera, Estratega",
+   "duda": false
+  },
+  "p-julio": {
+   "clase": "Estratega, Guerrero",
+   "duda": false
+  },
+  "p-juniper": {
+   "clase": "Cazadora, Arquera",
+   "duda": false
+  },
+  "p-kalderasha": {
+   "clase": "Bardo, Bailarín, Maestro",
+   "duda": false
+  },
+  "p-kallian": {
+   "clase": "Comandante de guerra, Estratega",
+   "duda": false
+  },
+  "p-karlach": {
+   "clase": "Guerrera, Tanque, Cocinera, Herrera",
+   "duda": false
+  },
+  "p-kassim": {
+   "clase": "Guerrero, Pícaro",
+   "duda": false
+  },
+  "p-kasumi": {
+   "clase": "Bailarina, Pícara",
+   "duda": false
+  },
+  "p-kellam": {
+   "clase": "Tanque, Pícaro",
+   "duda": false
+  },
+  "p-ken": {
+   "clase": "Guerrero, Sanador",
+   "duda": false
+  },
+  "p-kevin": {
+   "clase": "Guerrero, Cazador",
+   "duda": false
+  },
+  "p-kisara": {
+   "clase": "Timonel, Tanque, Herera",
+   "duda": false
+  },
+  "p-klife": {
+   "clase": "Guerrero, Mago",
+   "duda": false
+  },
+  "p-kouen": {
+   "clase": "Estratega, Comandante de guerra",
+   "duda": false
+  },
+  "p-krauser": {
+   "clase": "Guerrero, Mercader",
+   "duda": false
+  },
+  "p-kronya": {
+   "clase": "Pícara, Artillera",
+   "duda": false
+  },
+  "p-lanz": {
+   "clase": "Tanque, Herrero",
+   "duda": false
+  },
+  "p-lars": {
+   "clase": "Guerrero, Mago",
+   "duda": false
+  },
+  "p-leon-bastralle": {
+   "clase": "Guerrero",
+   "duda": false
+  },
+  "p-leonie": {
+   "clase": "Arquera, Guerrera, Maestra",
+   "duda": false
+  },
+  "p-leoxes": {
+   "clase": "Comandante de guerra",
+   "duda": false
+  },
+  "p-levan": {
+   "clase": "Erudito, Mago",
+   "duda": false
+  },
+  "p-libra": {
+   "clase": "Clérigo, Guerrero",
+   "duda": false
+  },
+  "p-linfan": {
+   "clase": "Totem fuego, Curandero",
+   "duda": false
+  },
+  "p-linhart": {
+   "clase": "Erudito, Mago, Clérigo",
+   "duda": false
+  },
+  "p-lionel": {
+   "clase": "Mercader, Support negativo",
+   "duda": false
+  },
+  "p-lirio": {
+   "clase": "Mago",
+   "duda": false
+  },
+  "p-lisa": {
+   "clase": "Maga, Clérigo",
+   "duda": true
+  },
+  "p-lon-ku": {
+   "clase": "Guerrero, Pícaro",
+   "duda": true
+  },
+  "p-lora": {
+   "clase": "Guerrera, Comandante de guerra",
+   "duda": false
+  },
+  "p-lorenz": {
+   "clase": "Guerrero, Mercader",
+   "duda": false
+  },
+  "p-louis": {
+   "clase": "Clérigo, Guerrero, Estratega",
+   "duda": false
+  },
+  "p-loveless": {
+   "clase": "Buceador, Cazador",
+   "duda": false
+  },
+  "p-luis": {
+   "clase": "Tanque, Bardo",
+   "duda": false
+  },
+  "p-lukas": {
+   "clase": "Tanque, Herrero",
+   "duda": false
+  },
+  "p-luna": {
+   "clase": "Maga, Sanadora, Erudita",
+   "duda": false
+  },
+  "p-lunafreya": {
+   "clase": "Erudita, Maga, Cocinera",
+   "duda": false
+  },
+  "p-lysithea": {
+   "clase": "Support negativa, Maga",
+   "duda": false
+  },
+  "p-magilou": {
+   "clase": "Maga, Barda",
+   "duda": false
+  },
+  "p-magus": {
+   "clase": "Mago, Aldeano",
+   "duda": false
+  },
+  "p-manuela": {
+   "clase": "Bardo, Maestro",
+   "duda": false
+  },
+  "p-marcelo": {
+   "clase": "Guerrero, Clérigo",
+   "duda": true
+  },
+  "p-marianne": {
+   "clase": "Clériga, Cazadora",
+   "duda": false
+  },
+  "p-mascara-de-hierro": {
+   "clase": "Aldeano",
+   "duda": false
+  },
+  "p-mathilda": {
+   "clase": "Guerrera, Comandante de guerra",
+   "duda": false
+  },
+  "p-maxwell": {
+   "clase": "Guerrero, Maestro",
+   "duda": false
+  },
+  "p-medea": {
+   "clase": "Montura",
+   "duda": false
+  },
+  "p-melia": {
+   "clase": "Maga, Support",
+   "duda": false
+  },
+  "p-mercedes": {
+   "clase": "Clérigo, Mago",
+   "duda": false
+  },
+  "p-mia": {
+   "clase": "Pícara, Artillera",
+   "duda": false
+  },
+  "p-michelle": {
+   "clase": "Buceadora, Cartógrafa",
+   "duda": false
+  },
+  "p-millard": {
+   "clase": "Clérigo, Bardo",
+   "duda": false
+  },
+  "p-milo": {
+   "clase": "Bailarina, Pícara",
+   "duda": false
+  },
+  "p-minthara": {
+   "clase": "Tanque, Estratega",
+   "duda": false
+  },
+  "p-mitsuru": {
+   "clase": "Maga, Guerrera, Support negativo",
+   "duda": false
+  },
+  "p-miyabi": {
+   "clase": "Curandera, Bailarina",
+   "duda": false
+  },
+  "p-monica": {
+   "clase": "Tanque, Estratega",
+   "duda": false
+  },
+  "p-montario": {
+   "clase": "Erudito, Mago, Maestro",
+   "duda": false
+  },
+  "p-morag": {
+   "clase": "Estratega, Guerrera",
+   "duda": false
+  },
+  "p-morffin": {
+   "clase": "Cocinero, Bailarín",
+   "duda": false
+  },
+  "p-morgana": {
+   "clase": "Pícaro, Cartógrafo",
+   "duda": false
+  },
+  "p-morion": {
+   "clase": "Guerrero, Comandante de guerra",
+   "duda": false
+  },
+  "p-motoha": {
+   "clase": "Pícara, Artillera",
+   "duda": false
+  },
+  "p-mycen": {
+   "clase": "Guerrero, Estratega, Comandante de guerra, Maestro",
+   "duda": false
+  },
+  "p-narr": {
+   "clase": "Cazador, Ladrón, Boticario",
+   "duda": false
+  },
+  "p-nathan": {
+   "clase": "Guerrero jinete, Comandante de guerra, Tanque",
+   "duda": false
+  },
+  "p-nelucce": {
+   "clase": "Pícaro, Mercader",
+   "duda": false
+  },
+  "p-nero": {
+   "clase": "Artillero, Guerrero, Timonel",
+   "duda": false
+  },
+  "p-newt": {
+   "clase": "Maga, Guerrera, Cocinera",
+   "duda": false
+  },
+  "p-nina": {
+   "clase": "Arquera, Ladrona",
+   "duda": false
+  },
+  "p-noctis": {
+   "clase": "Guerrero, Cazador",
+   "duda": false
+  },
+  "p-nomah": {
+   "clase": "Mago, Erudito",
+   "duda": false
+  },
+  "p-nowi": {
+   "clase": "Maga, Totem dragón",
+   "duda": false
+  },
+  "p-nyel": {
+   "clase": "Bardo, Erudito",
+   "duda": false
+  },
+  "p-oceana": {
+   "clase": "Maestro, Cartógrafo",
+   "duda": false
+  },
+  "p-olba": {
+   "clase": "Artillero, Pícaro, Guerrero",
+   "duda": false
+  },
+  "p-ophilia": {
+   "clase": "Clériga",
+   "duda": false
+  },
+  "p-origin": {
+   "clase": "Aldeano perfecto",
+   "duda": false
+  },
+  "p-orochi": {
+   "clase": "Maga, Erudita",
+   "duda": false
+  },
+  "p-osvald": {
+   "clase": "Mago, Erudito, Maestro",
+   "duda": false
+  },
+  "p-owain": {
+   "clase": "Guerrero, Buceador",
+   "duda": false
+  },
+  "p-pandoria": {
+   "clase": "Tótem eléctrico, Maga",
+   "duda": false
+  },
+  "p-pandreo": {
+   "clase": "Clérigo, Mago, Curandero",
+   "duda": false
+  },
+  "p-partitio": {
+   "clase": "Mercader, Boticario, Cocinero",
+   "duda": false
+  },
+  "p-peredir": {
+   "clase": "Erudito, Mago",
+   "duda": false
+  },
+  "p-petra": {
+   "clase": "Guerrera, Cazadora, Pícara",
+   "duda": false
+  },
+  "p-poppi": {
+   "clase": "Guerrera, Totem arena",
+   "duda": false
+  },
+  "p-prompto": {
+   "clase": "Bardo, Guerrero, Artillero",
+   "duda": false
+  },
+  "p-quahag": {
+   "clase": "Estratega, Comandante de guerra",
+   "duda": true
+  },
+  "p-randall": {
+   "clase": "Estratega, Guerrero",
+   "duda": false
+  },
+  "p-raphael": {
+   "clase": "Guerrero, Tanque, Cocinero",
+   "duda": false
+  },
+  "p-regal": {
+   "clase": "Erudito, Mercader, (guerrero)1",
+   "duda": false
+  },
+  "p-revali": {
+   "clase": "Arquero, Unidad aérea",
+   "duda": false
+  },
+  "p-rex": {
+   "clase": "Buceador, Guerrero",
+   "duda": false
+  },
+  "p-reyn": {
+   "clase": "Tanque, Herrero",
+   "duda": false
+  },
+  "p-reyna": {
+   "clase": "Unidad aérea, Arquera",
+   "duda": false
+  },
+  "p-richard": {
+   "clase": "Guerrero, Mercader",
+   "duda": false
+  },
+  "p-riki": {
+   "clase": "Cocinero, Support negativo",
+   "duda": false
+  },
+  "p-ringabel": {
+   "clase": "Aldeano",
+   "duda": false
+  },
+  "p-rinwell": {
+   "clase": "Maga, Erudita",
+   "duda": false
+  },
+  "p-rinyuu": {
+   "clase": "Clérigo, Arquera",
+   "duda": false
+  },
+  "p-rob": {
+   "clase": "Erudito, Mago, Maestro",
+   "duda": false
+  },
+  "p-roc": {
+   "clase": "Unidad aérea, Pícaro o mercader",
+   "duda": false
+  },
+  "p-rodrigue": {
+   "clase": "Estratega",
+   "duda": false
+  },
+  "p-rubi": {
+   "clase": "Bailarina, Cocinera, Guerrera",
+   "duda": false
+  },
+  "p-rudolph": {
+   "clase": "Cazador, Pícaro",
+   "duda": false
+  },
+  "p-ruger": {
+   "clase": "Guerrero, Cazador",
+   "duda": false
+  },
+  "p-ryoma": {
+   "clase": "Guerrero, Estratega",
+   "duda": false
+  },
+  "p-saber": {
+   "clase": "Guerrero, Pícaro",
+   "duda": false
+  },
+  "p-sanada": {
+   "clase": "Guerrero, Totem electricidad",
+   "duda": false
+  },
+  "p-saymon": {
+   "clase": "Estratega, Tanque",
+   "duda": false
+  },
+  "p-sephoria": {
+   "clase": "Estratega, Guerrera",
+   "duda": false
+  },
+  "p-serena": {
+   "clase": "Maga, Sanadora, Totem aire, Erudito",
+   "duda": false
+  },
+  "p-servando": {
+   "clase": "Bardo, Guerrero, Support positivo",
+   "duda": false
+  },
+  "p-severa": {
+   "clase": "Guerrera, Boticaria, Arquera",
+   "duda": false
+  },
+  "p-shamir": {
+   "clase": "Clérigo, Arquero",
+   "duda": false
+  },
+  "p-sharla": {
+   "clase": "Cocinera, Sanadora, Artillera, Cartógrafo",
+   "duda": false
+  },
+  "p-sharrkan": {
+   "clase": "Guerrero, Maestro",
+   "duda": false
+  },
+  "p-sheba": {
+   "clase": "Bardo, Mercader",
+   "duda": false
+  },
+  "p-shigure": {
+   "clase": "Unidad aérea, Clérigo",
+   "duda": false
+  },
+  "p-shinji": {
+   "clase": "Guerrero, Totem muerte, Tanque",
+   "duda": false
+  },
+  "p-sho": {
+   "clase": "Guerrero, Pícaro",
+   "duda": false
+  },
+  "p-silas": {
+   "clase": "Guerrero",
+   "duda": false
+  },
+  "p-silvio": {
+   "clase": "Mercader, Guerrero",
+   "duda": false
+  },
+  "p-sinbad": {
+   "clase": "Mercader, Guerrero",
+   "duda": false
+  },
+  "p-skull": {
+   "clase": "Guerrero, Timonel, Artillero",
+   "duda": false
+  },
+  "p-sojiro": {
+   "clase": "Cocinero, Boticario",
+   "duda": false
+  },
+  "p-soleil": {
+   "clase": "Guerrera, Bailarina",
+   "duda": false
+  },
+  "p-solon": {
+   "clase": "Mago, Estratega",
+   "duda": false
+  },
+  "p-sonia": {
+   "clase": "Estratega, Erudita",
+   "duda": false
+  },
+  "p-sorean": {
+   "clase": "Erudito, Estratega",
+   "duda": false
+  },
+  "p-spartos": {
+   "clase": "Guerrero, Comandante de guerra",
+   "duda": false
+  },
+  "p-sphintus": {
+   "clase": "Mago, Erudito",
+   "duda": false
+  },
+  "p-strohl": {
+   "clase": "Guerrero, Tanque",
+   "duda": true
+  },
+  "p-sylvain": {
+   "clase": "Guerrero, Comandante de guerra",
+   "duda": false
+  },
+  "p-tatiana": {
+   "clase": "Bailarina, Maga, Support positivo",
+   "duda": false
+  },
+  "p-tauro": {
+   "clase": "Erudito, Cartógrafo",
+   "duda": false
+  },
+  "p-teddie": {
+   "clase": "Tanque, Support negativo, Positivo",
+   "duda": false
+  },
+  "p-temenos": {
+   "clase": "Mago, Clérigo, Maestro, Curandero, Support negativo",
+   "duda": false
+  },
+  "p-timerra": {
+   "clase": "Bailarina, Guerrera",
+   "duda": false
+  },
+  "p-tora": {
+   "clase": "Herrero, Timonel",
+   "duda": false
+  },
+  "p-travis": {
+   "clase": "Artillero, Guerrero",
+   "duda": false
+  },
+  "p-tressa": {
+   "clase": "Mercader, Cartógrafa",
+   "duda": false
+  },
+  "p-trode": {
+   "clase": "Mago, Erudito",
+   "duda": false
+  },
+  "p-tytos": {
+   "clase": "Guerrero, Maestro, Herrero",
+   "duda": false
+  },
+  "p-valdi": {
+   "clase": "Herrero, Curandero",
+   "duda": false
+  },
+  "p-vandham": {
+   "clase": "Tanque, Herrero, Artillero",
+   "duda": false
+  },
+  "p-varkyn": {
+   "clase": "Erudito, Guerrero, Maestro",
+   "duda": false
+  },
+  "p-velvet": {
+   "clase": "Cazadora, Cocinera",
+   "duda": false
+  },
+  "p-veronica": {
+   "clase": "Maga, Totem fuego",
+   "duda": false
+  },
+  "p-vince": {
+   "clase": "Guerrero, Timonel",
+   "duda": false
+  },
+  "p-virion": {
+   "clase": "Mercader, Arquero",
+   "duda": false
+  },
+  "p-waver-velvet": {
+   "clase": "Erudito, Support positivo y/o negativo (en el futuro maestro)",
+   "duda": false
+  },
+  "p-wingate": {
+   "clase": "Ladrón, Cazador",
+   "duda": false
+  },
+  "p-wolf": {
+   "clase": "Artillero, Guerrero",
+   "duda": false
+  },
+  "p-xeno": {
+   "clase": "Guerrero, Comandante de guerra, Herrero",
+   "duda": false
+  },
+  "p-yamuraiha": {
+   "clase": "Maga, Erudita, Totem éter, Maestra",
+   "duda": false
+  },
+  "p-yan-long": {
+   "clase": "Clérigo, Totem madera",
+   "duda": false
+  },
+  "p-yarne": {
+   "clase": "Guerrero, Cazador",
+   "duda": false
+  },
+  "p-yeela": {
+   "clase": "Estratega, Curandera",
+   "duda": false
+  },
+  "p-yuan": {
+   "clase": "Pícaro, Estratega",
+   "duda": false
+  },
+  "p-yuga": {
+   "clase": "Mago",
+   "duda": false
+  },
+  "p-yugo": {
+   "clase": "Guerrero, Cocinero",
+   "duda": false
+  },
+  "p-yukiko": {
+   "clase": "Maga, Erudita",
+   "duda": false
+  },
+  "p-yumea": {
+   "clase": "Maga, Erudita, Estratega",
+   "duda": false
+  },
+  "p-yusuke": {
+   "clase": "Bardo, Estratega, Guerrero",
+   "duda": false
+  },
+  "p-yuta": {
+   "clase": "Comandante de guerra, Estratega",
+   "duda": false
+  },
+  "p-yuzu": {
+   "clase": "Guerrera, Herrera",
+   "duda": false
+  },
+  "p-zainab": {
+   "clase": "Guerrera, Pícara",
+   "duda": true
+  },
+  "p-zeke": {
+   "clase": "Guerrero",
+   "duda": false
+  },
+  "p-zelkov": {
+   "clase": "Pícaro, Cazador",
+   "duda": false
+  },
+  "p-zenobia": {
+   "clase": "Unidad aérea, Guerrera",
+   "duda": false
+  },
+  "p-zeon": {
+   "clase": "Tanque, Guerrero, Comandante de guerra",
+   "duda": false
+  },
+  "p-zephia": {
+   "clase": "Unidad aérea, Support negativo, Maga",
+   "duda": false
+  },
+  "p-zephyr": {
+   "clase": "Maestro, Guerrero",
+   "duda": false
+  },
+  "p-zoik": {
+   "clase": "Guerrero, Comandante de guerra",
+   "duda": false
+  }
+ },
+ "revisar": [
+  {
+   "persona": "p-alfin",
+   "detalle": "en el documento se llama «Alfyn»; se ha emparejado por parecido de nombre."
+  },
+  {
+   "persona": "p-anette",
+   "detalle": "en el documento se llama «Annette»; se ha emparejado por parecido de nombre."
+  },
+  {
+   "persona": "p-anna",
+   "detalle": "el documento trae varias clases: «Mercader, Cocinera» (Fe Awakening); «Pícara, Cartógrafa» (Triangle Strategy)"
+  },
+  {
+   "persona": "p-artemina",
+   "detalle": "su retrato es de otro juego (xeno1) que la línea del documento («Magi»): puede ser otra persona con el mismo nombre."
+  },
+  {
+   "persona": "p-benedict",
+   "detalle": "su retrato es de otro juego (fe) que la línea del documento («Triangle Strategy»): puede ser otra persona con el mismo nombre."
+  },
+  {
+   "persona": "p-chrome",
+   "detalle": "en el documento se llama «Chrom»; se ha emparejado por parecido de nombre."
+  },
+  {
+   "persona": "p-erdhart",
+   "detalle": "en el documento se llama «Erhardt»; se ha emparejado por parecido de nombre."
+  },
+  {
+   "persona": "p-gangrell",
+   "detalle": "en el documento se llama «Gangrel»; se ha emparejado por parecido de nombre."
+  },
+  {
+   "persona": "p-jade",
+   "detalle": "el documento trae varias clases: «Guerrera, Estratega» (Dragon Quest Xi); «Tanque, Bardo» (Fe Engage)"
+  },
+  {
+   "persona": "p-lisa",
+   "detalle": "en el documento se llama «Lissa»; se ha emparejado por parecido de nombre."
+  },
+  {
+   "persona": "p-lon-ku",
+   "detalle": "en el documento se llama «Lon Qu»; se ha emparejado por parecido de nombre."
+  },
+  {
+   "persona": "p-marcelo",
+   "detalle": "en el documento se llama «Marcello»; se ha emparejado por parecido de nombre."
+  },
+  {
+   "persona": "p-quahag",
+   "detalle": "en el documento se llama «Quahaug»; se ha emparejado por parecido de nombre."
+  },
+  {
+   "persona": "p-strohl",
+   "detalle": "en el documento se llama «Strhol»; se ha emparejado por parecido de nombre."
+  },
+  {
+   "persona": "p-zainab",
+   "detalle": "en el documento se llama «Zaynab»; se ha emparejado por parecido de nombre."
+  },
+  {
+   "persona": "p-adenine",
+   "detalle": "los apuntes dicen «Tótem de aire, maestra de magia e historia (nº 5.5); bibliotecaria de Garreg March» y el documento de clases «Totem aire, Erudita, Maestra»."
+  },
+  {
+   "persona": "p-donnel",
+   "detalle": "los apuntes dicen «Cocinero (nº 10), aldeano de Ylisse sur (amigo)» y el documento de clases «Aldeano»."
+  },
+  {
+   "persona": "p-hikari",
+   "detalle": "los apuntes dicen «Samurái (?)» y el documento de clases «Guerrero»."
+  },
+  {
+   "persona": "p-waver-velvet",
+   "detalle": "los apuntes dicen «Mago; de Astladam» y el documento de clases «Erudito, Support positivo y/o negativo (en el futuro maestro)»."
+  }
+ ]
+}

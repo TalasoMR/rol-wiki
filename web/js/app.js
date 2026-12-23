@@ -203,7 +203,7 @@ function vistaFicha(id) {
   let h = '<div class="perg"><div class="ficha-cab">';
   if (esPers) h += e.retrato ? '<img class="retrato" src="' + esc(e.retrato) + '" alt="' + esc(nom(e)) + '">' : '<div class="retrato-vacio" title="Sin retrato en el Drive">' + (ICONO[e.tipo]) + '</div>';
   if (e.tipo === 'arma') h += Iconos.casilla(e.icono, null, 'ico-grande');
-  h += '<div class="info"><h1>' + esc(nom(e)) + ' ' + lap(e.m.nom) + '</h1>' + chipTipo(Tipos.clase(e)) +
+  h += '<div class="info"><h1>' + esc(nom(e)) + ' ' + lap(e.m.nom) + '</h1>' + (e.clase ? '<p class="clase-rol">⚔ ' + esc(Clases.texto(e)) + '</p>' : '') + chipTipo(Tipos.clase(e)) +
     (Correcciones.esEditor() ? ' <span class="quitar-ficha">Ficha entera ' + lap(e.m.ficha) + '</span>' : '');
   if (e.alias && e.alias.length) h += '<p class="migas"><b>También:</b> ' + e.alias.map(esc).join(', ') + ' ' + lap(e.m.alias) + '</p>';
   if (e.tipo === 'grupo') h += '<p class="migas">' + (e.ruta || []).map(esc).join(' › ') + '</p>';
@@ -257,7 +257,7 @@ function vistaFicha(id) {
 function vistaPersonajes() {
   function nodo(n, nivel) {
     if (n.tipo === 'persona') {
-      return '<div class="persona"><a href="#/ficha/' + n.id + '">' + avatar(D.ent[n.id], 'sm') + '<span>' + esc(nom(n)) + '</span></a>' + lap(n.m) + '</div>';
+      return '<div class="persona"><a href="#/ficha/' + n.id + '">' + avatar(D.ent[n.id], 'sm') + '<span>' + esc(nom(n)) + (D.ent[n.id] && D.ent[n.id].clase ? '<small class="menu-clase">' + esc(Clases.texto(D.ent[n.id])) + '</small>' : '') + '</span></a>' + lap(n.m) + '</div>';
     }
     const personas = contar(n);
     const cab = n.id ? '<a class="ver" href="#/ficha/' + n.id + '">ver ficha</a>' : '';
@@ -447,7 +447,7 @@ function vistaContradicciones() {
   const C = D.contr || {items: []};
   const items = C.items || [];
   const apuntes = items.filter(x => x.origen === 'apuntes'), muertes = items.filter(x => x.origen === 'muerte');
-  const armas = items.filter(x => x.origen === 'arma'), drive = items.filter(x => !['apuntes', 'muerte', 'arma'].includes(x.origen));
+  const armas = items.filter(x => x.origen === 'arma'), clases = items.filter(x => x.origen === 'clase'), drive = items.filter(x => !['apuntes', 'muerte', 'arma', 'clase'].includes(x.origen));
   const campoRev = (c, f) => enlazar(c[f] || '') + (c.campos[f] ? ' ' + lap(Object.assign({}, c.campos[f], {e: c.m.e + ' › ' + f})) : '');
   const listaRev = (titulo, l) => '<div class="perg"><h2>' + titulo + '</h2>' + (l.length ? '<ul>' + l.map(c => '<li>' + (c.dato ? '<b>' + enlazar(c.dato) + '.</b> ' : '') + campoRev(c, 'detalle') + ' <span class="estado-rev">' + lap(c.m) + '</span></li>').join('') + '</ul>' : '<p class="vacio">Ninguna.</p>') + '</div>';
   let h = '<h1 class="titulo-pag">Contradicciones por revisar</h1>' +
@@ -455,7 +455,7 @@ function vistaContradicciones() {
   h += '<div class="perg"><h2>Entre apuntes</h2>' + (apuntes.length ? '<div class="tabla-scroll"><table class="contr"><thead><tr><th>#</th><th>Dato</th><th>Yo</th><th>Amigo</th></tr></thead><tbody>' +
     apuntes.map(c => '<tr><td>' + esc(c.n) + ' ' + lap(c.m) + '</td><td>' + campoRev(c, 'dato') + '</td><td>' + campoRev(c, 'yo') + '</td><td>' + campoRev(c, 'amigo') + '</td></tr>').join('') +
     '</tbody></table></div>' : '<p class="vacio">Ninguna.</p>') + (C.nota ? '<p class="migas">' + esc(C.nota.replace(/\*\*/g, '')) + '</p>' : '') + '</div>';
-  h += listaRev('Muertes dudosas', muertes) + listaRev('Armas legendarias', armas) + listaRev('Emparejamientos y clasificación (Drive frente a apuntes)', drive);
+  h += listaRev('Muertes dudosas', muertes) + listaRev('Armas legendarias', armas) + listaRev('Clases de los personajes', clases) + listaRev('Emparejamientos y clasificación (Drive frente a apuntes)', drive);
   if (D.avisos.length) h = h.replace('</p>', '</p><div class="perg aviso-corr"><h2>Los apuntes han cambiado algo que corregisteis</h2><p>Se muestra lo nuevo. Revisadlo y, si hace falta, volved a corregirlo.</p><ul>' +
     D.avisos.map(a => '<li><b>' + esc(a.etiqueta) + '</b>: ' + (a.op === 'tipo' || a.op === 'pert' ? 'puesto a mano como «' + esc(a.nuevo) + '»; se mantiene, pero ahora: ' + esc(a.ahora) + '.</li>' : (a.op === 'ocultar' ? 'lo teníais oculto' : 'lo habíais corregido a «' + esc(a.nuevo) + '»') + (a.ahora ? '. Ahora dice: «' + esc(a.ahora) + '»' : '') + '.</li>')).join('') + '</ul></div>');
   if (D.resueltas.length) h += '<div class="perg"><details><summary><b>Resueltas (' + D.resueltas.length + ')</b></summary><ul>' + D.resueltas.map(c => '<li><b>' + esc(c.dato || '') + '</b>' + (c.nota ? ' — ' + esc(c.nota) : '') + '</li>').join('') + '</ul></details></div>';
@@ -578,13 +578,15 @@ function montar() {
   const deTipo = Tipos.aplicar(D, CRUDO.tipos.concat(Correcciones.tipos().filter(c => !(c.fecha < fijado.get(c.id)))));
   /* y después, quién pertenece a qué (correcciones «pert~») */
   const dePert = Pertenencia.aplicar(D, Correcciones.pertenencias(), {fueraDelMenu: Correcciones.fueraDelMenu});
-  C.avisos = (C.avisos || []).concat(deTipo, dePert); D.avisos = C.avisos;
+  const deClase = Clases.aplicar(D, CRUDO.clases, Correcciones.clases());
+  if (D.contr) D.contr = Object.assign({}, D.contr, {items: (D.contr.items || []).concat(deClase.items)});
+  C.avisos = (C.avisos || []).concat(deTipo, dePert, deClase.avisos); D.avisos = C.avisos;
   try { D.avisos = C.avisos.concat(ArbolUI.avisos()); } catch (e) { console.warn(e); }
   const docs = Object.values(D.ent).map(e => ({
     id: e.id, nombre: e.nombre, alias: e.alias || [], tipo: e.tipo, resumen: e.resumen, retrato: e.retrato,
-    clasificacion: e.clasificacion, ruta: e.ruta, origen: e.origen, fecha: e.fecha,
+    clasificacion: e.clasificacion, clase: e.clase, claseDuda: e.claseDuda, ruta: e.ruta, origen: e.origen, fecha: e.fecha,
     _n: norm(e.nombre.replace(/\(\?\)/, '')), _a: (e.alias || []).map(norm).join(' '),
-    _l: norm(lugarTxt(e)), _r: norm(e.resumen || ''), _d: norm(Object.values(e.datos || {}).join(' ')).slice(0, 1500)
+    _l: norm(lugarTxt(e)), _r: norm(e.resumen || ''), _d: norm((e.clase || '') + ' ' + Object.values(e.datos || {}).join(' ')).slice(0, 1500)
   }));
   const fuse = new Fuse(docs, {keys: [{name: '_n', weight: 5}, {name: '_a', weight: 3}, {name: '_l', weight: 1.2}, {name: '_r', weight: 1}, {name: '_d', weight: 0.6}],
     threshold: 0.32, ignoreLocation: true, minMatchCharLength: 2, includeScore: true});
@@ -620,7 +622,9 @@ async function inicio() {
     try { historia = await cargar('historia.json'); } catch (e) { /* sin historia */ }
     let tipos = [];
     try { tipos = (await cargar('tipos.json')).cambios || []; } catch (e) { /* sin cambios de tipo fijos */ }
-    CRUDO = {ent: ent.entidades, menu, arboles: arb, contr, historia, meta: D.meta, tipos};
+    let clases = null;
+    try { clases = await cargar('clases.json'); } catch (e) { /* sin clases */ }
+    CRUDO = {ent: ent.entidades, menu, arboles: arb, contr, historia, meta: D.meta, tipos, clases};
     const f = D.meta.actualizado ? new Date(D.meta.actualizado + 'T12:00:00').toLocaleDateString('es-ES', {day: 'numeric', month: 'long', year: 'numeric'}) : '—';
     document.getElementById('actualizado').innerHTML = 'Última actualización: <b>' + esc(f) + '</b>';
     document.getElementById('pie-fecha').textContent = 'Última actualización: ' + f;
