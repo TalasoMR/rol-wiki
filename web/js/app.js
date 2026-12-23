@@ -531,14 +531,14 @@ function ruta() {
   if (activo) activo.parentNode.scrollLeft = activo.offsetLeft - activo.parentNode.offsetLeft - 40;
   Editables.salir();
   Correcciones.limpiarLapices();
-  $app.classList.toggle('ancho', ['inventarios', 'tripulaciones', 'mapa', 'casino', 'tablero'].includes(r));
+  $app.classList.toggle('ancho', ['inventarios', 'tripulaciones', 'mapa', 'casino', 'tablero', 'apuntes'].includes(r));
   switch (r) {
     case '': case 'buscar': return vistaBuscar(arg);
     case 'ficha': return vistaFicha(arg);
     case 'historia': return vistaHistoria();
     case 'personajes': return vistaPersonajes();
     case 'armas': return vistaArmas();
-    case 'inventarios': case 'tripulaciones': case 'casino': case 'tablero': case 'correcciones': return Editables.abrir(r, arg);
+    case 'inventarios': case 'tripulaciones': case 'casino': case 'tablero': case 'apuntes': case 'correcciones': return Editables.abrir(r, arg);
     case 'creditos': return vistaCreditos();
     case 'mapa': return vistaMapa();
     case 'arboles': return vistaArboles(arg);
@@ -564,7 +564,7 @@ function montar() {
   D.docs = docs;
   prepararEnlaces();
 }
-const DE_EDITABLES = /^#\/(inventarios|tripulaciones|casino|tablero|correcciones)/;
+const DE_EDITABLES = /^#\/(inventarios|tripulaciones|casino|tablero|apuntes|correcciones)/;
 /* tras un cambio (propio o de otra persona) o al iniciar sesión: repintar sin perder el sitio */
 function refrescar() {
   if (!CRUDO) return;

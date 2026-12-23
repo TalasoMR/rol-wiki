@@ -6,7 +6,7 @@ const VER = '13.5.1', CDN = 'https://www.gstatic.com/firebasejs/' + VER + '/';
 const INVENTARIOS = [['talaso', 'Talaso'], ['dasu', 'Dasu'], ['dago', 'Dago'], ['jassy', 'Jassy']];
 const TRIPULACIONES = [['talaso', 'Revolucionarios de las Sombras'], ['dasu', 'Reino de Cuernoburgo'],
   ['dago', 'Sonrisa Dorada'], ['jassy', 'Tripulación del Sol']];
-const COLECCIONES = ['inventarios', 'objetos', 'tripulaciones', 'personajes', 'tablero', 'fichas', 'correcciones', 'barcos', 'astillero'];
+const COLECCIONES = ['inventarios', 'objetos', 'tripulaciones', 'personajes', 'tablero', 'fichas', 'correcciones', 'barcos', 'astillero', 'apuntes', 'apuntes_carpetas'];
 const BASICAS = ['inventarios', 'objetos', 'tripulaciones', 'personajes'];   // las que traen las copias antiguas
 const PLANTILLA = () => ({
   cols: [{id: 'c1', n: 'Valor'}, {id: 'c2', n: 'Bonus'}, {id: 'c3', n: 'Total'}],
@@ -163,6 +163,10 @@ async function exportar() {
   if (!COLECCIONES.every(c => S.listas.has(c))) return aviso('Aún se están cargando los datos.');
   const copia = {version: 1, fecha: new Date().toISOString()};
   for (const c of COLECCIONES) copia[c] = Object.fromEntries(S.datos[c]);
+  try {       // los apuntes llevan también sus cambios sin compactar y su historial de versiones
+    for (const id of S.datos.apuntes.keys()) for (const sub of ['cambios', 'versiones'])
+      copia.apuntes[id]['_' + sub] = Object.fromEntries((await F.getDocs(F.collection(db, 'apuntes', id, sub))).docs.map(d => [d.id, d.data()]));
+  } catch (e) { return fallo(e); }
   try {       // el historial de apuestas va entero, no solo las 50 que se ven
     for (const c of S.editor ? ['apuestas', 'registro'] : ['apuestas']) copia[c] = Object.fromEntries((await F.getDocs(F.collection(db, c))).docs.map(d => [d.id, d.data()]));
   } catch (e) { return fallo(e); }
@@ -179,11 +183,19 @@ async function importar(archivo) {
     const incluidas = COLECCIONES.concat('apuestas', 'registro').filter(c => c in copia);
     if (copia.version !== 1 || !BASICAS.every(c => c in copia) || !incluidas.every(c => esObjeto(copia[c]) && Object.entries(copia[c]).every(([id, d]) => esObjeto(d) && !id.includes('/'))))
       return aviso('Ese archivo no es una copia de seguridad de esta web.');
-    if (!confirm('Importar la copia del ' + String(copia.fecha || '?').slice(0, 10) + ' SUSTITUYE todos los inventarios, tripulaciones, barcos, astillero, tablero y correcciones actuales, también para los demás. ¿Seguro?')) return;
+    if (!confirm('Importar la copia del ' + String(copia.fecha || '?').slice(0, 10) + ' SUSTITUYE todos los inventarios, tripulaciones, barcos, astillero, tablero, apuntes y correcciones actuales, también para los demás. ¿Seguro?')) return;
     const ops = [];
     for (const c of incluidas) {       // lo que la copia no trae (copias antiguas) se deja como está
       const actuales = c === 'apuestas' || c === 'registro' ? (await F.getDocs(F.collection(db, c))).docs.map(d => d.id) : [...S.datos[c].keys()];
-      for (const [id, d] of Object.entries(copia[c])) ops.push(b => b.set(ref(c, id), d));
+      for (const [id, d0] of Object.entries(copia[c])) {
+        const d = Object.fromEntries(Object.entries(d0).filter(([k]) => k !== '_cambios' && k !== '_versiones'));
+        ops.push(b => b.set(ref(c, id), d));
+        if (c === 'apuntes') for (const sub of ['cambios', 'versiones']) {
+          if (!d0['_' + sub]) continue;
+          for (const [sid, sd] of Object.entries(d0['_' + sub])) ops.push(b => b.set(F.doc(db, 'apuntes', id, sub, sid), sd));
+          if (S.datos.apuntes.has(id)) for (const x of (await F.getDocs(F.collection(db, 'apuntes', id, sub))).docs) if (!(x.id in d0['_' + sub])) ops.push(b => b.delete(x.ref));
+        }
+      }
       for (const id of actuales) if (!(id in copia[c])) ops.push(b => b.delete(ref(c, id)));
     }
     for (let i = 0; i < ops.length; i += 400) {
@@ -879,7 +891,7 @@ async function abrir(tipo, arg) {
   }
   if (location.hash !== hash) return;      // se ha cambiado de página mientras conectaba
   vista = tipo === 'inventarios' ? vistaInventarios($app, arg) : tipo === 'casino' ? window.Casino.vista($app, nucleo)
-    : tipo === 'tablero' ? window.Tablero.vista($app, nucleo) : tipo === 'correcciones' ? window.Correcciones.vista($app, nucleo) : vistaTripulaciones($app, arg);
+    : tipo === 'tablero' ? window.Tablero.vista($app, nucleo) : tipo === 'apuntes' ? window.Apuntes.vista($app, nucleo) : tipo === 'correcciones' ? window.Correcciones.vista($app, nucleo) : vistaTripulaciones($app, arg);
   vista.pintar();
 }
 window.addEventListener('pagehide', () => pendientes.forEach(f => f()));
