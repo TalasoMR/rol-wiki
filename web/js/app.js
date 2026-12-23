@@ -169,48 +169,9 @@ function hacerClicables(div) {
 }
 
 /* ---------- vistas ---------- */
-function vistaBuscar(q0) {
-  const total = Object.values(D.ent);
-  const conteo = t => total.filter(e => e.tipo === t).length;
-  $app.innerHTML =
-    '<section class="hero"><h1>Crónicas de la partida</h1>' +
-    '<p>Busca cualquier personaje, reino, tripulación, dios, lugar, objeto, arma o suceso de nuestros apuntes. Admite nombres a medias y faltas de ortografía.</p>' +
-    '<div class="caja-busca"><input id="q" type="search" placeholder="Ej.: Talaso, Sierpe Negra, Octagonia…" autocomplete="off" autofocus></div>' +
-    '<div class="filtros" id="filtros"></div></section>' +
-    '<div id="res"></div>';
-  const inp = document.getElementById('q'); inp.value = q0 || '';
-  let filtro = 'todos';
-  const tiposDisp = ['todos', 'personaje', 'grupo', 'dios', 'lugar', 'objeto', 'arma', 'suceso'].filter(t => t === 'todos' || conteo(t) > 0);
-  const fil = document.getElementById('filtros');
-  fil.innerHTML = tiposDisp.map(t => '<button data-t="' + t + '" class="' + (t === filtro ? 'on' : '') + '">' + (t === 'todos' ? 'Todo' : PLURAL[t]) + '</button>').join('');
-  fil.onclick = ev => {
-    const b = ev.target.closest('button'); if (!b) return;
-    filtro = b.dataset.t; fil.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); pintar();
-  };
-  function tarjeta(e) {
-    return '<a class="res" href="#/ficha/' + e.id + '">' + avatar(e) + '<div class="txt"><h3>' + esc(nom(e)) + '</h3>' +
-      chipTipo(e.tipo) + (lugarTxt(e) ? '<span class="chip">' + esc(lugarTxt(e).split(' · ')[0]) + '</span>' : '') +
-      (e.resumen ? '<p>' + esc(e.resumen) + '</p>' : '') + '</div></a>';
-  }
-  function pintar() {
-    const q = inp.value.trim();
-    const cont = document.getElementById('res');
-    if (!q) {
-      cont.innerHTML = '<div class="stats">' +
-        [['personaje', 'personajes'], ['grupo', 'grupos'], ['dios', 'dioses'], ['lugar', 'lugares'], ['objeto', 'objetos'], ['arma', 'armas legendarias'], ['suceso', 'sucesos']]
-          .filter(([t]) => conteo(t)).map(([t, n]) => '<div class="stat"><b>' + conteo(t) + '</b>' + n + '</div>').join('') + '</div>' +
-        '<div class="perg"><h2>Por dónde empezar</h2><p><a href="#/historia">📖 La historia hasta ahora</a> · <a href="#/personajes">🧭 Menú de personajes y facciones</a> · <a href="#/mapa">🗺️ El mapa del mundo</a> · <a href="#/arboles">🌳 Árboles genealógicos</a></p></div>';
-      return;
-    }
-    let r = FUSE.search(norm(q), {limit: 80}).map(x => x.item);
-    if (filtro !== 'todos') r = r.filter(e => e.tipo === filtro);
-    cont.innerHTML = r.length ? '<div class="resultados">' + r.map(tarjeta).join('') + '</div>'
-      : '<p class="vacio">Nada con «' + esc(q) + '» en los apuntes. Prueba con otra grafía o con parte del nombre.</p>';
-  }
-  inp.addEventListener('input', () => { history.replaceState(null, '', q_hash(inp.value)); pintar(); });
-  pintar();
+function vistaBuscar(r, arg) {
+  Indice.vista($app, {D, esc, norm, nom, avatar, chipTipo, lugarTxt, PLURAL, fuse: FUSE, historia: CRUDO.historia}, r, arg);
 }
-const q_hash = v => v.trim() ? '#/buscar/' + encodeURIComponent(v.trim()) : '#/';
 
 function filaDatos(k, v, id, m) { return '<tr><th>' + esc(k) + '</th><td>' + enlazar(v, id) + ' ' + lap(m) + '</td></tr>'; }
 
@@ -543,15 +504,16 @@ function ruta() {
   const [r, ...resto] = h.split('/');
   const arg = resto.join('/');
   document.querySelectorAll('#menu a').forEach(a => a.classList.toggle('activo',
-    a.dataset.ruta === (r === '' || r === 'buscar' ? 'buscar' : r === 'ficha' ? '' : r)));
+    a.dataset.ruta === (r === '' || r === 'buscar' || r === 'indice' ? 'buscar' : r === 'ficha' ? '' : r)));
   window.scrollTo(0, 0);
   const activo = document.querySelector('#menu a.activo');
   if (activo) activo.parentNode.scrollLeft = activo.offsetLeft - activo.parentNode.offsetLeft - 40;
   Editables.salir();
+  Indice.salir();
   Correcciones.limpiarLapices();
   $app.classList.toggle('ancho', ['inventarios', 'tripulaciones', 'mapa', 'casino', 'tablero', 'apuntes'].includes(r));
   switch (r) {
-    case '': case 'buscar': return vistaBuscar(arg);
+    case '': case 'buscar': case 'indice': return vistaBuscar(r, arg);
     case 'ficha': return vistaFicha(arg);
     case 'historia': return vistaHistoria();
     case 'personajes': return vistaPersonajes();
@@ -561,7 +523,7 @@ function ruta() {
     case 'mapa': return vistaMapa();
     case 'arboles': return vistaArboles(arg);
     case 'contradicciones': return vistaContradicciones();
-    default: return vistaBuscar('');
+    default: return vistaBuscar('', '');
   }
 }
 

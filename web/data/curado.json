@@ -459,6 +459,7 @@
   {
    "nombre": "Torneo de la Rama Iris",
    "alias": [],
+   "arco": "c1-torneo",
    "fecha": "7-feb",
    "fuente": "amigo",
    "resumen": "En Octagonia, en parejas aleatorias con máscaras, presentado por Batlin. La final fue Jassy y Dago contra Tala y Lirio; ganó el Equipo Burbuja. Después Jassy y Dago combatieron 1 contra 1 por la Rama Iris y ganó Dago.",
@@ -477,6 +478,7 @@
    "alias": [
     "Gomage"
    ],
+   "arco": "c3-acciones-lirio",
    "fecha": "Cap 3 de Lirio",
    "fuente": "yo + amigo",
    "resumen": "Evento en Lumiere: aparece una figura gigantesca que pinta y la gente se convierte en polvo (Sophie, una de ellas). Lirio va a la expedición para derrotar a la pintora, que representa a Arsene; Yuga los ataca con bombas de pintura.",
@@ -510,6 +512,8 @@
    "alias": [
     "Destrucción de Garreg March"
    ],
+   "arco": "c2-guerra",
+   "arco_orden": 2,
    "fecha": "4-junio",
    "fuente": "amigo",
    "resumen": "Edelgard ataca como Emperador de Fuego; la clase de Águilas Negras y el Caballero Sanguinario se unen al imperio, Talaso y los suyos se alían con ellos, y Dago y Dasu se unen a Faerghus. Rhea resulta ser Seiros y, convertida en dragón, destruye su isla. El maremoto dispersa a todos: Talaso a Altena, Dasu a Nohr, Dago a Hoshido y Jassy a Brodia.",
@@ -524,6 +528,8 @@
   {
    "nombre": "Ejecución de Talaso en Galópolis",
    "alias": [],
+   "arco": "c3-acciones-tala",
+   "arco_orden": 2,
    "fecha": "Acciones del Cap 3",
    "fuente": "yo + amigo",
    "resumen": "Tras robar en la tienda de armas de Octagonia lo pilla la Marina y lo llevan a ejecutar a Galópolis, con unos 300 marines, el almirante Dohalim y Klife. Adenine, con magia de viento, le consigue la llave; Talaso usa y despierta su fragmento, libera a Lirio y huyen por los callejones subterráneos hasta el puerto, donde espera Tauro. Juanito muere al intentar quitar las cadenas.",
@@ -540,6 +546,7 @@
   {
    "nombre": "Secuestro de Aedelgard",
    "alias": [],
+   "arco": "c2-enbarr",
    "fecha": "3-junio",
    "fuente": "yo + amigo",
    "resumen": "Durante el espectáculo del bufón de las mil máscaras en Enbarr raptan a la princesa Aedelgard (sin querer también a Magus). Fue un secuestro por un pago, con Falco y Adenine. Edelgard convence a su padre y se declara emperatriz.",
@@ -555,6 +562,8 @@
   {
    "nombre": "Fusión de Byleth con Sothis",
    "alias": [],
+   "arco": "c2-guerra",
+   "arco_orden": 1,
    "fecha": "3-4 junio",
    "fuente": "yo + amigo",
    "resumen": "En la pelea de Remire Kronya, que había poseído a Mónica, mata a Alois y meten a Byleth en un portal: se fusiona con una niña de pelo verde (Sothis) y le queda un color de pelo como el de Flayn o Rhea. Rhea lo manda al trono de la sabiduría.",
@@ -572,6 +581,7 @@
    "alias": [
     "Campeonato de Zenobia"
    ],
+   "arco": "c3-inicio",
    "fecha": "21-julio a 14-sep",
    "fuente": "yo + amigo",
    "resumen": "Reto en el que se cumple cualquier deseo, al que acuden las cuatro tripulaciones. En las puertas de piedra unos remolinos las dispersan y mezclan. Dago muere en la prueba del Gigante; el grupo de Dasu supera la de los cerdos y pierde a Skull en la del barco; el de Talaso pierde a Ansia Oscura y Servando en el laberinto del minotauro; unos piratas matan a Jassy (?). León Bastralle es el nuevo fragmento de la fuerza y Zenobia se une a la tripulación de Talaso.",
@@ -590,6 +600,8 @@
    "alias": [
     "Prueba de los antiguos"
    ],
+   "arco": "c3-entida",
+   "arco_orden": 2,
    "fecha": "7-sep",
    "fuente": "yo + amigo",
    "resumen": "Melia pasa la prueba de los antiguos en la sala de los espejos y llega a una cámara con un diario; allí su madre avisa de Yumea, cuya hermana es Benedikta, el fragmento del viento. La coronan con una corona que es la máscara que intentó matarlos. Talaso recibe 10.000 de oro de recompensa.",
@@ -604,6 +616,8 @@
   {
    "nombre": "Muerte de Dago",
    "alias": [],
+   "arco": "c3-pruebas",
+   "arco_orden": 1,
    "fecha": "14-sep",
    "fuente": "amigo",
    "resumen": "En la prueba del Gigante Dago intenta matarlo y acaba muriendo. Tras su muerte los rosé se han relevado y ya no se los mata, solo se los esclaviza. Alibaba toma la capitanía de la Sonrisa Dorada y deciden intentar revivirlo.",
@@ -617,6 +631,7 @@
   {
    "nombre": "Muerte de Bóreas",
    "alias": [],
+   "arco": "c3-orni",
    "fecha": "Cap 3",
    "fuente": "yo + amigo",
    "resumen": "Al derrotar al pájaro gigante del Poblado Orni, en la caída Bóreas no puede venir por su peso y muere. Gronzo se va a buscar a su padre y Revali se une a la tripulación de Talaso.",
@@ -630,6 +645,8 @@
   {
    "nombre": "Muertes de Ansia Oscura, Servando y Skull",
    "alias": [],
+   "arco": "c3-pruebas",
+   "arco_orden": 2,
    "fecha": "14-sep",
    "fuente": "yo + amigo",
    "resumen": "El minotauro mata a Ansia Oscura; Servando no llega a la salida; la bestia del barco elige a Skull. En su última prueba Talaso habla con Arsene y elige que Ringabel viva y que Servando y Ansia Oscura mueran definitivamente.",
@@ -645,6 +662,7 @@
   {
    "nombre": "Revuelta de Alibaba en Galópolis",
    "alias": [],
+   "arco": "c3-acciones-dago",
    "fecha": "Acciones del Cap 3",
    "fuente": "amigo",
    "resumen": "Alibaba marcha con su rebelión (los bandidos Aluha) al centro de la ciudad. Sharrkan lo enfrenta y pierde; Kouen, emperador del Imperio Rem, manda a Judal, y Dago y Servando son derrotados por un monstruo hasta que llegan Jassy, Linfan y Juniper.",
@@ -661,6 +679,8 @@
   {
    "nombre": "Compra de Galópolis por el Imperio Rem",
    "alias": [],
+   "arco": "sec-jassy",
+   "arco_orden": 1,
    "fecha": "Entre Caps 2 y 3",
    "fuente": "yo + amigo",
    "resumen": "El Imperio Rem ha comprado Galópolis; toda la actividad económica pertenece a Hoshido (amigo).",
@@ -673,6 +693,7 @@
   {
    "nombre": "Asesinatos en Lumenwald y Canalsobre",
    "alias": [],
+   "arco": "c3-acciones-dasu",
    "fecha": "Cap 2",
    "fuente": "amigo",
    "resumen": "Matan al Abad Francisco (lobo) en Lumenwald; en Canalsobre se repite un asesinato igual (Giovanna, con las mismas marcas mágicas). Témenos lo relaciona con un libro sobre el asesinato de una tripulación ficticia; la siguiente víctima sería la bailarina Rubi. Regal es vencido y Addam se salva.",
@@ -688,6 +709,8 @@
   {
    "nombre": "Fiesta e incendio de la Iglesia de Ignea",
    "alias": [],
+   "arco": "sec-jassy",
+   "arco_orden": 2,
    "fecha": "Cap 2",
    "fuente": "amigo",
    "resumen": "Echan a Pandreo de su iglesia y Jassy y los suyos, junto a Talaso y los suyos, le montan una fiesta. Shigure se suicida, llega la Marina y la iglesia se incendia por culpa de Linfan. Huyen tras vencer al goron Darunia, consiguen trajes contra el fuego y Pandreo se une a ellos.",
@@ -702,6 +725,8 @@
   {
    "nombre": "Boda de Donnel y Bernadetta",
    "alias": [],
+   "arco": "c3-acciones-tala",
+   "arco_orden": 1,
    "fecha": "Cap 3",
    "fuente": "yo + amigo",
    "resumen": "Talaso convence a Bernadetta de casarse con Donnel; la boda se celebra en Adrestia.",
@@ -715,6 +740,8 @@
   {
    "nombre": "Nacimiento de Shez y Sindria",
    "alias": [],
+   "arco": "c3-entida",
+   "arco_orden": 1,
    "fecha": "7-sep",
    "fuente": "yo + amigo",
    "resumen": "Dorothea rompe aguas en Éntida y Eunie los acoge en su casa. Nacen mellizos, un niño (Shez) y una niña (Sindria). Dorothea no sabe si el padre es Talaso o Lorenz (amigo).",
@@ -729,6 +756,7 @@
   {
    "nombre": "Caída de Brisia",
    "alias": [],
+   "arco": "c2-mundo",
    "fecha": "Entre Caps 2 y 3",
    "fuente": "yo + amigo",
    "resumen": "Hamil trabaja con Belladona y conquistan Brisia, matando a mucha gente, incluida la familia real salvo Lis (cuyo paradero se desconoce).",
