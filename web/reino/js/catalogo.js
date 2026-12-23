@@ -1,15 +1,36 @@
-/* Edificios disponibles (fase 1): medidas en casillas. Sin DOM: también lo usa el generador. */
+/* Catálogo de edificios: medidas en casillas y habitantes por nivel. Sin DOM: también lo usa el generador. Los precios están en ../costes.js */
+export const CATEGORIAS = ['Defensa', 'Viviendas', 'Gobierno', 'Servicios', 'Comercio', 'Producción'];
+const e = (nombre, cat, w, h, mas) => Object.assign({nombre, cat, w, h}, mas || {});
 export const EDIFICIOS = {
-  casa_real:  {nombre: 'Casa real', cat: 'Gobierno', w: 6, h: 6, desc: 'La casa principal del reino.'},
-  casa_p:     {nombre: 'Casa pequeña', cat: 'Viviendas', w: 2, h: 2, hab: 4},
-  casa_m:     {nombre: 'Casa mediana', cat: 'Viviendas', w: 3, h: 3, hab: 6},
-  taberna:    {nombre: 'Taberna', cat: 'Servicios', w: 4, h: 3},
-  posada:     {nombre: 'Posada', cat: 'Servicios', w: 4, h: 4},
-  pozo:       {nombre: 'Pozo', cat: 'Servicios', w: 1, h: 1},
-  tienda:     {nombre: 'Tienda', cat: 'Comercio', w: 3, h: 3},
-  herreria:   {nombre: 'Herrería', cat: 'Comercio', w: 3, h: 3},
-  empalizada: {nombre: 'Empalizada', cat: 'Defensa', w: 1, h: 1, muro: true},
-  puerta:     {nombre: 'Puerta', cat: 'Defensa', w: 1, h: 1, muro: true},
-  torre:      {nombre: 'Torre vigía', cat: 'Defensa', w: 2, h: 2}
+  valla: e('Valla', 'Defensa', 1, 1, {muro: true}),
+  empalizada: e('Empalizada', 'Defensa', 1, 1, {muro: true}),
+  muralla: e('Muralla', 'Defensa', 1, 1, {muro: true}),
+  puerta: e('Puerta', 'Defensa', 1, 1, {muro: true}),
+  torre: e('Torre vigía', 'Defensa', 2, 2),
+  torre_arq: e('Torre de arqueros', 'Defensa', 2, 2),
+  casa_p: e('Casa pequeña', 'Viviendas', 2, 2, {hab: [4, 5, 6, 7, 8]}),
+  casa_m: e('Casa mediana', 'Viviendas', 3, 3, {hab: [6, 8, 10, 12, 14]}),
+  casa_g: e('Casa grande', 'Viviendas', 4, 3, {hab: [10, 13, 16, 20, 24]}),
+  casa_real: e('Casa real', 'Gobierno', 6, 6, {unico: true, desc: 'La casa principal del reino. Su nivel marca el máximo de los demás.'}),
+  cuartel: e('Cuartel', 'Gobierno', 5, 4),
+  carcel: e('Cárcel', 'Gobierno', 4, 3),
+  hospital: e('Hospital', 'Servicios', 5, 4),
+  posada: e('Posada', 'Servicios', 4, 4),
+  taberna: e('Taberna', 'Servicios', 4, 3),
+  templo: e('Templo', 'Servicios', 4, 5),
+  pozo: e('Pozo', 'Servicios', 1, 1),
+  establo: e('Establo', 'Servicios', 5, 3),
+  tienda: e('Tienda', 'Comercio', 3, 3),
+  herreria: e('Herrería', 'Comercio', 3, 3),
+  armeria: e('Armería', 'Comercio', 3, 3),
+  mercado: e('Mercado', 'Comercio', 5, 5),
+  panaderia: e('Panadería', 'Comercio', 3, 3),
+  alquimista: e('Alquimista', 'Comercio', 3, 3),
+  sastre: e('Sastre', 'Comercio', 3, 3),
+  granja: e('Granja', 'Producción', 6, 5),
+  molino: e('Molino', 'Producción', 3, 3),
+  aserradero: e('Aserradero', 'Producción', 5, 4),
+  mina: e('Mina', 'Producción', 4, 4)
 };
-export const medidas = (t, g) => { const e = EDIFICIOS[t]; return g % 2 ? [e.h, e.w] : [e.w, e.h]; };
+export const NIVEL_MAX = 5;
+export const medidas = (t, g) => { const x = EDIFICIOS[t]; return g % 2 ? [x.h, x.w] : [x.w, x.h]; };

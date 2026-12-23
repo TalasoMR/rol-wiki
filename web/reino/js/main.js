@@ -1,7 +1,9 @@
 /* Constructor del reino: escena, herramientas, deshacer/rehacer y guardado. */
 import * as THREE from 'three';
 import {N, V, ESCALON, SUELOS, ADORNOS, AGUA, CAMINO, NT, vacio, pegar, alturaEn} from './mundo.js';
-import {EDIFICIOS, medidas} from './catalogo.js';
+import {EDIFICIOS, CATEGORIAS, NIVEL_MAX, medidas} from './catalogo.js';
+import {COSTES, REEMBOLSO} from '../costes.js';
+import {miniatura} from './miniaturas.js';
 import {geoEdificio} from './modelos.js';
 import {crearTerreno} from './terreno.js';
 import {crearCamara, gestos} from './camara.js';
@@ -16,6 +18,16 @@ const nuevoId = () => 'e' + Date.now().toString(36) + Math.random().toString(36)
 const mapa = vacio();
 let edificios = {};
 const editor = () => datos.sesion.editor;
+/* ---- oro ---- */
+let oro = null, enObra = [], historial = null, dejarHistorial = null, verHistorial = false;
+const disponible = () => (oro || 0) + enObra.reduce((a, o) => a + o.oro, 0);
+const num = n => Number(n).toLocaleString('es-ES');
+const coste = (t, nivel) => (COSTES[t] || [])[nivel - 1] || 0;
+const reembolso = e => Math.floor((e.inv || 0) * REEMBOLSO);
+const nivelReal = () => Math.max(1, ...Object.values(edificios).filter(e => e.t === 'casa_real').map(e => e.nivel || 1));
+const firma = e => e ? JSON.stringify([e.t, e.i, e.j, e.g, e.nivel || 1, e.inv || 0]) : '';
+const faltaOro = c => c > disponible() ? 'Te faltan ' + num(c - disponible()) + ' de oro.' : '';
+function pintaOro() { $('#oro').hidden = oro === null; $('#oro b').textContent = num(disponible()); }
 
 /* ================= escena ================= */
 const lienzo = $('#lienzo');
@@ -53,8 +65,8 @@ function montaEdificios() {
   const pon = (modelo, id, x, y, z, giro, largo) => { if (!piezas.has(modelo)) piezas.set(modelo, []); piezas.get(modelo).push({id, x, y, z, giro, largo: largo || 1}); };
   for (const [id, e] of Object.entries(edificios)) {
     if (!EDIFICIOS[e.t]) continue;
-    const [w, h] = medidas(e.t, e.g), x = e.i + w / 2, z = e.j + h / 2, y = alturaEn(mapa, x, z);
-    if (!EDIFICIOS[e.t].muro) { pon(e.t, id, x, y, z, -e.g * Math.PI / 2); continue; }
+    const [w, h] = medidas(e.t, e.g), x = e.i + w / 2, z = e.j + h / 2, y = alturaEn(mapa, x, z), n = e.nivel || 1;
+    if (!EDIFICIOS[e.t].muro) { pon(e.t + '|' + n, id, x, y, z, -e.g * Math.PI / 2); continue; }
     /* también en diagonal (si no hay ya un camino en ángulo recto), para seguir bordes irregulares */
     const vecinos = [[1, 0], [0, -1], [-1, 0], [0, 1], [1, -1], [-1, -1], [-1, 1], [1, 1]]
       .filter(([a, b]) => esMuro(e.i + a, e.j + b) && !(a && b && (esMuro(e.i + a, e.j) || esMuro(e.i, e.j + b))));
@@ -62,15 +74,16 @@ function montaEdificios() {
       /* la hoja va en la dirección en que corre la muralla */
       const v = vecinos[0], otro = vecinos.find(w => w !== v && v && (w[0] * v[0] + w[1] * v[1]) < 0) || v;
       const dx = v ? v[0] - (otro === v ? 0 : otro[0]) : 0, dz = v ? v[1] - (otro === v ? 0 : otro[1]) : 0;
-      pon('puerta', id, x, y, z, v ? Math.atan2(-dz, dx) : -e.g * Math.PI / 2);
+      pon('puerta|' + n + '|hoja', id, x, y, z, v ? Math.atan2(-dz, dx) : -e.g * Math.PI / 2);
     } else {
-      pon('poste', id, x, y, z, 0);
-      for (const [a, b] of vecinos) pon('tramo', id, x, y, z, Math.atan2(-b, a), Math.hypot(a, b));
+      pon(e.t + '|' + n + '|poste', id, x, y, z, 0);
+      for (const [a, b] of vecinos) pon(e.t + '|' + n + '|tramo', id, x, y, z, Math.atan2(-b, a), Math.hypot(a, b));
     }
   }
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(), EJE = new THREE.Vector3(0, 1, 0);
   for (const [modelo, lista] of piezas) {
-    const malla = new THREE.InstancedMesh(geoEdificio(modelo), terreno.material, lista.length);
+    const [t, n, parte] = modelo.split('|');
+    const malla = new THREE.InstancedMesh(geoEdificio(t, +n, parte), terreno.material, lista.length);
     lista.forEach((p, k) => malla.setMatrixAt(k, M.compose(P.set(p.x, p.y, p.z), Q.setFromAxisAngle(EJE, p.giro), S.set(p.largo, 1, 1))));
     malla.castShadow = malla.receiveShadow = true; malla.userData.ids = lista.map(p => p.id);
     malla.computeBoundingSphere(); grupoEd.add(malla);
@@ -128,7 +141,7 @@ function noCabe(t, i, j, g, salvo) {
 let deshacer = [], rehacer = [], trazo = null;
 let pendientes = [], cola = Promise.resolve(), enVuelo = 0;
 const estado = (t, malo) => { const e = $('#estado'); e.textContent = t; e.classList.toggle('malo', !!malo); if (t && !malo) { clearTimeout(estado.t); estado.t = setTimeout(() => { e.textContent = ''; }, 3500); } };
-const vaciaTrazo = () => ({terreno: new Map(), edificios: {}});
+const vaciaTrazo = () => ({terreno: new Map(), edificios: {}, oro: 0});
 function celda(k, i, v) {                 // cambia una casilla o vértice y lo apunta en el trazo
   const antes = mapa[k][i];
   if (antes === v) return;
@@ -157,28 +170,60 @@ function guardar(terrenoCambios, edificiosCambios) {
     cola = cola.then(() => datos.guardarTerreno(lote)).then(() => { pendientes.splice(pendientes.indexOf(lote), 1); hecho(); }, e => { pendientes.splice(pendientes.indexOf(lote), 1); enVuelo--; fallo(e); });
   }
 }
-function cerrarTrazo() {
+const MENSAJE = {'sin-oro': 'No hay oro suficiente.', cambiado: 'Otro editor ha cambiado ese edificio; no se ha hecho.', 'permission-denied': 'No tienes permiso.', 'sin-reino': 'El reino aún no está guardado; recarga la página.'};
+/* obra con oro: se ve al momento y se deshace en pantalla si el servidor la rechaza */
+function obrar(cambios, delta, registro, alFallar) {
+  const o = {cambios, oro: delta};
+  enObra.push(o); enVuelo++; pintaOro(); estado('Guardando…');
+  cola = cola.then(() => datos.operar(cambios, delta, registro)).then(() => {
+    enObra.splice(enObra.indexOf(o), 1); pintaOro();
+    if (--enVuelo === 0) estado('Guardado ✓');
+  }, e => {
+    enObra.splice(enObra.indexOf(o), 1); enVuelo--;
+    for (const [id, [antes, despues]] of Object.entries(cambios)) if (firma(edificios[id]) === firma(despues)) { if (antes) edificios[id] = antes; else delete edificios[id]; }
+    indexar(); sucio = edSucios = true; pintaOro(); if (alFallar) alFallar(); pintaPanel(); pintaBotones();
+    estado(e.code === 'sin-oro' ? 'Faltan ' + num(e.faltan) + ' de oro.' : MENSAJE[e.code] || 'No se ha podido: ' + (e.code || e.message), true);
+  });
+}
+/* cierra el gesto en curso; con `registro` es una obra que mueve oro (trazo.oro) y queda en el historial */
+function cerrarTrazo(registro) {
   const t = trazo; trazo = null;
   if (!t || (!t.terreno.size && !Object.keys(t.edificios).length)) return;
   const lista = [...t.terreno.values()].filter(c => c[2] !== c[3]);
-  deshacer.push({terreno: lista, edificios: t.edificios}); if (deshacer.length > 60) deshacer.shift();
+  const paso = {terreno: lista, edificios: t.edificios, oro: t.oro, registro};
+  deshacer.push(paso); if (deshacer.length > 60) deshacer.shift();
   rehacer = [];
-  guardar(lista.map(c => [c[0], c[1], c[3]]), Object.fromEntries(Object.entries(t.edificios).map(([id, v]) => [id, v[1]])));
+  if (registro) obrar(t.edificios, t.oro, registro, () => { const k = deshacer.indexOf(paso); if (k >= 0) deshacer.splice(k, 1); });
+  else guardar(lista.map(c => [c[0], c[1], c[3]]), Object.fromEntries(Object.entries(t.edificios).map(([id, v]) => [id, v[1]])));
   mini.cambiado(); pintaBotones();
+}
+/* descarta el gesto en curso sin guardarlo */
+function anularTrazo() {
+  const t = trazo; trazo = null;
+  if (!t) return;
+  for (const [id, [antes]] of Object.entries(t.edificios)) { if (antes) edificios[id] = antes; else delete edificios[id]; }
+  indexar(); sucio = edSucios = true;
 }
 function aplicarPaso(de, a, haciaAtras) {
   if (!editor() || !de.length) return;
-  const p = de.pop(); a.push(p);
+  const p = de[de.length - 1], delta = haciaAtras ? -p.oro : p.oro;
+  if (Object.entries(p.edificios).some(([id, [antes, despues]]) => firma(edificios[id]) !== firma(haciaAtras ? despues : antes))) {
+    de.pop(); pintaBotones(); return estado('Ese edificio ha cambiado desde entonces; no se puede.', true);
+  }
+  if (p.registro && delta < 0 && faltaOro(-delta)) return estado(faltaOro(-delta), true);
+  de.pop(); a.push(p);
   trazo = vaciaTrazo();
   for (const c of p.terreno) celda(c[0], c[1], haciaAtras ? c[2] : c[3]);
   for (const [id, v] of Object.entries(p.edificios)) ponEdificio(id, haciaAtras ? v[0] : v[1]);
   const t = trazo; trazo = null;
-  guardar([...t.terreno.values()].map(c => [c[0], c[1], c[3]]), Object.fromEntries(Object.entries(t.edificios).map(([id, v]) => [id, v[1]])));
+  if (p.registro) obrar(t.edificios, delta, {...p.registro, accion: haciaAtras ? 'deshacer' : 'rehacer', de: p.registro.accion}, () => { const k = a.indexOf(p); if (k >= 0) a.splice(k, 1); });
+  else guardar([...t.terreno.values()].map(c => [c[0], c[1], c[3]]), Object.fromEntries(Object.entries(t.edificios).map(([id, v]) => [id, v[1]])));
   soltar(); mini.cambiado(); pintaBotones();
 }
 
 /* ================= herramientas ================= */
-let modo = 'ver', sel = null, colocando = null, giroNuevo = 0, arrastre = null;
+let modo = 'ver', sel = null, colocando = null, giroNuevo = 0, arrastre = null, obra = null;
+let categoria = '', busqueda = '';
 let pincel = {accion: 'subir', radio: 3, suelo: CAMINO, adorno: 1}, golpeando = null, puntoPincel = null, alturaPlana = 0;
 const rayo = new THREE.Raycaster(), NDC = new THREE.Vector2();
 function apunta(e) {
@@ -200,7 +245,7 @@ const esquina = (t, g, p) => { const [w, h] = medidas(t, g); return [Math.round(
 function verFantasma(t, i, j, g, salvo) {
   const motivo = noCabe(t, i, j, g, salvo), [w, h] = medidas(t, g);
   if (i < 0 || j < 0 || i + w > N || j + h > N) { fantasma.visible = huella.visible = false; return motivo; }
-  fantasma.geometry = geoEdificio(t === 'empalizada' ? 'poste' : t);
+  fantasma.geometry = geoEdificio(t, salvo ? edificios[salvo].nivel : 1, EDIFICIOS[t].muro ? (t === 'puerta' ? 'hoja' : 'poste') : '');
   fantasma.position.set(i + w / 2, alturaEn(mapa, i + w / 2, j + h / 2) + 0.06, j + h / 2); fantasma.rotation.y = -g * Math.PI / 2; fantasma.visible = true;
   ponMarca(huella, i, j, w, h); huella.material.color.set(motivo ? '#ff5b4a' : '#4fe06a');
   sucio = true;
@@ -208,16 +253,65 @@ function verFantasma(t, i, j, g, salvo) {
 }
 const sinFantasma = () => { fantasma.visible = huella.visible = false; sucio = true; };
 
-function construir(p) {
-  const t = colocando, [i, j] = esquina(t, giroNuevo, p), motivo = noCabe(t, i, j, giroNuevo);
-  if (motivo) { verFantasma(t, i, j, giroNuevo); if (!EDIFICIOS[t].muro) estado(motivo, true); return; }
-  estado('');
-  const propio = !trazo;
-  if (propio) trazo = vaciaTrazo();
-  ponEdificio(nuevoId(), {t, i, j, g: giroNuevo, nivel: 1, nombre: EDIFICIOS[t].nombre, desc: ''});
-  if (propio) cerrarTrazo();
-  sinFantasma();
+/* los muros se levantan casilla a casilla mientras se arrastra (y se cobran juntos al soltar) */
+function levantar(p) {
+  const t = colocando, [i, j] = esquina(t, giroNuevo, p);
+  if (noCabe(t, i, j, giroNuevo)) return;
+  if (!trazo) trazo = vaciaTrazo();
+  const c = coste(t, 1);
+  if (c > disponible() + trazo.oro) return estado('Te faltan ' + num(c - disponible() - trazo.oro) + ' de oro para otro tramo.', true);
+  trazo.oro -= c;
+  ponEdificio(nuevoId(), {t, i, j, g: giroNuevo, nivel: 1, nombre: EDIFICIOS[t].nombre, desc: '', inv: c});
+  estado(Object.keys(trazo.edificios).length + ' × ' + num(c) + ' = ' + num(-trazo.oro) + ' de oro');
 }
+function cobrarMuro() {
+  if (!trazo) return;
+  const n = Object.keys(trazo.edificios).length, total = -trazo.oro;
+  if (!n) { trazo = null; return; }
+  if (!confirm('¿Levantar ' + n + ' tramo' + (n > 1 ? 's' : '') + ' de ' + EDIFICIOS[colocando].nombre.toLowerCase() + ' por ' + num(total) + ' de oro?')) return anularTrazo();
+  cerrarTrazo({accion: 'construir', edificio: EDIFICIOS[colocando].nombre + (n > 1 ? ' × ' + n : ''), nivel: 1});
+}
+/* los demás edificios: se colocan, se ve el precio y se confirma */
+function situar(p) {
+  const [i, j] = esquina(colocando, giroNuevo, p);
+  obra = {i, j, motivo: verFantasma(colocando, i, j, giroNuevo)};
+}
+function motivoObra() {
+  if (!obra) return 'Toca donde quieras ponerlo.';
+  return obra.motivo || faltaOro(coste(colocando, 1));
+}
+function confirmarObra() {
+  if (!colocando || !obra) return;
+  obra.motivo = noCabe(colocando, obra.i, obra.j, giroNuevo);
+  const motivo = motivoObra();
+  if (motivo) return estado(motivo, true);
+  const t = colocando, c = coste(t, 1);
+  trazo = vaciaTrazo(); trazo.oro = -c;
+  ponEdificio(nuevoId(), {t, i: obra.i, j: obra.j, g: giroNuevo, nivel: 1, nombre: EDIFICIOS[t].nombre, desc: '', inv: c});
+  cerrarTrazo({accion: 'construir', edificio: EDIFICIOS[t].nombre, nivel: 1});
+  obra = null; sinFantasma();
+  if (EDIFICIOS[t].unico) colocando = null;
+  pintaPanel();
+}
+/* por qué no se puede subir de nivel (o '') */
+function topeMejora(e) {
+  const n = e.nivel || 1;
+  if (n >= NIVEL_MAX) return 'Ya está al nivel máximo.';
+  if (e.t !== 'casa_real' && n >= nivelReal()) return 'Antes hay que mejorar la casa real (está en el nivel ' + nivelReal() + ').';
+  return faltaOro(coste(e.t, n + 1));
+}
+function mejorar(ids) {
+  const e = edificios[ids[0]];
+  if (!e || !editor() || topeMejora(e)) return;
+  const n = (e.nivel || 1) + 1, c = coste(e.t, n), total = c * ids.length;
+  if (faltaOro(total)) return estado(faltaOro(total), true);
+  const que = ids.length > 1 ? EDIFICIOS[e.t].nombre + ' × ' + ids.length : e.nombre;
+  if (!confirm('¿Mejorar ' + que + ' al nivel ' + n + ' por ' + num(total) + ' de oro?')) return;
+  trazo = vaciaTrazo(); trazo.oro = -total;
+  for (const id of ids) ponEdificio(id, {...edificios[id], nivel: n, inv: (edificios[id].inv || 0) + c});
+  cerrarTrazo({accion: 'mejorar', edificio: que, nivel: n}); pintaPanel();
+}
+const iguales = e => Object.keys(edificios).filter(k => edificios[k].t === e.t && (edificios[k].nivel || 1) === (e.nivel || 1));
 
 /* una pasada del pincel en el punto p */
 function golpe(p) {
@@ -268,9 +362,9 @@ function seleccionar(id) {
   if (!id) seleccion.visible = false;
   pintaPanel(); sucio = true;
 }
-function soltar() { colocando = null; arrastre = null; sinFantasma(); seleccionar(null); }
+function soltar() { colocando = null; arrastre = null; obra = null; verHistorial = false; sinFantasma(); seleccionar(null); }
 function girarSel() {
-  if (colocando) { giroNuevo = (giroNuevo + 1) % 4; sucio = true; if (puntoPincel) verFantasma(colocando, ...esquina(colocando, giroNuevo, puntoPincel), giroNuevo); return; }
+  if (colocando) { giroNuevo = (giroNuevo + 1) % 4; sucio = true; if (obra) { obra.motivo = verFantasma(colocando, obra.i, obra.j, giroNuevo); pintaPanel(); } return; }
   const e = edificios[sel];
   if (!e || !editor()) return;
   const g = (e.g + 1) % 4, [w, h] = medidas(e.t, e.g), [W, H] = medidas(e.t, g);
@@ -280,8 +374,11 @@ function girarSel() {
 }
 function quitarSel() {
   const e = edificios[sel];
-  if (!e || !editor() || !confirm('¿Derribar «' + e.nombre + '»?')) return;
-  trazo = vaciaTrazo(); ponEdificio(sel, null); cerrarTrazo(); seleccionar(null);
+  if (!e || !editor()) return;
+  if (e.t === 'casa_real') return estado('La casa real no se puede derribar.', true);
+  const r = reembolso(e);
+  if (!confirm('¿Derribar «' + e.nombre + '»? ' + (r ? 'Se recuperan ' + num(r) + ' de oro.' : 'No se recupera oro (no se pagó con el oro del reino).'))) return;
+  trazo = vaciaTrazo(); trazo.oro = r; ponEdificio(sel, null); cerrarTrazo({accion: r ? 'vender' : 'derribar', edificio: e.nombre, nivel: e.nivel || 1}); seleccionar(null);
 }
 
 const herramienta = {
@@ -301,7 +398,7 @@ const herramienta = {
       const p = celdaBajo(e);
       if (!p) return false;
       puntoPincel = p;
-      if (EDIFICIOS[colocando].muro) { trazo = vaciaTrazo(); construir(p); } else verFantasma(colocando, ...esquina(colocando, giroNuevo, p), giroNuevo);
+      if (EDIFICIOS[colocando].muro) { trazo = null; levantar(p); } else situar(p);
       return true;
     }
     if (modo === 'construir' && sel && edificioBajo(e) === sel) { arrastre = {id: sel, motivo: '', i: null}; return true; }
@@ -318,7 +415,7 @@ const herramienta = {
     }
     puntoPincel = p;
     if (modo === 'terreno') verPincel(p);
-    else if (colocando) { if (EDIFICIOS[colocando].muro) construir(p); else verFantasma(colocando, ...esquina(colocando, giroNuevo, p), giroNuevo); }
+    else if (colocando) { if (EDIFICIOS[colocando].muro) levantar(p); else situar(p); }
   },
   soltar(e) {
     clearInterval(golpeando); golpeando = null;
@@ -329,16 +426,17 @@ const herramienta = {
       if (a.motivo) return estado(a.motivo, true);
       trazo = vaciaTrazo(); ponEdificio(a.id, {...x, i: a.i, j: a.j}); cerrarTrazo(); pintaPanel(); return;
     }
-    if (colocando) { if (EDIFICIOS[colocando].muro) { cerrarTrazo(); sinFantasma(); } else if (puntoPincel) construir(puntoPincel); }
+    if (colocando) { if (EDIFICIOS[colocando].muro) { cobrarMuro(); sinFantasma(); } else pintaPanel(); }
   },
   cancelar() {                          // llega un segundo dedo: se descarta lo que no se haya soltado
-    clearInterval(golpeando); golpeando = null; arrastre = null; sinFantasma(); pincelMarca.visible = false; cerrarTrazo();
+    clearInterval(golpeando); golpeando = null; arrastre = null; sinFantasma(); pincelMarca.visible = false;
+    if (colocando && EDIFICIOS[colocando].muro) anularTrazo(); else cerrarTrazo();
   },
   toque(e) { if (mapaListo && modo !== 'terreno') seleccionar(edificioBajo(e)); },
   pasar(e) {
     if (!editor() || !mapaListo || e.pointerType !== 'mouse') return;
     if (modo === 'terreno') { puntoPincel = celdaBajo(e); verPincel(puntoPincel); }
-    else if (modo === 'construir' && colocando) { puntoPincel = celdaBajo(e); if (puntoPincel) verFantasma(colocando, ...esquina(colocando, giroNuevo, puntoPincel), giroNuevo); }
+    else if (modo === 'construir' && colocando && !obra) { puntoPincel = celdaBajo(e); if (puntoPincel) verFantasma(colocando, ...esquina(colocando, giroNuevo, puntoPincel), giroNuevo); }
   }
 };
 gestos(lienzo, cam, herramienta);
@@ -351,13 +449,37 @@ function pintaBotones() {
   for (const b of document.querySelectorAll('[data-modo]')) b.classList.toggle('on', b.dataset.modo === modo);
 }
 function ficha() {
-  const e = edificios[sel], c = EDIFICIOS[e.t], [w, h] = medidas(e.t, e.g);
+  const e = edificios[sel], c = EDIFICIOS[e.t], [w, h] = medidas(e.t, e.g), n = e.nivel || 1;
   let out = '<div class="cab"><h2>' + esc(e.nombre) + '</h2><button type="button" class="x" data-a="cerrar" aria-label="Cerrar">✕</button></div>' +
-    '<p class="chico">' + esc(c.nombre) + ' · ' + esc(c.cat) + ' · nivel ' + (e.nivel || 1) + ' · ' + w + '×' + h + (c.hab ? ' · ' + c.hab + ' habitantes' : '') + '</p>';
-  if (editor()) out += '<label>Nombre<input id="f-nombre" maxlength="60" value="' + esc(e.nombre) + '"></label><label>Descripción<textarea id="f-desc" rows="3" maxlength="800">' + esc(e.desc) + '</textarea></label>' +
-    '<p class="chico">Para moverlo, activa «Construir» y arrástralo.</p><div class="fila"><button type="button" data-a="mover">✥ Mover</button><button type="button" data-a="girar">↻ Girar</button><button type="button" class="rojo" data-a="derribar">🗑 Derribar</button></div>';
-  else out += '<p>' + (esc(e.desc) || '<span class="chico">Sin descripción.</span>') + '</p>';
+    '<p class="chico">' + esc(c.nombre) + ' · ' + esc(c.cat) + ' · <b>nivel ' + n + '</b> de ' + NIVEL_MAX + ' · ' + w + '×' + h + (c.hab ? ' · ' + c.hab[n - 1] + ' habitantes' : '') + '</p>';
+  if (!editor()) return out + '<p>' + (esc(e.desc) || '<span class="chico">Sin descripción.</span>') + '</p>';
+  if (n < NIVEL_MAX) {
+    const tope = topeMejora(e), precio = coste(e.t, n + 1);
+    out += '<div class="mejora"><img src="' + miniatura(e.t, n + 1) + '" alt=""><div><button type="button" data-a="mejorar"' + (tope ? ' disabled' : '') + '>⬆ Nivel ' + (n + 1) + ' · ' + num(precio) + ' 🪙</button>';
+    const todos = c.muro ? iguales(e) : [];
+    if (todos.length > 1) out += '<button type="button" data-a="mejorar-todos"' + (tope || faltaOro(precio * todos.length) ? ' disabled' : '') + '>Los ' + todos.length + ' tramos · ' + num(precio * todos.length) + ' 🪙</button>';
+    out += (tope ? '<p class="chico aviso">' + esc(tope) + '</p>' : '') + (c.hab ? '<p class="chico">Pasaría a ' + c.hab[n] + ' habitantes.</p>' : '') + '</div></div>';
+  } else out += '<p class="chico">Nivel máximo.</p>';
+  out += '<label>Nombre<input id="f-nombre" maxlength="60" value="' + esc(e.nombre) + '"></label><label>Descripción<textarea id="f-desc" rows="2" maxlength="800">' + esc(e.desc) + '</textarea></label>' +
+    '<div class="fila"><button type="button" data-a="mover">✥ Mover</button><button type="button" data-a="girar">↻ Girar</button>' +
+    (e.t === 'casa_real' ? '' : '<button type="button" class="rojo" data-a="derribar">🗑 Derribar' + (reembolso(e) ? ' · +' + num(reembolso(e)) + ' 🪙' : '') + '</button>') + '</div>';
   return out;
+}
+const plano = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function tarjetas() {
+  const q = plano(busqueda.trim());
+  const lista = Object.entries(EDIFICIOS).filter(([, x]) => (!categoria || x.cat === categoria) && (!q || plano(x.nombre + ' ' + x.cat).includes(q)));
+  return lista.map(([k, x]) => {
+    const c = coste(k, 1), hecho = x.unico && Object.values(edificios).some(e => e.t === k), falta = faltaOro(c);
+    return '<button type="button" class="obra' + (falta || hecho ? ' no' : '') + '" data-t="' + k + '"' + (hecho ? ' disabled' : '') + '><img src="' + miniatura(k, 1) + '" alt=""><b>' + x.nombre + '</b><small>' + x.w + '×' + x.h + (x.hab ? ' · ' + x.hab[0] + ' hab.' : '') + '</small>' +
+      '<small class="precio">' + (hecho ? 'Ya la tenéis' : num(c) + ' 🪙' + (falta ? ' · faltan ' + num(c - disponible()) : '')) + '</small></button>';
+  }).join('') || '<p class="chico">Nada con ese nombre.</p>';
+}
+const VERBO = {construir: 'construyó', mejorar: 'mejoró', vender: 'vendió', derribar: 'derribó', deshacer: 'deshizo', rehacer: 'rehízo'};
+function panelHistorial() {
+  return '<div class="cab"><h2>Historial de obras</h2><button type="button" class="x" data-a="cerrar" aria-label="Cerrar">✕</button></div>' +
+    (historial === null ? '<p class="chico">Cargando…</p>' : historial.length ? '<ul class="hist">' + historial.map(h => '<li><span><b>' + esc(h.quien || 'Alguien') + '</b> ' + (VERBO[h.accion] || esc(h.accion)) + (h.de ? ' (' + esc(h.de) + ')' : '') + ': ' + esc(h.edificio) + (h.accion === 'mejorar' ? ' a nivel ' + h.nivel : '') +
+      '<small>' + new Date(h.fecha).toLocaleString('es-ES', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}) + (h.saldo === undefined ? '' : ' · quedaron ' + num(h.saldo)) + '</small></span><em class="' + (h.oro < 0 ? 'gasto' : 'ingreso') + '">' + (h.oro > 0 ? '+' : '') + num(h.oro) + '</em></li>').join('') + '</ul>' : '<p class="chico">Todavía no se ha gastado ni recuperado oro.</p>');
 }
 function pintaPanel() {
   const panel = $('#panel');
@@ -371,14 +493,18 @@ function pintaPanel() {
     if (pincel.accion === 'adorno') html += '<div class="fila">' + ADORNOS.map((n, k) => k ? '<button type="button" data-adorno="' + k + '" class="' + (pincel.adorno === k ? 'on' : '') + '">' + n + '</button>' : '').join('') + '</div>';
     html += '<label class="rango">Pincel <input type="range" id="radio" min="1" max="9" value="' + pincel.radio + '"><b id="radio-v">' + pincel.radio + '</b></label>' +
       '<p class="chico">Arrastra para pintar. Para mover la vista usa dos dedos, el minimapa o las flechas; botón derecho para girar.</p>';
-  } else if (sel) html = ficha();
+  } else if (verHistorial) html = panelHistorial();
+  else if (sel) html = ficha();
   else if (editor() && modo === 'construir' && colocando) {
-    html = '<div class="fila colocando"><b>' + EDIFICIOS[colocando].nombre + '</b><button type="button" data-a="girar">↻ Girar</button><button type="button" data-a="otro">☰ Otro</button><button type="button" data-a="cerrar">✔ Terminar</button></div>' +
-      '<p class="chico">' + (EDIFICIOS[colocando].muro ? 'Arrastra para levantar un tramo.' : 'Toca donde quieras ponerlo.') + '</p>';
+    const muro = EDIFICIOS[colocando].muro, c = coste(colocando, 1), motivo = muro ? faltaOro(c) : motivoObra();
+    html = '<div class="fila colocando"><b>' + EDIFICIOS[colocando].nombre + ' · ' + num(c) + ' 🪙' + (muro ? ' por tramo' : '') + '</b>' +
+      (muro ? '' : '<button type="button" class="si" data-a="confirmar"' + (motivo ? ' disabled' : '') + '>✔ Construir</button>') +
+      '<button type="button" data-a="girar">↻</button><button type="button" data-a="otro">☰ Otro</button><button type="button" data-a="cerrar">✕ Terminar</button></div>' +
+      '<p class="chico' + (motivo && (muro || obra) ? ' aviso' : '') + '">' + (motivo || (muro ? 'Arrastra para levantar un tramo.' : 'Arrastra para ajustar el sitio y pulsa «Construir».')) + '</p>';
   } else if (editor() && modo === 'construir') {
-    const cats = [...new Set(Object.values(EDIFICIOS).map(x => x.cat))];
-    html = cats.map(c => '<h3>' + c + '</h3><div class="fila">' + Object.entries(EDIFICIOS).filter(([, x]) => x.cat === c).map(([k, x]) =>
-      '<button type="button" data-t="' + k + '">' + x.nombre + ' <small>' + x.w + '×' + x.h + '</small></button>').join('') + '</div>').join('') + '<p class="chico">Elige un edificio, o toca uno del mapa para moverlo, girarlo o derribarlo.</p>';
+    html = '<input type="search" id="buscar" placeholder="Buscar edificio…" value="' + esc(busqueda) + '" autocomplete="off">' +
+      '<div class="cats">' + ['', ...CATEGORIAS].map(c => '<button type="button" data-cat="' + c + '" class="' + (categoria === c ? 'on' : '') + '">' + (c || 'Todo') + '</button>').join('') + '</div>' +
+      '<div class="obras" id="obras">' + tarjetas() + '</div>';
   }
   panel.innerHTML = html; panel.hidden = !html;
   sucio = true;
@@ -386,25 +512,37 @@ function pintaPanel() {
 $('#panel').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset;
-  if (d.accion) pincel.accion = d.accion;
+  if ('cat' in d) categoria = d.cat;
+  else if (d.accion) pincel.accion = d.accion;
   else if (d.suelo) pincel.suelo = +d.suelo;
   else if (d.adorno) pincel.adorno = +d.adorno;
-  else if (d.t) colocando = d.t;
-  else if (d.a === 'otro') { colocando = null; sinFantasma(); }
+  else if (d.t) { colocando = d.t; obra = null; }
+  else if (d.a === 'otro') { colocando = null; obra = null; sinFantasma(); }
+  else if (d.a === 'confirmar') return confirmarObra();
+  else if (d.a === 'mejorar') return mejorar([sel]);
+  else if (d.a === 'mejorar-todos') return mejorar(iguales(edificios[sel]));
   else if (d.a === 'cerrar') return soltar();
   else if (d.a === 'girar') return girarSel();
   else if (d.a === 'derribar') return quitarSel();
   else if (d.a === 'mover') { modo = 'construir'; pintaBotones(); estado('Arrástralo a su nuevo sitio.'); return; }
   pintaPanel();
 });
-$('#panel').addEventListener('input', e => { if (e.target.id === 'radio') { pincel.radio = +e.target.value; $('#radio-v').textContent = pincel.radio; } });
+$('#panel').addEventListener('input', e => {
+  if (e.target.id === 'radio') { pincel.radio = +e.target.value; $('#radio-v').textContent = pincel.radio; }
+  if (e.target.id === 'buscar') { busqueda = e.target.value; $('#obras').innerHTML = tarjetas(); }
+});
 $('#panel').addEventListener('change', e => {
   const x = edificios[sel];
   if (!x || (e.target.id !== 'f-nombre' && e.target.id !== 'f-desc')) return;
   const campo = e.target.id === 'f-nombre' ? 'nombre' : 'desc', valor = e.target.value.trim() || (campo === 'nombre' ? EDIFICIOS[x.t].nombre : '');
   trazo = vaciaTrazo(); ponEdificio(sel, {...x, [campo]: valor}); cerrarTrazo();
 });
-for (const b of document.querySelectorAll('[data-modo]')) b.onclick = () => { modo = b.dataset.modo; colocando = null; sinFantasma(); pincelMarca.visible = false; if (modo === 'terreno') sel = null; claveRejilla = ''; pintaPanel(); pintaBotones(); };
+$('#historial').onclick = () => {
+  verHistorial = !verHistorial;
+  if (verHistorial) { sel = null; if (!dejarHistorial) try { dejarHistorial = datos.escucharHistorial(l => { historial = l; if (verHistorial) pintaPanel(); }, e => { estado('No se puede leer el historial (' + (e.code || e.message) + ').', true); }); } catch (e) { historial = []; } }
+  pintaPanel();
+};
+for (const b of document.querySelectorAll('[data-modo]')) b.onclick = () => { modo = b.dataset.modo; colocando = null; obra = null; verHistorial = false; sinFantasma(); pincelMarca.visible = false; if (modo === 'terreno') sel = null; claveRejilla = ''; pintaPanel(); pintaBotones(); };
 $('#deshacer').onclick = () => aplicarPaso(deshacer, rehacer, true);
 $('#rehacer').onclick = () => aplicarPaso(rehacer, deshacer, false);
 $('#cuadricula').onclick = () => { verRejilla = !verRejilla; claveRejilla = ''; pintaBotones(); sucio = true; };
@@ -423,6 +561,7 @@ addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && k === 'z') { e.preventDefault(); $(e.shiftKey ? '#rehacer' : '#deshacer').click(); }
   else if ((e.ctrlKey || e.metaKey) && k === 'y') { e.preventDefault(); $('#rehacer').click(); }
   else if (k === 'escape') soltar();
+  else if (k === 'enter') confirmarObra();
   else if (k === 'r' && !e.ctrlKey) girarSel();
   else if (k === 'delete' && sel) quitarSel();
 });
@@ -446,6 +585,8 @@ function carga(docs) {
   }
   for (const lote of pendientes) for (const [k, i, v] of lote) mapa[k][i] = v;      // lo mío aún sin confirmar manda
   if (trazo) for (const c of trazo.terreno.values()) mapa[c[0]][c[1]] = c[3];
+  if (trazo) for (const [id, v] of Object.entries(trazo.edificios)) { if (v[1]) edificios[id] = v[1]; else delete edificios[id]; }
+  for (const o of enObra) for (const [id, v] of Object.entries(o.cambios)) { if (v[1]) edificios[id] = v[1]; else delete edificios[id]; }
   indexar(); mapaListo = true; sucio = edSucios = true; claveRejilla = ''; mini.cambiado();
   $('#cargando').hidden = true;
   if (sel && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) pintaPanel();
@@ -476,6 +617,7 @@ async function sembrar() {
   catch (e) { estado('No se ha podido crear el pueblo: ' + (e.code || e.message), true); }
 }
 datos.iniciar(() => { pintaSesion(); pintaBotones(); pintaPanel(); claveRejilla = ''; sembrar(); })
+  .then(() => datos.escucharOro(v => { oro = v; pintaOro(); if (!/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) pintaPanel(); }))
   .then(() => datos.escuchar((docs, total, deCache) => {
     if (total && docs.has('principal')) remoto = true;
     if (remoto) { carga(docs); renovar(); } else if (!deCache) { muestraInicial(); sembrar(); }
@@ -505,4 +647,4 @@ function cuadro() {
   mini.dibujar();
 }
 cam.colocar(); pintaBotones(); ajustar(); cuadro();
-window.__reino = {cam, renderer};
+window.__reino = {cam, renderer, edificios: () => edificios};

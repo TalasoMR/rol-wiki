@@ -1,6 +1,6 @@
 /* Minimapa: relieve, edificios y lo que se está viendo. Tocar o arrastrar lleva la cámara allí. */
 import {N, V, SUELOS} from './mundo.js';
-import {medidas} from './catalogo.js';
+import {EDIFICIOS, medidas} from './catalogo.js';
 
 const RGB = SUELOS.map(s => [1, 3, 5].map(k => parseInt(s[1].slice(k, k + 2), 16)));
 
@@ -24,7 +24,7 @@ export function crearMinimapa(lienzo, mapa, cam, edificios) {
     ctx.drawImage(fondo, 0, 0);
     for (const e of Object.values(edificios())) {
       const [w, h] = medidas(e.t, e.g);
-      ctx.fillStyle = e.t === 'empalizada' || e.t === 'puerta' ? '#6b4629' : e.t === 'casa_real' ? '#ffd35a' : '#e8553d';
+      ctx.fillStyle = EDIFICIOS[e.t] && EDIFICIOS[e.t].muro ? '#6b4629' : e.t === 'casa_real' ? '#ffd35a' : '#e8553d';
       ctx.fillRect(e.i, e.j, w, h);
     }
     const v = cam.v, r = v.dist * 0.27, s = Math.sin(v.giro), c = Math.cos(v.giro);

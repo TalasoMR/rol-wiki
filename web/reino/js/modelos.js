@@ -60,95 +60,287 @@ function sopa() {
   };
 }
 
-/* casa genérica: zócalo de piedra, paredes, tejado, puerta y ventanas */
-function casa(s, w, d, h, pared, techo, o = {}) {
-  s.caja(0, 0, 0, w + 0.1, 0.22, d + 0.1, C.piedra2);
-  s.caja(0, 0.2, 0, w, h, d, pared);
-  s.tejado(0, h + 0.2, 0, w + 0.3, o.alto || d * 0.42, d + 0.35, techo, pared);
-  for (const x of [-w / 2 + 0.05, w / 2 - 0.05]) for (const z of [-d / 2 + 0.05, d / 2 - 0.05]) s.caja(x, 0.2, z, 0.14, h, 0.14, C.madera2, 0.03);
-  s.caja(o.puerta || 0, 0.2, d / 2 + 0.02, 0.42, 0.7, 0.08, C.puerta, 0.02);
-  for (const x of o.ventanas || [-w * 0.3, w * 0.3]) s.caja(x, 0.2 + h * 0.42, d / 2 + 0.02, 0.3, 0.3, 0.06, C.ventana, 0.02);
-  for (const x of [-w / 2 - 0.02, w / 2 + 0.02]) s.caja(x, 0.2 + h * 0.42, 0, 0.06, 0.3, 0.34, C.ventana, 0.02);
-  if (o.chimenea) s.caja(w * 0.28, h + 0.2, -d * 0.2, 0.28, d * 0.45, 0.28, C.piedra);
-}
+/* ---------- edificios por nivel (1-5): más altos, mejores materiales, detalles y banderas ---------- */
+const BLANCA = '#cfc9bb', AZUL = '#3d5a80';
+const ALTO = [1, 1.1, 1.2, 1.32, 1.45];
+const techoDe = (base, n) => n >= 5 ? AZUL : n >= 4 ? C.teja2 : n >= 3 && base === C.paja ? C.teja : base;
+const paredDe = (base, n) => n >= 5 ? BLANCA : n >= 4 ? C.piedra : base;
 function bandera(s, x, y, z, alto, color) {
   s.cilindro(x, y, z, 0.035, alto, 5, C.madera2);
   s.caja(x + 0.27, y + alto - 0.36, z, 0.5, 0.32, 0.04, color, 0.01);
 }
+/* adornos comunes según el nivel, sobre un edificio de w × d con la cumbrera a la altura `tope` */
+function extras(s, n, w, d, tope) {
+  if (n >= 2) for (const x of [-w / 2, w / 2]) s.caja(x, 0, d / 2 + 0.06, 0.16, 0.3, 0.16, C.piedra, 0.03);
+  if (n >= 3) { s.caja(-w / 2 + 0.2, 0, d / 2 + 0.18, 0.07, 0.65, 0.07, C.hierro, 0.01); s.caja(-w / 2 + 0.2, 0.65, d / 2 + 0.18, 0.15, 0.16, 0.15, C.dorado, 0.03); }
+  if (n >= 4) bandera(s, -w / 2 + 0.1, tope - 0.35, 0, 0.85, C.tela);
+  if (n >= 5) {
+    bandera(s, w / 2 - 0.1, tope - 0.35, 0, 0.85, C.tela);
+    s.caja(0, tope - 0.02, 0, w * 0.9, 0.09, 0.09, C.dorado, 0.02);
+    for (const x of [-w / 2, w / 2]) s.cono(x, tope, 0, 0.09, 0.3, 4, C.dorado, Math.PI / 4);
+  }
+}
+/* casa genérica: zócalo de piedra, paredes, tejado, puerta y ventanas */
+function casa(s, n, w, d, h0, pared0, techo0, o = {}) {
+  const h = h0 * ALTO[n - 1], pared = paredDe(pared0, n), techo = techoDe(techo0, n), tejado = o.alto || d * 0.42;
+  s.caja(0, 0, 0, w + 0.1, n >= 3 ? 0.3 : 0.22, d + 0.1, C.piedra2);
+  s.caja(0, 0.2, 0, w, h, d, pared);
+  s.tejado(0, h + 0.2, 0, w + 0.3, tejado, d + 0.35, techo, pared);
+  for (const x of [-w / 2 + 0.05, w / 2 - 0.05]) for (const z of [-d / 2 + 0.05, d / 2 - 0.05]) s.caja(x, 0.2, z, 0.14, h, 0.14, n >= 4 ? C.piedra2 : C.madera2, 0.03);
+  if (n >= 2 && n < 4) s.caja(0, h * 0.72 + 0.2, d / 2, w, 0.09, 0.06, C.madera2, 0.01);
+  s.caja(o.puerta || 0, 0.2, d / 2 + 0.02, 0.42, 0.7, 0.08, C.puerta, 0.02);
+  for (const x of o.ventanas || [-w * 0.3, w * 0.3]) {
+    s.caja(x, 0.2 + Math.min(h * 0.42, 0.5), d / 2 + 0.02, 0.3, 0.3, 0.06, C.ventana, 0.02);
+    if (h > 1.3) s.caja(x, 0.2 + h - 0.42, d / 2 + 0.02, 0.28, 0.28, 0.06, C.ventana, 0.02);
+  }
+  for (const x of [-w / 2 - 0.02, w / 2 + 0.02]) s.caja(x, 0.2 + h * 0.42, 0, 0.06, 0.3, 0.34, C.ventana, 0.02);
+  if (o.chimenea || n >= 2) s.caja(w * 0.28, h + 0.2, -d * 0.2, 0.28, d * 0.45, 0.28, C.piedra);
+  extras(s, n, w, d, h + 0.2 + tejado);
+  return h + 0.2 + tejado;
+}
+/* toldo a rayas con dos postes y mostrador, para las tiendas */
+function puesto(s, x, z, color, mercancia) {
+  s.caja(x, 0.45, z, 1.25, 0.16, 0.45, C.madera, 0.03);
+  for (let k = 0; k < 5; k++) s.caja(x - 0.5 + k * 0.25, 1.1, z - 0.05, 0.25, 0.07, 0.6, k % 2 ? C.tela2 : color, 0.01);
+  for (const dx of [-0.55, 0.55]) s.caja(x + dx, 0, z + 0.15, 0.08, 1.1, 0.08, C.madera2, 0.02);
+  for (let k = 0; k < 3; k++) s.caja(x - 0.35 + k * 0.35, 0.61, z, 0.22, 0.18, 0.22, mercancia[k], 0.05);
+}
+function tienda(s, n, techo, toldo, mercancia, extra) {
+  casa(s, n, 2.4, 1.85, 1.15, C.yeso, techo, {ventanas: [-0.75], puerta: 0.55});
+  puesto(s, -0.55, 1.2, toldo, mercancia);
+  if (extra) extra();
+}
+function torre(s, n, piedra) {
+  const h = 2.8 * ALTO[n - 1], cuerpo = paredDe(piedra ? C.piedra : C.madera, n);
+  if (piedra || n >= 4) { s.cilindro(0, 0, 0, 0.82, h, 8, cuerpo, 0.68); s.caja(0, 0.1, 0.76, 0.4, 0.7, 0.1, C.puerta, 0.02); s.caja(0, h * 0.6, 0.73, 0.14, 0.4, 0.1, C.ventana, 0.02); }
+  else {
+    for (const x of [-0.65, 0.65]) for (const z of [-0.65, 0.65]) s.caja(x, 0, z, 0.2, h, 0.2, C.madera2, 0.04);
+    for (let y = 0.9; y < h - 0.3; y += 1) for (const k of [-0.65, 0.65]) { s.caja(0, y, k, 1.4, 0.1, 0.1, C.madera, 0.02); s.caja(k, y, 0, 0.1, 0.1, 1.4, C.madera, 0.02); }
+  }
+  s.caja(0, h, 0, 1.85, 0.2, 1.85, n >= 4 ? C.piedra2 : C.madera);
+  if (piedra || n >= 3) for (const x of [-0.75, 0, 0.75]) for (const z of [-0.8, 0.8]) { s.caja(x, h + 0.2, z, 0.3, 0.34, 0.22, cuerpo, 0.03); s.caja(z, h + 0.2, x, 0.22, 0.34, 0.3, cuerpo, 0.03); }
+  else for (const k of [-0.85, 0.85]) { s.caja(0, h + 0.5, k, 1.8, 0.14, 0.1, C.madera2, 0.02); s.caja(k, h + 0.5, 0, 0.1, 0.14, 1.8, C.madera2, 0.02); }
+  for (const x of [-0.8, 0.8]) for (const z of [-0.8, 0.8]) s.caja(x, h + 0.18, z, 0.12, 1.2, 0.12, C.madera2, 0.02);
+  s.cono(0, h + 1.35, 0, 1.45, 0.9 + n * 0.08, 4, techoDe(C.paja, n), Math.PI / 4);
+  bandera(s, 0, h + 2.1, 0, 0.8 + n * 0.05, C.tela);
+  if (n >= 5) { s.cilindro(0, h - 0.2, 0, 0.85, 0.12, 8, C.dorado); }
+  if (piedra) for (const z of [-0.9, 0.9]) s.caja(0.4, h + 0.55, z, 0.06, 0.5, 0.06, C.dorado, 0.01);
+}
 
 const EDIF = {
-  casa_p: s => casa(s, 1.55, 1.45, 0.95, C.yeso, C.paja, {ventanas: [-0.5], puerta: 0.2, chimenea: true}),
-  casa_m: s => casa(s, 2.45, 2.1, 1.2, C.yeso, C.teja, {chimenea: true}),
-  casa_real: s => {
+  casa_p: (s, n) => casa(s, n, 1.55, 1.45, 0.95, C.yeso, C.paja, {ventanas: [-0.5], puerta: 0.2, chimenea: true}),
+  casa_m: (s, n) => casa(s, n, 2.45, 2.1, 1.2, C.yeso, C.teja, {chimenea: true}),
+  casa_g: (s, n) => {
+    casa(s, n, 3.4, 2.2, 1.6, C.yeso, C.teja2, {ventanas: [-1.15, 1.15], chimenea: true, alto: 1.1});
+    s.caja(0, 0.2, 1.25, 1.1, 1.3, 0.35, paredDe(C.madera, n));
+    s.tejado(0, 1.5, 1.25, 1.3, 0.45, 0.6, techoDe(C.teja2, n), paredDe(C.madera, n));
+    s.caja(0, 0.2, 1.45, 0.42, 0.7, 0.06, C.puerta, 0.02);
+  },
+  casa_real: (s, n) => {
+    const h = 2.1 * ALTO[n - 1], muro = n >= 5 ? BLANCA : C.piedra, techo = n >= 5 ? AZUL : n >= 3 ? C.teja2 : C.teja2;
     s.caja(0, 0, 0, 5.6, 0.35, 5.4, C.piedra2);
-    s.caja(0, 0.3, -0.6, 4.2, 2.1, 3, C.piedra, 0.1);
-    s.tejado(0, 2.4, -0.6, 4.6, 1.5, 3.4, C.teja2, C.piedra);
-    for (const x of [-2.2, 2.2]) {
-      s.cilindro(x, 0.3, 0.9, 0.75, 3, 8, C.piedra);
-      s.cilindro(x, 3.3, 0.9, 0.88, 0.25, 8, C.piedra2);
-      s.cono(x, 3.55, 0.9, 0.95, 1.4, 8, C.pizarra);
-      bandera(s, x, 4.8, 0.9, 0.9, C.tela);
-      s.caja(x, 1.7, 1.65, 0.24, 0.5, 0.08, C.ventana, 0.02);
+    s.caja(0, 0.3, -0.6, 4.2, h, 3, muro, 0.1);
+    s.tejado(0, h + 0.3, -0.6, 4.6, 1.5, 3.4, techo, muro);
+    const torres = n >= 3 ? [[-2.2, 0.9], [2.2, 0.9], [-2.2, -1.9], [2.2, -1.9]] : [[-2.2, 0.9], [2.2, 0.9]];
+    for (const [x, z] of torres) {
+      const th = h + 0.9;
+      s.cilindro(x, 0.3, z, 0.72, th, 8, muro);
+      s.cilindro(x, th + 0.3, z, 0.86, 0.25, 8, C.piedra2);
+      s.cono(x, th + 0.55, z, 0.92, 1.3 + n * 0.1, 8, n >= 5 ? AZUL : C.pizarra);
+      bandera(s, x, th + 1.75 + n * 0.1, z, 0.9, C.tela);
+      s.caja(x, th * 0.55, z + 0.74, 0.24, 0.5, 0.08, C.ventana, 0.02);
+    }
+    if (n >= 4) {                                  // torreón central
+      s.cilindro(0, h, -0.6, 0.9, 2.2, 8, muro); s.cono(0, h + 2.2, -0.6, 1.15, 1.6, 8, n >= 5 ? AZUL : C.pizarra); bandera(s, 0, h + 3.7, -0.6, 1.2, C.tela);
     }
     s.caja(0, 0.3, 1, 1.5, 1.5, 0.5, C.piedra2, 0.08);
     s.caja(0, 0.35, 1.27, 0.85, 1.1, 0.08, C.puerta, 0.03);
-    for (const x of [-1.25, 1.25]) s.caja(x, 1.2, 0.92, 0.35, 0.6, 0.08, C.ventana, 0.02);
+    for (const x of [-1.25, 1.25]) { s.caja(x, 1.2, 0.92, 0.35, 0.6, 0.08, C.ventana, 0.02); if (n >= 2) s.caja(x * 1.0, 1.95, 0.95, 0.5, 0.7, 0.05, C.tela, 0.01); }
     s.caja(0, 0, 2.55, 1.6, 0.18, 0.5, C.piedra);
+    if (n >= 5) { s.caja(0, h + 0.28, 0.93, 4.2, 0.14, 0.12, C.dorado, 0.02); s.caja(0, 1.85, 1.27, 0.5, 0.5, 0.06, C.dorado, 0.08); }
   },
-  taberna: s => {
-    casa(s, 3.4, 2.3, 1.35, C.madera, C.teja, {puerta: -0.6, ventanas: [0.4, 1.2], chimenea: true});
+  cuartel: (s, n) => {
+    casa(s, n, 4.4, 2.3, 1.35, C.madera, C.pizarra, {ventanas: [-1.6, -0.8, 0.8, 1.6]});
+    for (const x of [-1.7, -1.1]) { s.cilindro(x, 0, 1.6, 0.05, 0.8, 5, C.madera2); s.caja(x, 0.55, 1.6, 0.28, 0.28, 0.14, C.paja, 0.05); }
+    for (let k = 0; k < 4; k++) s.caja(0.9 + k * 0.28, 0, 1.55, 0.06, 1.1, 0.06, C.hierro, 0.01);
+    s.caja(1.32, 0.7, 1.55, 1.1, 0.08, 0.08, C.madera2, 0.01);
+    bandera(s, 2.3, 0, 1.5, 2.2, C.tela);
+  },
+  carcel: (s, n) => {
+    const h = 1.5 * ALTO[n - 1], muro = n >= 5 ? BLANCA : n >= 3 ? C.piedra : C.piedra2;
+    s.caja(0, 0, 0, 3.4, h, 2.4, muro, 0.08);
+    s.caja(0, h, 0, 3.6, 0.2, 2.6, C.piedra2);
+    for (const x of [-1.6, -0.8, 0, 0.8, 1.6]) for (const z of [-1.15, 1.15]) s.caja(x, h + 0.2, z, 0.3, 0.26, 0.2, muro, 0.03);
+    s.caja(0, 0, 1.22, 0.6, 0.85, 0.08, C.hierro, 0.02);
+    for (const x of [-1.1, 1.1]) { s.caja(x, h * 0.5, 1.2, 0.45, 0.4, 0.05, '#1d2530', 0.01); for (let k = -1; k <= 1; k++) s.caja(x + k * 0.13, h * 0.5, 1.24, 0.04, 0.4, 0.04, C.hierro, 0); }
+    extras(s, n, 3.2, 2.2, h + 0.4);
+  },
+  hospital: (s, n) => {
+    const top = casa(s, n, 4.3, 2.6, 1.45, BLANCA, C.teja, {ventanas: [-1.55, -0.75, 0.75, 1.55]});
+    s.caja(0, 1.2, 1.36, 0.62, 0.2, 0.05, C.tela, 0.01); s.caja(0, 0.99, 1.36, 0.2, 0.62, 0.05, C.tela, 0.01);
+    if (n >= 3) { s.cilindro(0, top - 0.5, 0, 0.45, 0.9, 6, BLANCA); s.cono(0, top + 0.4, 0, 0.6, 0.7, 6, techoDe(C.teja, n)); }
+    for (const x of [-1.9, 1.9]) s.caja(x, 0, 1.65, 0.6, 0.18, 0.4, C.hoja2, 0.08);
+  },
+  taberna: (s, n) => {
+    casa(s, n, 3.4, 2.3, 1.35, C.madera, C.teja, {puerta: -0.6, ventanas: [0.4, 1.2], chimenea: true});
     s.cilindro(1.5, 0, 1.35, 0.24, 0.55, 8, C.madera2); s.cilindro(1.05, 0, 1.4, 0.2, 0.45, 8, C.madera);
     s.caja(-1.35, 1.15, 1.35, 0.55, 0.42, 0.06, C.dorado, 0.02); s.caja(-1.35, 1.55, 1.25, 0.08, 0.08, 0.35, C.hierro, 0.01);
+    if (n >= 3) { s.caja(1.4, 0.3, -1.3, 0.9, 0.08, 0.3, C.madera, 0.02); for (let k = 0; k < 3; k++) s.cilindro(1.15 + k * 0.28, 0.38, -1.3, 0.11, 0.25, 7, C.madera2); }
   },
-  posada: s => {
-    casa(s, 3.3, 3, 2.15, C.yeso, C.pizarra, {ventanas: [-1.1, 1.1], chimenea: true, alto: 1.3});
+  posada: (s, n) => {
+    casa(s, n, 3.3, 3, 1.9, C.yeso, C.pizarra, {ventanas: [-1.1, 1.1], chimenea: true, alto: 1.3});
     s.caja(0, 1.25, 0, 3.4, 0.16, 3.1, C.madera2, 0.03);
-    for (const x of [-1.1, 0, 1.1]) s.caja(x, 1.65, 1.53, 0.32, 0.36, 0.06, C.ventana, 0.02);
     s.caja(0, 1.05, 1.75, 1.2, 0.1, 0.55, C.tela, 0.02);
+    if (n >= 3) for (const x of [-1, 1]) { s.caja(x, 2.45, 0.9, 0.55, 0.6, 0.7, paredDe(C.yeso, n)); s.tejado(x, 3.05, 0.9, 0.7, 0.3, 0.8, techoDe(C.pizarra, n)); }
   },
-  pozo: s => {
-    s.cilindro(0, 0, 0, 0.42, 0.42, 8, C.piedra); s.cilindro(0, 0.4, 0, 0.3, 0.04, 8, C.agua);
-    for (const x of [-0.36, 0.36]) s.caja(x, 0.4, 0, 0.09, 0.8, 0.09, C.madera2, 0.02);
-    s.tejado(0, 1.2, 0, 1, 0.35, 0.75, C.teja); s.cilindro(0, 0.72, 0, 0.08, 0.18, 6, C.madera);
+  templo: (s, n) => {
+    const h = 1.8 * ALTO[n - 1], muro = n >= 4 ? BLANCA : C.piedra, techo = techoDe(C.pizarra, n);
+    s.caja(0, 0, 0, 3.6, 0.25, 4.7, C.piedra2);
+    s.caja(0, 0.2, -0.45, 2.6, h, 3.4, muro, 0.08);
+    s.geo(new THREE.ConeGeometry(2.05, 1.3, 4), techo, new THREE.Matrix4().makeRotationY(Math.PI / 4).premultiply(new THREE.Matrix4().makeScale(1, 1, 1.28)).setPosition(0, h + 0.85, -0.45));
+    s.caja(0, 0.2, 1.55, 1.3, h + 1.1, 1.1, muro, 0.08);
+    s.cono(0, h + 1.3, 1.55, 1, 1.2 + n * 0.22, 4, techo, Math.PI / 4);
+    s.caja(0, h + 2.5 + n * 0.2, 1.55, 0.08, 0.5, 0.08, C.dorado, 0.01); s.caja(0, h + 2.74 + n * 0.2, 1.55, 0.3, 0.08, 0.08, C.dorado, 0.01);
+    s.caja(0, 0.2, 2.13, 0.55, 0.95, 0.08, C.puerta, 0.04);
+    s.caja(0, h + 0.4, 2.13, 0.45, 0.45, 0.06, n >= 3 ? C.dorado : C.ventana, 0.1);
+    for (const x of [-1.33, 1.33]) for (const z of [-1.4, -0.4, 0.6]) { s.caja(x, 0.7, z, 0.06, 0.7, 0.3, n >= 3 ? '#4f8fc0' : C.ventana, 0.02); if (n >= 4) s.caja(x * 1.08, 0.2, z + 0.5, 0.2, h * 0.8, 0.2, C.piedra2, 0.03); }
   },
-  tienda: s => {
-    casa(s, 2.4, 1.9, 1.15, C.yeso, C.teja2, {ventanas: [-0.75], puerta: 0.55});
-    s.caja(-0.55, 0.45, 1.3, 1.25, 0.16, 0.5, C.madera, 0.03);
-    for (let k = 0; k < 5; k++) s.caja(-1.05 + k * 0.25, 1.1, 1.25, 0.25, 0.07, 0.62, k % 2 ? C.tela2 : C.tela, 0.01);
-    for (const x of [-1.1, 0]) s.caja(x, 0, 1.45, 0.08, 1.1, 0.08, C.madera2, 0.02);
-    for (let k = 0; k < 3; k++) s.caja(-0.9 + k * 0.35, 0.62, 1.3, 0.22, 0.18, 0.22, [C.dorado, C.hoja2, C.tela][k], 0.05);
+  pozo: (s, n) => {
+    s.cilindro(0, 0, 0, 0.42, 0.34 + n * 0.04, 8, paredDe(C.piedra, n)); s.cilindro(0, 0.34 + n * 0.04, 0, 0.3, 0.04, 8, C.agua);
+    for (const x of [-0.36, 0.36]) s.caja(x, 0.4, 0, 0.09, 0.8 + n * 0.05, 0.09, n >= 4 ? C.piedra2 : C.madera2, 0.02);
+    s.tejado(0, 1.2 + n * 0.05, 0, 1, 0.35, 0.75, techoDe(C.teja, n)); s.cilindro(0, 0.72, 0, 0.08, 0.18, 6, C.madera);
+    if (n >= 3) s.cilindro(0, 0, 0, 0.49, 0.08, 8, C.piedra2);
+    if (n >= 5) s.cono(0, 1.78, 0, 0.1, 0.3, 4, C.dorado, 0);
   },
-  herreria: s => {
-    casa(s, 2.4, 1.7, 1.15, C.piedra, C.pizarra, {ventanas: [-0.7], puerta: 0.3});
-    s.caja(0.85, 0, -0.75, 0.55, 2.4, 0.55, C.piedra2);
+  establo: (s, n) => {
+    const techo = techoDe(C.paja, n), muro = paredDe(C.madera, n), h = 1.05 * ALTO[n - 1];
+    s.caja(0, 0, -0.75, 4.6, h, 0.2, muro);
+    for (const x of [-2.2, -0.75, 0.75, 2.2]) { s.caja(x, 0, 0.4, 0.18, h, 0.18, C.madera2, 0.03); s.caja(x, 0, -0.2, 0.12, 0.6, 1.1, muro, 0.02); }
+    s.tejado(0, h, -0.15, 4.9, 0.7, 2, techo, muro);
+    for (const x of [-1.5, 0, 1.5]) { s.caja(x, 0, -0.2, 0.6, 0.3, 0.5, C.paja, 0.08); }
+    for (let k = -2; k <= 2; k += 0.8) s.caja(k, 0, 1.25, 0.1, 0.5, 0.1, C.madera2, 0.02);
+    s.caja(-0.2, 0.3, 1.25, 4, 0.08, 0.08, C.madera, 0.01);
+    s.caja(0.9, 0.35, 0.8, 0.7, 0.4, 0.3, '#7a4a2e', 0.08); s.caja(1.3, 0.6, 0.8, 0.22, 0.45, 0.2, '#7a4a2e', 0.05); for (const x of [0.65, 1.15]) s.caja(x, 0, 0.8, 0.12, 0.38, 0.22, '#5d371f', 0.02);
+    extras(s, n, 4.4, 1.4, h + 0.7);
+  },
+  tienda: (s, n) => tienda(s, n, C.teja2, C.tela, [C.dorado, C.hoja2, C.tela]),
+  armeria: (s, n) => tienda(s, n, C.pizarra, AZUL, [C.hierro, C.hierro, C.dorado], () => {
+    s.caja(0.95, 1.15, 1, 0.5, 0.55, 0.08, C.hierro, 0.12); s.caja(0.95, 1.3, 1.06, 0.1, 0.34, 0.05, C.dorado, 0.01);
+    for (const x of [1.15, 1.35]) s.caja(x, 0, 1.15, 0.05, 0.95, 0.05, C.hierro, 0.01);
+  }),
+  panaderia: (s, n) => tienda(s, n, C.teja, C.dorado, ['#d9a05b', '#c98a42', '#e0b070'], () => {
+    s.cilindro(1.05, 0, 0.95, 0.35, 0.4, 8, C.piedra2); s.cono(1.05, 0.4, 0.95, 0.4, 0.35, 8, '#b5643c'); s.caja(1.05, 0.15, 1.28, 0.24, 0.2, 0.04, '#e0602a', 0.02);
+  }),
+  alquimista: (s, n) => tienda(s, n, '#6a4a8c', '#6a4a8c', ['#4fd17a', '#5aa9e6', '#d85a9a'], () => {
+    s.cilindro(1.05, 0, 1.1, 0.24, 0.3, 8, C.hierro, 0.3); s.cilindro(1.05, 0.3, 1.1, 0.22, 0.05, 8, '#4fd17a');
+    s.cono(-0.7, 1.7 * ALTO[n - 1], 0, 0.3, 1.1, 6, '#6a4a8c');
+  }),
+  sastre: (s, n) => tienda(s, n, C.teja2, '#2f8a86', ['#b9423a', '#2f8a86', '#e8dcc0'], () => {
+    s.caja(1.05, 0, 1.2, 0.08, 0.6, 0.08, C.madera2, 0.01); s.cono(1.05, 0.5, 1.2, 0.25, 0.5, 7, '#b9423a'); s.caja(1.05, 0.98, 1.2, 0.14, 0.14, 0.14, C.yeso, 0.05);
+  }),
+  herreria: (s, n) => {
+    casa(s, n, 2.4, 1.7, 1.15, C.piedra, C.pizarra, {ventanas: [-0.7], puerta: 0.3});
+    s.caja(0.85, 0, -0.75, 0.55, 2.4 * ALTO[n - 1], 0.55, C.piedra2);
     s.caja(-0.75, 0, 1.2, 0.3, 0.28, 0.3, C.madera2); s.caja(-0.75, 0.28, 1.2, 0.55, 0.16, 0.24, C.hierro, 0.04);
     s.caja(0.95, 0, 1.2, 0.6, 0.4, 0.45, C.piedra2); s.caja(0.95, 0.4, 1.2, 0.4, 0.06, 0.3, '#e0602a', 0.01);
   },
-  torre: s => {
-    for (const x of [-0.65, 0.65]) for (const z of [-0.65, 0.65]) s.caja(x, 0, z, 0.2, 2.9, 0.2, C.madera2, 0.04);
-    for (const y of [0.9, 1.9]) for (const k of [-0.65, 0.65]) { s.caja(0, y, k, 1.4, 0.1, 0.1, C.madera, 0.02); s.caja(k, y, 0, 0.1, 0.1, 1.4, C.madera, 0.02); }
-    s.caja(0, 2.8, 0, 1.8, 0.18, 1.8, C.madera);
-    for (const k of [-0.85, 0.85]) { s.caja(0, 3.3, k, 1.8, 0.14, 0.1, C.madera2, 0.02); s.caja(k, 3.3, 0, 0.1, 0.14, 1.8, C.madera2, 0.02); }
-    for (const x of [-0.8, 0.8]) for (const z of [-0.8, 0.8]) s.caja(x, 2.98, z, 0.12, 1.2, 0.12, C.madera2, 0.02);
-    s.cono(0, 4.15, 0, 1.45, 0.9, 4, C.paja, Math.PI / 4);
-    bandera(s, 0, 4.9, 0, 0.8, C.tela);
+  mercado: (s, n) => {
+    s.caja(0, 0, 0, 4.8, 0.08 + n * 0.02, 4.8, n >= 3 ? C.piedra : '#b08a5c', 0.02);
+    const toldos = [C.tela, AZUL, C.hoja2, C.dorado];
+    [[-1.4, -1.4], [1.4, -1.4], [-1.4, 1.4], [1.4, 1.4]].forEach(([x, z], k) => puesto(s, x, z, toldos[k], [C.dorado, toldos[(k + 1) % 4], C.tela2]));
+    s.cilindro(0, 0, 0, 0.55, 0.45, 8, paredDe(C.piedra2, n)); s.cilindro(0, 0.45, 0, 0.12, 0.9 * ALTO[n - 1], 6, C.piedra);
+    bandera(s, 0, 0.45 + 0.9 * ALTO[n - 1], 0, 0.9, C.tela);
+    if (n >= 4) for (const x of [-2.25, 2.25]) for (const z of [-2.25, 2.25]) { s.caja(x, 0, z, 0.14, 1.3, 0.14, C.hierro, 0.02); s.caja(x, 1.3, z, 0.24, 0.24, 0.24, C.dorado, 0.06); }
   },
-  /* empalizada: poste central y medios tramos hacia +x, que se repiten hacia cada vecino */
-  poste: s => { s.cilindro(0, 0, 0, 0.17, 1.05, 6, C.madera2); s.cono(0, 1.05, 0, 0.17, 0.28, 6, C.madera); },
-  tramo: s => {
-    for (const x of [0.17, 0.39]) { s.cilindro(x, 0, 0, 0.115, 0.88 + (x > 0.3 ? 0.06 : 0), 6, C.madera); s.cono(x, x > 0.3 ? 0.94 : 0.88, 0, 0.115, 0.2, 6, C.madera); }
-    s.caja(0.25, 0.55, 0.11, 0.5, 0.09, 0.06, C.madera2, 0.01);
+  granja: (s, n) => {
+    s.caja(1.35, 0, 0, 2.9, 0.1, 4.7, '#7d5a35', 0.02);
+    for (let k = 0; k < 6; k++) for (let j = 0; j < 9; j++) s.cono(0.25 + k * 0.44, 0.08, -2.1 + j * 0.52, 0.13, 0.22 + n * 0.03, 4, n >= 4 ? C.dorado : C.hoja2);
+    const h = 1.1 * ALTO[n - 1], muro = paredDe('#9a4535', n), techo = techoDe(C.paja, n);
+    s.caja(-1.6, 0, -0.9, 2.3, h, 2.2, muro);
+    s.tejado(-1.6, h, -0.9, 2.55, 0.9, 2.45, techo, muro);
+    s.caja(-1.6, 0, 0.23, 0.8, 0.85, 0.06, C.puerta, 0.02);
+    for (const x of [-2.3, -1.5]) s.cilindro(x, 0, 1.3, 0.35, 0.45, 8, C.paja);
+    extras(s, n, 2.1, 2, h + 0.9);
   },
-  puerta: s => {
-    for (const x of [-0.45, 0.45]) { s.caja(x, 0, 0, 0.16, 1.55, 0.3, C.madera2, 0.04); s.cono(x, 1.55, 0, 0.14, 0.25, 4, C.madera, Math.PI / 4); }
-    s.caja(0, 1.25, 0, 1.06, 0.18, 0.24, C.madera, 0.03);
-    for (const x of [-0.34, 0.34]) s.caja(x, 0, -0.28, 0.09, 1.05, 0.44, C.puerta, 0.02);
+  molino: (s, n) => {
+    const h = 2.4 * ALTO[n - 1], muro = paredDe(C.yeso, n);
+    s.cilindro(0, 0, 0, 1.1, 0.3, 8, C.piedra2); s.cilindro(0, 0.25, 0, 0.95, h, 8, muro, 0.68);
+    s.cono(0, h + 0.25, 0, 0.9, 0.95, 8, techoDe(C.paja, n));
+    s.caja(0, 0.25, 0.92, 0.45, 0.75, 0.1, C.puerta, 0.02);
+    const y = h, z = 0.95;
+    s.cilindro(0, y - 0.1, z, 0.1, 0.2, 6, C.hierro);
+    for (const [dx, dy] of [[1, 1], [-1, 1], [-1, -1], [1, -1]]) for (let k = 1; k <= 4; k++) {
+      s.caja(dx * k * 0.25, y + dy * k * 0.25 - 0.09, z + 0.05, 0.2, 0.2, 0.07, C.madera2, 0.02);
+      s.caja(dx * k * 0.25 - dy * 0.14, y + dy * k * 0.25 + dx * 0.14 - 0.09, z + 0.02, 0.22, 0.22, 0.03, n >= 4 ? C.tela : C.tela2, 0.01);
+    }
+  },
+  aserradero: (s, n) => {
+    const h = 1.2 * ALTO[n - 1], muro = paredDe(C.madera, n);
+    s.caja(-1.2, 0, -0.3, 2, h, 2.6, muro); s.tejado(-1.2, h, -0.3, 2.3, 0.75, 2.9, techoDe(C.paja, n), muro);
+    for (const x of [0.3, 2.2]) for (const z of [-1.5, 0.3]) s.caja(x, 0, z, 0.14, 1.1, 0.14, C.madera2, 0.02);
+    s.tejado(1.25, 1.1, -0.6, 2.3, 0.45, 2.3, techoDe(C.paja, n), C.madera);
+    s.caja(1.25, 0, -0.6, 1.4, 0.45, 0.7, C.madera2); s.geo(new THREE.CylinderGeometry(0.38, 0.38, 0.05, 12).rotateX(Math.PI / 2), C.hierro, new THREE.Matrix4().makeTranslation(1.25, 0.65, -0.6));
+    for (const [x, y] of [[0.5, 0.18], [0.95, 0.18], [1.4, 0.18], [0.72, 0.5], [1.17, 0.5]]) s.geo(new THREE.CylinderGeometry(0.2, 0.2, 1.5, 7).rotateZ(Math.PI / 2), C.tronco, new THREE.Matrix4().makeTranslation(x + 0.4, y, 1.2));
+    extras(s, n, 1.9, 2.4, h + 0.75);
+  },
+  mina: (s, n) => {
+    const roca = (x, y, z, r, color) => s.geo(new THREE.IcosahedronGeometry(r, 0), color, new THREE.Matrix4().makeScale(1, 0.8, 1).setPosition(x, y, z));
+    roca(-0.9, 0.4, -0.7, 1.2, C.roca2); roca(0.8, 0.5, -0.8, 1.35, C.roca); roca(0, 1.1, -0.9, 1, C.roca2);
+    const piedra = n >= 4;
+    for (const x of [-0.6, 0.6]) s.caja(x, 0, 0.35, 0.22, 1.2 + n * 0.08, 0.3, piedra ? C.piedra : C.madera2, 0.04);
+    s.caja(0, 1.2 + n * 0.08, 0.35, 1.6, 0.22, 0.4, piedra ? C.piedra2 : C.madera, 0.04);
+    s.caja(0, 0, 0.22, 1, 1.15, 0.1, '#14100d', 0);
+    for (const x of [-0.25, 0.25]) s.caja(x, 0, 1.15, 0.07, 0.07, 1.6, C.hierro, 0.01);
+    s.caja(0, 0.15, 1.25, 0.7, 0.4, 0.55, C.madera2, 0.05); roca(0, 0.62, 1.25, 0.24, n >= 3 ? C.dorado : C.roca);
+    if (n >= 2) bandera(s, 1.7, 0, 1.4, 1.2 + n * 0.1, C.tela);
+    if (n >= 5) for (const x of [-1.6, -1.2]) roca(x, 0.15, 1.4, 0.22, C.dorado);
+  },
+  torre: (s, n) => torre(s, n, false),
+  torre_arq: (s, n) => torre(s, n, true)
+};
+
+/* ---- vallas, empalizadas y murallas: poste central y medios tramos hacia +x, que se repiten hacia cada vecino ---- */
+const MUROS = {
+  valla: {
+    poste: (s, n) => { s.caja(0, 0, 0, 0.18, 0.55 + n * 0.05, 0.18, n >= 4 ? C.piedra : C.madera2, 0.03); if (n >= 5) s.cono(0, 0.8, 0, 0.1, 0.16, 4, C.dorado, Math.PI / 4); },
+    tramo: (s, n) => {
+      if (n >= 4) s.caja(0.25, 0, 0, 0.5, 0.25, 0.16, C.piedra2, 0.02);
+      for (const y of n >= 3 ? [0.22, 0.4, 0.58] : n === 2 ? [0.25, 0.48] : [0.32]) s.caja(0.25, y, 0, 0.5, 0.07, 0.05, n >= 5 ? C.hierro : C.madera, 0.01);
+    }
+  },
+  empalizada: {
+    poste: (s, n) => { const h = 1 + n * 0.09; if (n >= 3) s.cilindro(0, 0, 0, 0.22, 0.28 + (n - 3) * 0.14, 6, C.piedra2); s.cilindro(0, 0, 0, 0.17, h, 6, n >= 5 ? C.puerta : C.madera2); s.cono(0, h, 0, 0.17, 0.28, 6, n >= 4 ? C.hierro : C.madera); },
+    tramo: (s, n) => {
+      const h = 0.84 + n * 0.09;
+      for (const x of [0.17, 0.39]) { s.cilindro(x, 0, 0, 0.115, h + (x > 0.3 ? 0.06 : 0), 6, n >= 5 ? C.madera2 : C.madera); s.cono(x, h + (x > 0.3 ? 0.06 : 0), 0, 0.115, 0.2, 6, n >= 4 ? C.hierro : C.madera); }
+      for (const z of [-0.11, 0.11]) if (z > 0 || n >= 2) s.caja(0.25, h * 0.62, z, 0.5, 0.09, 0.06, n >= 4 ? C.hierro : C.madera2, 0.01);
+      if (n >= 3) s.caja(0.25, 0, 0, 0.5, 0.22 + (n - 3) * 0.14, 0.34, C.piedra, 0.03);
+    }
+  },
+  muralla: {
+    poste: (s, n) => { const h = 0.75 + n * 0.3, c = n >= 5 ? BLANCA : C.piedra; s.caja(0, 0, 0, 0.62, h, 0.62, c, 0.06); if (n >= 2) for (const x of [-0.2, 0.2]) for (const z of [-0.2, 0.2]) s.caja(x, h, z, 0.18, 0.22, 0.18, c, 0.03); if (n >= 4) s.caja(0, 0, 0, 0.72, 0.3, 0.72, C.piedra2, 0.04); if (n >= 5) s.caja(0, h - 0.1, 0, 0.68, 0.08, 0.68, C.dorado, 0.01); },
+    tramo: (s, n) => { const h = 0.6 + n * 0.3, c = n >= 5 ? BLANCA : C.piedra; s.caja(0.25, 0, 0, 0.52, h, 0.42, c, n >= 2 ? 0.02 : 0.07); if (n >= 2) for (const z of [-0.15, 0.15]) s.caja(0.34, h, z, 0.2, 0.2, 0.13, c, 0.02); if (n >= 4) s.caja(0.25, 0, 0, 0.52, 0.28, 0.52, C.piedra2, 0.03); }
+  },
+  puerta: {
+    hoja: (s, n) => {
+      const h = 1.3 + n * 0.17, pilar = n >= 5 ? BLANCA : n >= 3 ? C.piedra : C.madera2;
+      for (const x of [-0.45, 0.45]) { s.caja(x, 0, 0, n >= 3 ? 0.28 : 0.16, h, n >= 3 ? 0.46 : 0.3, pilar, 0.04); s.cono(x, h, 0, n >= 3 ? 0.22 : 0.14, 0.25 + n * 0.04, 4, n >= 4 ? techoDe(C.teja2, n) : C.madera, Math.PI / 4); }
+      s.caja(0, h - 0.32, 0, 1.06, 0.2, 0.24, n >= 4 ? C.piedra2 : C.madera, 0.03);
+      for (const x of [-0.31, 0.31]) s.caja(x, 0, -0.3, 0.09, 1.05, 0.46, n >= 4 ? C.hierro : C.puerta, 0.02);
+      if (n >= 5) { bandera(s, -0.45, h + 0.4, 0, 0.6, C.tela); bandera(s, 0.45, h + 0.4, 0, 0.6, C.tela); }
+    }
   }
 };
+
 const cache = new Map();
-export function geoEdificio(tipo) {
-  if (!cache.has(tipo)) { const s = sopa(); (EDIF[tipo] || EDIF.casa_p)(s); cache.set(tipo, s.fin()); }
-  return cache.get(tipo);
+/* geometría de un edificio en un nivel; en los muros, parte = 'poste' | 'tramo' ('hoja' en la puerta) */
+export function geoEdificio(tipo, nivel, parte) {
+  const n = Math.max(1, Math.min(5, nivel || 1)), clave = tipo + '/' + n + '/' + (parte || '');
+  if (!cache.has(clave)) {
+    const s = sopa(), f = MUROS[tipo] ? MUROS[tipo][parte || (tipo === 'puerta' ? 'hoja' : 'poste')] : EDIF[tipo] || EDIF.casa_p;
+    f(s, n); cache.set(clave, s.fin());
+  }
+  return cache.get(clave);
 }
 
 /* árboles y rocas (1 pino, 2 pino alto, 3 roca, 4 peñasco, 5 arbusto); nivel 1 = versión simple para lejos */

@@ -169,7 +169,7 @@ async function exportar() {
       copia.apuntes[id]['_' + sub] = Object.fromEntries((await F.getDocs(F.collection(db, 'apuntes', id, sub))).docs.map(d => [d.id, d.data()]));
   } catch (e) { return fallo(e); }
   try {       // el historial de apuestas va entero, no solo las 50 que se ven
-    for (const c of S.editor ? ['apuestas', 'registro'] : ['apuestas']) copia[c] = Object.fromEntries((await F.getDocs(F.collection(db, c))).docs.map(d => [d.id, d.data()]));
+    for (const c of S.editor ? ['apuestas', 'reino_historial', 'registro'] : ['apuestas', 'reino_historial']) copia[c] = Object.fromEntries((await F.getDocs(F.collection(db, c))).docs.map(d => [d.id, d.data()]));
   } catch (e) { return fallo(e); }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(copia, null, 1)], {type: 'application/json'}));
@@ -181,13 +181,13 @@ async function importar(archivo) {
   try {
     const copia = JSON.parse(await archivo.text());
     const esObjeto = x => x && typeof x === 'object' && !Array.isArray(x);
-    const incluidas = COLECCIONES.concat('apuestas', 'registro').filter(c => c in copia);
+    const incluidas = COLECCIONES.concat('apuestas', 'reino_historial', 'registro').filter(c => c in copia);
     if (copia.version !== 1 || !BASICAS.every(c => c in copia) || !incluidas.every(c => esObjeto(copia[c]) && Object.entries(copia[c]).every(([id, d]) => esObjeto(d) && !id.includes('/'))))
       return aviso('Ese archivo no es una copia de seguridad de esta web.');
     if (!confirm('Importar la copia del ' + String(copia.fecha || '?').slice(0, 10) + ' SUSTITUYE todos los inventarios, tripulaciones, barcos, astillero, reino, tablero, apuntes y correcciones actuales, también para los demás. ¿Seguro?')) return;
     const ops = [];
     for (const c of incluidas) {       // lo que la copia no trae (copias antiguas) se deja como está
-      const actuales = c === 'apuestas' || c === 'registro' ? (await F.getDocs(F.collection(db, c))).docs.map(d => d.id) : [...S.datos[c].keys()];
+      const actuales = c === 'apuestas' || c === 'registro' || c === 'reino_historial' ? (await F.getDocs(F.collection(db, c))).docs.map(d => d.id) : [...S.datos[c].keys()];
       for (const [id, d0] of Object.entries(copia[c])) {
         const d = Object.fromEntries(Object.entries(d0).filter(([k]) => k !== '_cambios' && k !== '_versiones'));
         ops.push(b => b.set(ref(c, id), d));

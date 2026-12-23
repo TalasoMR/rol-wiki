@@ -68,6 +68,25 @@ export function guardarEdificios(cambios) {
   return F.setDoc(ref('principal'), {edificios, actualizado: F.serverTimestamp(), editor: quien()}, {merge: true});
 }
 
+/* ---- oro y obras: el oro es el del inventario general del Reino de Cuernoburgo ---- */
+export const escucharOro = f => F.onSnapshot(F.doc(db, 'inventarios', 'dasu'), s => f(((s.data() || {}).monedas || {}).Oro || 0));
+export const escucharHistorial = (f, fallo) => F.onSnapshot(F.query(F.collection(db, 'reino_historial'), F.orderBy('fecha', 'desc'), F.limit(100)), s => f(s.docs.map(d => d.data())), fallo);
+const firma = e => e ? JSON.stringify([e.t, e.i, e.j, e.g, e.nivel || 1, e.inv || 0]) : '';
+/* una obra que mueve oro, todo o nada: cambios {id: [antes, después]}, oro (negativo = gasto) y la línea del historial */
+export const operar = (cambios, oro, registro) => F.runTransaction(db, async t => {
+  const rInv = F.doc(db, 'inventarios', 'dasu'), inv = await t.get(rInv), p = await t.get(ref('principal'));
+  if (!p.exists()) throw {code: 'sin-reino'};
+  const hay = p.data().edificios || {};
+  for (const [id, [antes]] of Object.entries(cambios)) if (firma(hay[id]) !== firma(antes)) throw {code: 'cambiado'};
+  const tiene = ((inv.data() || {}).monedas || {}).Oro || 0;
+  if (tiene + oro < 0) throw {code: 'sin-oro', faltan: -(tiene + oro)};
+  t.set(rInv, {monedas: {Oro: tiene + oro}}, {merge: true});
+  const campos = {actualizado: F.serverTimestamp(), editor: quien()};
+  for (const [id, [, d]] of Object.entries(cambios)) campos['edificios.' + id] = d === null ? F.deleteField() : limpio(d);
+  t.update(ref('principal'), campos);
+  t.set(F.doc(F.collection(db, 'reino_historial')), Object.assign(limpio(registro), {fecha: Date.now(), quien: quien(), oro, saldo: tiene + oro}));
+});
+
 /* terreno: lista de [capa, índice, valor]. Se mezcla con lo que haya en el servidor, casilla a casilla */
 export function guardarTerreno(cambios) {
   const porTrozo = new Map();
