@@ -37,6 +37,8 @@ export function piezasGente() {
     pelo: unir([[bola(0.112, 0, 0.035, -0.015, 1, 0.75, 1)]]),
     cuernos: unir([[cono(0.028, 0.13, 5).rotateZ(0.45).translate(-0.075, 0.12, 0)], [cono(0.028, 0.13, 5).rotateZ(-0.45).translate(0.075, 0.12, 0)]]),
     cola: unir([[caja(0.04, 0.3, 0.04, 0, -0.14, 0, 1.3)]]),
+    orejas: unir([[cono(0.03, 0.12, 4).rotateZ(1.15).translate(-0.135, 0.03, 0)], [cono(0.03, 0.12, 4).rotateZ(-1.15).translate(0.135, 0.03, 0)]]),
+    barba: unir([[cono(0.085, 0.17, 6).rotateX(Math.PI).translate(0, -0.085, 0.075)]]),
     lanza: unir([[caja(0.025, 0.86, 0.025, 0, 0.43), '#6b4629'], [cono(0.045, 0.14, 4).translate(0, 0.93, 0), '#c9ced4']]),
     sombra: new THREE.CircleGeometry(0.17, 10).rotateX(-Math.PI / 2),
     pata: unir([[caja(1, 1, 1, 0, -0.5)]])                                  // de animal: se escala

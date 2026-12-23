@@ -165,9 +165,9 @@ export function iniciarEdicion(X) {
   /* ---------- puntero (ratón y dedo) ---------- */
   caja.addEventListener('pointerdown', ev => {
     punteros++;
-    if (!activo || !X.editor() || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+    if (!activo || !X.editor() || ev.camara || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
     if (punteros > 1) { cancelarArrastre(); return; }       // dos dedos: es la cámara
-    if (ev.target.closest('.ast-barra, .ast-acciones')) return;
+    if (ev.target.closest('.ast-barra, .ast-acciones, .c3')) return;
     const ray = rayo(ev);
     inicio = {x: ev.clientX, y: ev.clientY};
     if (colocando) return;
@@ -243,7 +243,15 @@ export function iniciarEdicion(X) {
     if (b.dataset.b === 'girar') rotar(); else if (b.dataset.b === 'quitar') borrar(); else hecho();
   });
 
+  /* dónde está lo elegido (coordenadas del barco), para encuadrarlo */
+  function punto() {
+    const el = sel && els()[sel];
+    if (!el) return null;
+    const ctx = contexto(X.est()), c = centro(ctx, el), [wx, wz] = huella(el.t, el.g);
+    return {x: c.x, y: ctx.Z[el.z].y + 0.5, z: c.z, r: Math.max(2, wx, wz)};
+  }
   return {
+    punto,
     opciones, activar, elegirTipo, vaciar, ui, rotar, borrar, cuadro,
     activo: () => activo,
     colocando: () => colocando,

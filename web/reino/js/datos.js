@@ -1,5 +1,6 @@
 /* Firebase (mismo proyecto y sesión de Google que la wiki). Colección `reino`:
    documento `principal` {nombre, edificios{id:…}} y 25 documentos `t_X_Z` {h, t, d} con el terreno. */
+import {aplicar, cuadra, apuntar} from './habitantes.js';
 import {cortar, pegar, vacio, huella, idTrozo, trozoC, trozoV, N, V} from './mundo.js';
 
 const VER = '13.5.1', CDN = 'https://www.gstatic.com/firebasejs/' + VER + '/';
@@ -81,6 +82,26 @@ export const operar = (cambios, registro) => F.runTransaction(db, async t => {
   for (const [id, [, d]] of Object.entries(cambios)) campos['edificios.' + id] = d === null ? F.deleteField() : limpio(d);
   t.update(ref('principal'), campos);
   t.set(F.doc(F.collection(db, 'reino_historial')), Object.assign(limpio(registro), {fecha: Date.now(), quien: quien()}));
+});
+
+/* ---- habitantes: un documento; los grupos iniciales solo se crean si no existe ---- */
+export const crearHabitantes = inicial => F.runTransaction(db, async t => {
+  if ((await t.get(ref('habitantes'))).exists()) return false;
+  t.set(ref('habitantes'), {grupos: inicial.grupos, historial: [], creado: Date.now(), editor: quien()});
+  return true;
+});
+/* cambios de grupos, todo o nada, con su línea en el historial */
+export const cambiarHabitantes = (cambios, inicial) => F.runTransaction(db, async t => {
+  const s = await t.get(ref('habitantes'));
+  const d = s.exists() ? s.data() : {grupos: limpio(inicial.grupos), historial: []};
+  const grupos = d.grupos || {};
+  let historial = d.historial || [];
+  for (const c of cambios) {
+    if (!cuadra(grupos, c)) throw {code: 'cambiado'};
+    historial = apuntar(historial, c, grupos, quien(), Date.now());
+    aplicar(grupos, c);
+  }
+  t.set(ref('habitantes'), {grupos: limpio(grupos), historial: limpio(historial), creado: d.creado || Date.now(), editor: quien()});
 });
 
 /* terreno: lista de [capa, índice, valor]. Se mezcla con lo que haya en el servidor, casilla a casilla */

@@ -110,3 +110,27 @@ button.r-oro{cursor:pointer;min-height:0}
   .r-panel .tipos select{max-width:128px}
   .r-panel .tipos .botones button{padding:4px 8px}
 }
+
+/* habitantes */
+.r-cab .r-oro .contento{display:inline-block;color:#fff;border-radius:999px;padding:0 8px;margin-left:4px;font-weight:700;font-size:.85em}
+.r-cab .r-oro.lleno b{color:#b3261e}
+.hab-resumen{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.hab-resumen>div{background:#fff8;border:1px solid #a9844a66;border-radius:10px;padding:6px 10px;display:flex;flex-direction:column}
+.hab-resumen span{font-size:.75rem;color:#5a4527}
+.hab-resumen b{font-size:1.25rem}
+.hab-resumen small{font-size:.75rem}
+ul.habs{list-style:none;margin:6px 0;padding:0;display:flex;flex-direction:column;gap:8px}
+li.hab{background:#fff7;border:1px solid #a9844a66;border-left:8px solid;border-radius:10px;padding:6px 8px;display:flex;flex-direction:column;gap:5px}
+.hab-fila{display:flex;align-items:center;gap:6px;min-width:0}
+.hab input,.hab select{font:inherit;font-size:.9rem;border:1px solid #7a5a2c;border-radius:8px;background:#fffaf0;color:#2b1d0e;min-height:36px;box-sizing:border-box;min-width:0;padding:4px 6px}
+.hab input.hab-nombre,.hab b.hab-nombre{flex:1;font-weight:700}
+.hab input[type=number]{width:5.5rem;text-align:center}
+.hab input[type=color]{width:40px;padding:2px;flex:0 0 auto}
+.hab input[type=range]{flex:1;padding:0;border:0;background:none}
+.hab select[data-c=aspecto]{flex:1}
+.hab .hab-nota{width:100%}
+.hab [data-h=mas],.hab [data-h=menos]{min-width:40px}
+.hab-ico,.hab-cara{font-size:1.4rem;flex:0 0 auto}
+.hab-barra{flex:1;height:10px;border-radius:6px;background:#0002;overflow:hidden}
+.hab-barra i{display:block;height:100%}
+.hab-valor{min-width:2.2em;text-align:right}

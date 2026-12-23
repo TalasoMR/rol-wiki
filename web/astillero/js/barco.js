@@ -1,5 +1,6 @@
 /* Constructor del barco con las piezas .glb propias (casco modular, aparejo, obenques, mascarón, elementos de cubierta):
    a partir de los datos (eslora, manga, cubiertas, mástiles, colores, bandera, mascarón) devuelve un grupo de three.js. Unidad = una casilla de la cuadrícula. Proa hacia +X, agua en y = 0. */
+import {escala, baseMatriz} from './escala.js';
 import * as THREE from 'three';
 import {Sopa, color} from './sopa.js';
 import {anadirElementos, TIPOS_CUBIERTA} from './cubierta.js';
@@ -166,26 +167,8 @@ function obenques(d, m, poner1) {
     else if (x > d.xF) { y = interpR(REG_PROA, x - d.xF, 1); z = interpR(REG_PROA, x - d.xF, 2); }
     return new V3(x, d.deckY + z, lado * y * d.B / 8);
   };
-  const base = (ex, arriba, fuera, o, sx = 1, sy = 1, sz = 1) =>
-    new THREE.Matrix4().makeBasis(ex.clone().multiplyScalar(sx), arriba.clone().multiplyScalar(sy), fuera.clone().multiplyScalar(-sz)).setPosition(o);
+  const base = baseMatriz;
   const mezcla = (a, b, t) => a.clone().lerp(b, t);
-  function escala(A, B, Q0, Q1, n, fuera, conVigota) {
-    const R = [], paso = 0.42;
-    for (let i = 0; i < n; i++) {
-      const P = mezcla(A, B, i / (n - 1)), Q = mezcla(Q0, Q1, i / (n - 1)), ar = Q.clone().sub(P).normalize();
-      const fu = fuera.clone().addScaledVector(ar, -fuera.dot(ar)).normalize(), ex = ar.clone().cross(fu).negate();
-      if (conVigota) poner1('obenques_vigota', base(ex, ar, fu, P));
-      const c = P.clone().addScaledVector(ar, conVigota ? 0.50 : 0);
-      R.push([c, Q]); poner1('obenques_cabo', base(ex, ar, fu, c, 1, Q.distanceTo(c), 1));
-    }
-    const [a0, a1] = R[0], [b0, b1] = R[n - 1], lar = mezcla(a0, b0, 0.5).distanceTo(mezcla(a1, b1, 0.5));
-    for (let k = 0; (k + 0.9) * paso < lar; k++) {
-      const t = (k + 0.9) * paso / lar, a = mezcla(a0, a1, t), b = mezcla(b0, b1, t), an = a.distanceTo(b);
-      if (an < 0.30) break;
-      const ex = a.clone().sub(b).normalize(), ar = a1.clone().sub(a0).normalize(); ar.addScaledVector(ex, -ex.dot(ar)).normalize();
-      poner1('obenques_peldano', base(ex, ar, ar.clone().cross(ex), mezcla(a, b, 0.5), an + 0.16));
-    }
-  }
   const {x, zt} = m, ancho = mate(0.17 * zt, 0.95, 2.0), x0 = x + (x < d.xP - 1.8 ? 0.30 : 0.04);
   let x1 = Math.max(x0 - ancho, d.xP - 3.02);
   if (x > d.xF + 1.2) x1 = Math.max(x1, d.xF + 0.66); else if (x > d.xP + 0.8) x1 = Math.max(x1, d.xP + 0.30);
@@ -198,10 +181,10 @@ function obenques(d, m, poner1) {
     const baja = new V3(0, -0.05, 0);
     poner1('obenques_mesa', base(ex, ar, f, mezcla(A, B, 0.5).add(baja), A.distanceTo(B) + 0.30, 1, vuelo));
     const pie = P => P.clone().add(baja).addScaledVector(f, 0.22 * vuelo), top = dx => new V3(x + dx, d.deckY + zt, lado * s);
-    escala(pie(A), pie(B), top(0.04), top(-0.12), 4, f, true);
+    escala(poner1, pie(A), pie(B), top(0.04), top(-0.12), 4, f, true);
     const z2 = 0.885 * m.h;
     if (m.zc && z2 - m.zc - 1 >= 1.1)
-      escala(new V3(x + 0.24, d.deckY + m.zc + 0.99, lado * 0.90), new V3(x - 0.40, d.deckY + m.zc + 0.99, lado * 0.90),
+      escala(poner1, new V3(x + 0.24, d.deckY + m.zc + 0.99, lado * 0.90), new V3(x - 0.40, d.deckY + m.zc + 0.99, lado * 0.90),
         new V3(x + 0.05, d.deckY + z2, lado * (semi(z2) - 0.02)), new V3(x - 0.05, d.deckY + z2, lado * (semi(z2) - 0.02)), 3, new V3(0, 0, lado), false);
   }
 }

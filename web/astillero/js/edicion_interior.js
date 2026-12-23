@@ -242,9 +242,9 @@ export function iniciarInterior(X) {
   /* ---------- puntero ---------- */
   zona.addEventListener('pointerdown', ev => {
     punteros++;
-    if (!activo || !X.editor() || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+    if (!activo || !X.editor() || ev.camara || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
     if (punteros > 1) { cancelar(); return; }
-    if (ev.target.closest('.ast-barra, .ast-acciones, .ast-tiradores, .ast-dialogo')) return;
+    if (ev.target.closest('.ast-barra, .ast-acciones, .ast-tiradores, .ast-dialogo, .c3')) return;
     const c = celdaBajo(ev); inicio = {x: ev.clientX, y: ev.clientY, c};
     if (!c || colocando) return;
     const hit = salaEn(c.i, c.j);
@@ -404,7 +404,16 @@ export function iniciarInterior(X) {
 
   function refrescar(rapido) { X.marcarSucioInt(); if (!rapido) ui(); }
 
+  /* dónde está lo elegido (coordenadas del barco), para encuadrarlo */
+  function punto() {
+    const s = sala && salas()[sala];
+    if (!s) return null;
+    const dk = ctx().decks.find(k => k.c === s.c), m = mueble != null && s.m[mueble];
+    const y = (dk ? dk.y : X.barco().userData.medidas.deckY) + 0.6;
+    return m ? {x: s.i + m.i, y, z: s.j + m.j, r: 2.5} : {x: s.i - 0.5 + s.w / 2, y, z: s.j - 0.5 + s.h / 2, r: Math.max(3, s.w, s.h) * 0.6};
+  }
   return {
+    punto,
     activo: () => activo,
     activar(v) { activo = !!v; if (!activo) { colocando = null; arr = null; X.control.enabled = true; barra.hidden = true; cerrarDialogo(); cuadro(); } else { cubActual(); } ui(); },
     cuadro, revisarFoco, elegirSala, seleccionada: () => sala,

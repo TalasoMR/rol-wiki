@@ -1,0 +1,8 @@
+{
+ "grupos": {
+  "humanos": {"nombre": "Humanos (?)", "cantidad": 141, "icono": "🧑", "color": "#3d6a8c", "aspecto": "humano", "contento": 50, "orden": 1,
+   "nota": "(?) Cantidad supuesta: los apuntes hablan de humanos en el pueblo, pero no dicen cuántos. Contento sin datos."},
+  "tieflings": {"nombre": "Tieflings", "cantidad": 9, "icono": "😈", "color": "#b4484a", "aspecto": "tiefling", "contento": 50, "orden": 2,
+   "nota": "Los 9 supervivientes que Dasu llevó a Cuernoburgo; conviven sobre todo como guardias (amigo). Contento (?): sin datos."}
+ }
+}

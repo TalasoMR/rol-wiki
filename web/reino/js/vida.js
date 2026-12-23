@@ -7,7 +7,24 @@ import {piezasGente, piezasAnimales, CADERA, HOMBRO, CUELLO} from './figuras.js'
 
 const ROPA = ['#b9423a', '#3d6a8c', '#4f8a45', '#c99a2e', '#7a4f8f', '#2f8c84', '#b86b2b', '#8c3b5e', '#566b2f', '#d8cdb4'];
 const PANTALON = ['#4a3a2a', '#35424f', '#5b5348', '#6b4629'];
-const PIEL = ['#f1c9a5', '#dfa97e', '#b97c52', '#8a5a3a'], PIEL_TIEFLING = ['#b4484a', '#8e5a9e', '#c2604e', '#6c5590'];
+const PIEL = ['#f1c9a5', '#dfa97e', '#b97c52', '#8a5a3a'], PIEL_TIEFLING = ['#b4484a', '#a63d3f', '#c2604e', '#98373f'];
+/* cómo se ve cada aspecto de grupo: piel, alto, ancho y piezas propias */
+const RAZAS = {
+  humano: {piel: PIEL}, tiefling: {piel: PIEL_TIEFLING, cuernos: true, cola: true}, elfo: {piel: ['#f6d9bd', '#e8c39c'], alto: 1.1, ancho: 0.92, orejas: true},
+  enano: {piel: PIEL, alto: 0.74, ancho: 1.18, barba: true}, orco: {piel: ['#6f8f4a', '#5d7d40'], alto: 1.14, ancho: 1.2}, goblin: {piel: ['#8aa84e', '#9cb85a'], alto: 0.7, ancho: 0.9, orejas: true}
+};
+const claro = new THREE.Color();
+/* reparte n figuras entre los grupos según su cantidad; los que tienen a alguien salen al menos con una */
+export function reparto(grupos, n) {
+  const l = grupos.filter(g => g.cantidad > 0).sort((a, b) => b.cantidad - a.cantidad).slice(0, n), t = l.reduce((s, g) => s + g.cantidad, 0);
+  if (!l.length) return [];
+  const partes = l.map(g => ({g, k: 1, resto: (n - l.length) * g.cantidad / t}));
+  let libres = n - l.length;
+  for (const p of partes) { const e = Math.floor(p.resto); p.k += e; p.resto -= e; libres -= e; }
+  partes.sort((a, b) => b.resto - a.resto);
+  for (let k = 0; k < libres; k++) partes[k % partes.length].k++;
+  return partes.flatMap(p => Array(p.k).fill(p.g));
+}
 const PELO = ['#2b1d0e', '#6b4629', '#a8661f', '#d9b25a', '#9a9a9a', '#1d1d24'];
 const TIENDAS = ['tienda', 'herreria', 'armeria', 'panaderia', 'alquimista', 'sastre', 'mercado'];
 const CASAS = ['casa_p', 'casa_m', 'casa_g', 'casa_real'];
@@ -18,7 +35,7 @@ const azar = (a, b) => a + Math.random() * (b - a);
 const uno = l => l[Math.floor(Math.random() * l.length)];
 const idx = (i, j) => j * N + i;
 
-export function crearVida(escena, mapa, edificios, postura, poblacion, movil) {
+export function crearVida(escena, mapa, edificios, postura, grupos, movil) {
   const MAX_GENTE = movil ? 35 : 80, MAX_GUARDIAS = movil ? 9 : 16, MAX_ANIMALES = movil ? 12 : 30;
   const grupo = new THREE.Group(); escena.add(grupo);
   const mat = new THREE.MeshLambertMaterial({vertexColors: true, flatShading: true});
@@ -182,7 +199,15 @@ export function crearVida(escena, mapa, edificios, postura, poblacion, movil) {
     return nueva(c, {escala: nino ? 0.68 : azar(0.95, 1.06), nino, falda: Math.random() < 0.4, vel: nino ? 1.05 : azar(0.6, 0.85),
       ropa: uno(ROPA), pantalon: uno(PANTALON), piel: uno(PIEL), pelo: uno(PELO)});
   };
-  const guardia = (c, mas) => nueva(c, Object.assign({escala: 1.12, vel: 0.55, guardia: true, ropa: '#7d2b2b', pantalon: '#3a3f47', piel: uno(PIEL_TIEFLING), pelo: uno(PELO)}, mas));
+  /* le pone a una figura el aspecto de su grupo (la ropa, del color del grupo) */
+  function vestir(p, g) {
+    const r = RAZAS[g.aspecto] || RAZAS.humano;
+    if (p.grupo !== g.id || p.aspecto !== g.aspecto) p.piel = uno(r.piel);
+    if (p.grupo !== g.id || p.color !== g.color) p.ropa = '#' + claro.set(g.color || uno(ROPA)).offsetHSL(azar(-0.02, 0.02), 0, azar(-0.08, 0.12)).getHexString();
+    return Object.assign(p, {grupo: g.id, aspecto: g.aspecto, color: g.color, raza: r});
+  }
+  /* los guardias son tieflings mientras haya tieflings (así lo cuentan los apuntes) */
+  const guardia = (c, mas, tiefling) => nueva(c, Object.assign({escala: 1.12, vel: 0.55, guardia: true, ropa: '#7d2b2b', pantalon: '#3a3f47', raza: tiefling ? RAZAS.tiefling : RAZAS.humano, piel: uno(tiefling ? PIEL_TIEFLING : PIEL), pelo: uno(PELO)}, mas));
 
   /* lleva a `p` por las casillas de `en`; `fin` = punto exacto al final */
   function mandar(p, hasta, en, fin) {
@@ -217,19 +242,22 @@ export function crearVida(escena, mapa, edificios, postura, poblacion, movil) {
 
   function repoblar() {
     analizar();
-    /* aldeanos: uno por cada 5 habitantes */
-    const n = sitios.paseo.length ? Math.min(MAX_GENTE, Math.round(poblacion() / 5)) : 0;
+    /* aldeanos: uno por cada 5 habitantes, repartidos entre los grupos */
+    const gs = grupos(), hay = gs.reduce((s, g) => s + (g.cantidad || 0), 0);
+    const n = sitios.paseo.length && hay ? Math.min(MAX_GENTE, Math.max(1, Math.round(hay / 5), gs.filter(g => g.cantidad > 0).length)) : 0;
+    const tiefling = gs.some(g => g.aspecto === 'tiefling' && g.cantidad > 0);
     gente = gente.slice(0, n).map(p => anda[p.c] ? Object.assign(p, {ruta: [], meta: null, estado: p.estado === 'dentro' ? 'dentro' : 'parado', t: azar(0, 2)}) : aldeano(uno(sitios.paseo).c));
     while (gente.length < n) {
       const p = aldeano(uno(sitios.paseo).c);
       p.t = azar(0, 1.5);
       gente.push(p);
     }
+    reparto(gs, n).forEach((g, k) => vestir(gente[k], g));
     /* guardias: uno en cada puerta y torre, y rondas según lo que haya de muralla */
-    const fijos = puestos.slice(0, MAX_GUARDIAS - 2).map(s => guardia(s.c, {puesto: s, giro: s.mira, ox: 0, oz: 0}));
+    const fijos = puestos.slice(0, MAX_GUARDIAS - 2).map(s => guardia(s.c, {puesto: s, giro: s.mira, ox: 0, oz: 0}, tiefling));
     const rondas = vigilancia.length ? Math.min(MAX_GUARDIAS - fijos.length, Math.max(2, Math.round(vigilancia.length / 40))) : 0;
     guardias = fijos;
-    for (let k = 0; k < rondas; k++) guardias.push(guardia(uno(vigilancia), {ronda: true, ox: azar(-0.1, 0.1), oz: azar(-0.1, 0.1)}));
+    for (let k = 0; k < rondas; k++) guardias.push(guardia(uno(vigilancia), {ronda: true, ox: azar(-0.1, 0.1), oz: azar(-0.1, 0.1)}, tiefling));
     /* animales alrededor de granjas y establos */
     animales = [];
     for (const g of granjas) {
@@ -290,7 +318,7 @@ export function crearVida(escena, mapa, edificios, postura, poblacion, movil) {
     if (tinte) m.setColorAt(k, color.set(tinte));
     cuenta[nombre] = k + 1;
   }
-  function base(p, y, escala) { B.compose(P.set(p.x, y, p.z), Q.setFromAxisAngle(Y, p.giro), S.setScalar(escala)); }
+  function base(p, y, escala) { const r = p.raza || {}, a = r.ancho || 1; B.compose(P.set(p.x, y, p.z), Q.setFromAxisAngle(Y, p.giro), S.set(escala * a, escala * (r.alto || 1), escala * a)); }
 
   function dibujaPersona(p, detalle) {
     const andando = p.estado === 'andar', y = altura(p.x, p.z), bote = andando ? Math.abs(Math.sin(p.fase)) * 0.025 : 0;
@@ -314,11 +342,12 @@ export function crearVida(escena, mapa, edificios, postura, poblacion, movil) {
     const asiente = charla && !gesto ? Math.sin(p.fase * 1.3) * 0.12 : 0;
     pon('cabeza', p.piel, 0, CUELLO, 0, asiente, 0, cabeza);
     pon('pelo', p.pelo, 0, CUELLO, 0, asiente, 0, cabeza);
-    if (p.guardia) {
-      pon('cuernos', '#2b2024', 0, CUELLO, 0);
-      pon('cola', p.piel, 0, CADERA + 0.04, -0.1, 0.75 + Math.sin(p.fase * 0.7) * 0.15);
-      pon('lanza', '#ffffff', 0.23, 0.02, 0.1);
-    }
+    const r = p.raza || {};
+    if (r.cuernos) pon('cuernos', '#2b2024', 0, CUELLO, 0, 0, 0, cabeza);
+    if (r.cola) pon('cola', p.piel, 0, CADERA + 0.04, -0.1, 0.75 + Math.sin(p.fase * 0.7) * 0.15);
+    if (r.orejas) pon('orejas', p.piel, 0, CUELLO, 0, asiente, 0, cabeza);
+    if (r.barba && !p.nino) pon('barba', p.pelo, 0, CUELLO, 0, asiente);
+    if (p.guardia) pon('lanza', '#ffffff', 0.23, 0.02, 0.1);
   }
   function dibujaAnimal(p, detalle) {
     const andando = p.estado === 'andar', y = altura(p.x, p.z), t = p.animal;
@@ -370,6 +399,7 @@ export function crearVida(escena, mapa, edificios, postura, poblacion, movil) {
       return {gente: gente.length, ninos: gente.filter(p => p.nino).length, guardias: guardias.length, animales: animales.length, mal,
         dentro: gente.filter(p => p.estado === 'dentro').length, andando: gente.filter(p => p.estado === 'andar').length, charlando: gente.filter(p => p.estado === 'charla').length};
     },
-    posiciones: () => gente.map(p => [p.x, p.z, p.estado])
+    posiciones: () => gente.map(p => [p.x, p.z, p.estado]),
+    grupos: () => gente.reduce((o, p) => (o[p.grupo] = (o[p.grupo] || 0) + 1, o), {})
   };
 }

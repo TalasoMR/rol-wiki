@@ -1,6 +1,6 @@
 /* Astillero 3D: escena, panel de edición, deshacer/rehacer y guardado en Firebase. */
 import * as THREE from 'three';
-import {OrbitControls} from 'three/addons/OrbitControls.js';
+import {crearControles, ayudaControles, proyeccion} from '../../js/controles3d.js';
 import {construir, liberar, normalizar, medidas, piezasDe, maxMastiles, maxManga, maxCubiertas, POR_DEFECTO, LIMITES, COLORES, CLAVES} from './barco.js';
 import {iniciarMinimapa} from './minimapa.js';
 import {FORMAS, cuandoCargue} from './banderas.js';
@@ -45,9 +45,16 @@ const escena = new THREE.Scene();
 escena.background = new THREE.Color('#bfe0ea');
 escena.fog = new THREE.Fog('#bfe0ea', 90, 320);
 const camara = new THREE.PerspectiveCamera(40, 1, 0.5, 1200);
-const control = new OrbitControls(camara, lienzo);
-control.enableDamping = true; control.dampingFactor = 0.09; control.maxPolarAngle = Math.PI * 0.495; control.minDistance = 4; control.maxDistance = 400;
-control.screenSpacePanning = true;
+/* el punto de interés y los límites de la cámara; los movimientos están en js/controles3d.js */
+const control = {
+  target: new THREE.Vector3(), enabled: true, minDistance: 4, maxDistance: 400,
+  update() {
+    const v = camara.position.clone().sub(this.target), l = v.length();
+    if (l < this.minDistance || l > this.maxDistance) camara.position.copy(this.target).add(v.setLength(Math.max(this.minDistance, Math.min(this.maxDistance, l || 1))));
+    camara.lookAt(this.target); camara.updateMatrixWorld();
+  }
+};
+const lente = proyeccion(camara, () => camara.position.distanceTo(control.target));
 
 escena.add(new THREE.HemisphereLight('#ffffff', '#5b8f99', 1.7));
 const sol = new THREE.DirectionalLight('#fff0d4', 2.3);
@@ -71,7 +78,7 @@ let barco = null, banderas = [], claveTamano = '', autoVista = true, version = 0
 let esGrande = false;
 function ambiente(d) {
   esGrande = !!d.g;
-  control.maxDistance = d.g ? d.L * 4 : 400; control.zoomToCursor = esGrande; control.screenSpacePanning = !esGrande;
+  control.maxDistance = d.g ? d.L * 4 : 400;
   mar.scale.set(d.g ? Math.max(1, d.L * 8 / 700) : 1, 1, d.g ? Math.max(1, d.L * 8 / 700) : 1);
   if (!d.g) { camara.near = 0.5; camara.far = 1200; camara.updateProjectionMatrix(); escena.fog.near = 90; escena.fog.far = 320; sol.position.set(30, 50, 22); sol.target.position.set(0, 0, 0); }
 }
@@ -158,24 +165,24 @@ function encuadrar(caja, dir, margen, puntos) {
   for (let i = 0; i < 28; i++) { const m = (lo + hi) / 2; if (cabe(m)) hi = m; else lo = m; }
   return {p: c.clone().addScaledVector(v, hi), t: c};
 }
-function posicionesVista(nombre) {
+function posicionesVista(nombre, hacia) {
   const d = medidas(est), m = camara.aspect < 1 ? 0.8 : 0.88;
   if (nombre === 'interior') {
     const dk = contextoInt(est).decks.find(x => x.c === inter.cubierta()) || {y: d.deckY - 1.7, techo: d.deckY};
     const caja = new THREE.Box3(new THREE.Vector3(-d.L / 2 - 0.5, dk.y - 0.2, -d.B / 2 - 0.3), new THREE.Vector3(d.L / 2 + 0.5, dk.y + 1.0, d.B / 2 + 0.3));
-    return encuadrar(caja, DIR.interior, m);
+    return encuadrar(caja, hacia || DIR.interior, m);
   }
   if (nombre === 'cubierta' || nombre === 'planta') {
     const caja = new THREE.Box3(new THREE.Vector3(-d.L / 2 - 1.5, d.deckY - 0.3, -d.B / 2 - 0.5), new THREE.Vector3(d.L / 2 + d.B * 0.5 + 2, d.deckY + d.hp + 1.4, d.B / 2 + 0.5));
-    return encuadrar(caja, DIR[nombre], m);
+    return encuadrar(caja, hacia || DIR[nombre], m);
   }
   if (nombre === 'proa') {
     const pr = new THREE.Box3(new THREE.Vector3(d.L / 2 - 2, 0.3, -d.B * 0.35), new THREE.Vector3(d.L / 2 + d.B * 0.4 + d.L * 0.08 + 1, d.deckY + d.hf + 3, d.B * 0.35));
-    return encuadrar(pr, [0.55, 0.15, 1.0], m);
+    return encuadrar(pr, hacia || [0.55, 0.15, 1.0], m);
   }
   if (d.g) {
     const x = d.L / 2 + d.B * 0.05, arriba = d.deckY + Math.min(d.mastil, d.L * 0.3);
-    return encuadrar(new THREE.Box3(new THREE.Vector3(-x, 0, -d.B / 2), new THREE.Vector3(x, arriba, d.B / 2)), DIR[nombre] || DIR.exterior, m);
+    return encuadrar(new THREE.Box3(new THREE.Vector3(-x, 0, -d.B / 2), new THREE.Vector3(x, arriba, d.B / 2)), hacia || DIR[nombre] || DIR.exterior, m);
   }
   /* se usan los vértices reales (no la caja) para que el barco llene la pantalla; el centro es el de la caja sobre el agua */
   const pts = [], caja = new THREE.Box3();
@@ -185,7 +192,7 @@ function posicionesVista(nombre) {
     const a = o.geometry.attributes.position, paso = Math.max(1, Math.floor(a.count / 1500));
     for (let i = 0; i < a.count; i += paso) { const q = new THREE.Vector3().fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld); if (q.y > -0.3) { pts.push(q); caja.expandByPoint(q); } }
   });
-  return encuadrar(caja, DIR[nombre] || DIR.exterior, m, pts);
+  return encuadrar(caja, hacia || DIR[nombre] || DIR.exterior, m, pts);
 }
 let vistaActual = 'exterior';
 function irA(nombre, rapido) {
@@ -210,8 +217,53 @@ document.addEventListener('click', ev => {
   const b = ev.target.closest('[data-vista]');
   if (b && !b.disabled) irA(b.dataset.vista);
 });
-control.addEventListener('start', () => { baja = null; autoVista = false; });
-control.addEventListener('change', () => { pintar = true; });
+
+/* ---- cámara como en Blender ---- */
+const aMano = () => { baja = null; autoVista = false; pintar = true; };
+function esferica() {
+  const v = camara.position.clone().sub(control.target), r = v.length();
+  return {r, az: Math.atan2(v.x, v.z), el: Math.asin(Math.max(-1, Math.min(1, v.y / r)))};
+}
+function colocarCamara(r, az, el) {
+  const tope = Math.PI / 2 - 0.001;
+  el = Math.max(-tope, Math.min(tope, el));
+  r = Math.max(control.minDistance, Math.min(control.maxDistance, r));
+  camara.position.set(Math.cos(el) * Math.sin(az), Math.sin(el), Math.cos(el) * Math.cos(az)).multiplyScalar(r).add(control.target);
+  control.update(); if (lente.orto) camara.updateProjectionMatrix();
+}
+const VISTAS = {frente: [Math.PI / 2, 0], atras: [-Math.PI / 2, 0], derecha: [0, 0], izquierda: [Math.PI, 0], planta: [0, Math.PI / 2], abajo: [0, -Math.PI / 2]};
+const ctrl = crearControles(lienzo, {
+  libre: () => control.enabled,
+  orbitar(dx, dy) { aMano(); lente.alOrbitar(); const s = esferica(); colocarCamara(s.r, s.az - dx * 0.007, s.el + dy * 0.007); },
+  girar(a, e) { aMano(); lente.alOrbitar(); const s = esferica(); colocarCamara(s.r, s.az + a, s.el + e); },
+  desplazar(dx, dy) {
+    aMano();
+    const k = 2 * camara.position.distanceTo(control.target) * Math.tan(camara.fov * Math.PI / 360) / (lienzo.clientHeight || 1);
+    camara.updateMatrixWorld();
+    const v = new THREE.Vector3().setFromMatrixColumn(camara.matrixWorld, 0).multiplyScalar(-dx * k).addScaledVector(new THREE.Vector3().setFromMatrixColumn(camara.matrixWorld, 1), dy * k);
+    camara.position.add(v); control.target.add(v); control.update();
+  },
+  acercar(f) { aMano(); const s = esferica(); colocarCamara(s.r * f, s.az, s.el); },
+  vista(n) { aMano(); lente.deVista(); colocarCamara(esferica().r, ...VISTAS[n]); },
+  opuesta() { aMano(); const s = esferica(); colocarCamara(s.r, s.az + Math.PI, s.el); },
+  orto() { lente.alternar(); pintar = true; aviso(lente.orto ? 'Vista ortográfica' : 'Vista en perspectiva'); },
+  encuadrar(todo) {
+    if (!barco) return;
+    const sel = todo ? null : (inter && vistaActual === 'interior' && inter.punto()) || (edic && edic.activo() && edic.punto()) || null;
+    const hacia = camara.position.clone().sub(control.target).normalize().toArray();
+    let v;
+    if (sel) {
+      barco.updateMatrixWorld(true);
+      const t = new THREE.Vector3(sel.x, sel.y, sel.z).applyMatrix4(barco.matrixWorld);
+      const dist = Math.max(8, sel.r * 2.4 / Math.tan(camara.fov * Math.PI / 360) / Math.min(1, camara.aspect));
+      v = {t, p: t.clone().addScaledVector(new THREE.Vector3(...hacia), dist)};
+    } else v = posicionesVista(vistaActual, hacia);
+    aMano();
+    baja = {ini: [camara.position.clone(), control.target.clone()], fin: [v.p, v.t], t0: performance.now(), dur: 350};
+  }
+});
+ayudaControles($('#escena'), ctrl, {teclado: [['R', 'Girar lo elegido'], ['Supr', 'Quitarlo'], ['Esc', 'Soltar'], ['Ctrl + Z / Y', 'Deshacer y rehacer']],
+  tactil: 'Al editar, arrastrar un mueble, una habitación o un elemento lo mueve; arrastrar fuera de ellos orbita.'});
 /* llevar la cámara a un punto de la cubierta que se ve (minimapa y buscador de habitaciones) */
 function moverA(x, z, dist) {
   const d = barco.userData.medidas;
@@ -248,6 +300,7 @@ function bucle() {
     for (const b of banderas) b.actualizar(t);
   }
   control.update();
+  if (lente.orto) camara.updateProjectionMatrix();
   if (barco && esGrande) {
     ajustarLejania();
     if (barco.userData.actualizar(camara, lienzo.clientHeight, movil, vistaActual === 'interior' ? planoCorte.constant : null)) pintar = true;

@@ -8,9 +8,11 @@ import {geoEdificio, geoSuelos, cuandoLleguen, esperar} from './modelos.js';
 import {PUNTOS, NIVELES_REINO} from '../estadisticas.js';
 import {crearTerreno} from './terreno.js';
 import {crearCamara, gestos} from './camara.js';
+import {ayudaControles} from '../../js/controles3d.js';
 import {crearMinimapa} from './minimapa.js';
 import {crearVida} from './vida.js';
 import * as datos from './datos.js';
+import * as hab from './habitantes.js';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -31,14 +33,17 @@ const plural = t => EDIFICIOS[t].plural;
 const todos = t => EDIFICIOS[t].fem ? 'todas las ' : 'todos los ';
 const cuantos = (n, t) => n + ' ' + (n === 1 ? EDIFICIOS[t].nombre : plural(t)).toLowerCase();
 const delTipo = t => Object.keys(edificios).filter(k => edificios[k].t === t);
-/* ---- estadísticas: salen solo de lo que hay construido ---- */
+/* ---- habitantes: grupos con su cantidad y contento (documento reino/habitantes) ---- */
+let habs = {grupos: {}, historial: []}, habGuardado = false, habInicial = null, habEnCurso = [], verHab = false, verHabHist = false;
+const pideHabitantes = () => habInicial || (habInicial = fetch('reino/data/habitantes.json?v=1').then(r => r.json()));
+/* ---- estadísticas: salen de lo construido; la población, de los grupos ---- */
 const aporta = (e, nivel) => {
   const n = nivel || e.nivel || 1, c = EDIFICIOS[e.t], r = {población: c && c.hab ? c.hab[n - 1] : 0};
   for (const k of Object.keys(PUNTOS)) r[k] = (PUNTOS[k][e.t] || 0) * n;
   return r;
 };
 const cifra = v => Number(Math.round(v * 10) / 10).toLocaleString('es-ES');
-const textoAporta = r => Object.entries(r).filter(([, v]) => v).map(([k, v]) => '+' + cifra(v) + ' ' + k).join(' · ');
+const textoAporta = r => Object.entries(r).filter(([, v]) => v).map(([k, v]) => '+' + cifra(v) + ' ' + (k === 'población' ? 'de capacidad' : k)).join(' · ');
 function totales() {
   const t = {población: 0, defensa: 0, felicidad: 0, comercio: 0}, por = {población: {}, defensa: {}, felicidad: {}, comercio: {}};
   for (const e of Object.values(edificios)) {
@@ -46,18 +51,27 @@ function totales() {
     for (const [k, v] of Object.entries(aporta(e))) if (v) { t[k] += v; por[k][e.t] = (por[k][e.t] || 0) + v; }
   }
   for (const k in t) t[k] = Math.round(t[k]);
+  const capacidad = t.población;           // lo que caben en las viviendas
+  t.población = hab.total(habs.grupos);
   const puntos = t.población + t.defensa + t.felicidad + t.comercio;
   let nivel = 0; while (nivel + 1 < NIVELES_REINO.length && puntos >= NIVELES_REINO[nivel + 1][0]) nivel++;
-  return {t, por, puntos, nivel};
+  return {t, por, puntos, nivel, capacidad};
 }
-function pintaPoblacion() { $('#poblacion b').textContent = num(totales().t.población); $('#poblacion').hidden = !mapaListo; }
+function pintaPoblacion() {
+  const {t, capacidad} = totales(), v = hab.contentoGlobal(habs.grupos), e = $('#poblacion');
+  e.innerHTML = '👥 <b>' + num(t.población) + ' / ' + num(capacidad) + '</b>' + (v == null ? '' : ' <span class="contento" style="background:' + hab.tono(v) + '">' + hab.cara(v) + ' ' + v + '</span>');
+  e.classList.toggle('lleno', t.población > capacidad);
+  e.title = 'Habitantes / capacidad' + (v == null ? '' : ' · contento global ' + v + ' de 100');
+  e.hidden = !mapaListo;
+}
 function panelDatos() {
-  const {t, por, puntos, nivel} = totales(), sig = NIVELES_REINO[nivel + 1], base = NIVELES_REINO[nivel][0];
+  const {t, por, puntos, nivel, capacidad} = totales(), sig = NIVELES_REINO[nivel + 1], base = NIVELES_REINO[nivel][0];
   const ICONOS = {población: '👥', defensa: '🛡', felicidad: '😊', comercio: '💰'};
   return '<div class="cab"><h2>Nivel ' + (nivel + 1) + ' · ' + NIVELES_REINO[nivel][1] + '</h2><button type="button" class="x" data-a="cerrar" aria-label="Cerrar">✕</button></div>' +
     '<div class="progreso"><i style="width:' + (sig ? Math.min(100, (puntos - base) / (sig[0] - base) * 100) : 100) + '%"></i></div>' +
     '<p class="chico">' + (sig ? num(puntos) + ' puntos · faltan ' + num(sig[0] - puntos) + ' para ser ' + sig[1].toLowerCase() + '.' : num(puntos) + ' puntos · nivel máximo.') + '</p>' +
-    '<div class="datos-reino">' + Object.keys(t).map(k => '<div><span>' + ICONOS[k] + ' ' + k[0].toUpperCase() + k.slice(1) + '</span><b>' + num(t[k]) + '</b><small>' +
+    hab.cabeceraHab(habs.grupos, capacidad) +
+    '<div class="datos-reino">' + Object.keys(t).map(k => '<div><span>' + ICONOS[k] + ' ' + (k === 'población' ? 'Capacidad' : k[0].toUpperCase() + k.slice(1)) + '</span><b>' + num(k === 'población' ? capacidad : t[k]) + '</b><small>' +
       (Object.entries(por[k]).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([tipo, v]) => EDIFICIOS[tipo].nombre + ' ' + cifra(v)).join(', ') || 'Nada todavía') + '</small></div>').join('') + '</div>' +
     '<p class="chico">Solo informativo: no cambia nada solo.</p>';
 }
@@ -82,7 +96,7 @@ const cam = crearCamara(lienzo, mapa, () => { sucio = true; });
 const mini = crearMinimapa($('#minimapa'), mapa, cam, () => edificios);
 
 /* ---- gente y animales (solo decorativos). Se apagan con el botón 🚶 (se recuerda en cada aparato) ---- */
-const vida = crearVida(escena, mapa, () => edificios, (...a) => postura(...a), () => totales().t.población, movil);
+const vida = crearVida(escena, mapa, () => edificios, (...a) => postura(...a), () => hab.lista(habs.grupos), movil);
 let verVida = true;
 try { verVida = localStorage.getItem('reino_vida') !== '0'; } catch (e) {}
 vida.activar(verVida);
@@ -343,9 +357,59 @@ function anularTrazo() {
   for (const [id, [antes]] of Object.entries(t.edificios)) { if (antes) edificios[id] = antes; else delete edificios[id]; }
   indexar(); sucio = edSucios = true;
 }
+/* ---- cambios de habitantes: se ven al momento, se guardan en orden y entran en deshacer ---- */
+function refrescaHabitantes() {
+  pintaPoblacion();
+  const cab = $('#hab-cab'); if (!cab) return;
+  cab.innerHTML = hab.cabeceraHab(habs.grupos, totales().capacidad);
+  for (const li of document.querySelectorAll('li.hab')) {
+    const g = habs.grupos[li.dataset.g]; if (!g) continue;
+    li.style.borderLeftColor = g.color;
+    for (const c of li.querySelectorAll('[data-c]')) if (c !== document.activeElement) c.value = g[c.dataset.c];
+    const cara = li.querySelector('.hab-cara'), valor = li.querySelector('.hab-valor'), rango = li.querySelector('[data-c=contento]');
+    if (valor) { cara.textContent = hab.cara(g.contento); valor.textContent = g.contento; valor.style.color = rango.style.accentColor = hab.tono(g.contento); }
+  }
+}
+function ponHabitantes(cambios, fallar) {
+  for (const c of cambios) hab.aplicar(habs.grupos, c);
+  if (cambios.some(c => !c.antes || !c.despues || ['cantidad', 'color', 'aspecto'].some(k => k in c.despues))) vida.cambiado();
+  sucio = true;
+  habEnCurso.push(cambios); enVuelo++; estado('Guardando…');
+  cola = cola.then(async () => datos.cambiarHabitantes(cambios, await pideHabitantes())).then(() => {
+    habEnCurso.splice(habEnCurso.indexOf(cambios), 1);
+    if (--enVuelo === 0) estado('Guardado ✓');
+  }, e => {
+    habEnCurso.splice(habEnCurso.indexOf(cambios), 1); enVuelo--;
+    for (const c of cambios.slice().reverse()) hab.aplicar(habs.grupos, hab.inverso(c));
+    if (fallar) fallar(); vida.cambiado(); pintaPanel(); pintaBotones();
+    estado(MENSAJE[e.code] || 'No se ha podido: ' + (e.code || e.message), true);
+  });
+}
+/* un cambio nuevo (no viene de deshacer) */
+function hacerHabitantes(cambio) {
+  if (!editor()) return;
+  const paso = {habitantes: [cambio], terreno: [], edificios: {}};
+  deshacer.push(paso); if (deshacer.length > 60) deshacer.shift();
+  rehacer = [];
+  ponHabitantes([cambio], () => { const k = deshacer.indexOf(paso); if (k >= 0) deshacer.splice(k, 1); });
+  pintaBotones();
+}
+function cambiaGrupo(id, campo, valor) {
+  const g = habs.grupos[id];
+  if (!g || g[campo] === valor) return refrescaHabitantes();
+  hacerHabitantes({id, antes: {[campo]: g[campo]}, despues: {[campo]: valor}});
+  refrescaHabitantes();
+}
 function aplicarPaso(de, a, haciaAtras) {
   if (!editor() || !de.length) return;
   const p = de[de.length - 1];
+  if (p.habitantes) {
+    const cambios = haciaAtras ? p.habitantes.map(hab.inverso) : p.habitantes;
+    if (!cambios.every(c => hab.cuadra(habs.grupos, c))) { de.pop(); pintaBotones(); return estado('Eso ha cambiado desde entonces; no se puede.', true); }
+    de.pop(); a.push(p);
+    ponHabitantes(cambios, () => { const k = a.indexOf(p); if (k >= 0) a.splice(k, 1); });
+    pintaPanel(); return pintaBotones();
+  }
   if (Object.entries(p.edificios).some(([id, [antes, despues]]) => firma(edificios[id]) !== firma(haciaAtras ? despues : antes))) {
     de.pop(); pintaBotones(); return estado('Eso ha cambiado desde entonces; no se puede.', true);
   }
@@ -559,7 +623,7 @@ function alternar(id) {
 /* al empezar a marcar, lo que estuviera elegido entra en la selección */
 function empiezaSeleccion() {
   if (sel && edificios[sel]) marcados.add(sel);
-  sel = null; seleccion.visible = false; colocando = null; obra = null; verDatos = verHistorial = verTipos = false; sinFantasma();
+  sel = null; seleccion.visible = false; colocando = null; obra = null; verDatos = verHistorial = verTipos = verHab = false; sinFantasma();
 }
 function deseleccionar() { marcados.clear(); moverGrupo = false; marcarSeleccion(); pintaPanel(); }
 function marcarTipo(t) { empiezaSeleccion(); for (const id of delTipo(t)) marcados.add(id); marcarSeleccion(); pintaPanel(); }
@@ -633,7 +697,7 @@ function seleccionar(id) {
   if (marcados.size) { marcados.clear(); marcarSeleccion(); }
   pintaPanel(); sucio = true;
 }
-function soltar() { colocando = null; arrastre = null; obra = null; verHistorial = false; verDatos = false; verTipos = false; varios = false; moverGrupo = false; lazoDiv.hidden = true; finGrupo(); sinFantasma(); seleccionar(null); pintaBotones(); }
+function soltar() { colocando = null; arrastre = null; obra = null; verHistorial = false; verDatos = false; verTipos = false; verHab = false; varios = false; moverGrupo = false; lazoDiv.hidden = true; finGrupo(); sinFantasma(); seleccionar(null); pintaBotones(); }
 function girarSel() {
   if (colocando) { giroNuevo = (giroNuevo + 1) % 4; sucio = true; if (obra) { obra.motivo = verFantasma(colocando, obra.i, obra.j, giroNuevo); pintaPanel(); } return; }
   const e = edificios[sel];
@@ -725,7 +789,19 @@ const herramienta = {
     else if (modo === 'construir' && colocando && !obra) { puntoPincel = celdaBajo(e); if (puntoPincel) verFantasma(colocando, ...esquina(colocando, giroNuevo, puntoPincel), giroNuevo); }
   }
 };
-gestos(lienzo, cam, herramienta);
+/* rectángulo que ocupan unos edificios, para encuadrarlos con el teclado numérico */
+function marco(ids) {
+  let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+  for (const id of ids) {
+    const e = edificios[id]; if (!e || !EDIFICIOS[e.t]) continue;
+    const [w, h] = medidas(e.t, e.g);
+    x0 = Math.min(x0, e.i); x1 = Math.max(x1, e.i + w); z0 = Math.min(z0, e.j); z1 = Math.max(z1, e.j + h);
+  }
+  return x0 > x1 ? null : {x: (x0 + x1) / 2, z: (z0 + z1) / 2, r: Math.max(x1 - x0, z1 - z0) / 2};
+}
+const ctrl = gestos(lienzo, cam, herramienta, {aviso: t => estado(t), seleccion: () => marco(marcados.size ? marcados : sel ? [sel] : []), todo: () => marco(Object.keys(edificios)) || {x: 100, z: 101, r: 40}});
+ayudaControles($('#escena'), ctrl, {teclado: [['W A S D, flechas', 'Desplazar'], ['Q · E', 'Girar'], ['R', 'Girar lo elegido'], ['Supr', 'Derribar'], ['Ctrl + Z / Y', 'Deshacer y rehacer'], ['Ctrl/Mayús + clic', 'Elegir varios']],
+  tactil: 'Con «Terreno», un dedo pinta; al construir, coloca; con «Seleccionar varios», marca una zona. Para moverte entonces, usa dos dedos o el minimapa.'});
 
 /* ================= interfaz ================= */
 function pintaBotones() {
@@ -816,8 +892,9 @@ function pintaPanel() {
     if (pincel.accion === 'suelo') html += '<div class="fila">' + SUELOS.map((s, k) => '<button type="button" data-suelo="' + k + '" class="' + (pincel.suelo === k ? 'on' : '') + '"><i style="background:' + s[1] + '"></i>' + (k === AGUA ? 'Río / agua' : s[0]) + '</button>').join('') + '</div>';
     if (pincel.accion === 'adorno') html += '<div class="fila">' + ADORNOS.map((n, k) => k ? '<button type="button" data-adorno="' + k + '" class="' + (pincel.adorno === k ? 'on' : '') + '">' + n + '</button>' : '').join('') + '</div>';
     html += '<label class="rango">Pincel <input type="range" id="radio" min="1" max="9" value="' + pincel.radio + '"><b id="radio-v">' + pincel.radio + '</b></label>' +
-      '<p class="chico">Arrastra para pintar. Para mover la vista usa dos dedos, el minimapa o las flechas; botón derecho para girar.</p>';
-  } else if (verDatos) html = panelDatos();
+      '<p class="chico">Arrastra para pintar. Para mover la vista, rueda pulsada (o dos dedos), el minimapa o las flechas.</p>';
+  } else if (verHab) html = hab.panelHabitantes(habs, totales().capacidad, editor(), verHabHist);
+  else if (verDatos) html = panelDatos();
   else if (verHistorial) html = panelHistorial();
   else if (verTipos) html = panelTipos();
   else if (editor() && (varios || marcados.size)) html = panelSeleccion();
@@ -833,13 +910,27 @@ function pintaPanel() {
       '<div class="obras" id="obras">' + tarjetas() + '</div>';
   }
   /* al repintar la misma vista no se pierde el desplazamiento de la lista */
-  const vista = verTipos ? 'tipos' : verHistorial ? 'historial' : '', arriba = vista && panel.dataset.vista === vista ? panel.scrollTop : 0;
+  const vista = verHab ? 'hab' : verTipos ? 'tipos' : verHistorial ? 'historial' : '', arriba = vista && panel.dataset.vista === vista ? panel.scrollTop : 0;
+  pintaPoblacion();
   panel.innerHTML = html; panel.hidden = !html; panel.dataset.vista = vista; panel.scrollTop = arriba;
   sucio = true;
 }
 $('#panel').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset;
+  if (d.h) {
+    const li = b.closest('li.hab'), id = li && li.dataset.g, g = id && habs.grupos[id];
+    if (d.h === 'historial') { verHabHist = !verHabHist; return pintaPanel(); }
+    if (!editor()) return;
+    if (d.h === 'mas' || d.h === 'menos') { if (g) cambiaGrupo(id, 'cantidad', hab.entero(g.cantidad + (d.h === 'mas' ? 1 : -1), hab.MAX_CANTIDAD)); return; }
+    if (d.h === 'quitar') { if (!g || !confirm('¿Quitar el grupo «' + g.nombre + '» (' + g.cantidad + ')? Se puede deshacer con ↶.')) return; hacerHabitantes({id, antes: {...g}, despues: null}); }
+    if (d.h === 'nuevo') {
+      const l = hab.lista(habs.grupos);
+      hacerHabitantes({id: 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), antes: null,
+        despues: {nombre: 'Grupo nuevo', cantidad: 0, icono: hab.ICONOS[0], color: hab.COLORES[l.length % hab.COLORES.length], aspecto: 'humano', contento: 50, nota: '', orden: l.reduce((m, x) => Math.max(m, x.orden || 0), 0) + 1}});
+    }
+    return pintaPanel();
+  }
   if ('cat' in d) categoria = d.cat;
   else if (d.accion) pincel.accion = d.accion;
   else if (d.suelo) pincel.suelo = +d.suelo;
@@ -869,11 +960,28 @@ $('#panel').addEventListener('click', e => {
   pintaPanel();
 });
 $('#panel').addEventListener('input', e => {
+  if (e.target.dataset.c === 'contento') {          // la cara cambia mientras se arrastra; se guarda al soltar
+    const li = e.target.closest('li.hab'), v = +e.target.value;
+    li.querySelector('.hab-cara').textContent = hab.cara(v);
+    const t = li.querySelector('.hab-valor'); t.textContent = v; t.style.color = e.target.style.accentColor = hab.tono(v);
+  }
   if (e.target.id === 'radio') { pincel.radio = +e.target.value; $('#radio-v').textContent = pincel.radio; }
   if (e.target.id === 'buscar') { busqueda = e.target.value; $('#obras').innerHTML = tarjetas(); }
 });
 $('#panel').addEventListener('change', e => {
   const n = +e.target.value;
+  const campo_h = e.target.dataset.c;
+  if (campo_h) {
+    const id = e.target.closest('li.hab').dataset.g, g = habs.grupos[id];
+    if (!g || !editor()) return;
+    let v = e.target.value;
+    if (campo_h === 'cantidad') v = v.trim() === '' ? g.cantidad : hab.entero(v, hab.MAX_CANTIDAD);
+    else if (campo_h === 'contento') v = hab.entero(v, 100);
+    else if (campo_h === 'nombre') v = v.trim() || g.nombre;
+    else if (campo_h === 'nota') v = v.trim();
+    if (campo_h === 'cantidad' || campo_h === 'nombre') e.target.value = v;
+    return cambiaGrupo(id, campo_h, v);
+  }
   if (e.target.id === 'f-nivel') { cambiarNivel([sel], {a: n}); return; }
   if (e.target.id === 'f-destino') { if (n) cambiarNivel(delTipo(edificios[sel].t), {a: n}); return; }
   if (e.target.id === 'f-sel-nivel') { if (n) cambiarNivel([...marcados], {a: n}); return; }
@@ -883,12 +991,14 @@ $('#panel').addEventListener('change', e => {
   const campo = e.target.id === 'f-nombre' ? 'nombre' : 'desc', valor = e.target.value.trim() || (campo === 'nombre' ? EDIFICIOS[x.t].nombre : '');
   trazo = vaciaTrazo(); ponEdificio(sel, {...x, [campo]: valor}); cerrarTrazo();
 });
-const abreDatos = () => { verDatos = !verDatos; verHistorial = verTipos = false; if (verDatos) { sel = null; colocando = null; obra = null; sinFantasma(); } pintaPanel(); };
+const abreDatos = () => { verDatos = !verDatos; verHistorial = verTipos = verHab = false; if (verDatos) { sel = null; colocando = null; obra = null; sinFantasma(); } pintaPanel(); };
 $('#datos').onclick = abreDatos;
-$('#poblacion').onclick = abreDatos;
-$('#tipos').onclick = () => { verTipos = !verTipos; verDatos = verHistorial = false; if (verTipos) { sel = null; colocando = null; obra = null; sinFantasma(); } pintaPanel(); };
+const abreHabitantes = () => { verHab = !verHab; verDatos = verHistorial = verTipos = false; if (verHab) { sel = null; colocando = null; obra = null; sinFantasma(); } pintaPanel(); };
+$('#poblacion').onclick = abreHabitantes;
+$('#gente').onclick = abreHabitantes;
+$('#tipos').onclick = () => { verTipos = !verTipos; verDatos = verHistorial = verHab = false; if (verTipos) { sel = null; colocando = null; obra = null; sinFantasma(); } pintaPanel(); };
 $('#historial').onclick = () => {
-  verHistorial = !verHistorial; verDatos = verTipos = false;
+  verHistorial = !verHistorial; verDatos = verTipos = verHab = false;
   if (verHistorial) { sel = null; if (!dejarHistorial) try { dejarHistorial = datos.escucharHistorial(l => { historial = l; if (verHistorial) pintaPanel(); }, e => { estado('No se puede leer el historial (' + (e.code || e.message) + ').', true); }); } catch (e) { historial = []; } }
   pintaPanel();
 };
@@ -902,7 +1012,7 @@ $('#varios').onclick = () => {
   if (modo === 'terreno') { modo = 'construir'; pincelMarca.visible = false; }
   empiezaSeleccion(); varios = true; marcarSeleccion(); pintaPanel(); pintaBotones();
 };
-for (const b of document.querySelectorAll('[data-modo]')) b.onclick = () => { modo = b.dataset.modo; colocando = null; obra = null; verHistorial = verDatos = verTipos = false; varios = moverGrupo = false; marcados.clear(); marcarSeleccion(); sinFantasma(); pincelMarca.visible = false; if (modo === 'terreno') sel = null; claveRejilla = ''; pintaPanel(); pintaBotones(); };
+for (const b of document.querySelectorAll('[data-modo]')) b.onclick = () => { modo = b.dataset.modo; colocando = null; obra = null; verHistorial = verDatos = verTipos = verHab = false; varios = moverGrupo = false; marcados.clear(); marcarSeleccion(); sinFantasma(); pincelMarca.visible = false; if (modo === 'terreno') sel = null; claveRejilla = ''; pintaPanel(); pintaBotones(); };
 $('#deshacer').onclick = () => aplicarPaso(deshacer, rehacer, true);
 $('#rehacer').onclick = () => aplicarPaso(rehacer, deshacer, false);
 $('#cuadricula').onclick = () => { verRejilla = !verRejilla; claveRejilla = ''; pintaBotones(); sucio = true; };
@@ -939,6 +1049,7 @@ $('#sesion').addEventListener('click', e => {
 let remoto = false, inicial = null, version = 0, revisando = false;
 const pideInicial = () => inicial || (inicial = fetch('reino/data/inicial.json?v=2').then(r => r.json()));
 function carga(docs) {
+  if (docs.has('habitantes')) cargaHabitantes(docs.get('habitantes'));
   for (const [id, d] of docs) {
     if (id === 'principal') { edificios = d.edificios || {}; version = d.version || 1; }
     else { const m = /^t_(\d+)_(\d+)$/.exec(id); if (m) { pegar(mapa, +m[1], +m[2], d); terreno.todo(); } }
@@ -949,7 +1060,32 @@ function carga(docs) {
   for (const o of enObra) for (const [id, v] of Object.entries(o.cambios)) { if (v[1]) edificios[id] = v[1]; else delete edificios[id]; }
   indexar(); if (!mapaListo) return primeraVez(); sucio = edSucios = true; claveRejilla = ''; mini.cambiado();
   if (marcados.size) marcarSeleccion();
-  if ((sel || marcados.size || verTipos || verDatos) && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) pintaPanel();
+  if ((sel || marcados.size || verTipos || verDatos) && !verHab && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) pintaPanel();
+}
+function cargaHabitantes(d) {
+  habs = {grupos: JSON.parse(JSON.stringify(d.grupos || {})), historial: d.historial || []};
+  habGuardado = true;
+  for (const cambios of habEnCurso) for (const c of cambios) hab.aplicar(habs.grupos, c);      // lo mío aún sin confirmar manda
+  if (!mapaListo) return;
+  vida.cambiado(); sucio = true; pintaPoblacion();
+  if (verHab) { if (/^(INPUT|SELECT)$/.test(document.activeElement.tagName) || document.querySelectorAll('li.hab').length === Object.keys(habs.grupos).length && !verHabHist) refrescaHabitantes(); else pintaPanel(); }
+  else if (verDatos) pintaPanel();
+}
+/* sin documento guardado se enseñan los grupos de partida (de los apuntes) */
+async function muestraHabitantes() {
+  const x = await pideHabitantes();
+  if (habGuardado) return;
+  habs = {grupos: JSON.parse(JSON.stringify(x.grupos)), historial: []};
+  for (const cambios of habEnCurso) for (const c of cambios) hab.aplicar(habs.grupos, c);
+  if (mapaListo) { vida.cambiado(); sucio = true; pintaPoblacion(); if (verHab) pintaPanel(); }
+}
+let sembrandoHab = false;
+async function sembrarHabitantes() {
+  if (habGuardado || sembrandoHab || !editor()) return;
+  sembrandoHab = true;
+  try { await datos.crearHabitantes(await pideHabitantes()); }
+  catch (e) { estado('No se han podido crear los grupos: ' + (e.code || e.message), true); }
+  finally { sembrandoHab = false; }
 }
 /* la primera vez se espera a los modelos del pueblo, para que no aparezcan a trozos (8 s como mucho) */
 let esperando = false;
@@ -991,9 +1127,14 @@ async function sembrar() {
   try { if (await datos.crearSiFalta(await pideInicial())) estado('Pueblo inicial creado ✓'); }
   catch (e) { estado('No se ha podido crear el pueblo: ' + (e.code || e.message), true); }
 }
-datos.iniciar(() => { pintaSesion(); pintaBotones(); pintaPanel(); claveRejilla = ''; sembrar(); })
+muestraHabitantes();
+let habLeido = false;           // ya se sabe (del servidor) si hay grupos guardados
+datos.iniciar(() => { pintaSesion(); pintaBotones(); pintaPanel(); claveRejilla = ''; sembrar(); if (habLeido) sembrarHabitantes(); })
   .then(() => datos.escuchar((docs, total, deCache) => {
+    if (docs.has('habitantes')) { habGuardado = true; habLeido = true; }
+    else if (!deCache && !habGuardado) { habLeido = true; sembrarHabitantes(); }
     if (total && docs.has('principal')) remoto = true;
+    if (!remoto && docs.has('habitantes')) cargaHabitantes(docs.get('habitantes'));
     if (remoto) { carga(docs); renovar(); } else if (!deCache) { muestraInicial(); sembrar(); }
   }, e => { estado('No se puede leer el reino guardado (' + (e.code || e.message) + '); se ve el pueblo inicial.', true); muestraInicial(); }))
   .catch(e => { estado('Sin conexión con la base de datos; se ve el pueblo inicial.', true); muestraInicial(); });

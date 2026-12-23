@@ -1,0 +1,18 @@
+/* Ventanita «Controles» (web/js/controles3d.js) */
+.c3{position:absolute;left:10px;bottom:10px;z-index:6;pointer-events:none}
+.c3>*{pointer-events:auto}
+.c3 button{font:inherit;border:1px solid #7a5a2c;background:#f3e6c8;color:#2b1d0e;border-radius:10px;cursor:pointer}
+.c3 .c3-boton{width:40px;height:40px;border-radius:50%;font-weight:700;font-size:1.15rem;box-shadow:0 3px 10px #0005}
+.c3-panel{position:absolute;left:0;bottom:48px;width:min(360px,calc(100vw - 24px));max-height:min(440px,60vh);overflow:auto;box-sizing:border-box;background:#f3e6c8f7;color:#2b1d0e;border:2px solid #a9844a;border-radius:14px;padding:10px 12px;box-shadow:0 6px 24px #0005;font-size:.82rem}
+.c3-panel[hidden]{display:none}
+.c3-cab{display:flex;justify-content:space-between;align-items:center;font-size:1rem}
+.c3-x{min-width:34px;min-height:34px}
+.c3-tabs{display:flex;gap:6px;margin:6px 0}
+.c3-tabs button{flex:1;min-height:36px;padding:4px 6px}
+.c3 .c3-tabs button.on{background:#2b4c63;color:#fff;border-color:#f0c86a}
+.c3-panel table{width:100%;border-collapse:collapse}
+.c3-panel th,.c3-panel td{text-align:left;vertical-align:top;padding:3px 4px;border-bottom:1px solid #a9844a44}
+.c3-panel th{font-weight:700;width:48%}
+.c3-panel h4{margin:8px 0 2px;font-size:.85rem}
+.c3-panel p{margin:8px 0 0}
+.c3-panel label{display:flex;gap:6px;align-items:flex-start;margin-top:8px}
