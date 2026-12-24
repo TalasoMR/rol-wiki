@@ -315,7 +315,9 @@
   },
   {
    "nombre": "Pueblo Peña Labria",
-   "alias": ["Peñalabria"],
+   "alias": [
+    "Peñalabria"
+   ],
    "fuente": "Apuntes German",
    "resumen": "Donde estaban los recuerdos que un abuelo de Dasu dejó para él, Jassy y Dago. Ahora está destruida, aunque algunas cosas han cambiado.",
    "datos": {},
@@ -323,6 +325,21 @@
     "Dasu",
     "Jassy",
     "Dago"
+   ]
+  },
+  {
+   "nombre": "Rancho Lon Lon",
+   "alias": [],
+   "fuente": "Apuntes Tala y German",
+   "resumen": "Rancho de Regna Ferox (Ylisse), con establo y circuito de caballos, un edificio ruidoso y otro de dormitorios. Allí está el caballo Epona.",
+   "datos": {},
+   "relacionados": [
+    "Regna Ferox",
+    "Virion",
+    "Dampé",
+    "Io",
+    "Tauro",
+    "Dorothea"
    ]
   }
  ],
@@ -859,6 +876,41 @@
     "Dago",
     "Peñalabria"
    ]
+  },
+  {
+   "nombre": "Despertar de Dampé",
+   "alias": [],
+   "fecha": "",
+   "arco": "c3-despues",
+   "arco_orden": 3,
+   "fuente": "Apuntes Tala y German",
+   "resumen": "Tauro y Dorothea se cuelan donde está Dampé, dormido de camino a la capital, rompen un huevo del que sale una gallina y lo despiertan.",
+   "datos": {},
+   "relacionados": [
+    "Tauro",
+    "Dorothea",
+    "Dampé",
+    "Io",
+    "Rancho Lon Lon"
+   ]
+  },
+  {
+   "nombre": "Un ser despierta en el palacio de Éntida",
+   "alias": [],
+   "fecha": "",
+   "arco": "c3-despues",
+   "arco_orden": 4,
+   "fuente": "Apuntes German",
+   "resumen": "Ha despertado un ser en el palacio y hay ataques masivos de telethias. Alibaba se cuela, escucha, roba y se va.",
+   "datos": {},
+   "relacionados": [
+    "Alibaba",
+    "Sorean",
+    "Yumea",
+    "Kallian",
+    "Melia",
+    "Azanza"
+   ]
   }
  ],
  "dioses": [
@@ -969,13 +1021,26 @@
    ],
    "resumen": "Dios de las termitas, en Trophop. Tala habla con él y ahora puede ir encima de él (Apuntes German).",
    "datos": {}
+  },
+  {
+   "nombre": "Azanza",
+   "alias": [],
+   "fuente": "Apuntes German",
+   "resumen": "Semidiós del que se habla en el palacio de la capital de Éntida.",
+   "datos": {},
+   "relacionados": [
+    "Sorean",
+    "Yumea",
+    "Kallian",
+    "Melia"
+   ]
   }
  ],
  "protagonistas": [
   {
    "id": "talaso",
    "nombre": "Talaso",
-   "resumen": "Uno de los cuatro protagonistas, capitán de los Revolucionarios de las Sombras. Portador de un fragmento heredado, lucha con dos katanas. Estudia en las Águilas Negras, se alía con Adrestia, despierta su fragmento al escapar de su ejecución en Galópolis y busca el Elíseo, como quiso su padre. En los Juegos de Zenobia atraviesa el laberinto del minotauro y suma a Zenobia a su tripulación. Después despide por un tiempo a Adenine y manda a Zenobia a matar a Judal."
+   "resumen": "Uno de los cuatro protagonistas, capitán de los Revolucionarios de las Sombras. Portador de un fragmento heredado, lucha con dos katanas. Estudia en las Águilas Negras, se alía con Adrestia, despierta su fragmento al escapar de su ejecución en Galópolis y busca el Elíseo, como quiso su padre. En los Juegos de Zenobia atraviesa el laberinto del minotauro y suma a Zenobia a su tripulación. Después despide por un tiempo a Adenine y manda a Zenobia a matar a Judal. Más tarde va con los suyos al Rancho Lon Lon."
   },
   {
    "id": "dago",
@@ -985,7 +1050,7 @@
   {
    "id": "dasu",
    "nombre": "Dasu",
-   "resumen": "Uno de los cuatro protagonistas, al frente del Reino de Cuernoburgo. Príncipe de Cuernoburgo (?) y portador del fragmento del tiempo, puede leer el pasado de otros. Levanta de nuevo su reino con ayuda de los tieflings, estudia en los Leones Azules, lucha por Faerghus, libera gladiadores en Brodia y regresa solo de las pruebas de Zenobia. En Peñalabria descubre que su nombre real es Dasu Wolfort y que su padre sigue vivo."
+   "resumen": "Uno de los cuatro protagonistas, al frente del Reino de Cuernoburgo. Príncipe de Cuernoburgo (?) y portador del fragmento del tiempo, puede leer el pasado de otros. Levanta de nuevo su reino con ayuda de los tieflings, estudia en los Leones Azules, lucha por Faerghus, libera gladiadores en Brodia y regresa solo de las pruebas de Zenobia. En Peñalabria descubre que su nombre real es Dasu Wolfort y que su padre sigue vivo. Ignatz sube a su barco."
   },
   {
    "id": "jassy",
@@ -1009,7 +1074,7 @@
     "Piratas de la Sonrisa Dorada"
    ],
    "fuente": "Apuntes German",
-   "resumen": "La Sonrisa Dorada, una de las cuatro tripulaciones protagonistas, fundada por Dago. Se forma con Alibaba, Servando y Tressa y crece con Ringabel y Dave; vive del mercado y los espectáculos además del combate. Tras la muerte de Dago, Alibaba toma la capitanía."
+   "resumen": "La Sonrisa Dorada, una de las cuatro tripulaciones protagonistas, fundada por Dago. Se forma con Alibaba, Servando y Tressa y crece con Ringabel y Dave; vive del mercado y los espectáculos además del combate. Tras la muerte de Dago, Alibaba toma la capitanía. En la capital de Éntida, Alibaba se cuela en el palacio."
   },
   {
    "nombre": "Tripulación de Dasu",
@@ -1017,7 +1082,7 @@
     "Reino de Cuernoburgo"
    ],
    "fuente": "Apuntes German",
-   "resumen": "El Reino de Cuernoburgo, una de las cuatro tripulaciones protagonistas, capitaneada por Dasu. Su meta es levantar Cuernoburgo: suma a los tieflings y a gladiadores liberados, y por ella pasan Hikari, Ansia Oscura, Partitio, Waver, Témenos y Agnea."
+   "resumen": "El Reino de Cuernoburgo, una de las cuatro tripulaciones protagonistas, capitaneada por Dasu. Su meta es levantar Cuernoburgo: suma a los tieflings y a gladiadores liberados, y por ella pasan Hikari, Ansia Oscura, Partitio, Waver, Témenos y Agnea. Ignatz sube después al barco."
   },
   {
    "nombre": "Tripulación de Jassy",

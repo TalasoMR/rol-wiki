@@ -1783,6 +1783,12 @@
         "retrato": "img/p-brigitta.webp"
        },
        {
+        "id": "p-dampe",
+        "nombre": "Dampé",
+        "tipo": "persona",
+        "retrato": "img/p-dampe.webp"
+       },
+       {
         "id": "p-hortensia",
         "nombre": "Hortensia",
         "tipo": "persona",
@@ -2399,6 +2405,12 @@
       "nombre": "Regna Ferox",
       "tipo": "grupo",
       "hijos": [
+       {
+        "id": "p-io",
+        "nombre": "Io",
+        "tipo": "persona",
+        "retrato": "img/p-io.webp"
+       },
        {
         "id": "p-virion",
         "nombre": "Virion",

@@ -1,7 +1,7 @@
 {
  "fuentes": {
-  "imp-historiaplay.md": "722fb2617ea88fe4ef86c5db713ee0febf422dc71bb66bcc4bb98f8f4b171f18",
-  "imp-notas.md": "d0061d991e54d78013ca18c749263048afa181a0a382e9caca2b42e58f76708d"
+  "imp-historiaplay.md": "93c9874ef0c31664278c7585de3853019357c645685f124e204e5e48146dc3e1",
+  "imp-notas.md": "4d6d05f10684760f6b20f1fc5ce5888118c5b60b8ca550cc67044d379b08ad27"
  },
  "imagenes": {
   "p-zelkov": "PIRATAS/PIRATAS ENIGMA/Zelkov.FE.webp|53520",
@@ -215,6 +215,8 @@
   "p-dietrich": "PIRATAS/CASA LAMINE/Dietrich. FEFW.webp|314814",
   "p-yangus": "REINOS/FAERINDELL/POBLADO GOBLIN/Yangus.DQVIII.webp|727632",
   "p-nyel": "REINOS/NUEVO CUERNOBURGO/ELENCO DASU/Nyel.Zelda.jpeg|86616",
+  "p-dampe": "REINOS/NOHR/ELUSIA/Dampé.ZELDA|62274",
+  "p-io": "REINOS/YLISSE/REGNA FEROX/IoFEFW.webp|538096",
   "p-medlii": "REINOS/ÉNTIDA/POBLADO ORNI/Medlii.Zelda.webp|212652",
   "p-kaneli": "REINOS/ÉNTIDA/POBLADO ORNI/Kaneli.Zelda.png|554245",
   "p-teba": "REINOS/ÉNTIDA/POBLADO ORNI/Teba.Zelda.webp|119468",
@@ -394,20 +396,20 @@
   "p-artemina": "REINOS/ÉNTIDA/ALCAMOTH/Artemina. Xeno1.WEBP|33236",
   "_mapa": "MAPA DEL MUNDO.png|1129343"
  },
- "correcciones.md": "5d148c2864d3517b9a21c5d056b25967ecc28c2d26bbcb84f2056ca26c9086ac",
- "personajes.md": "7b5a57fc8baf3d33611127696475e567512286071973069e24ae2e04279ff3bf",
+ "correcciones.md": "e53f437a6dc5e60ca26b4764bb94f3969d5ef0d2bf46dfe9aec720198160c3cd",
+ "personajes.md": "59e96790b261108fc43491d979dfad9561c81d5d99ce6fbaff91dc641c05bd86",
  "drive": "26671c0bb1dfc8ec4062e78c2fb6dfbd54658f68e3f5a60c5bdfbab85e38f661",
- "historia.json": "b5e1344a4d9617f14837fab12ddffbdbc1a94f8deba0fc5aa79487255b675d66",
- "curado.json": "26156e8d0df4a396c71087f703d375dad206c3111dfe9ce938081fdaf48141b9",
+ "historia.json": "0a30b4159298d9732db85af0ac3e2407878056d0c77fdaf130c62504d7ce4866",
+ "curado.json": "491af30519aa6ec6180bb358da14d9b7dd8eff0f3827b8a907450c2ea968841b",
  "muertes.json": "b992cdf63d4abc2b33c5eea2752d96aade8f3ef4416f1575c8771dc2c8bfeeda",
  "armas.json": "d6eca09e285b15de2ee2c665d43cffc98b207f4e63c579ba48e90ff7434da164",
  "carteles.json": "76d9d2a54df9ada0164ba638dc07e971fcb1abf90ae7da08f973fe797eefe058",
- "generado": "2026-12-24T00:41:15",
+ "generado": "2026-12-24T04:09:18",
  "archivos_generados": {
-  "entities.json": "5dfe22d7d579921c1e853be8ea0d8aadc68df2658ed209451a1e4ce378121874",
+  "entities.json": "474fdef42dac23765868cba5ac3723217ae9167d194b676736bcb62396acc5bf",
   "contradicciones.json": "fa1a55416e57626808dc6a740159566f2f794abe16b5a976ef17d5b311ff1993",
-  "historia.json": "b5e1344a4d9617f14837fab12ddffbdbc1a94f8deba0fc5aa79487255b675d66",
-  "curado.json": "26156e8d0df4a396c71087f703d375dad206c3111dfe9ce938081fdaf48141b9",
+  "historia.json": "0a30b4159298d9732db85af0ac3e2407878056d0c77fdaf130c62504d7ce4866",
+  "curado.json": "491af30519aa6ec6180bb358da14d9b7dd8eff0f3827b8a907450c2ea968841b",
   "muertes.json": "b992cdf63d4abc2b33c5eea2752d96aade8f3ef4416f1575c8771dc2c8bfeeda",
   "armas.json": "d6eca09e285b15de2ee2c665d43cffc98b207f4e63c579ba48e90ff7434da164",
   "carteles.json": "76d9d2a54df9ada0164ba638dc07e971fcb1abf90ae7da08f973fe797eefe058"

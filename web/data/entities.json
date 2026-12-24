@@ -19,13 +19,13 @@
      "subgrupo_id": null
     }
    ],
-   "resumen": "Uno de los cuatro protagonistas, capitán de los Revolucionarios de las Sombras. Portador de un fragmento heredado, lucha con dos katanas. Estudia en las Águilas Negras, se alía con Adrestia, despierta su fragmento al escapar de su ejecución en Galópolis y busca el Elíseo, como quiso su padre. En los Juegos de Zenobia atraviesa el laberinto del minotauro y suma a Zenobia a su tripulación. Después despide por un tiempo a Adenine y manda a Zenobia a matar a Judal.",
+   "resumen": "Uno de los cuatro protagonistas, capitán de los Revolucionarios de las Sombras. Portador de un fragmento heredado, lucha con dos katanas. Estudia en las Águilas Negras, se alía con Adrestia, despierta su fragmento al escapar de su ejecución en Galópolis y busca el Elíseo, como quiso su padre. En los Juegos de Zenobia atraviesa el laberinto del minotauro y suma a Zenobia a su tripulación. Después despide por un tiempo a Adenine y manda a Zenobia a matar a Judal. Más tarde va con los suyos al Rancho Lon Lon.",
    "datos": {
     "Raza/clase": "Espadachín de dos katanas (Apuntes Tala); portador de fragmento (velocidad (?), Apuntes German)",
     "Rol": "Capitán de los Revolucionarios de las Sombras; protagonista",
     "Relaciones": "Hermano de Sinbad (Apuntes German); padre Bard (Apuntes German); amigo de Zelkov; aliado de Edelgard; Águilas Negras; pareja de Dorothea (Apuntes German)",
     "Primera aparición": "Apuntes German: Cap 0",
-    "Datos clave": "6 vida, 5 daño, evasión 13, armadura ligera, katanas de Hoshido, Trueno/Sobrecarga eléctrica (fuente antigua). De Megalópolis; a los 9 años recibe el fragmento heredado; a los 16 va a Nebal con Kassim y Zainab, entra en el escuadrón del Kan Azor y lo descubren como fragmento; huye (Apuntes German). Padre venció a un fragmento intentando llegar al Elíseo; su última voluntad fue llegar. Objetivos: conquistar Nebal (fuente antigua) y llegar al Elíseo. Despierta fragmento en Remire y en Galópolis. Visión: pelo blanco, katanas moradas, decidir matar a Edelgard o Aedelgard. Reúne a su gente porque son demasiados: despide por un tiempo a Adenine y manda a Zenobia a matar a Judal con Donnel"
+    "Datos clave": "6 vida, 5 daño, evasión 13, armadura ligera, katanas de Hoshido, Trueno/Sobrecarga eléctrica (fuente antigua). De Megalópolis; a los 9 años recibe el fragmento heredado; a los 16 va a Nebal con Kassim y Zainab, entra en el escuadrón del Kan Azor y lo descubren como fragmento; huye (Apuntes German). Padre venció a un fragmento intentando llegar al Elíseo; su última voluntad fue llegar. Objetivos: conquistar Nebal (fuente antigua) y llegar al Elíseo. Despierta fragmento en Remire y en Galópolis. Visión: pelo blanco, katanas moradas, decidir matar a Edelgard o Aedelgard. Reúne a su gente porque son demasiados: despide por un tiempo a Adenine y manda a Zenobia a matar a Judal con Donnel. Después van a Ylisse, Regna Ferox, al Rancho Lon Lon"
    },
    "secciones_apuntes": [
     "Tripulación de Talaso — Revolucionarios de las Sombras",
@@ -48,14 +48,18 @@
     "p-edelgard",
     "p-aedelgard",
     "d-judal",
+    "p-regna",
     "g-tripulacion-de-talaso",
+    "g-ylisse",
     "g-hoshido",
     "g-galopolis",
     "g-galopolis-megalopolis",
     "g-galopolis-nebal",
+    "g-ylisse-regna-ferox",
     "g-aguilas-negras",
     "o-fragmentos",
-    "l-eliseo"
+    "l-eliseo",
+    "l-rancho-lon-lon"
    ],
    "arboles": [
     {
@@ -261,7 +265,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 7Talaso se situa en Entida, entrena magia gracias a Adenine a Tala. Vuelve a entrenar y le sale mal. Deciden por irse a Glaucoburgo, Heliodor. Contiene minas potentes, es un minipais dentro de un país. Decide ir, dentro de Glaucoburgo, Territorio Wolfort. Se escuchan rumores de una boda en el castillo. Hay un puerto. …"
+     "t": "- 8Talaso se situa en Entida, entrena magia gracias a Adenine a Tala. Vuelve a entrenar y le sale mal. Deciden por irse a Glaucoburgo, Heliodor. Contiene minas potentes, es un minipais dentro de un país. Decide ir, dentro de Glaucoburgo, Territorio Wolfort. Se escuchan rumores de una boda en el castillo. Hay un puerto. …"
     },
     {
      "f": "Apuntes Tala",
@@ -271,7 +275,7 @@
    ],
    "n_apariciones": 44,
    "primera": 2,
-   "ultima": 210
+   "ultima": 216
   },
   "p-zelkov": {
    "id": "p-zelkov",
@@ -505,7 +509,7 @@
    ],
    "n_apariciones": 34,
    "primera": 2,
-   "ultima": 218
+   "ultima": 224
   },
   "p-lirio": {
    "id": "p-lirio",
@@ -687,11 +691,6 @@
     },
     {
      "f": "Apuntes Tala",
-     "sec": "Cap 1 Dorothea",
-     "t": "Entrenar baile de Dorothea (Podría tener una habilidad MUY GUAPA) Me tengo que comprar disfraces y máscaras Tunear el barco Buscar a Lirio"
-    },
-    {
-     "f": "Apuntes Tala",
      "sec": "CARTELES SE BUSCA",
      "t": "- Talaso: 500k. Fragmento Revelado - Lirio: 150k - Donnel 50k junto a mensaje de traidor de la marina - Dago: 700k - Zeke: 200k. Ha revelado que es el fragmento de la electricidad. - Kora: 100k - Newt: 60k - Jin: 8B - Mahlos: 7B - Dagas: 9B - Tytos: 1.6M - Noctis: 50k - Sinbad: por 40k. Está en la …"
     },
@@ -736,9 +735,9 @@
      "t": "Thalía le dice a Zelkov que Lirio está con la hermana de la gobernadora en Éntida Capital."
     }
    ],
-   "n_apariciones": 30,
+   "n_apariciones": 29,
    "primera": 5,
-   "ultima": 218
+   "ultima": 224
   },
   "p-dorothea": {
    "id": "p-dorothea",
@@ -768,7 +767,7 @@
     "Rol": "Tripulación",
     "Relaciones": "Madre de los mellizos Shez y Sindria; padre: Talaso o Lorenz (Apuntes German)",
     "Primera aparición": "Apuntes Tala",
-    "Datos clave": "6 vida; Baile, Trueno, Sobrecarga eléctrica (fuente antigua). Iguala a Talaso en habilidades mágicas tras la lectura (Apuntes Tala). Quiere un noble que la mantenga; teme morir pobre. Cap 1: Rocaudaz, Plegia (pasado)"
+    "Datos clave": "6 vida; Baile, Trueno, Sobrecarga eléctrica (fuente antigua). Iguala a Talaso en habilidades mágicas tras la lectura (Apuntes Tala). Quiere un noble que la mantenga; teme morir pobre. Cap 1: Rocaudaz, Plegia (pasado). Con Tauro va a despertar a Dampé y lo consigue (Apuntes German)"
    },
    "secciones_apuntes": [
     "Tripulación de Talaso — Revolucionarios de las Sombras",
@@ -780,9 +779,11 @@
    "relacionados": [
     "p-talaso",
     "p-zelkov",
+    "p-tauro",
     "p-shez",
     "p-shindria",
     "p-lorenz",
+    "p-dampe",
     "g-plegia",
     "g-plegia-rocaudaz"
    ],
@@ -829,9 +830,14 @@
      "t": "… es su madrastra y quiere a Melia muerta para que su hijo suba al trono. Le dice que para ser la reina debe de pasar la prueba antigua. Dorothea rompe aguas. Se presenta Eunie, se dirigen rápidamente a su casa. Tienen mellizos, niño y niña, Shez y Shindria. Llegan a hacer la prueba de los antiguos, a la sala de los espejos. Consiguen pasar la sala de los espejos imaginando la posible situación de …"
     },
     {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… que al parecer puede ser muy bueno. Les recibe Virion, más tarde van a Regna Ferox capital. Allí encuentran a Io y les manda a Tauro y Dorothea buscar y despertar a su padre. Dorothea lo consigue y vuelven al rancho."
+    },
+    {
      "f": "Apuntes Tala",
-     "sec": "Cap 1 Dorothea",
-     "t": "Entrenar baile de Dorothea (Podría tener una habilidad MUY GUAPA) Me tengo que comprar disfraces y máscaras Tunear el barco Buscar a Lirio"
+     "sec": "Cap 2 Tauro en Hoshido 17",
+     "t": "Incursión Marítima 18 Entrenar baile de Dorothea (Podría tener una habilidad MUY GUAPA) Me tengo que comprar disfraces y máscaras"
     },
     {
      "f": "Apuntes Tala",
@@ -857,11 +863,21 @@
      "f": "Apuntes Tala",
      "sec": "LECTURA COCINA Y MAGIA TRUENO",
      "t": "Hago conversación para que la gente lea sus libros Zelkov no lo consigue Donnel consigue una habilidad nueva Dorothea me iguala en habilidades mágicas"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "RANCHO LON LON",
+     "t": "Tauro y Dorothea van al Rancho Lon Lon"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "RANCHO LON LON",
+     "t": "… de la fortaleza y que seguramente se haya quedado dormido. Nos da un huevo que, al romperlo, sale una gallina que lo despertará Entro con Dorothea , consigo sortear a los guardias y llego a donde está Dampé, el cual, efectivamente, estaba dormido Rompo el huevo, sale la gallina, se despierta, entrega la lecha y salimos"
     }
    ],
-   "n_apariciones": 13,
+   "n_apariciones": 16,
    "primera": 51,
-   "ultima": 213
+   "ultima": 234
   },
   "p-donnel": {
    "id": "p-donnel",
@@ -965,7 +981,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… en caso de Zenobia, mandarla como misión a matar al Dios Judal, quien anteriormente casi decapita a Talaso. Ella accede pero decide que Donel irá con ella. Se despide tragicamente tras asumir su muerte."
+     "t": "… en caso de Zenobia, mandarla como misión a matar al Dios Judal, quien anteriormente casi decapita a Talaso. Ella accede pero decide que Donel irá con ella. Se despide tragicamente tras asumir su muerte. Seguidamente se dirige a Ylisse, Regna Ferox, el Rancho Lon lon, allí encuentran a un caballo que al parecer puede ser muy bueno. Les recibe Virion, más tarde van a Regna Ferox capital. Allí …"
     },
     {
      "f": "Apuntes Tala",
@@ -1010,7 +1026,7 @@
    ],
    "n_apariciones": 18,
    "primera": 14,
-   "ultima": 217
+   "ultima": 223
   },
   "p-adenine": {
    "id": "p-adenine",
@@ -1106,11 +1122,11 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 7Talaso se situa en Entida, entrena magia gracias a Adenine a Tala. Vuelve a entrenar y le sale mal. Deciden por irse a Glaucoburgo, Heliodor. Contiene minas potentes, es un minipais dentro de un país. Decide ir, dentro de Glaucoburgo, Territorio Wolfort. Se escuchan rumores de una boda en el castillo. Hay un puerto. …"
+     "t": "- 8Talaso se situa en Entida, entrena magia gracias a Adenine a Tala. Vuelve a entrenar y le sale mal. Deciden por irse a Glaucoburgo, Heliodor. Contiene minas potentes, es un minipais dentro de un país. Decide ir, dentro de Glaucoburgo, Territorio Wolfort. Se escuchan rumores de una boda en el castillo. Hay un puerto. …"
     },
     {
      "f": "Apuntes Tala",
-     "sec": "Cap 1 Dorothea",
+     "sec": "Cap 3 Zelkov",
      "t": "Hablar con todos para hacer que Zenobia se vaya y Adenine vaya con los Xandria y luego reclutarla. Con Adenine hablaré para decirle que ahora mismo no creo que podamos ayudarla a mejorar en sus habilidades para conseguir sus logros. Que vuelva con los Xandria y cuando estemos capacitados volveremos a por ella. Que …"
     },
     {
@@ -1176,7 +1192,7 @@
    ],
    "n_apariciones": 20,
    "primera": 50,
-   "ultima": 216
+   "ultima": 222
   },
   "p-tauro": {
    "id": "p-tauro",
@@ -1206,7 +1222,7 @@
     "Rol": "Tripulación; estudia Cuernoburgo",
     "Relaciones": "Elvis (colgante)",
     "Primera aparición": "Apuntes German: Cap 1",
-    "Datos clave": "Familia de bardos asesinada por la Secta Oscura (Apuntes German). Busca la Puerta de Finis/Elíseo. Frase de su visión: \"El pasado no debe ser reescrito, sino descubierto\""
+    "Datos clave": "Familia de bardos asesinada por la Secta Oscura (Apuntes German). Busca la Puerta de Finis/Elíseo. Frase de su visión: \"El pasado no debe ser reescrito, sino descubierto\". Con Dorothea despierta a Dampé; se lleva bien con Io, que promete darle en el futuro el caballo Epona, y quiere ficharlo (Apuntes Tala)"
    },
    "secciones_apuntes": [
     "Tripulación de Talaso — Revolucionarios de las Sombras"
@@ -1215,8 +1231,11 @@
    "duda_drive": "",
    "datos_compartidos": false,
    "relacionados": [
+    "p-talaso",
     "p-zelkov",
+    "p-dorothea",
     "p-elvis",
+    "p-dampe",
     "g-secta-oscura",
     "g-cuernoburgo",
     "o-puerta-de-finis",
@@ -1280,6 +1299,11 @@
      "t": "… se ve con la decision de tener que asesinar a Adelegard o Edelgard. Ve un torbellino ascendente y un pájaro viéndolo seriamente. Ve a Tauro gritar Aster, el pasado"
     },
     {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… un caballo que al parecer puede ser muy bueno. Les recibe Virion, más tarde van a Regna Ferox capital. Allí encuentran a Io y les manda a Tauro y Dorothea buscar y despertar a su padre. Dorothea lo consigue y vuelven al rancho."
+    },
+    {
      "f": "Apuntes Tala",
      "sec": "Secundaria de Tauro",
      "t": "Tauro está en Brodia con el barco Ha estado mucho tiempo buscando registros de Cuernoburgo hasta que encuentra el poblado de Cuernoburgo Las canciones eran unas nanas que le cantaban al príncipe Dasu para dormirle Cuernoburgo atacó a Faerghus, la Tragedia de …"
@@ -1308,11 +1332,26 @@
      "f": "Apuntes Tala",
      "sec": "CHARLA GENERAL",
      "t": "Tauro es el único que está en contra de ponernos en contra de Zenobia."
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "RANCHO LON LON",
+     "t": "Tauro y Dorothea van al Rancho Lon Lon"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "RANCHO LON LON",
+     "t": "Tauro se lleva bien con Io y este le dice que, al llevarse tan bien con Epona, el caballo del establo, se lo dará en un futuro cuando ya haya crecido"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "RANCHO LON LON",
+     "t": "También Tauro le comenta que podría ser un buen fichaje para el equipo y que en un futuro volverá con su jefe para hablar con él"
     }
    ],
-   "n_apariciones": 17,
+   "n_apariciones": 21,
    "primera": 28,
-   "ultima": 220
+   "ultima": 237
   },
   "p-revali": {
    "id": "p-revali",
@@ -1412,7 +1451,7 @@
    ],
    "n_apariciones": 10,
    "primera": 115,
-   "ultima": 219
+   "ultima": 225
   },
   "p-zenobia": {
    "id": "p-zenobia",
@@ -1494,11 +1533,11 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… una charla con su tripulación, habla con Zelkov. Le comenta que hay mucha gente en la tripulación, deberían de echar temporalmente a Zenobia y Adenine, en caso de Zenobia, mandarla como misión a matar al Dios Judal, quien anteriormente casi decapita a Talaso. Ella accede pero decide que Donel irá con ella. Se despide tragicamente tras asumir su muerte."
+     "t": "… una charla con su tripulación, habla con Zelkov. Le comenta que hay mucha gente en la tripulación, deberían de echar temporalmente a Zenobia y Adenine, en caso de Zenobia, mandarla como misión a matar al Dios Judal, quien anteriormente casi decapita a Talaso. Ella accede pero decide que Donel irá con ella. Se despide tragicamente tras asumir su muerte. Seguidamente se dirige a Ylisse, Regna …"
     },
     {
      "f": "Apuntes Tala",
-     "sec": "Cap 1 Dorothea",
+     "sec": "Cap 3 Zelkov",
      "t": "Hablar con todos para hacer que Zenobia se vaya y Adenine vaya con los Xandria y luego reclutarla. Con Adenine hablaré para decirle que ahora mismo no creo que podamos ayudarla a mejorar en sus habilidades para conseguir sus logros. Que vuelva con los Xandria y cuando estemos capacitados …"
     },
     {
@@ -1542,7 +1581,7 @@
     "a-martillo-de-zenobia"
    ],
    "primera": 69,
-   "ultima": 220
+   "ultima": 226
   },
   "p-juanito": {
    "id": "p-juanito",
@@ -1593,8 +1632,8 @@
     "detalle": "Lo matan cuando intenta quitar las cadenas a Talaso en Galópolis.",
     "fuente": "Apuntes Tala"
    },
-   "primera": 190,
-   "ultima": 190
+   "primera": 196,
+   "ultima": 196
   },
   "p-serpiente-negra": {
    "id": "p-serpiente-negra",
@@ -1799,7 +1838,7 @@
     "fuente": "Apuntes Tala y German"
    },
    "primera": 32,
-   "ultima": 201
+   "ultima": 207
   },
   "p-gronzo": {
    "id": "p-gronzo",
@@ -1899,7 +1938,7 @@
    ],
    "n_apariciones": 9,
    "primera": 32,
-   "ultima": 201
+   "ultima": 207
   },
   "p-shez": {
    "id": "p-shez",
@@ -1955,7 +1994,7 @@
    ],
    "n_apariciones": 2,
    "primera": 114,
-   "ultima": 197
+   "ultima": 203
   },
   "p-shindria": {
    "id": "p-shindria",
@@ -2013,7 +2052,7 @@
    ],
    "n_apariciones": 2,
    "primera": 114,
-   "ultima": 197
+   "ultima": 203
   },
   "p-bard": {
    "id": "p-bard",
@@ -2229,7 +2268,7 @@
    ],
    "n_apariciones": 11,
    "primera": 2,
-   "ultima": 182
+   "ultima": 188
   },
   "p-fuga": {
    "id": "p-fuga",
@@ -2736,7 +2775,7 @@
    ],
    "n_apariciones": 11,
    "primera": 2,
-   "ultima": 195
+   "ultima": 201
   },
   "p-cloe": {
    "id": "p-cloe",
@@ -2800,7 +2839,7 @@
    ],
    "n_apariciones": 3,
    "primera": 2,
-   "ultima": 149
+   "ultima": 155
   },
   "p-cless": {
    "id": "p-cless",
@@ -2868,7 +2907,7 @@
    ],
    "n_apariciones": 3,
    "primera": 3,
-   "ultima": 182
+   "ultima": 188
   },
   "p-throne": {
    "id": "p-throne",
@@ -2984,7 +3023,7 @@
     "fuente": "Apuntes Tala"
    },
    "primera": 32,
-   "ultima": 140
+   "ultima": 146
   },
   "p-millard": {
    "id": "p-millard",
@@ -3060,7 +3099,7 @@
    ],
    "n_apariciones": 6,
    "primera": 3,
-   "ultima": 133
+   "ultima": 139
   },
   "p-yan-long": {
    "id": "p-yan-long",
@@ -3207,7 +3246,7 @@
    ],
    "n_apariciones": 4,
    "primera": 28,
-   "ultima": 133
+   "ultima": 139
   },
   "p-solon": {
    "id": "p-solon",
@@ -3268,7 +3307,7 @@
    ],
    "n_apariciones": 4,
    "primera": 76,
-   "ultima": 186
+   "ultima": 192
   },
   "p-thales": {
    "id": "p-thales",
@@ -3328,7 +3367,7 @@
    ],
    "n_apariciones": 3,
    "primera": 76,
-   "ultima": 165
+   "ultima": 171
   },
   "p-kronya": {
    "id": "p-kronya",
@@ -3397,7 +3436,7 @@
    ],
    "n_apariciones": 4,
    "primera": 76,
-   "ultima": 175
+   "ultima": 181
   },
   "p-goremand": {
    "id": "p-goremand",
@@ -3463,7 +3502,7 @@
    ],
    "n_apariciones": 3,
    "primera": 12,
-   "ultima": 139
+   "ultima": 145
   },
   "p-hamil": {
    "id": "p-hamil",
@@ -3505,8 +3544,8 @@
     }
    ],
    "n_apariciones": 1,
-   "primera": 192,
-   "ultima": 192
+   "primera": 198,
+   "ultima": 198
   },
   "p-minthara": {
    "id": "p-minthara",
@@ -3575,7 +3614,7 @@
    ],
    "n_apariciones": 6,
    "primera": 29,
-   "ultima": 137
+   "ultima": 143
   },
   "p-apollyon": {
    "id": "p-apollyon",
@@ -3688,7 +3727,7 @@
    ],
    "n_apariciones": 6,
    "primera": 34,
-   "ultima": 205
+   "ultima": 211
   },
   "p-addam": {
    "id": "p-addam",
@@ -3788,8 +3827,8 @@
     "detalle": "Se convierte en polvo durante el Gommage.",
     "fuente": "Apuntes Tala"
    },
-   "primera": 180,
-   "ultima": 180
+   "primera": 186,
+   "ultima": 186
   },
   "p-isurd": {
    "id": "p-isurd",
@@ -3834,7 +3873,7 @@
    ],
    "n_apariciones": 2,
    "primera": 89,
-   "ultima": 180
+   "ultima": 186
   },
   "p-levan": {
    "id": "p-levan",
@@ -3889,7 +3928,7 @@
    ],
    "n_apariciones": 3,
    "primera": 89,
-   "ultima": 180
+   "ultima": 186
   },
   "p-miyabi": {
    "id": "p-miyabi",
@@ -3930,7 +3969,7 @@
    ],
    "n_apariciones": 2,
    "primera": 89,
-   "ultima": 180
+   "ultima": 186
   },
   "p-rinyuu": {
    "id": "p-rinyuu",
@@ -3973,7 +4012,7 @@
    ],
    "n_apariciones": 2,
    "primera": 89,
-   "ultima": 180
+   "ultima": 186
   },
   "p-yuga": {
    "id": "p-yuga",
@@ -4023,7 +4062,7 @@
    ],
    "n_apariciones": 2,
    "primera": 89,
-   "ultima": 180
+   "ultima": 186
   },
   "p-el-sepulturero": {
    "id": "p-el-sepulturero",
@@ -4060,8 +4099,8 @@
     }
    ],
    "n_apariciones": 1,
-   "primera": 180,
-   "ultima": 180
+   "primera": 186,
+   "ultima": 186
   },
   "p-dasu": {
    "id": "p-dasu",
@@ -4082,12 +4121,12 @@
      "subgrupo_id": null
     }
    ],
-   "resumen": "Uno de los cuatro protagonistas, al frente del Reino de Cuernoburgo. Príncipe de Cuernoburgo (?) y portador del fragmento del tiempo, puede leer el pasado de otros. Levanta de nuevo su reino con ayuda de los tieflings, estudia en los Leones Azules, lucha por Faerghus, libera gladiadores en Brodia y regresa solo de las pruebas de Zenobia. En Peñalabria descubre que su nombre real es Dasu Wolfort y que su padre sigue vivo.",
+   "resumen": "Uno de los cuatro protagonistas, al frente del Reino de Cuernoburgo. Príncipe de Cuernoburgo (?) y portador del fragmento del tiempo, puede leer el pasado de otros. Levanta de nuevo su reino con ayuda de los tieflings, estudia en los Leones Azules, lucha por Faerghus, libera gladiadores en Brodia y regresa solo de las pruebas de Zenobia. En Peñalabria descubre que su nombre real es Dasu Wolfort y que su padre sigue vivo. Ignatz sube a su barco.",
    "datos": {
     "Raza/clase": "Fragmento del tiempo",
     "Rol": "Capitán del Reino de Cuernoburgo; protagonista",
     "Relaciones": "Hijo de Saymon (Wolfort); hermano adoptivo: Serinoa (Apuntes German); primo de Noctis y Klife; \"Dsu\"; pacto de ayuda mutua con Dimitri (Apuntes German)",
-    "Datos clave": "Salvado de niño por Jade y Rob junto a Jassy y Dago (Apuntes German). Leones Azules; lucha por Faerghus. Lee el pasado de otros (Minthara, Byleth). Consigue con Jassy la Rama Iris; levanta Cuernoburgo con los tieflings y libera 60 gladiadores (Apuntes German). Se ve a sí mismo en visiones. Cree su padre que está muerto hasta que Talaso le dice que vive (Apuntes Tala y German). Vuelve solo de las pruebas de Zenobia; después, entrena y va a Gestralia (Apuntes German). En Peñalabria abre los cofres: su nombre real es Dasu Wolfort, pertenece a Cuernoburgo, su madre no vive y su padre sí; a su abuelo biológico, el anterior gobernador de Cuernoburgo, lo asesinaron. Recibe la armadura oxidada de su abuelo y 10 pendientes de Rauru, y lee el libro de la Sonrisa Dorada (Apuntes German)"
+    "Datos clave": "Salvado de niño por Jade y Rob junto a Jassy y Dago (Apuntes German). Leones Azules; lucha por Faerghus. Lee el pasado de otros (Minthara, Byleth). Consigue con Jassy la Rama Iris; levanta Cuernoburgo con los tieflings y libera 60 gladiadores (Apuntes German). Se ve a sí mismo en visiones. Cree su padre que está muerto hasta que Talaso le dice que vive (Apuntes Tala y German). Vuelve solo de las pruebas de Zenobia; después, entrena y va a Gestralia (Apuntes German). En Peñalabria abre los cofres: su nombre real es Dasu Wolfort, pertenece a Cuernoburgo, su madre no vive y su padre sí; a su abuelo biológico, el anterior gobernador de Cuernoburgo, lo asesinaron. Recibe la armadura oxidada de su abuelo y 10 pendientes de Rauru, y lee el libro de la Sonrisa Dorada (Apuntes German). Ignatz sube a su barco y hacen una incursión marítima (Apuntes German)"
    },
    "secciones_apuntes": [
     "Tripulación de Dasu — Reino de Cuernoburgo (Apuntes German salvo indicación)",
@@ -4108,6 +4147,7 @@
     "p-jade",
     "d-byleth",
     "p-dimitri",
+    "p-ignatz",
     "p-saymon",
     "p-serinoa",
     "d-rauru",
@@ -4121,8 +4161,7 @@
     "g-leones-azules",
     "o-rama-iris",
     "o-fragmentos",
-    "o-libro-de-la-sonrisa-dorada",
-    "o-pendientes-de-rauru"
+    "o-libro-de-la-sonrisa-dorada"
    ],
    "arboles": [
     {
@@ -4324,7 +4363,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 7Dasu se situa en Fierolia. Entrena daño con Agnea y Dasu. Tiene conversación sobre objetivos. Se deciden por ir a Gestralia, Faerindell. Habitados por gestrales, aquí se sitúa un casino, una arena, una casa misteriosa en una zona nevada y el hogar del aparente gobernador. Se tiran una rule y se van, pero ganan …"
+     "t": "- 8Dasu se situa en Fierolia. Entrena daño con Agnea y Dasu. Tiene conversación sobre objetivos. Se deciden por ir a Gestralia, Faerindell. Habitados por gestrales, aquí se sitúa un casino, una arena, una casa misteriosa en una zona nevada y el hogar del aparente gobernador. Se tiran una rule y se van, pero ganan …"
     },
     {
      "f": "Apuntes Tala",
@@ -4334,7 +4373,7 @@
    ],
    "n_apariciones": 50,
    "primera": 5,
-   "ultima": 211
+   "ultima": 217
   },
   "p-hikari": {
    "id": "p-hikari",
@@ -4463,6 +4502,11 @@
      "t": "… posible cambio de capital de Brodia, están hablando Creek y Nathan, parecen capitanes de guardia. Al parecer, tras el capitulo anterior de Hikari, causó mucho caos en la ciudad, y Leoxes, hermano del rey, sufrió las consecuencias, su hijo, Spartos, se ha tenido que meter en la malicia a causa de la perdida de su padre. El rey Morion está pensando en cambiar de capital, pero se enfrenta a su hermano, …"
     },
     {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… encontraba su amigo Ignatz, y tras una larga discusión Ignatz entra tras su propia voluntad al barco. Se van de incursión maritima, allí Hikari y Poppi pescan a Juniper, les dice que se irá al Poblado Goron, tengo 2 años para ir."
+    },
+    {
      "f": "Apuntes Tala",
      "sec": "AGUILAS NEGRA",
      "t": "… morir pobre. Su objetivo es tener una vida tranquila. A DISTANCIA - Petra. SIGILO A ESPADA - Waver. TONIFICACIÓN DE FUERZA (+1) - Talaso - Hikari - Lirio"
@@ -4478,9 +4522,9 @@
      "t": "Zelkov y Hikari explorando Emberr La ciudad no está como suele estar. Mucho ajetreo No hay nada interesante en armerías En la posada encontramos carteles de se busca:"
     }
    ],
-   "n_apariciones": 20,
+   "n_apariciones": 21,
    "primera": 12,
-   "ultima": 168
+   "ultima": 174
   },
   "p-partitio": {
    "id": "p-partitio",
@@ -4603,7 +4647,7 @@
    ],
    "n_apariciones": 14,
    "primera": 12,
-   "ultima": 163
+   "ultima": 169
   },
   "p-ansia-oscura": {
    "id": "p-ansia-oscura",
@@ -4728,7 +4772,7 @@
     "fuente": "Apuntes Tala y German"
    },
    "primera": 27,
-   "ultima": 205
+   "ultima": 211
   },
   "p-waver-velvet": {
    "id": "p-waver-velvet",
@@ -4845,7 +4889,7 @@
    ],
    "n_apariciones": 12,
    "primera": 50,
-   "ultima": 152
+   "ultima": 158
   },
   "p-agnea": {
    "id": "p-agnea",
@@ -4910,7 +4954,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 7Dasu se situa en Fierolia. Entrena daño con Agnea y Dasu. Tiene conversación sobre objetivos. Se deciden por ir a Gestralia, Faerindell. Habitados por gestrales, aquí se sitúa un casino, una arena, una casa misteriosa en una zona nevada y el hogar del aparente gobernador. Se tiran una rule y se van, pero …"
+     "t": "- 8Dasu se situa en Fierolia. Entrena daño con Agnea y Dasu. Tiene conversación sobre objetivos. Se deciden por ir a Gestralia, Faerindell. Habitados por gestrales, aquí se sitúa un casino, una arena, una casa misteriosa en una zona nevada y el hogar del aparente gobernador. Se tiran una rule y se van, pero …"
     },
     {
      "f": "Apuntes Tala",
@@ -4920,7 +4964,7 @@
    ],
    "n_apariciones": 6,
    "primera": 35,
-   "ultima": 192
+   "ultima": 198
   },
   "p-temenos": {
    "id": "p-temenos",
@@ -5025,7 +5069,7 @@
    ],
    "n_apariciones": 10,
    "primera": 16,
-   "ultima": 146
+   "ultima": 152
   },
   "p-skull": {
    "id": "p-skull",
@@ -5124,7 +5168,7 @@
     "fuente": "Apuntes Tala y German"
    },
    "primera": 28,
-   "ultima": 205
+   "ultima": 211
   },
   "p-charlotte": {
    "id": "p-charlotte",
@@ -5202,7 +5246,7 @@
    ],
    "n_apariciones": 4,
    "primera": 12,
-   "ultima": 139
+   "ultima": 145
   },
   "p-elvis": {
    "id": "p-elvis",
@@ -5313,7 +5357,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… fuera de la ciencia del momento, en el que se mostraba un ovni. Abajo de la pantalla se veía una firma, Zenon. Van hacia Leicester, antes, Yusuke se despide para seguir con su misión. Llegan a Myrdinn, une el puente de Heliodor y Adrestia, eso lo hace un sitio importante. Parece ser un sitio facil de robar."
+     "t": "… fuera de la ciencia del momento, en el que se mostraba un ovni. Abajo de la pantalla se veía una firma, Zenon. Van hacia Leicester, antes, Yusuke se despide para seguir con su misión. Llegan a Myrdinn, une el puente de Heliodor y Adrestia, eso lo hace un sitio importante. Parece ser un sitio facil de robar. Ven las condiciones en las que se encontraba su amigo Ignatz, y tras una larga discusión Ignatz …"
     },
     {
      "f": "Apuntes Tala",
@@ -5323,7 +5367,7 @@
    ],
    "n_apariciones": 3,
    "primera": 94,
-   "ultima": 212
+   "ultima": 218
   },
   "p-karlach": {
    "id": "p-karlach",
@@ -5683,7 +5727,7 @@
     "a-arma-de-noctis"
    ],
    "primera": 12,
-   "ultima": 192
+   "ultima": 198
   },
   "p-klife": {
    "id": "p-klife",
@@ -5757,7 +5801,7 @@
    ],
    "n_apariciones": 5,
    "primera": 12,
-   "ultima": 192
+   "ultima": 198
   },
   "p-trode": {
    "id": "p-trode",
@@ -5819,7 +5863,7 @@
    ],
    "n_apariciones": 3,
    "primera": 43,
-   "ultima": 142
+   "ultima": 148
   },
   "p-dedu": {
    "id": "p-dedu",
@@ -5885,7 +5929,7 @@
    ],
    "n_apariciones": 4,
    "primera": 51,
-   "ultima": 151
+   "ultima": 157
   },
   "p-dago": {
    "id": "p-dago",
@@ -5906,7 +5950,7 @@
    "datos": {
     "Rol": "Capitán de la Sonrisa Dorada; protagonista; fragmento de la fuerza (?)",
     "Relaciones": "Nieto de Osvald; hijo de Dave (?) y de Castti; tiene una hermana (Apuntes German); casado con Lysithea (Apuntes German); Alibaba, Servando",
-    "Datos clave": "Salvado de niño por Jade y Rob junto a Jassy y Dasu (Apuntes German). Gana la Rama Iris en Octagonia; Ciervos Dorados; lucha por Faerghus; contrato con Efreet; despierta su forma final contra los Torna (Apuntes German). Muere en la prueba del Gigante (Cap 3); Alibaba intenta revivirlo. Recompensa 5.000 → 700.000. La carta de su cofre dice que Dave lo salvó de un secuestro de pequeño (Apuntes German)"
+    "Datos clave": "Salvado de niño por Jade y Rob junto a Jassy y Dasu (Apuntes German). Gana la Rama Iris en Octagonia; Ciervos Dorados; lucha por Faerghus; contrato con Efreet; despierta su forma final contra los Torna (Apuntes German). Muere en la prueba del Gigante (Cap 3); Alibaba intenta revivirlo. Recompensa 5.000 → 700.000. La carta de su cofre dice que Dave lo salvó de un secuestro de pequeño (Apuntes German). Su tripulación llega a la capital de Éntida (Apuntes German)"
    },
    "secciones_apuntes": [
     "Tripulación de Dago — Sonrisa Dorada (Apuntes German salvo indicación)",
@@ -5927,12 +5971,20 @@
     "d-efreet",
     "p-osvald",
     "p-iris",
+    "g-entida",
     "g-faerghus",
     "g-brodia-octagonia",
     "g-tripulacion-de-dago-sonrisa-dorada",
+    "g-altena-capital",
+    "g-plegia-capital",
+    "g-ylisse-capital",
+    "g-ignea-capital",
+    "g-hoshido-capital",
+    "g-heliodor-capital",
+    "g-nohr-capital",
+    "g-uraya-capital",
     "g-ciervos-dorados",
-    "o-rama-iris",
-    "o-fragmentos"
+    "o-rama-iris"
    ],
    "arboles": [
     {
@@ -6139,7 +6191,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 6La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio …"
+     "t": "- 7La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio …"
     }
    ],
    "n_apariciones": 46,
@@ -6149,7 +6201,7 @@
     "fuente": "Apuntes Tala y German"
    },
    "primera": 5,
-   "ultima": 202
+   "ultima": 208
   },
   "p-alibaba": {
    "id": "p-alibaba",
@@ -6327,7 +6379,7 @@
    ],
    "n_apariciones": 22,
    "primera": 2,
-   "ultima": 151
+   "ultima": 157
   },
   "p-servando": {
    "id": "p-servando",
@@ -6450,7 +6502,7 @@
     "fuente": "Apuntes Tala y German"
    },
    "primera": 13,
-   "ultima": 205
+   "ultima": 211
   },
   "p-ringabel": {
    "id": "p-ringabel",
@@ -6603,7 +6655,7 @@
    ],
    "n_apariciones": 20,
    "primera": 32,
-   "ultima": 205
+   "ultima": 211
   },
   "p-dave": {
    "id": "p-dave",
@@ -6954,7 +7006,7 @@
     "a-espada-epsilon"
    ],
    "primera": 114,
-   "ultima": 131
+   "ultima": 137
   },
   "p-oceana": {
    "id": "p-oceana",
@@ -7066,7 +7118,7 @@
    ],
    "n_apariciones": 3,
    "primera": 84,
-   "ultima": 163
+   "ultima": 169
   },
   "p-roc": {
    "id": "p-roc",
@@ -7219,7 +7271,7 @@
    ],
    "n_apariciones": 3,
    "primera": 116,
-   "ultima": 191
+   "ultima": 197
   },
   "p-raphael": {
    "id": "p-raphael",
@@ -7308,7 +7360,7 @@
    ],
    "n_apariciones": 8,
    "primera": 51,
-   "ultima": 153
+   "ultima": 159
   },
   "p-owain": {
    "id": "p-owain",
@@ -7454,7 +7506,7 @@
    ],
    "n_apariciones": 7,
    "primera": 51,
-   "ultima": 153
+   "ultima": 159
   },
   "p-hilda": {
    "id": "p-hilda",
@@ -7528,7 +7580,7 @@
    ],
    "n_apariciones": 4,
    "primera": 51,
-   "ultima": 153
+   "ultima": 159
   },
   "p-lysithea": {
    "id": "p-lysithea",
@@ -7623,7 +7675,7 @@
    ],
    "n_apariciones": 8,
    "primera": 51,
-   "ultima": 156
+   "ultima": 162
   },
   "p-jassy": {
    "id": "p-jassy",
@@ -7834,7 +7886,7 @@
     "fuente": "Apuntes German"
    },
    "primera": 5,
-   "ultima": 191
+   "ultima": 197
   },
   "p-linfan": {
    "id": "p-linfan",
@@ -7962,7 +8014,7 @@
    ],
    "n_apariciones": 13,
    "primera": 16,
-   "ultima": 192
+   "ultima": 198
   },
   "p-juniper": {
    "id": "p-juniper",
@@ -7995,7 +8047,7 @@
    ],
    "resumen": "",
    "datos": {
-    "Datos clave": "15.000"
+    "Datos clave": "15.000. Hikari y Poppi la pescan en una incursión marítima; les dice que se irá al Poblado Goron y que tiene 2 años para ir (?) (Apuntes German)"
    },
    "secciones_apuntes": [
     "Tripulación de Jassy — Tripulación del Sol (Apuntes German salvo indicación)",
@@ -8004,7 +8056,11 @@
    "duda": false,
    "duda_drive": "",
    "datos_compartidos": false,
-   "relacionados": [],
+   "relacionados": [
+    "p-hikari",
+    "p-poppi",
+    "g-ignea-poblado-goron"
+   ],
    "arboles": [],
    "apariciones": [
     {
@@ -8035,6 +8091,11 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
+     "t": "… y tras una larga discusión Ignatz entra tras su propia voluntad al barco. Se van de incursión maritima, allí Hikari y Poppi pescan a Juniper, les dice que se irá al Poblado Goron, tengo 2 años para ir."
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
      "t": "… en Fierolia es un regalo y que el gobernador, Z’aanta no respeta a los híbridos. Hirk es su mano derecha. Quieren contar con la ayuda de Juniper, para quitar a Z’aanta del poder. Más tarde, Ringabel habla con Z’aanta para irse de caza con él, conoce a su hija H’aanit. Alibaba y los suyos se van al Poblado Orni, allí se encuentra a Nyel. Alguien reconoce a Alibaba, la tripulación de Kora. Se llevan la …"
     },
     {
@@ -8053,9 +8114,9 @@
      "t": "… el nuevo integrante. Llegamos al campeonato de Zenobia y, al entrar, unos torbellinos hacen que los equipos se dispersen. Yo me quedo con Juniper, Ansia Oscura, Servando y Ringabel. Revali se va con Dago Zelkov, Adenine y Donnel se van con Dasu"
     }
    ],
-   "n_apariciones": 9,
+   "n_apariciones": 10,
    "primera": 35,
-   "ultima": 201
+   "ultima": 207
   },
   "p-drake": {
    "id": "p-drake",
@@ -8159,7 +8220,7 @@
    ],
    "n_apariciones": 12,
    "primera": 16,
-   "ultima": 184
+   "ultima": 190
   },
   "p-pandreo": {
    "id": "p-pandreo",
@@ -8311,7 +8372,7 @@
    ],
    "n_apariciones": 5,
    "primera": 7,
-   "ultima": 189
+   "ultima": 195
   },
   "p-diamant": {
    "id": "p-diamant",
@@ -8370,7 +8431,7 @@
    ],
    "n_apariciones": 3,
    "primera": 16,
-   "ultima": 189
+   "ultima": 195
   },
   "p-hays": {
    "id": "p-hays",
@@ -8539,7 +8600,7 @@
    ],
    "n_apariciones": 3,
    "primera": 97,
-   "ultima": 184
+   "ultima": 190
   },
   "d-seteth": {
    "id": "d-seteth",
@@ -8639,7 +8700,7 @@
    ],
    "n_apariciones": 10,
    "primera": 34,
-   "ultima": 145
+   "ultima": 151
   },
   "d-flayn": {
    "id": "d-flayn",
@@ -8725,7 +8786,7 @@
    ],
    "n_apariciones": 6,
    "primera": 47,
-   "ultima": 175
+   "ultima": 181
   },
   "d-byleth": {
    "id": "d-byleth",
@@ -8863,7 +8924,7 @@
     "a-espada-de-nemesis"
    ],
    "primera": 48,
-   "ultima": 178
+   "ultima": 184
   },
   "p-yamuraiha": {
    "id": "p-yamuraiha",
@@ -8920,7 +8981,7 @@
    ],
    "n_apariciones": 3,
    "primera": 51,
-   "ultima": 152
+   "ultima": 158
   },
   "p-manuela": {
    "id": "p-manuela",
@@ -8994,7 +9055,7 @@
    ],
    "n_apariciones": 5,
    "primera": 51,
-   "ultima": 153
+   "ultima": 159
   },
   "p-jeritza": {
    "id": "p-jeritza",
@@ -9073,7 +9134,7 @@
    ],
    "n_apariciones": 6,
    "primera": 63,
-   "ultima": 173
+   "ultima": 179
   },
   "p-alois": {
    "id": "p-alois",
@@ -9158,7 +9219,7 @@
     "fuente": "Apuntes Tala y German"
    },
    "primera": 51,
-   "ultima": 177
+   "ultima": 183
   },
   "p-monica": {
    "id": "p-monica",
@@ -9215,7 +9276,7 @@
    ],
    "n_apariciones": 3,
    "primera": 76,
-   "ultima": 175
+   "ultima": 181
   },
   "p-catherine": {
    "id": "p-catherine",
@@ -9471,7 +9532,7 @@
     "a-lanza-del-rey-lambert"
    ],
    "primera": 48,
-   "ultima": 164
+   "ultima": 170
   },
   "p-mercedes": {
    "id": "p-mercedes",
@@ -9537,7 +9598,7 @@
    ],
    "n_apariciones": 6,
    "primera": 51,
-   "ultima": 154
+   "ultima": 160
   },
   "p-anette": {
    "id": "p-anette",
@@ -9600,7 +9661,7 @@
    ],
    "n_apariciones": 4,
    "primera": 51,
-   "ultima": 151
+   "ultima": 157
   },
   "p-ingrid": {
    "id": "p-ingrid",
@@ -9666,7 +9727,7 @@
    ],
    "n_apariciones": 6,
    "primera": 51,
-   "ultima": 151
+   "ultima": 157
   },
   "p-ashe": {
    "id": "p-ashe",
@@ -9726,7 +9787,7 @@
    ],
    "n_apariciones": 4,
    "primera": 51,
-   "ultima": 151
+   "ultima": 157
   },
   "p-sylvain": {
    "id": "p-sylvain",
@@ -9789,7 +9850,7 @@
    ],
    "n_apariciones": 5,
    "primera": 51,
-   "ultima": 151
+   "ultima": 157
   },
   "p-felix": {
    "id": "p-felix",
@@ -10028,7 +10089,7 @@
     "a-amir"
    ],
    "primera": 48,
-   "ultima": 192
+   "ultima": 198
   },
   "p-hubert": {
    "id": "p-hubert",
@@ -10115,7 +10176,7 @@
    ],
    "n_apariciones": 10,
    "primera": 51,
-   "ultima": 178
+   "ultima": 184
   },
   "p-ferdinand": {
    "id": "p-ferdinand",
@@ -10176,7 +10237,7 @@
    ],
    "n_apariciones": 4,
    "primera": 51,
-   "ultima": 187
+   "ultima": 193
   },
   "p-linhart": {
    "id": "p-linhart",
@@ -10241,7 +10302,7 @@
    ],
    "n_apariciones": 5,
    "primera": 51,
-   "ultima": 166
+   "ultima": 172
   },
   "p-caspar": {
    "id": "p-caspar",
@@ -10313,7 +10374,7 @@
    ],
    "n_apariciones": 4,
    "primera": 51,
-   "ultima": 187
+   "ultima": 193
   },
   "p-bernadetta": {
    "id": "p-bernadetta",
@@ -10400,7 +10461,7 @@
    ],
    "n_apariciones": 9,
    "primera": 51,
-   "ultima": 187
+   "ultima": 193
   },
   "p-petra": {
    "id": "p-petra",
@@ -10446,7 +10507,7 @@
    ],
    "n_apariciones": 3,
    "primera": 36,
-   "ultima": 152
+   "ultima": 158
   },
   "p-claude": {
    "id": "p-claude",
@@ -10512,7 +10573,7 @@
    ],
    "n_apariciones": 7,
    "primera": 48,
-   "ultima": 153
+   "ultima": 159
   },
   "p-lorenz": {
    "id": "p-lorenz",
@@ -10587,7 +10648,7 @@
    ],
    "n_apariciones": 6,
    "primera": 51,
-   "ultima": 153
+   "ultima": 159
   },
   "p-ignatz": {
    "id": "p-ignatz",
@@ -10606,15 +10667,21 @@
      "subgrupo_id": "g-leicester-myrdinn"
     }
    ],
-   "resumen": "Aparece en los apuntes (ver apariciones), pero personajes.md no reúne más datos.",
-   "datos": {},
+   "resumen": "",
+   "datos": {
+    "Rol / relaciones": "Amigo de Dasu (?) (Apuntes German)",
+    "Datos clave": "Tras una larga discusión sube al barco por su propia voluntad"
+   },
    "secciones_apuntes": [
-    "Academia de Garreg March"
+    "Academia de Garreg March",
+    "Más personajes de Apuntes German (sin ficha en versiones anteriores)"
    ],
    "duda": false,
    "duda_drive": "",
    "datos_compartidos": false,
-   "relacionados": [],
+   "relacionados": [
+    "p-dasu"
+   ],
    "arboles": [],
    "apariciones": [
     {
@@ -10633,14 +10700,19 @@
      "t": "3-junio Dasu entrena con Alois. Conversaciones Libres Dago habla con Ignatz Tala con Linhardt, estudia experimentos de ciencia y magia. Waver habla con Anette. Comienza la batalla de los Ciervos, los Leones y las Aguilas. En Adrestia. GANAN LOS AGUILAS ROJAS. Último mes. Ciervos Dorados, clase de nuevos ataques. Leones Azules, clase …"
     },
     {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… y Adrestia, eso lo hace un sitio importante. Parece ser un sitio facil de robar. Ven las condiciones en las que se encontraba su amigo Ignatz, y tras una larga discusión Ignatz entra tras su propia voluntad al barco. Se van de incursión maritima, allí Hikari y Poppi pescan a Juniper, les dice que se irá al Poblado Goron, tengo 2 años para ir."
+    },
+    {
      "f": "Apuntes Tala",
      "sec": "CIERVOS DORADOS",
      "t": "… curaciones/support positivo) - Claude. - Lorenz. Hijo de la alianza de Leicester - Raphael. De familia de mercaderes. Buena gente - Ignatz. Mejor amigo de Raphael. Antes su familia era noble - Lysithea. - Marianne. Le gustan los caballos - Hilda. Rose - Leonie. Guerrera - Dago - Elion - Juniper - Ringabel"
     }
    ],
-   "n_apariciones": 4,
+   "n_apariciones": 5,
    "primera": 51,
-   "ultima": 153
+   "ultima": 159
   },
   "p-leonie": {
    "id": "p-leonie",
@@ -10681,7 +10753,7 @@
    ],
    "n_apariciones": 2,
    "primera": 51,
-   "ultima": 153
+   "ultima": 159
   },
   "p-elion": {
    "id": "p-elion",
@@ -10749,7 +10821,7 @@
     "fuente": "Apuntes German"
    },
    "primera": 51,
-   "ultima": 153
+   "ultima": 159
   },
   "p-aedelgard": {
    "id": "p-aedelgard",
@@ -10849,7 +10921,7 @@
    ],
    "n_apariciones": 10,
    "primera": 66,
-   "ultima": 191
+   "ultima": 197
   },
   "p-iorius": {
    "id": "p-iorius",
@@ -10895,8 +10967,8 @@
     }
    ],
    "n_apariciones": 1,
-   "primera": 171,
-   "ultima": 171
+   "primera": 177,
+   "ultima": 177
   },
   "p-arundel": {
    "id": "p-arundel",
@@ -10953,7 +11025,7 @@
    ],
    "n_apariciones": 3,
    "primera": 73,
-   "ultima": 173
+   "ultima": 179
   },
   "p-bergliez": {
    "id": "p-bergliez",
@@ -11004,7 +11076,7 @@
    ],
    "n_apariciones": 2,
    "primera": 78,
-   "ultima": 171
+   "ultima": 177
   },
   "p-varley": {
    "id": "p-varley",
@@ -11049,8 +11121,8 @@
     }
    ],
    "n_apariciones": 1,
-   "primera": 187,
-   "ultima": 187
+   "primera": 193,
+   "ultima": 193
   },
   "p-dhoulmagus": {
    "id": "p-dhoulmagus",
@@ -11095,7 +11167,7 @@
    ],
    "n_apariciones": 2,
    "primera": 78,
-   "ultima": 173
+   "ultima": 179
   },
   "p-giovanna": {
    "id": "p-giovanna",
@@ -11580,7 +11652,7 @@
    ],
    "n_apariciones": 5,
    "primera": 2,
-   "ultima": 141
+   "ultima": 147
   },
   "p-faris": {
    "id": "p-faris",
@@ -11666,7 +11738,7 @@
    ],
    "n_apariciones": 7,
    "primera": 30,
-   "ultima": 192
+   "ultima": 198
   },
   "p-timerra": {
    "id": "p-timerra",
@@ -11739,7 +11811,7 @@
    ],
    "n_apariciones": 6,
    "primera": 40,
-   "ultima": 192
+   "ultima": 198
   },
   "p-sultan": {
    "id": "p-sultan",
@@ -11815,7 +11887,7 @@
    ],
    "n_apariciones": 7,
    "primera": 30,
-   "ultima": 192
+   "ultima": 198
   },
   "p-will": {
    "id": "p-will",
@@ -11871,7 +11943,7 @@
    ],
    "n_apariciones": 3,
    "primera": 102,
-   "ultima": 192
+   "ultima": 198
   },
   "p-leda": {
    "id": "p-leda",
@@ -11921,7 +11993,7 @@
    ],
    "n_apariciones": 2,
    "primera": 40,
-   "ultima": 141
+   "ultima": 147
   },
   "p-kouen": {
    "id": "p-kouen",
@@ -12007,7 +12079,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… gente en la tripulación, deberían de echar temporalmente a Zenobia y Adenine, en caso de Zenobia, mandarla como misión a matar al Dios Judal, quien anteriormente casi decapita a Talaso. Ella accede pero decide que Donel irá con ella. Se despide tragicamente tras asumir su muerte."
+     "t": "… gente en la tripulación, deberían de echar temporalmente a Zenobia y Adenine, en caso de Zenobia, mandarla como misión a matar al Dios Judal, quien anteriormente casi decapita a Talaso. Ella accede pero decide que Donel irá con ella. Se despide tragicamente tras asumir su muerte. Seguidamente se dirige a Ylisse, Regna Ferox, el Rancho Lon lon, allí encuentran a un caballo que al parecer puede ser …"
     },
     {
      "f": "Apuntes Tala",
@@ -12022,7 +12094,7 @@
    ],
    "n_apariciones": 5,
    "primera": 92,
-   "ultima": 217
+   "ultima": 223
   },
   "p-sphintus": {
    "id": "p-sphintus",
@@ -12167,7 +12239,7 @@
    ],
    "n_apariciones": 4,
    "primera": 90,
-   "ultima": 192
+   "ultima": 198
   },
   "p-yuan": {
    "id": "p-yuan",
@@ -12210,7 +12282,7 @@
    ],
    "n_apariciones": 2,
    "primera": 86,
-   "ultima": 182
+   "ultima": 188
   },
   "p-zephyr": {
    "id": "p-zephyr",
@@ -12245,8 +12317,8 @@
     }
    ],
    "n_apariciones": 1,
-   "primera": 182,
-   "ultima": 182
+   "primera": 188,
+   "ultima": 188
   },
   "p-artoria": {
    "id": "p-artoria",
@@ -12294,7 +12366,7 @@
    ],
    "n_apariciones": 2,
    "primera": 86,
-   "ultima": 182
+   "ultima": 188
   },
   "p-ganabelt": {
    "id": "p-ganabelt",
@@ -12342,7 +12414,7 @@
    ],
    "n_apariciones": 2,
    "primera": 86,
-   "ultima": 182
+   "ultima": 188
   },
   "p-mathilda": {
    "id": "p-mathilda",
@@ -12388,7 +12460,7 @@
    ],
    "n_apariciones": 2,
    "primera": 86,
-   "ultima": 182
+   "ultima": 188
   },
   "p-claive": {
    "id": "p-claive",
@@ -12440,7 +12512,7 @@
    ],
    "n_apariciones": 2,
    "primera": 86,
-   "ultima": 182
+   "ultima": 188
   },
   "p-mitsuru": {
    "id": "p-mitsuru",
@@ -12581,7 +12653,7 @@
    ],
    "n_apariciones": 2,
    "primera": 105,
-   "ultima": 192
+   "ultima": 198
   },
   "p-mascara-de-hierro": {
    "id": "p-mascara-de-hierro",
@@ -12660,7 +12732,7 @@
    ],
    "n_apariciones": 2,
    "primera": 86,
-   "ultima": 182
+   "ultima": 188
   },
   "p-chrome": {
    "id": "p-chrome",
@@ -12814,7 +12886,7 @@
    ],
    "n_apariciones": 4,
    "primera": 15,
-   "ultima": 142
+   "ultima": 148
   },
   "p-gangrell": {
    "id": "p-gangrell",
@@ -12911,7 +12983,7 @@
    ],
    "n_apariciones": 2,
    "primera": 40,
-   "ultima": 141
+   "ultima": 147
   },
   "p-emmeryne": {
    "id": "p-emmeryne",
@@ -12988,6 +13060,11 @@
      "t": "… encuentran al ejército Nopon concebido por 5 de ellos. Riki es reclamado por su familia, pero han rescatado a la princesa de Éntida, Melia. Toda su tripulación estaba encarcelada allí menos Donel, que se había llevado bien con los nono, se hacen todos amigos. Se inunda todo por culpa de Talaso, huyen, pero Riki los sigue. Mientras tanto Dasu, Motoha salta explotando su barco contra el nuestro, …"
     },
     {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… capital, al parecer, un ser ha despertado en el palacio. Alibaba se cuela para ver qué hay. Sorean, está hablando con Yumea, Kalian y Melia. Informan que están sufriendo ataques masivos de telethias. Hablan de un tal despertado y de un semidios Azanza. Alibaba acaba robando y se va."
+    },
+    {
      "f": "Apuntes Tala",
      "sec": "CAP 3",
      "t": "… con nosotros temporalmente hasta dejarla en su casa De camino a Éntida, llegamos al poblado Nopon y nos enteramos de que la muchacha es Melia, princesa de Éntida. Sin querer, mato a todos los Nopons (casi los extingo, solo quedan varios por el mundo). Salimos corriendo y Ricky nos persigue"
@@ -13003,9 +13080,9 @@
      "t": "Ayudo a Melia a pasar por el laberinto de espejos para conseguir la corona. Dentro del laberinto pasamos varias pruebas. En dos de ellas, había un tío con una máscara que nos intentaba matar. Al pasar el laberinto, Melia llega al diario donde todo el que llega escribe y …"
     }
    ],
-   "n_apariciones": 4,
+   "n_apariciones": 5,
    "primera": 114,
-   "ultima": 198
+   "ultima": 204
   },
   "p-kallian": {
    "id": "p-kallian",
@@ -13051,7 +13128,7 @@
    ],
    "n_apariciones": 2,
    "primera": 114,
-   "ultima": 196
+   "ultima": 202
   },
   "p-yumea": {
    "id": "p-yumea",
@@ -13092,6 +13169,11 @@
      "t": "… soldado le está buscando. Tala se queda con ella. Se dirigen a Alcamoth, capital de Éntida. Al palacio. Aparece Kallian, hermano de Melia, Yumea y Sorean, sus padres. Agradecidos, se hacen aliados. Yumea es su madrastra y quiere a Melia muerta para que su hijo suba al trono. Le dice que para ser la reina debe de pasar la prueba antigua. Dorothea rompe aguas. Se presenta Eunie, se dirigen rápidamente …"
     },
     {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… Dago llega a Éntida capital, al parecer, un ser ha despertado en el palacio. Alibaba se cuela para ver qué hay. Sorean, está hablando con Yumea, Kalian y Melia. Informan que están sufriendo ataques masivos de telethias. Hablan de un tal despertado y de un semidios Azanza. Alibaba acaba robando y se va."
+    },
+    {
      "f": "Apuntes Tala",
      "sec": "CAP 3",
      "t": "Llegamos a Alcamoth, capital de Éntida. Vamos con Melia hacia el castillo y sale el hermano, Kallian, emocionado de verla. También aparece Yumea, su madrastra, de una manera más formal, y el padre, Sorean, más senil, mayor. El padre nos agradece y tenemos nuevos aliados. Parece como que la madre la quiere muerta, porque mandaron a Melia a una misión muy difícil y cuando ha regresado en vez de …"
@@ -13102,9 +13184,9 @@
      "t": "… todo el que llega escribe y el siguiente lo borra y escribe su texto. Lee lo que puso su madre, que decía que tenía que tener cuidado con Yumea, que no había que dejar que ella llegara al trono, porque su hermana es el fragmento del viento, Benedikta. Salimos de allí, coronan a Melia, pero hay algo que nos impacta: la corona es la máscara que nos intentó matar dentro del laberinto. Me dan la …"
     }
    ],
-   "n_apariciones": 3,
+   "n_apariciones": 4,
    "primera": 114,
-   "ultima": 198
+   "ultima": 204
   },
   "p-sorean": {
    "id": "p-sorean",
@@ -13148,14 +13230,19 @@
      "t": "… le está buscando. Tala se queda con ella. Se dirigen a Alcamoth, capital de Éntida. Al palacio. Aparece Kallian, hermano de Melia, Yumea y Sorean, sus padres. Agradecidos, se hacen aliados. Yumea es su madrastra y quiere a Melia muerta para que su hijo suba al trono. Le dice que para ser la reina debe de pasar la prueba antigua. Dorothea rompe aguas. Se presenta Eunie, se dirigen rápidamente a su …"
     },
     {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… abre, sale un orni bebé. Dago llega a Éntida capital, al parecer, un ser ha despertado en el palacio. Alibaba se cuela para ver qué hay. Sorean, está hablando con Yumea, Kalian y Melia. Informan que están sufriendo ataques masivos de telethias. Hablan de un tal despertado y de un semidios Azanza. Alibaba acaba robando y se va."
+    },
+    {
      "f": "Apuntes Tala",
      "sec": "CAP 3",
      "t": "… el castillo y sale el hermano, Kallian, emocionado de verla. También aparece Yumea, su madrastra, de una manera más formal, y el padre, Sorean, más senil, mayor. El padre nos agradece y tenemos nuevos aliados. Parece como que la madre la quiere muerta, porque mandaron a Melia a una misión muy difícil y cuando ha regresado en vez de alegrarse se ha medio enfadado. Quiere a Kallian como heredero ya …"
     }
    ],
-   "n_apariciones": 3,
+   "n_apariciones": 4,
    "primera": 7,
-   "ultima": 196
+   "ultima": 202
   },
   "p-benedikta": {
    "id": "p-benedikta",
@@ -13210,7 +13297,7 @@
    ],
    "n_apariciones": 3,
    "primera": 114,
-   "ultima": 199
+   "ultima": 205
   },
   "p-eunie": {
    "id": "p-eunie",
@@ -13251,7 +13338,7 @@
    ],
    "n_apariciones": 2,
    "primera": 114,
-   "ultima": 197
+   "ultima": 203
   },
   "p-riki": {
    "id": "p-riki",
@@ -13316,7 +13403,7 @@
    ],
    "n_apariciones": 6,
    "primera": 13,
-   "ultima": 197
+   "ultima": 203
   },
   "p-kevin": {
    "id": "p-kevin",
@@ -13366,7 +13453,7 @@
    ],
    "n_apariciones": 2,
    "primera": 32,
-   "ultima": 139
+   "ultima": 145
   },
   "p-gauser": {
    "id": "p-gauser",
@@ -13412,7 +13499,7 @@
    ],
    "n_apariciones": 2,
    "primera": 32,
-   "ultima": 139
+   "ultima": 145
   },
   "p-ruger": {
    "id": "p-ruger",
@@ -13608,7 +13695,7 @@
    ],
    "n_apariciones": 2,
    "primera": 123,
-   "ultima": 212
+   "ultima": 218
   },
   "p-iskandar": {
    "id": "p-iskandar",
@@ -13656,7 +13743,7 @@
    ],
    "n_apariciones": 2,
    "primera": 123,
-   "ultima": 212
+   "ultima": 218
   },
   "p-gilchris": {
    "id": "p-gilchris",
@@ -13702,7 +13789,7 @@
    ],
    "n_apariciones": 2,
    "primera": 123,
-   "ultima": 212
+   "ultima": 218
   },
   "p-leoxes": {
    "id": "p-leoxes",
@@ -13753,7 +13840,7 @@
    ],
    "n_apariciones": 3,
    "primera": 94,
-   "ultima": 212
+   "ultima": 218
   },
   "p-spartos": {
    "id": "p-spartos",
@@ -13804,7 +13891,7 @@
    ],
    "n_apariciones": 3,
    "primera": 94,
-   "ultima": 212
+   "ultima": 218
   },
   "p-nathan": {
    "id": "p-nathan",
@@ -13845,7 +13932,7 @@
    ],
    "n_apariciones": 2,
    "primera": 123,
-   "ultima": 212
+   "ultima": 218
   },
   "p-creek": {
    "id": "p-creek",
@@ -13886,7 +13973,7 @@
    ],
    "n_apariciones": 2,
    "primera": 123,
-   "ultima": 212
+   "ultima": 218
   },
   "p-centurio": {
    "id": "p-centurio",
@@ -13927,7 +14014,7 @@
    ],
    "n_apariciones": 2,
    "primera": 123,
-   "ultima": 212
+   "ultima": 218
   },
   "p-yuzu": {
    "id": "p-yuzu",
@@ -14023,12 +14110,12 @@
     {
      "f": "Apuntes Tala",
      "sec": "WOLFORT, GLAUCOBURGO",
-     "t": "… llena de cicatrices Erador es el padre de Reyn Hablo con él y voy a entrenar vida Después de entrenar voy al salón principal y veo a Saymon, el patriarca Benedict, la mano derecha de Saymon, le está diciendo si está seguro de casar a su hijo adoptivo Dasu es el hijo de Saymon y cree que está muerto También está Anna, la mano izquierda de Saymon Anna me descubre y me hace bajar Llega Serinoa, el …"
+     "t": "… llena de cicatrices Erador es el padre de Reyn Hablo con él y voy a entrenar vida Después de entrenar voy al salón principal y veo a Symon, el patriarca Benedict, la mano derecha de Symon, le está diciendo si está seguro de casar a su hijo adoptivo Dasu es el hijo de Symon y cree que está muerto También está Anna, la mano izquierda de Symon Anna me descubre y me hace bajar Llega Serinoa, el …"
     }
    ],
    "n_apariciones": 2,
    "primera": 123,
-   "ultima": 211
+   "ultima": 217
   },
   "p-serinoa": {
    "id": "p-serinoa",
@@ -14069,12 +14156,12 @@
     {
      "f": "Apuntes Tala",
      "sec": "WOLFORT, GLAUCOBURGO",
-     "t": "… Dasu es el hijo de Saymon y cree que está muerto También está Anna, la mano izquierda de Saymon Anna me descubre y me hace bajar Llega Serinoa, el hijo adoptivo de Saymon Me dicen que el casamiento se pospone a diez meses Serinoa queda con el príncipe Ronald Le digo a Symon que Dasu está vivo Symon manda a Anna a investigarme, a lo que aprovecho para irme y descubren que soy un criminal con medio …"
+     "t": "… Dasu es el hijo de Symon y cree que está muerto También está Anna, la mano izquierda de Symon Anna me descubre y me hace bajar Llega Serinoa, el hijo adoptivo de Symon Me dicen que el casamiento se pospone a diez meses Serinoa queda con el príncipe Ronald Le digo a Symon que Dasu está vivo Symon manda a Anna a investigarme, a lo que aprovecho para irme y descubren que soy un criminal con medio …"
     }
    ],
    "n_apariciones": 2,
    "primera": 123,
-   "ultima": 211
+   "ultima": 217
   },
   "p-benedict": {
    "id": "p-benedict",
@@ -14117,12 +14204,12 @@
     {
      "f": "Apuntes Tala",
      "sec": "WOLFORT, GLAUCOBURGO",
-     "t": "… Erador es el padre de Reyn Hablo con él y voy a entrenar vida Después de entrenar voy al salón principal y veo a Saymon, el patriarca Benedict, la mano derecha de Saymon, le está diciendo si está seguro de casar a su hijo adoptivo Dasu es el hijo de Saymon y cree que está muerto También está Anna, la mano izquierda de Saymon Anna me descubre y me hace bajar Llega Serinoa, el hijo adoptivo de Saymon …"
+     "t": "… Erador es el padre de Reyn Hablo con él y voy a entrenar vida Después de entrenar voy al salón principal y veo a Symon, el patriarca Benedict, la mano derecha de Symon, le está diciendo si está seguro de casar a su hijo adoptivo Dasu es el hijo de Symon y cree que está muerto También está Anna, la mano izquierda de Symon Anna me descubre y me hace bajar Llega Serinoa, el hijo adoptivo de Symon Me …"
     }
    ],
    "n_apariciones": 2,
    "primera": 123,
-   "ultima": 211
+   "ultima": 217
   },
   "p-anna": {
    "id": "p-anna",
@@ -14177,12 +14264,12 @@
     {
      "f": "Apuntes Tala",
      "sec": "WOLFORT, GLAUCOBURGO",
-     "t": "… de Saymon, le está diciendo si está seguro de casar a su hijo adoptivo Dasu es el hijo de Saymon y cree que está muerto También está Anna, la mano izquierda de Saymon Anna me descubre y me hace bajar Llega Serinoa, el hijo adoptivo de Saymon Me dicen que el casamiento se pospone a diez meses Serinoa queda con el príncipe Ronald Le digo a Symon que Dasu está vivo Symon manda a Anna a …"
+     "t": "… derecha de Symon, le está diciendo si está seguro de casar a su hijo adoptivo Dasu es el hijo de Symon y cree que está muerto También está Anna, la mano izquierda de Symon Anna me descubre y me hace bajar Llega Serinoa, el hijo adoptivo de Symon Me dicen que el casamiento se pospone a diez meses Serinoa queda con el príncipe Ronald Le digo a Symon que Dasu está vivo Symon manda a Anna a …"
     }
    ],
    "n_apariciones": 3,
    "primera": 92,
-   "ultima": 211
+   "ultima": 217
   },
   "p-erador": {
    "id": "p-erador",
@@ -14230,7 +14317,7 @@
    ],
    "n_apariciones": 2,
    "primera": 123,
-   "ultima": 211
+   "ultima": 217
   },
   "p-reyn": {
    "id": "p-reyn",
@@ -14276,12 +14363,12 @@
     {
      "f": "Apuntes Tala",
      "sec": "WOLFORT, GLAUCOBURGO",
-     "t": "… y salón principal Voy a la zona de entrenamiento y hay un chico entrenando con un arma que me recuerda a las de Resistencia Huma. Se llama Reyn Tiene la mitad del cuerpo llena de cicatrices Erador es el padre de Reyn Hablo con él y voy a entrenar vida Después de entrenar voy al salón principal y veo a Saymon, el patriarca Benedict, la mano derecha de Saymon, le está diciendo si está seguro de casar …"
+     "t": "… y salón principal Voy a la zona de entrenamiento y hay un chico entrenando con un arma que me recuerda a las de Resistencia Huma. Se llama Reyn Tiene la mitad del cuerpo llena de cicatrices Erador es el padre de Reyn Hablo con él y voy a entrenar vida Después de entrenar voy al salón principal y veo a Symon, el patriarca Benedict, la mano derecha de Symon, le está diciendo si está seguro de casar a …"
     }
    ],
    "n_apariciones": 3,
    "primera": 92,
-   "ultima": 211
+   "ultima": 217
   },
   "p-ronald": {
    "id": "p-ronald",
@@ -14312,12 +14399,12 @@
     {
      "f": "Apuntes Tala",
      "sec": "WOLFORT, GLAUCOBURGO",
-     "t": "… y me hace bajar Llega Serinoa, el hijo adoptivo de Saymon Me dicen que el casamiento se pospone a diez meses Serinoa queda con el príncipe Ronald Le digo a Symon que Dasu está vivo Symon manda a Anna a investigarme, a lo que aprovecho para irme y descubren que soy un criminal con medio millón de recompensa"
+     "t": "… y me hace bajar Llega Serinoa, el hijo adoptivo de Symon Me dicen que el casamiento se pospone a diez meses Serinoa queda con el príncipe Ronald Le digo a Symon que Dasu está vivo Symon manda a Anna a investigarme, a lo que aprovecho para irme y descubren que soy un criminal con medio millón de recompensa"
     }
    ],
    "n_apariciones": 1,
-   "primera": 211,
-   "ultima": 211
+   "primera": 217,
+   "ultima": 217
   },
   "p-frederica": {
    "id": "p-frederica",
@@ -14352,8 +14439,8 @@
     }
    ],
    "n_apariciones": 1,
-   "primera": 211,
-   "ultima": 211
+   "primera": 217,
+   "ultima": 217
   },
   "p-dunban": {
    "id": "p-dunban",
@@ -14408,7 +14495,7 @@
    ],
    "n_apariciones": 3,
    "primera": 90,
-   "ultima": 181
+   "ultima": 187
   },
   "p-sharla": {
    "id": "p-sharla",
@@ -14456,7 +14543,7 @@
    ],
    "n_apariciones": 2,
    "primera": 90,
-   "ultima": 181
+   "ultima": 187
   },
   "p-xeno": {
    "id": "p-xeno",
@@ -14497,7 +14584,7 @@
    ],
    "n_apariciones": 2,
    "primera": 90,
-   "ultima": 181
+   "ultima": 187
   },
   "p-electra": {
    "id": "p-electra",
@@ -14532,8 +14619,8 @@
     }
    ],
    "n_apariciones": 1,
-   "primera": 181,
-   "ultima": 181
+   "primera": 187,
+   "ultima": 187
   },
   "p-luis": {
    "id": "p-luis",
@@ -14574,7 +14661,7 @@
    ],
    "n_apariciones": 2,
    "primera": 90,
-   "ultima": 181
+   "ultima": 187
   },
   "p-valdi": {
    "id": "p-valdi",
@@ -14622,7 +14709,7 @@
    ],
    "n_apariciones": 2,
    "primera": 83,
-   "ultima": 159
+   "ultima": 165
   },
   "p-akira": {
    "id": "p-akira",
@@ -14670,7 +14757,7 @@
    ],
    "n_apariciones": 2,
    "primera": 83,
-   "ultima": 159
+   "ultima": 165
   },
   "p-heralda": {
    "id": "p-heralda",
@@ -14718,7 +14805,7 @@
    ],
    "n_apariciones": 2,
    "primera": 83,
-   "ultima": 159
+   "ultima": 165
   },
   "p-richard": {
    "id": "p-richard",
@@ -14773,7 +14860,7 @@
    ],
    "n_apariciones": 2,
    "primera": 84,
-   "ultima": 161
+   "ultima": 167
   },
   "p-eve": {
    "id": "p-eve",
@@ -14814,7 +14901,7 @@
    ],
    "n_apariciones": 2,
    "primera": 84,
-   "ultima": 161
+   "ultima": 167
   },
   "p-alfred": {
    "id": "p-alfred",
@@ -14855,7 +14942,7 @@
    ],
    "n_apariciones": 2,
    "primera": 84,
-   "ultima": 161
+   "ultima": 167
   },
   "p-sheba": {
    "id": "p-sheba",
@@ -14896,7 +14983,7 @@
    ],
    "n_apariciones": 2,
    "primera": 84,
-   "ultima": 161
+   "ultima": 167
   },
   "p-fatuo": {
    "id": "p-fatuo",
@@ -14937,7 +15024,7 @@
    ],
    "n_apariciones": 2,
    "primera": 84,
-   "ultima": 161
+   "ultima": 167
   },
   "p-duran": {
    "id": "p-duran",
@@ -14990,7 +15077,7 @@
    ],
    "n_apariciones": 3,
    "primera": 84,
-   "ultima": 161
+   "ultima": 167
   },
   "p-silas": {
    "id": "p-silas",
@@ -15031,7 +15118,7 @@
    ],
    "n_apariciones": 2,
    "primera": 84,
-   "ultima": 161
+   "ultima": 167
   },
   "p-drakon": {
    "id": "p-drakon",
@@ -15084,7 +15171,7 @@
    ],
    "n_apariciones": 2,
    "primera": 84,
-   "ultima": 163
+   "ultima": 169
   },
   "p-nowi": {
    "id": "p-nowi",
@@ -15137,7 +15224,7 @@
    ],
    "n_apariciones": 2,
    "primera": 84,
-   "ultima": 163
+   "ultima": 169
   },
   "p-gunter": {
    "id": "p-gunter",
@@ -15178,7 +15265,7 @@
    ],
    "n_apariciones": 2,
    "primera": 84,
-   "ultima": 163
+   "ultima": 169
   },
   "p-tuno": {
    "id": "p-tuno",
@@ -15229,7 +15316,7 @@
    ],
    "n_apariciones": 4,
    "primera": 83,
-   "ultima": 161
+   "ultima": 167
   },
   "p-dyle": {
    "id": "p-dyle",
@@ -15285,7 +15372,7 @@
    ],
    "n_apariciones": 5,
    "primera": 78,
-   "ultima": 163
+   "ultima": 169
   },
   "p-barnabas": {
    "id": "p-barnabas",
@@ -15331,7 +15418,7 @@
    ],
    "n_apariciones": 2,
    "primera": 84,
-   "ultima": 163
+   "ultima": 169
   },
   "p-kratos": {
    "id": "p-kratos",
@@ -15382,7 +15469,7 @@
     "fuente": "Apuntes German"
    },
    "primera": 84,
-   "ultima": 163
+   "ultima": 169
   },
   "p-origin": {
    "id": "p-origin",
@@ -15423,7 +15510,7 @@
    ],
    "n_apariciones": 2,
    "primera": 84,
-   "ultima": 163
+   "ultima": 169
   },
   "p-montario": {
    "id": "p-montario",
@@ -15471,7 +15558,7 @@
    ],
    "n_apariciones": 2,
    "primera": 97,
-   "ultima": 184
+   "ultima": 190
   },
   "p-reyna": {
    "id": "p-reyna",
@@ -15539,7 +15626,7 @@
    ],
    "n_apariciones": 7,
    "primera": 92,
-   "ultima": 211
+   "ultima": 217
   },
   "p-travis": {
    "id": "p-travis",
@@ -15597,7 +15684,7 @@
    ],
    "n_apariciones": 4,
    "primera": 113,
-   "ultima": 211
+   "ultima": 217
   },
   "p-zeke": {
    "id": "p-zeke",
@@ -15688,7 +15775,7 @@
    ],
    "n_apariciones": 12,
    "primera": 13,
-   "ultima": 192
+   "ultima": 198
   },
   "p-falco": {
    "id": "p-falco",
@@ -15771,7 +15858,7 @@
    ],
    "n_apariciones": 9,
    "primera": 78,
-   "ultima": 192
+   "ultima": 198
   },
   "p-bana": {
    "id": "p-bana",
@@ -15837,7 +15924,7 @@
     "fuente": "Apuntes German"
    },
    "primera": 42,
-   "ultima": 192
+   "ultima": 198
   },
   "p-leon-bastralle": {
    "id": "p-leon-bastralle",
@@ -15941,7 +16028,7 @@
    ],
    "n_apariciones": 4,
    "primera": 13,
-   "ultima": 131
+   "ultima": 137
   },
   "p-kora": {
    "id": "p-kora",
@@ -16012,7 +16099,7 @@
    ],
    "n_apariciones": 8,
    "primera": 13,
-   "ultima": 169
+   "ultima": 175
   },
   "p-finch": {
    "id": "p-finch",
@@ -16065,7 +16152,7 @@
    ],
    "n_apariciones": 3,
    "primera": 13,
-   "ultima": 131
+   "ultima": 137
   },
   "p-newt": {
    "id": "p-newt",
@@ -16123,7 +16210,7 @@
    ],
    "n_apariciones": 5,
    "primera": 13,
-   "ultima": 169
+   "ultima": 175
   },
   "p-jin": {
    "id": "p-jin",
@@ -16176,7 +16263,7 @@
    ],
    "n_apariciones": 4,
    "primera": 44,
-   "ultima": 142
+   "ultima": 148
   },
   "p-mahlos": {
    "id": "p-mahlos",
@@ -16239,7 +16326,7 @@
    ],
    "n_apariciones": 6,
    "primera": 44,
-   "ultima": 156
+   "ultima": 162
   },
   "p-dagas": {
    "id": "p-dagas",
@@ -16290,7 +16377,7 @@
    ],
    "n_apariciones": 4,
    "primera": 30,
-   "ultima": 133
+   "ultima": 139
   },
   "p-sojiro": {
    "id": "p-sojiro",
@@ -16338,7 +16425,7 @@
    ],
    "n_apariciones": 2,
    "primera": 107,
-   "ultima": 192
+   "ultima": 198
   },
   "p-leon": {
    "id": "p-leon",
@@ -16417,7 +16504,7 @@
    ],
    "n_apariciones": 7,
    "primera": 13,
-   "ultima": 192
+   "ultima": 198
   },
   "p-dietrich": {
    "id": "p-dietrich",
@@ -16622,6 +16709,110 @@
    "primera": 70,
    "ultima": 125
   },
+  "p-dampe": {
+   "id": "p-dampe",
+   "nombre": "Dampé",
+   "tipo": "personaje",
+   "alias": [],
+   "retrato": "img/p-dampe.webp",
+   "clasificacion": [
+    {
+     "categoria": "Reinos",
+     "grupo": "Nohr",
+     "subgrupo": "Elusia",
+     "grupo_id": "g-nohr",
+     "subgrupo_id": "g-nohr-elusia"
+    }
+   ],
+   "resumen": "",
+   "datos": {
+    "Rol / relaciones": "Hermano de Virion y padre de Io; dueño del caballo del Rancho Lon Lon (Apuntes Tala)",
+    "Datos clave": "Fue a la capital a entregar leche y se quedó dormido; Tauro y Dorothea lo despiertan"
+   },
+   "secciones_apuntes": [
+    "Más personajes de Apuntes German (sin ficha en versiones anteriores)"
+   ],
+   "duda": false,
+   "duda_drive": "",
+   "datos_compartidos": false,
+   "relacionados": [
+    "p-talaso",
+    "p-dorothea",
+    "p-tauro",
+    "p-virion",
+    "g-altena-capital",
+    "g-plegia-capital",
+    "g-ylisse-capital",
+    "g-ignea-capital",
+    "g-hoshido-capital",
+    "g-heliodor-capital",
+    "g-nohr-capital",
+    "g-uraya-capital",
+    "l-rancho-lon-lon"
+   ],
+   "arboles": [
+    {
+     "id": "f-virion-dampe-e-io",
+     "titulo": "Virion, Dampé e Io"
+    }
+   ],
+   "apariciones": [
+    {
+     "f": "Apuntes Tala",
+     "sec": "RANCHO LON LON",
+     "t": "Le pregunto por el caballo y me dice que el dueño es su hermano, Dampé que ha ido con Io, sobirno de Virion, a la capital a hacer una entrega de leche y no ha vuelto en dos días"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "RANCHO LON LON",
+     "t": "Nos comenta que su padre, Dampé, está de camino al acceso de la fortaleza y que seguramente se haya quedado dormido. Nos da un huevo que, al romperlo, sale una gallina que lo despertará Entro con Dorothea , consigo sortear a los guardias y llego a donde está Dampé, el cual, efectivamente, …"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "RANCHO LON LON",
+     "t": "Al salir nos vamos con Io y Dampé hacia el Rancho Lon Lon Io es un jinete que tiene un caballo muy fuerte el cual tira él solo el carruaje en el que estamos volviendo"
+    }
+   ],
+   "n_apariciones": 3,
+   "primera": 232,
+   "ultima": 235
+  },
+  "p-io": {
+   "id": "p-io",
+   "nombre": "Io",
+   "tipo": "personaje",
+   "alias": [],
+   "retrato": "img/p-io.webp",
+   "clasificacion": [
+    {
+     "categoria": "Reinos",
+     "grupo": "Ylisse",
+     "subgrupo": "Regna Ferox",
+     "grupo_id": "g-ylisse",
+     "subgrupo_id": "g-ylisse-regna-ferox"
+    }
+   ],
+   "resumen": "",
+   "datos": {
+    "Rol / relaciones": "Hijo de Dampé y sobrino de Virion (Apuntes Tala)",
+    "Datos clave": "Jinete con un caballo muy fuerte; promete a Tauro el caballo Epona cuando haya crecido"
+   },
+   "secciones_apuntes": [
+    "Más personajes de Apuntes German (sin ficha en versiones anteriores)"
+   ],
+   "duda": false,
+   "duda_drive": "",
+   "datos_compartidos": false,
+   "relacionados": [
+    "p-talaso",
+    "p-tauro",
+    "p-dampe",
+    "p-virion"
+   ],
+   "arboles": [],
+   "apariciones": [],
+   "n_apariciones": 0
+  },
   "p-medlii": {
    "id": "p-medlii",
    "nombre": "Medlii",
@@ -16787,7 +16978,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… del diario de Ringabel, tras ver a la niña orni, Medlii, lee que debe restaurar el viento de Megalopolis. Más tarden se encuentran a Pinnec, quien acceden a hacerle un favor, a cambio de 3 huevos de los suyos. Se dirigen hacia Éntida, pero de camino, un huevo se abre, sale un orni bebé."
+     "t": "… del diario de Ringabel, tras ver a la niña orni, Medlii, lee que debe restaurar el viento de Megalopolis. Más tarden se encuentran a Pinnec, quien acceden a hacerle un favor, a cambio de 3 huevos de los suyos. Se dirigen hacia Éntida, pero de camino, un huevo se abre, sale un orni bebé. Dago llega a Éntida capital, al parecer, un ser ha despertado en el palacio. Alibaba se cuela para ver qué …"
     }
    ],
    "n_apariciones": 1,
@@ -16943,7 +17134,7 @@
     "fuente": "Apuntes German"
    },
    "primera": 94,
-   "ultima": 196
+   "ultima": 202
   },
   "p-thalia": {
    "id": "p-thalia",
@@ -16985,8 +17176,8 @@
     }
    ],
    "n_apariciones": 1,
-   "primera": 218,
-   "ultima": 218
+   "primera": 224,
+   "ultima": 224
   },
   "p-archivald": {
    "id": "p-archivald",
@@ -17355,11 +17546,16 @@
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
      "t": "… momentáneamente para encontrar al sospechoso del Gremio de Bana. En el momento en el que entra aparece Yukumi, y los confunde diciendo que Poppi que ha estado causando revuelo en la ciudad. Vamos a las aguas termales. Agnea y Ansia Oscura conversan. Morag nos da malas noticias, nos paran el paso para encarcelarnos. Batallan y ganan. Los atan una vez noqueados. Aparece un nopon y nos guía. Resultaba …"
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… su amigo Ignatz, y tras una larga discusión Ignatz entra tras su propia voluntad al barco. Se van de incursión maritima, allí Hikari y Poppi pescan a Juniper, les dice que se irá al Poblado Goron, tengo 2 años para ir."
     }
    ],
-   "n_apariciones": 2,
+   "n_apariciones": 3,
    "primera": 114,
-   "ultima": 116
+   "ultima": 124
   },
   "p-morag": {
    "id": "p-morag",
@@ -18012,7 +18208,7 @@
    ],
    "n_apariciones": 3,
    "primera": 86,
-   "ultima": 192
+   "ultima": 198
   },
   "p-lima-iv": {
    "id": "p-lima-iv",
@@ -18061,7 +18257,7 @@
     "fuente": "Apuntes Tala y German"
    },
    "primera": 101,
-   "ultima": 192
+   "ultima": 198
   },
   "p-lukas": {
    "id": "p-lukas",
@@ -18152,7 +18348,7 @@
    ],
    "n_apariciones": 2,
    "primera": 102,
-   "ultima": 192
+   "ultima": 198
   },
   "p-igor": {
    "id": "p-igor",
@@ -18659,7 +18855,7 @@
    ],
    "n_apariciones": 4,
    "primera": 16,
-   "ultima": 131
+   "ultima": 137
   },
   "p-penn": {
    "id": "p-penn",
@@ -18984,7 +19180,7 @@
    ],
    "n_apariciones": 3,
    "primera": 90,
-   "ultima": 189
+   "ultima": 195
   },
   "p-virion": {
    "id": "p-virion",
@@ -19010,7 +19206,8 @@
    ],
    "resumen": "",
    "datos": {
-    "Rol / relaciones": "Zona de boticarios de Mercantia; se le nombra al raptar a Tora (?)"
+    "Rol / relaciones": "Zona de boticarios de Mercantia; se le nombra al raptar a Tora (?). Hermano de Dampé y tío de Io (Apuntes Tala)",
+    "Datos clave": "Recibe al grupo en el Rancho Lon Lon y cobra la visita"
    },
    "secciones_apuntes": [
     "Más personajes de Apuntes German (sin ficha en versiones anteriores)"
@@ -19019,10 +19216,18 @@
    "duda_drive": "",
    "datos_compartidos": false,
    "relacionados": [
+    "p-talaso",
+    "p-dampe",
     "p-tora",
-    "g-leicester-mercantia"
+    "g-leicester-mercantia",
+    "l-rancho-lon-lon"
    ],
-   "arboles": [],
+   "arboles": [
+    {
+     "id": "f-virion-dampe-e-io",
+     "titulo": "Virion, Dampé e Io"
+    }
+   ],
    "apariciones": [
     {
      "f": "Apuntes German",
@@ -19033,11 +19238,26 @@
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
      "t": "… de la Diosa Mineru sobre el primer mekhon, de Cuernoburgo. Construir el mekhon es ilegal, pero lo hacen. Esta era Poppi. Raptan a Tora, Virion. Le dice que debería ser del gremio de Bana. Lo persiguen."
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… se dirige a Ylisse, Regna Ferox, el Rancho Lon lon, allí encuentran a un caballo que al parecer puede ser muy bueno. Les recibe Virion, más tarde van a Regna Ferox capital. Allí encuentran a Io y les manda a Tauro y Dorothea buscar y despertar a su padre. Dorothea lo consigue y vuelven al rancho."
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "RANCHO LON LON",
+     "t": "Aparece Virion diciendo que son 5 euros la cuota de visita"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "RANCHO LON LON",
+     "t": "Le pregunto por el caballo y me dice que el dueño es su hermano, Dampé que ha ido con Io, sobirno de Virion, a la capital a hacer una entrega de leche y no ha vuelto en dos días"
     }
    ],
-   "n_apariciones": 2,
+   "n_apariciones": 5,
    "primera": 92,
-   "ultima": 114
+   "ultima": 232
   },
   "p-zoik": {
    "id": "p-zoik",
@@ -19246,7 +19466,7 @@
    ],
    "n_apariciones": 3,
    "primera": 36,
-   "ultima": 171
+   "ultima": 177
   },
   "p-gale": {
    "id": "p-gale",
@@ -21172,7 +21392,7 @@
    ],
    "n_apariciones": 8,
    "primera": 16,
-   "ultima": 180
+   "ultima": 186
   },
   "d-mikoto": {
    "id": "d-mikoto",
@@ -21271,7 +21491,7 @@
    ],
    "n_apariciones": 4,
    "primera": 69,
-   "ultima": 192
+   "ultima": 198
   },
   "d-mineru": {
    "id": "d-mineru",
@@ -21473,7 +21693,7 @@
     "fuente": "Apuntes German"
    },
    "primera": 30,
-   "ultima": 135
+   "ultima": 141
   },
   "d-rhea": {
    "id": "d-rhea",
@@ -21604,7 +21824,7 @@
    ],
    "n_apariciones": 16,
    "primera": 46,
-   "ultima": 179
+   "ultima": 185
   },
   "d-sothis": {
    "id": "d-sothis",
@@ -21660,7 +21880,7 @@
    ],
    "n_apariciones": 4,
    "primera": 77,
-   "ultima": 178
+   "ultima": 184
   },
   "d-vetustel": {
    "id": "d-vetustel",
@@ -21731,7 +21951,7 @@
     "fuente": "Apuntes German"
    },
    "primera": 3,
-   "ultima": 212
+   "ultima": 218
   },
   "p-sanada": {
    "id": "p-sanada",
@@ -21864,7 +22084,7 @@
    ],
    "n_apariciones": 2,
    "primera": 104,
-   "ultima": 192
+   "ultima": 198
   },
   "p-abad-francisco": {
    "id": "p-abad-francisco",
@@ -22132,7 +22352,7 @@
    ],
    "n_apariciones": 8,
    "primera": 7,
-   "ultima": 192
+   "ultima": 198
   },
   "p-aster": {
    "id": "p-aster",
@@ -22178,7 +22398,7 @@
    ],
    "n_apariciones": 2,
    "primera": 97,
-   "ultima": 191
+   "ultima": 197
   },
   "p-glodell": {
    "id": "p-glodell",
@@ -22256,7 +22476,7 @@
    ],
    "n_apariciones": 3,
    "primera": 95,
-   "ultima": 131
+   "ultima": 137
   },
   "p-velvet": {
    "id": "p-velvet",
@@ -22373,7 +22593,7 @@
    ],
    "n_apariciones": 2,
    "primera": 108,
-   "ultima": 131
+   "ultima": 137
   },
   "p-akane": {
    "id": "p-akane",
@@ -22419,7 +22639,7 @@
    ],
    "n_apariciones": 2,
    "primera": 105,
-   "ultima": 192
+   "ultima": 198
   },
   "p-fogado": {
    "id": "p-fogado",
@@ -22506,7 +22726,7 @@
    ],
    "n_apariciones": 2,
    "primera": 95,
-   "ultima": 131
+   "ultima": 137
   },
   "p-tithi": {
    "id": "p-tithi",
@@ -22546,8 +22766,8 @@
     }
    ],
    "n_apariciones": 1,
-   "primera": 192,
-   "ultima": 192
+   "primera": 198,
+   "ultima": 198
   },
   "p-boey": {
    "id": "p-boey",
@@ -22586,7 +22806,7 @@
    ],
    "n_apariciones": 2,
    "primera": 104,
-   "ultima": 192
+   "ultima": 198
   },
   "p-celica": {
    "id": "p-celica",
@@ -22625,7 +22845,7 @@
    ],
    "n_apariciones": 2,
    "primera": 103,
-   "ultima": 192
+   "ultima": 198
   },
   "p-genny": {
    "id": "p-genny",
@@ -22664,7 +22884,7 @@
    ],
    "n_apariciones": 2,
    "primera": 104,
-   "ultima": 192
+   "ultima": 198
   },
   "p-nomah": {
    "id": "p-nomah",
@@ -22703,7 +22923,7 @@
    ],
    "n_apariciones": 2,
    "primera": 103,
-   "ultima": 192
+   "ultima": 198
   },
   "p-saber": {
    "id": "p-saber",
@@ -22933,7 +23153,7 @@
    ],
    "n_apariciones": 2,
    "primera": 104,
-   "ultima": 192
+   "ultima": 198
   },
   "p-pandoria": {
    "id": "p-pandoria",
@@ -23029,7 +23249,7 @@
    ],
    "n_apariciones": 2,
    "primera": 104,
-   "ultima": 192
+   "ultima": 198
   },
   "p-nero": {
    "id": "p-nero",
@@ -23226,7 +23446,7 @@
    ],
    "n_apariciones": 5,
    "primera": 32,
-   "ultima": 169
+   "ultima": 175
   },
   "p-chidori": {
    "id": "p-chidori",
@@ -23265,7 +23485,7 @@
    ],
    "n_apariciones": 2,
    "primera": 95,
-   "ultima": 131
+   "ultima": 137
   },
   "p-shinji": {
    "id": "p-shinji",
@@ -23319,7 +23539,7 @@
    ],
    "n_apariciones": 5,
    "primera": 2,
-   "ultima": 169
+   "ultima": 175
   },
   "p-takaya": {
    "id": "p-takaya",
@@ -23373,7 +23593,7 @@
    ],
    "n_apariciones": 5,
    "primera": 78,
-   "ultima": 169
+   "ultima": 175
   },
   "p-maestro-kogg": {
    "id": "p-maestro-kogg",
@@ -23406,8 +23626,8 @@
     }
    ],
    "n_apariciones": 1,
-   "primera": 131,
-   "ultima": 131
+   "primera": 137,
+   "ultima": 137
   },
   "p-nina": {
    "id": "p-nina",
@@ -23458,7 +23678,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… de poder volver a darle vida. Se encuentra a Kaneli, Harth y Teba. Tras ver unos nuevos escritos del diario de Ringabel, tras ver a la niña orni, Medlii, lee que debe restaurar el viento de Megalopolis. Más tarden se encuentran a Pinnec, quien acceden a hacerle un favor, a cambio de 3 huevos de los suyos. Se dirigen hacia Éntida, pero de camino, un huevo se abre, sale un orni bebé."
+     "t": "… de poder volver a darle vida. Se encuentra a Kaneli, Harth y Teba. Tras ver unos nuevos escritos del diario de Ringabel, tras ver a la niña orni, Medlii, lee que debe restaurar el viento de Megalopolis. Más tarden se encuentran a Pinnec, quien acceden a hacerle un favor, a cambio de 3 huevos de los suyos. Se dirigen hacia Éntida, pero de camino, un huevo se abre, sale un orni bebé. Dago llega a …"
     },
     {
      "f": "Apuntes Tala",
@@ -23478,7 +23698,7 @@
    ],
    "n_apariciones": 7,
    "primera": 20,
-   "ultima": 197
+   "ultima": 203
   },
   "p-akechi": {
    "id": "p-akechi",
@@ -23620,8 +23840,8 @@
     }
    ],
    "n_apariciones": 1,
-   "primera": 189,
-   "ultima": 189
+   "primera": 195,
+   "ultima": 195
   },
   "p-ophilia": {
    "id": "p-ophilia",
@@ -23670,7 +23890,7 @@
    ],
    "n_apariciones": 3,
    "primera": 16,
-   "ultima": 192
+   "ultima": 198
   },
   "p-rudolph": {
    "id": "p-rudolph",
@@ -23852,7 +24072,7 @@
    ],
    "n_apariciones": 2,
    "primera": 40,
-   "ultima": 141
+   "ultima": 147
   },
   "p-sultan-de-galopolis": {
    "id": "p-sultan-de-galopolis",
@@ -23891,7 +24111,7 @@
    ],
    "n_apariciones": 2,
    "primera": 107,
-   "ultima": 192
+   "ultima": 198
   },
   "p-cornalino": {
    "id": "p-cornalino",
@@ -23986,14 +24206,24 @@
    "arboles": [],
    "apariciones": [
     {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… a Talaso. Ella accede pero decide que Donel irá con ella. Se despide tragicamente tras asumir su muerte. Seguidamente se dirige a Ylisse, Regna Ferox, el Rancho Lon lon, allí encuentran a un caballo que al parecer puede ser muy bueno. Les recibe Virion, más tarde van a Regna Ferox capital. Allí encuentran a Io y les manda a Tauro y Dorothea buscar y despertar a su padre. Dorothea lo consigue y …"
+    },
+    {
      "f": "Apuntes Tala",
      "sec": "CAP 1 LIRIO",
      "t": "Van a ejecutar a Drake en Ylisse en Regna Ferox después de capturarlo por tener con una recompensa de 20k Kisara fue la que atrapó a Drake Cuando llegan Jassy y su grupo consiguen rescatarlo Cuando se fue de Garreg March, un dragón le dijo de ser su jinete pero escapó y el dragón persiguiéndolo. …"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "ACCIONES",
+     "t": "… 1 2. Entrenamiento 2 3. Wolfort, Glaucoburgo 4. Octagonia 5. Lectura Cocina y Magia Trueno 6. Lectura Cazador 7. Charla General 8. Ylisse, Regna Ferox, Rancho Lon Lon"
     }
    ],
-   "n_apariciones": 1,
-   "primera": 184,
-   "ultima": 184
+   "n_apariciones": 3,
+   "primera": 123,
+   "ultima": 212
   },
   "p-silvio": {
    "id": "p-silvio",
@@ -24337,7 +24567,7 @@
    ],
    "n_apariciones": 13,
    "primera": 5,
-   "ultima": 193
+   "ultima": 199
   },
   "p-long": {
    "id": "p-long",
@@ -24410,7 +24640,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… observó unas pantallas que estaban fuera de la ciencia del momento, en el que se mostraba un ovni. Abajo de la pantalla se veía una firma, Zenon. Van hacia Leicester, antes, Yusuke se despide para seguir con su misión. Llegan a Myrdinn, une el puente de Heliodor y Adrestia, eso lo hace un sitio importante. Parece ser un sitio facil de robar."
+     "t": "… observó unas pantallas que estaban fuera de la ciencia del momento, en el que se mostraba un ovni. Abajo de la pantalla se veía una firma, Zenon. Van hacia Leicester, antes, Yusuke se despide para seguir con su misión. Llegan a Myrdinn, une el puente de Heliodor y Adrestia, eso lo hace un sitio importante. Parece ser un sitio facil de robar. Ven las condiciones en las que se encontraba su amigo …"
     }
    ],
    "n_apariciones": 1,
@@ -24529,7 +24759,7 @@
    ],
    "n_apariciones": 2,
    "primera": 104,
-   "ultima": 192
+   "ultima": 198
   },
   "p-medea": {
    "id": "p-medea",
@@ -24612,7 +24842,7 @@
    ],
    "n_apariciones": 3,
    "primera": 30,
-   "ultima": 135
+   "ultima": 141
   },
   "p-morffin": {
    "id": "p-morffin",
@@ -24679,8 +24909,8 @@
     }
    ],
    "n_apariciones": 1,
-   "primera": 131,
-   "ultima": 131
+   "primera": 137,
+   "ultima": 137
   },
   "p-gray": {
    "id": "p-gray",
@@ -24726,7 +24956,7 @@
    ],
    "n_apariciones": 2,
    "primera": 100,
-   "ultima": 192
+   "ultima": 198
   },
   "p-dragris": {
    "id": "p-dragris",
@@ -24944,7 +25174,7 @@
    ],
    "n_apariciones": 2,
    "primera": 78,
-   "ultima": 178
+   "ultima": 184
   },
   "a-lanza-del-rey-lambert": {
    "id": "a-lanza-del-rey-lambert",
@@ -25094,7 +25324,7 @@
    ],
    "n_apariciones": 2,
    "primera": 68,
-   "ultima": 173
+   "ultima": 179
   },
   "a-arma-de-catherine": {
    "id": "a-arma-de-catherine",
@@ -25522,13 +25752,13 @@
     },
     {
      "f": "Apuntes Tala",
-     "sec": "Cap 1 Dorothea",
+     "sec": "Cap 3 Zelkov",
      "t": "Somos los Revolucionarios de las Sombras No ir a Faerghus, están en mi contra. Tía de la marina que dejé tirada EN CAPITAL DE GALÓPOLIS HAY UN CASINO EN PUERTO VALOR HAY UN CASINO OCTAGONIA ES EL MEJOR SITIO PARA COMPRAR ARMAS Y ARMADURAS MERCANTIA PARA ARREGLAR BARCOS CON BARCO Y CARTÓGRAFO PUEDES …"
     }
    ],
    "n_apariciones": 2,
    "primera": 32,
-   "ultima": 130
+   "ultima": 136
   },
   "g-piratas-enigma": {
    "id": "g-piratas-enigma",
@@ -25637,7 +25867,7 @@
    ],
    "n_apariciones": 4,
    "primera": 28,
-   "ultima": 133
+   "ultima": 139
   },
   "g-faerindell": {
    "id": "g-faerindell",
@@ -25709,7 +25939,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 7Dasu se situa en Fierolia. Entrena daño con Agnea y Dasu. Tiene conversación sobre objetivos. Se deciden por ir a Gestralia, Faerindell. Habitados por gestrales, aquí se sitúa un casino, una arena, una casa misteriosa en una zona nevada y el hogar del aparente gobernador. Se tiran una rule y se van, pero ganan mucho dinero. Se dirigen a los comercios, les regalan unas botas muy pesadas el …"
+     "t": "- 8Dasu se situa en Fierolia. Entrena daño con Agnea y Dasu. Tiene conversación sobre objetivos. Se deciden por ir a Gestralia, Faerindell. Habitados por gestrales, aquí se sitúa un casino, una arena, una casa misteriosa en una zona nevada y el hogar del aparente gobernador. Se tiran una rule y se van, pero ganan mucho dinero. Se dirigen a los comercios, les regalan unas botas muy pesadas el …"
     }
    ],
    "n_apariciones": 9,
@@ -25787,7 +26017,7 @@
    ],
    "n_apariciones": 5,
    "primera": 77,
-   "ultima": 168
+   "ultima": 174
   },
   "g-adrestia": {
    "id": "g-adrestia",
@@ -25873,7 +26103,7 @@
     },
     {
      "f": "Apuntes Tala",
-     "sec": "Cap 1 Dorothea",
+     "sec": "Cap 3 Zelkov",
      "t": "ALIANZA CON ADRESTIA ME PROPORCIONARÁN TROPAS EN CASO DE ESTAR JUSTIFICADO Y SI MI TRIPULACIÓN CRECE PODRÍA HACER ATAQUES COMBINADOS"
     },
     {
@@ -25929,7 +26159,7 @@
    ],
    "n_apariciones": 22,
    "primera": 32,
-   "ultima": 188
+   "ultima": 194
   },
   "g-ylisse-pueblitos": {
    "id": "g-ylisse-pueblitos",
@@ -26019,11 +26249,21 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 6La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se dirigen …"
+     "t": "… decapita a Talaso. Ella accede pero decide que Donel irá con ella. Se despide tragicamente tras asumir su muerte. Seguidamente se dirige a Ylisse, Regna Ferox, el Rancho Lon lon, allí encuentran a un caballo que al parecer puede ser muy bueno. Les recibe Virion, más tarde van a Regna Ferox capital. Allí encuentran a Io y les manda a Tauro y Dorothea buscar y despertar a su padre. Dorothea lo consigue …"
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "- 7La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se dirigen …"
     },
     {
      "f": "Apuntes Tala",
-     "sec": "Cap 1 Dorothea",
+     "sec": "Cap 2 Revali y rec uperar a Lirio 11",
+     "t": "Ylisse para reclutar a Io 14"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "Cap 3 Zelkov",
      "t": "… CARTÓGRAFO PUEDES HACER INSPECCIONES MARÍTIMAS RESISTENCIA HUMA CURA EN MEKONIS MERCANTIA CURA EN LEICESTER CAPITAL GALÓPOLIS CURA CAPITAL YLISSE SE VENDEN ESPADAS Y ESCUDOS GESTRALIA EL GRAN CASINO"
     },
     {
@@ -26035,11 +26275,16 @@
      "f": "Apuntes Tala",
      "sec": "CAP 1 LIRIO",
      "t": "Van a ejecutar a Drake en Ylisse en Regna Ferox después de capturarlo por tener con una recompensa de 20k Kisara fue la que atrapó a Drake Cuando llegan Jassy y su grupo consiguen rescatarlo Cuando se fue de Garreg March, un dragón le dijo de ser su jinete pero escapó y el dragón …"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "ACCIONES",
+     "t": "… 1 2. Entrenamiento 2 3. Wolfort, Glaucoburgo 4. Octagonia 5. Lectura Cocina y Magia Trueno 6. Lectura Cazador 7. Charla General 8. Ylisse, Regna Ferox, Rancho Lon Lon"
     }
    ],
-   "n_apariciones": 11,
+   "n_apariciones": 14,
    "primera": 2,
-   "ultima": 184
+   "ultima": 212
   },
   "g-iglesia-garreg-march": {
    "id": "g-iglesia-garreg-march",
@@ -26167,7 +26412,7 @@
    ],
    "n_apariciones": 16,
    "primera": 34,
-   "ultima": 188
+   "ultima": 194
   },
   "g-iglesia": {
    "id": "g-iglesia",
@@ -26300,7 +26545,7 @@
    ],
    "n_apariciones": 20,
    "primera": 12,
-   "ultima": 161
+   "ultima": 167
   },
   "g-piratas-xandria": {
    "id": "g-piratas-xandria",
@@ -26346,7 +26591,7 @@
    ],
    "n_apariciones": 3,
    "primera": 90,
-   "ultima": 215
+   "ultima": 221
   },
   "g-garreg-march": {
    "id": "g-garreg-march",
@@ -26464,7 +26709,7 @@
    ],
    "n_apariciones": 16,
    "primera": 34,
-   "ultima": 188
+   "ultima": 194
   },
   "g-hoshido-sheika": {
    "id": "g-hoshido-sheika",
@@ -26554,7 +26799,7 @@
    ],
    "n_apariciones": 7,
    "primera": 15,
-   "ultima": 181
+   "ultima": 187
   },
   "g-entida-poblado-orni": {
    "id": "g-entida-poblado-orni",
@@ -26609,7 +26854,7 @@
    ],
    "n_apariciones": 4,
    "primera": 115,
-   "ultima": 200
+   "ultima": 206
   },
   "g-entida": {
    "id": "g-entida",
@@ -26671,12 +26916,12 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 7Talaso se situa en Entida, entrena magia gracias a Adenine a Tala. Vuelve a entrenar y le sale mal. Deciden por irse a Glaucoburgo, Heliodor. Contiene minas potentes, es un minipais dentro de un país. Decide ir, dentro de Glaucoburgo, Territorio Wolfort. Se escuchan rumores de una …"
+     "t": "- 8Talaso se situa en Entida, entrena magia gracias a Adenine a Tala. Vuelve a entrenar y le sale mal. Deciden por irse a Glaucoburgo, Heliodor. Contiene minas potentes, es un minipais dentro de un país. Decide ir, dentro de Glaucoburgo, Territorio Wolfort. Se escuchan rumores de una …"
     },
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… de Megalopolis. Más tarden se encuentran a Pinnec, quien acceden a hacerle un favor, a cambio de 3 huevos de los suyos. Se dirigen hacia Éntida, pero de camino, un huevo se abre, sale un orni bebé."
+     "t": "… de Megalopolis. Más tarden se encuentran a Pinnec, quien acceden a hacerle un favor, a cambio de 3 huevos de los suyos. Se dirigen hacia Éntida, pero de camino, un huevo se abre, sale un orni bebé. Dago llega a Éntida capital, al parecer, un ser ha despertado en el palacio. Alibaba se cuela para ver qué hay. Sorean, está hablando con Yumea, Kalian y Melia. Informan que están sufriendo ataques …"
     },
     {
      "f": "Apuntes Tala",
@@ -26711,7 +26956,7 @@
    ],
    "n_apariciones": 13,
    "primera": 24,
-   "ultima": 218
+   "ultima": 224
   },
   "g-piratas-de-rrixxx": {
    "id": "g-piratas-de-rrixxx",
@@ -26800,7 +27045,7 @@
    ],
    "n_apariciones": 4,
    "primera": 32,
-   "ultima": 139
+   "ultima": 145
   },
   "g-fierolia": {
    "id": "g-fierolia",
@@ -26870,12 +27115,17 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 7Dasu se situa en Fierolia. Entrena daño con Agnea y Dasu. Tiene conversación sobre objetivos. Se deciden por ir a Gestralia, Faerindell. Habitados por gestrales, aquí se sitúa un casino, una arena, una casa misteriosa en una zona nevada y el hogar del aparente gobernador. Se tiran …"
+     "t": "- 8Dasu se situa en Fierolia. Entrena daño con Agnea y Dasu. Tiene conversación sobre objetivos. Se deciden por ir a Gestralia, Faerindell. Habitados por gestrales, aquí se sitúa un casino, una arena, una casa misteriosa en una zona nevada y el hogar del aparente gobernador. Se tiran …"
     },
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 6La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. …"
+     "t": "- 7La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. …"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "Cap 1 Dorothea 9",
+     "t": "Fierolia 10"
     },
     {
      "f": "Apuntes Tala",
@@ -26898,9 +27148,9 @@
      "t": "A PARTIR DE AHORA SE PUEDE ACCEDER AL CIELO DESDE FIEROLIA SI TIENES UNIDAD AÉREA PUEDES ACCEDER DIRECTAMENTE"
     }
    ],
-   "n_apariciones": 14,
+   "n_apariciones": 15,
    "primera": 24,
-   "ultima": 208
+   "ultima": 214
   },
   "g-fierolia-fierolia-sur": {
    "id": "g-fierolia-fierolia-sur",
@@ -27075,7 +27325,7 @@
     },
     {
      "f": "Apuntes Tala",
-     "sec": "Cap 1 Dorothea",
+     "sec": "Cap 3 Zelkov",
      "t": "Somos los Revolucionarios de las Sombras No ir a Faerghus, están en mi contra. Tía de la marina que dejé tirada EN CAPITAL DE GALÓPOLIS HAY UN CASINO EN PUERTO VALOR HAY UN CASINO OCTAGONIA ES EL MEJOR SITIO PARA COMPRAR ARMAS Y ARMADURAS MERCANTIA PARA ARREGLAR BARCOS CON BARCO Y CARTÓGRAFO PUEDES HACER INSPECCIONES MARÍTIMAS RESISTENCIA HUMA CURA EN MEKONIS MERCANTIA CURA EN LEICESTER …"
     },
     {
@@ -27106,7 +27356,7 @@
    ],
    "n_apariciones": 20,
    "primera": 0,
-   "ultima": 192
+   "ultima": 198
   },
   "g-galopolis-megalopolis": {
    "id": "g-galopolis-megalopolis",
@@ -27160,7 +27410,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… Harth y Teba. Tras ver unos nuevos escritos del diario de Ringabel, tras ver a la niña orni, Medlii, lee que debe restaurar el viento de Megalopolis. Más tarden se encuentran a Pinnec, quien acceden a hacerle un favor, a cambio de 3 huevos de los suyos. Se dirigen hacia Éntida, pero de camino, un huevo se abre, sale un orni bebé."
+     "t": "… Harth y Teba. Tras ver unos nuevos escritos del diario de Ringabel, tras ver a la niña orni, Medlii, lee que debe restaurar el viento de Megalopolis. Más tarden se encuentran a Pinnec, quien acceden a hacerle un favor, a cambio de 3 huevos de los suyos. Se dirigen hacia Éntida, pero de camino, un huevo se abre, sale un orni bebé. Dago llega a Éntida capital, al parecer, un ser ha despertado en el …"
     }
    ],
    "n_apariciones": 4,
@@ -27314,7 +27564,7 @@
    ],
    "n_apariciones": 6,
    "primera": 1,
-   "ultima": 195
+   "ultima": 201
   },
   "g-secta-oscura": {
    "id": "g-secta-oscura",
@@ -27410,7 +27660,7 @@
    ],
    "n_apariciones": 13,
    "primera": 2,
-   "ultima": 165
+   "ultima": 171
   },
   "g-nohr-valsena": {
    "id": "g-nohr-valsena",
@@ -27460,7 +27710,7 @@
    ],
    "n_apariciones": 2,
    "primera": 84,
-   "ultima": 160
+   "ultima": 166
   },
   "g-nohr": {
    "id": "g-nohr",
@@ -27616,7 +27866,7 @@
    ],
    "n_apariciones": 5,
    "primera": 2,
-   "ultima": 140
+   "ultima": 146
   },
   "g-leicester-nueva-delsta": {
    "id": "g-leicester-nueva-delsta",
@@ -27747,11 +27997,16 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… que estaban fuera de la ciencia del momento, en el que se mostraba un ovni. Abajo de la pantalla se veía una firma, Zenon. Van hacia Leicester, antes, Yusuke se despide para seguir con su misión. Llegan a Myrdinn, une el puente de Heliodor y Adrestia, eso lo hace un sitio importante. Parece ser un sitio facil de robar."
+     "t": "… que estaban fuera de la ciencia del momento, en el que se mostraba un ovni. Abajo de la pantalla se veía una firma, Zenon. Van hacia Leicester, antes, Yusuke se despide para seguir con su misión. Llegan a Myrdinn, une el puente de Heliodor y Adrestia, eso lo hace un sitio importante. Parece ser un sitio facil de robar. Ven las condiciones en las que se encontraba su amigo Ignatz, y tras una larga …"
     },
     {
      "f": "Apuntes Tala",
-     "sec": "Cap 1 Dorothea",
+     "sec": "Cap 2 Revali y rec uperar a Lirio 11",
+     "t": "Mercantia en Leicester para mejorar el barco (poner establo) 13"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "Cap 3 Zelkov",
      "t": "… PARA ARREGLAR BARCOS CON BARCO Y CARTÓGRAFO PUEDES HACER INSPECCIONES MARÍTIMAS RESISTENCIA HUMA CURA EN MEKONIS MERCANTIA CURA EN LEICESTER CAPITAL GALÓPOLIS CURA CAPITAL YLISSE SE VENDEN ESPADAS Y ESCUDOS GESTRALIA EL GRAN CASINO"
     },
     {
@@ -27770,9 +28025,9 @@
      "t": "Secreto nacional de Leicester Es el único país que acoge a los Rosé Un general de guerra es Rosé, hermano de Gilda"
     }
    ],
-   "n_apariciones": 15,
+   "n_apariciones": 16,
    "primera": 2,
-   "ultima": 157
+   "ultima": 163
   },
   "g-plegia-cumbrecantal": {
    "id": "g-plegia-cumbrecantal",
@@ -27842,7 +28097,7 @@
    ],
    "n_apariciones": 7,
    "primera": 13,
-   "ultima": 140
+   "ultima": 146
   },
   "g-plegia": {
    "id": "g-plegia",
@@ -27921,7 +28176,7 @@
    ],
    "n_apariciones": 10,
    "primera": 2,
-   "ultima": 141
+   "ultima": 147
   },
   "g-piratas-de-dagas": {
    "id": "g-piratas-de-dagas",
@@ -27954,8 +28209,8 @@
     }
    ],
    "n_apariciones": 1,
-   "primera": 133,
-   "ultima": 133
+   "primera": 139,
+   "ultima": 139
   },
   "g-piratas-del-sello": {
    "id": "g-piratas-del-sello",
@@ -28404,7 +28659,7 @@
     "Reino de Cuernoburgo"
    ],
    "retrato": null,
-   "resumen": "El Reino de Cuernoburgo, una de las cuatro tripulaciones protagonistas, capitaneada por Dasu. Su meta es levantar Cuernoburgo: suma a los tieflings y a gladiadores liberados, y por ella pasan Hikari, Ansia Oscura, Partitio, Waver, Témenos y Agnea. 20 personaje(s) de los apuntes en este grupo.",
+   "resumen": "El Reino de Cuernoburgo, una de las cuatro tripulaciones protagonistas, capitaneada por Dasu. Su meta es levantar Cuernoburgo: suma a los tieflings y a gladiadores liberados, y por ella pasan Hikari, Ansia Oscura, Partitio, Waver, Témenos y Agnea. Ignatz sube después al barco. 20 personaje(s) de los apuntes en este grupo.",
    "datos": {},
    "miembros": [
     "p-agnea",
@@ -28583,7 +28838,7 @@
    ],
    "n_apariciones": 5,
    "primera": 29,
-   "ultima": 179
+   "ultima": 185
   },
   "g-valentia-solalulu": {
    "id": "g-valentia-solalulu",
@@ -28642,7 +28897,7 @@
    ],
    "n_apariciones": 6,
    "primera": 35,
-   "ultima": 192
+   "ultima": 198
   },
   "g-valentia": {
    "id": "g-valentia",
@@ -28723,7 +28978,7 @@
    ],
    "n_apariciones": 10,
    "primera": 21,
-   "ultima": 192
+   "ultima": 198
   },
   "g-iglesia-lumenwald": {
    "id": "g-iglesia-lumenwald",
@@ -28779,7 +29034,7 @@
    ],
    "n_apariciones": 4,
    "primera": 16,
-   "ultima": 192
+   "ultima": 198
   },
   "g-faerghus-lumenwald": {
    "id": "g-faerghus-lumenwald",
@@ -28832,7 +29087,7 @@
    ],
    "n_apariciones": 4,
    "primera": 16,
-   "ultima": 192
+   "ultima": 198
   },
   "g-faerghus": {
    "id": "g-faerghus",
@@ -28922,7 +29177,7 @@
     },
     {
      "f": "Apuntes Tala",
-     "sec": "Cap 1 Dorothea",
+     "sec": "Cap 3 Zelkov",
      "t": "Somos los Revolucionarios de las Sombras No ir a Faerghus, están en mi contra. Tía de la marina que dejé tirada EN CAPITAL DE GALÓPOLIS HAY UN CASINO EN PUERTO VALOR HAY UN CASINO OCTAGONIA ES EL MEJOR SITIO PARA COMPRAR ARMAS Y ARMADURAS MERCANTIA PARA ARREGLAR BARCOS CON BARCO Y CARTÓGRAFO PUEDES HACER …"
     },
     {
@@ -28953,7 +29208,7 @@
    ],
    "n_apariciones": 18,
    "primera": 16,
-   "ultima": 191
+   "ultima": 197
   },
   "g-piratas-joker": {
    "id": "g-piratas-joker",
@@ -29115,7 +29370,7 @@
    ],
    "n_apariciones": 8,
    "primera": 4,
-   "ultima": 176
+   "ultima": 182
   },
   "g-brodia-octagonia": {
    "id": "g-brodia-octagonia",
@@ -29190,7 +29445,7 @@
     },
     {
      "f": "Apuntes Tala",
-     "sec": "Cap 1 Dorothea",
+     "sec": "Cap 3 Zelkov",
      "t": "… No ir a Faerghus, están en mi contra. Tía de la marina que dejé tirada EN CAPITAL DE GALÓPOLIS HAY UN CASINO EN PUERTO VALOR HAY UN CASINO OCTAGONIA ES EL MEJOR SITIO PARA COMPRAR ARMAS Y ARMADURAS MERCANTIA PARA ARREGLAR BARCOS CON BARCO Y CARTÓGRAFO PUEDES HACER INSPECCIONES MARÍTIMAS RESISTENCIA HUMA CURA EN MEKONIS MERCANTIA CURA EN LEICESTER CAPITAL GALÓPOLIS CURA CAPITAL YLISSE SE VENDEN ESPADAS Y …"
     },
     {
@@ -29201,7 +29456,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "ACCIONES",
-     "t": "1. Entrenamiento 1 2. Entrenamiento 2 3. Wolfort, Glaucoburgo 4. Octagonia 5. Lectura Cocina y Magia Trueno 6. Lectura Cazador 7. Charla General"
+     "t": "1. Entrenamiento 1 2. Entrenamiento 2 3. Wolfort, Glaucoburgo 4. Octagonia 5. Lectura Cocina y Magia Trueno 6. Lectura Cazador 7. Charla General 8. Ylisse, Regna Ferox, Rancho Lon Lon"
     },
     {
      "f": "Apuntes Tala",
@@ -29211,7 +29466,7 @@
    ],
    "n_apariciones": 9,
    "primera": 4,
-   "ultima": 212
+   "ultima": 218
   },
   "g-nuevo-cuernoburgo-antiguo-cuernoburgo": {
    "id": "g-nuevo-cuernoburgo-antiguo-cuernoburgo",
@@ -29338,7 +29593,7 @@
    ],
    "n_apariciones": 5,
    "primera": 12,
-   "ultima": 158
+   "ultima": 164
   },
   "g-piratas-de-nocturnia": {
    "id": "g-piratas-de-nocturnia",
@@ -29424,7 +29679,7 @@
     "Piratas de la Sonrisa Dorada"
    ],
    "retrato": null,
-   "resumen": "La Sonrisa Dorada, una de las cuatro tripulaciones protagonistas, fundada por Dago. Se forma con Alibaba, Servando y Tressa y crece con Ringabel y Dave; vive del mercado y los espectáculos además del combate. Tras la muerte de Dago, Alibaba toma la capitanía. 19 personaje(s) de los apuntes en este grupo.",
+   "resumen": "La Sonrisa Dorada, una de las cuatro tripulaciones protagonistas, fundada por Dago. Se forma con Alibaba, Servando y Tressa y crece con Ringabel y Dave; vive del mercado y los espectáculos además del combate. Tras la muerte de Dago, Alibaba toma la capitanía. En la capital de Éntida, Alibaba se cuela en el palacio. 19 personaje(s) de los apuntes en este grupo.",
    "datos": {},
    "miembros": [
     "p-alibaba",
@@ -29528,7 +29783,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 7Talaso se situa en Entida, entrena magia gracias a Adenine a Tala. Vuelve a entrenar y le sale mal. Deciden por irse a Glaucoburgo, Heliodor. Contiene minas potentes, es un minipais dentro de un país. Decide ir, dentro de Glaucoburgo, Territorio Wolfort. Se escuchan rumores de una boda en el castillo. Hay un puerto. Hablando con una vieja nos dice que podría enseñar a cocinar a un …"
+     "t": "- 8Talaso se situa en Entida, entrena magia gracias a Adenine a Tala. Vuelve a entrenar y le sale mal. Deciden por irse a Glaucoburgo, Heliodor. Contiene minas potentes, es un minipais dentro de un país. Decide ir, dentro de Glaucoburgo, Territorio Wolfort. Se escuchan rumores de una boda en el castillo. Hay un puerto. Hablando con una vieja nos dice que podría enseñar a cocinar a un …"
     },
     {
      "f": "Apuntes Tala",
@@ -29538,7 +29793,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "ACCIONES",
-     "t": "1. Entrenamiento 1 2. Entrenamiento 2 3. Wolfort, Glaucoburgo 4. Octagonia 5. Lectura Cocina y Magia Trueno 6. Lectura Cazador 7. Charla General"
+     "t": "1. Entrenamiento 1 2. Entrenamiento 2 3. Wolfort, Glaucoburgo 4. Octagonia 5. Lectura Cocina y Magia Trueno 6. Lectura Cazador 7. Charla General 8. Ylisse, Regna Ferox, Rancho Lon Lon"
     },
     {
      "f": "Apuntes Tala",
@@ -29548,7 +29803,7 @@
    ],
    "n_apariciones": 5,
    "primera": 32,
-   "ultima": 211
+   "ultima": 217
   },
   "g-heliodor": {
    "id": "g-heliodor",
@@ -29613,12 +29868,17 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 7Talaso se situa en Entida, entrena magia gracias a Adenine a Tala. Vuelve a entrenar y le sale mal. Deciden por irse a Glaucoburgo, Heliodor. Contiene minas potentes, es un minipais dentro de un país. Decide ir, dentro de Glaucoburgo, Territorio Wolfort. Se escuchan rumores de una boda en el castillo. Hay un puerto. Hablando con una vieja nos dice que podría enseñar a cocinar a un cocinero. Allí …"
+     "t": "- 8Talaso se situa en Entida, entrena magia gracias a Adenine a Tala. Vuelve a entrenar y le sale mal. Deciden por irse a Glaucoburgo, Heliodor. Contiene minas potentes, es un minipais dentro de un país. Decide ir, dentro de Glaucoburgo, Territorio Wolfort. Se escuchan rumores de una boda en el castillo. Hay un puerto. Hablando con una vieja nos dice que podría enseñar a cocinar a un cocinero. Allí …"
     },
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… se veía una firma, Zenon. Van hacia Leicester, antes, Yusuke se despide para seguir con su misión. Llegan a Myrdinn, une el puente de Heliodor y Adrestia, eso lo hace un sitio importante. Parece ser un sitio facil de robar."
+     "t": "… se veía una firma, Zenon. Van hacia Leicester, antes, Yusuke se despide para seguir con su misión. Llegan a Myrdinn, une el puente de Heliodor y Adrestia, eso lo hace un sitio importante. Parece ser un sitio facil de robar. Ven las condiciones en las que se encontraba su amigo Ignatz, y tras una larga discusión Ignatz entra tras su propia voluntad al barco. Se van de incursión maritima, allí Hikari …"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "Cap 2 Revali y rec uperar a Lirio 11",
+     "t": "Heliodor 12"
     },
     {
      "f": "Apuntes Tala",
@@ -29631,9 +29891,9 @@
      "t": "… magia flow ciencia Hubo experimentos en Adrestia, donde se crearon fragmentos artificiales. Sacó la información de los archivos de Héliodor En todos los archivos pone lo siguiente: “Si esto acaba dándose, los años de esperanza de vida disminuyen drásticamente. Le quedarían 10 años”. Alomejor habría una forma de revertirlo, quitarles el fragmento y devolverles los años de vida Carta de Linhart …"
     }
    ],
-   "n_apariciones": 11,
+   "n_apariciones": 12,
    "primera": 22,
-   "ultima": 166
+   "ultima": 172
   },
   "g-cazarrecompensas": {
    "id": "g-cazarrecompensas",
@@ -29831,7 +30091,7 @@
    ],
    "n_apariciones": 3,
    "primera": 84,
-   "ultima": 163
+   "ultima": 169
   },
   "g-piratas-espada": {
    "id": "g-piratas-espada",
@@ -29945,7 +30205,7 @@
    ],
    "n_apariciones": 3,
    "primera": 84,
-   "ultima": 163
+   "ultima": 169
   },
   "g-piratas-de-torna": {
    "id": "g-piratas-de-torna",
@@ -30103,13 +30363,18 @@
     },
     {
      "f": "Apuntes Tala",
-     "sec": "Cap 1 Dorothea",
+     "sec": "Cap 2 Revali y rec uperar a Lirio 11",
+     "t": "Mercantia en Leicester para mejorar el barco (poner establo) 13"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "Cap 3 Zelkov",
      "t": "… dejé tirada EN CAPITAL DE GALÓPOLIS HAY UN CASINO EN PUERTO VALOR HAY UN CASINO OCTAGONIA ES EL MEJOR SITIO PARA COMPRAR ARMAS Y ARMADURAS MERCANTIA PARA ARREGLAR BARCOS CON BARCO Y CARTÓGRAFO PUEDES HACER INSPECCIONES MARÍTIMAS RESISTENCIA HUMA CURA EN MEKONIS MERCANTIA CURA EN LEICESTER CAPITAL GALÓPOLIS CURA CAPITAL YLISSE SE VENDEN ESPADAS Y ESCUDOS GESTRALIA EL GRAN CASINO"
     }
    ],
-   "n_apariciones": 4,
+   "n_apariciones": 5,
    "primera": 13,
-   "ultima": 130
+   "ultima": 136
   },
   "g-heliodor-puerto-valor": {
    "id": "g-heliodor-puerto-valor",
@@ -30152,13 +30417,13 @@
     },
     {
      "f": "Apuntes Tala",
-     "sec": "Cap 1 Dorothea",
+     "sec": "Cap 3 Zelkov",
      "t": "… de las Sombras No ir a Faerghus, están en mi contra. Tía de la marina que dejé tirada EN CAPITAL DE GALÓPOLIS HAY UN CASINO EN PUERTO VALOR HAY UN CASINO OCTAGONIA ES EL MEJOR SITIO PARA COMPRAR ARMAS Y ARMADURAS MERCANTIA PARA ARREGLAR BARCOS CON BARCO Y CARTÓGRAFO PUEDES HACER INSPECCIONES MARÍTIMAS RESISTENCIA HUMA CURA EN MEKONIS MERCANTIA CURA EN LEICESTER CAPITAL GALÓPOLIS CURA CAPITAL …"
     }
    ],
    "n_apariciones": 3,
    "primera": 94,
-   "ultima": 130
+   "ultima": 136
   },
   "g-altena-capital": {
    "id": "g-altena-capital",
@@ -30213,11 +30478,11 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 6La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
+     "t": "- 7La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
     },
     {
      "f": "Apuntes Tala",
-     "sec": "Cap 1 Dorothea",
+     "sec": "Cap 3 Zelkov",
      "t": "Somos los Revolucionarios de las Sombras No ir a Faerghus, están en mi contra. Tía de la marina que dejé tirada EN CAPITAL DE GALÓPOLIS HAY UN CASINO EN PUERTO VALOR HAY UN CASINO OCTAGONIA ES EL MEJOR SITIO PARA COMPRAR ARMAS Y ARMADURAS MERCANTIA PARA ARREGLAR BARCOS CON BARCO Y CARTÓGRAFO PUEDES HACER INSPECCIONES MARÍTIMAS RESISTENCIA HUMA CURA EN MEKONIS MERCANTIA CURA EN …"
     },
     {
@@ -30249,11 +30514,16 @@
      "f": "Apuntes Tala",
      "sec": "CHARLA GENERAL",
      "t": "Thalía le dice a Zelkov que Lirio está con la hermana de la gobernadora en Éntida Capital."
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "RANCHO LON LON",
+     "t": "Le pregunto por el caballo y me dice que el dueño es su hermano, Dampé que ha ido con Io, sobirno de Virion, a la capital a hacer una entrega de leche y no ha vuelto en dos días"
     }
    ],
-   "n_apariciones": 13,
+   "n_apariciones": 14,
    "primera": 4,
-   "ultima": 218
+   "ultima": 232
   },
   "g-iglesia-santa-curia": {
    "id": "g-iglesia-santa-curia",
@@ -30357,11 +30627,12 @@
    "categoria": "Reinos",
    "alias": [],
    "retrato": null,
-   "resumen": "3 personaje(s) de los apuntes en este grupo.",
+   "resumen": "4 personaje(s) de los apuntes en este grupo.",
    "datos": {},
    "miembros": [
     "p-anette",
     "p-brigitta",
+    "p-dampe",
     "p-hortensia"
    ],
    "subgrupos": [],
@@ -30460,7 +30731,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… un ovni. Abajo de la pantalla se veía una firma, Zenon. Van hacia Leicester, antes, Yusuke se despide para seguir con su misión. Llegan a Myrdinn, une el puente de Heliodor y Adrestia, eso lo hace un sitio importante. Parece ser un sitio facil de robar."
+     "t": "… un ovni. Abajo de la pantalla se veía una firma, Zenon. Van hacia Leicester, antes, Yusuke se despide para seguir con su misión. Llegan a Myrdinn, une el puente de Heliodor y Adrestia, eso lo hace un sitio importante. Parece ser un sitio facil de robar. Ven las condiciones en las que se encontraba su amigo Ignatz, y tras una larga discusión Ignatz entra tras su propia voluntad al barco. Se van de …"
     }
    ],
    "n_apariciones": 1,
@@ -30550,7 +30821,7 @@
    ],
    "n_apariciones": 2,
    "primera": 93,
-   "ultima": 211
+   "ultima": 217
   },
   "g-entida-alcamoth": {
    "id": "g-entida-alcamoth",
@@ -30596,7 +30867,7 @@
    ],
    "n_apariciones": 2,
    "primera": 114,
-   "ultima": 196
+   "ultima": 202
   },
   "g-rosa-de-caelus": {
    "id": "g-rosa-de-caelus",
@@ -30679,11 +30950,11 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 6La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
+     "t": "- 7La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
     },
     {
      "f": "Apuntes Tala",
-     "sec": "Cap 1 Dorothea",
+     "sec": "Cap 3 Zelkov",
      "t": "Somos los Revolucionarios de las Sombras No ir a Faerghus, están en mi contra. Tía de la marina que dejé tirada EN CAPITAL DE GALÓPOLIS HAY UN CASINO EN PUERTO VALOR HAY UN CASINO OCTAGONIA ES EL MEJOR SITIO PARA COMPRAR ARMAS Y ARMADURAS MERCANTIA PARA ARREGLAR BARCOS CON BARCO Y CARTÓGRAFO PUEDES HACER INSPECCIONES MARÍTIMAS RESISTENCIA HUMA CURA EN MEKONIS MERCANTIA CURA EN …"
     },
     {
@@ -30715,11 +30986,16 @@
      "f": "Apuntes Tala",
      "sec": "CHARLA GENERAL",
      "t": "Thalía le dice a Zelkov que Lirio está con la hermana de la gobernadora en Éntida Capital."
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "RANCHO LON LON",
+     "t": "Le pregunto por el caballo y me dice que el dueño es su hermano, Dampé que ha ido con Io, sobirno de Virion, a la capital a hacer una entrega de leche y no ha vuelto en dos días"
     }
    ],
-   "n_apariciones": 13,
+   "n_apariciones": 14,
    "primera": 4,
-   "ultima": 218
+   "ultima": 232
   },
   "g-mekhonis-barrio-secreto": {
    "id": "g-mekhonis-barrio-secreto",
@@ -30759,7 +31035,7 @@
    ],
    "n_apariciones": 2,
    "primera": 83,
-   "ultima": 159
+   "ultima": 165
   },
   "g-ylisse-capital": {
    "id": "g-ylisse-capital",
@@ -30816,11 +31092,11 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 6La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
+     "t": "- 7La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
     },
     {
      "f": "Apuntes Tala",
-     "sec": "Cap 1 Dorothea",
+     "sec": "Cap 3 Zelkov",
      "t": "Somos los Revolucionarios de las Sombras No ir a Faerghus, están en mi contra. Tía de la marina que dejé tirada EN CAPITAL DE GALÓPOLIS HAY UN CASINO EN PUERTO VALOR HAY UN CASINO OCTAGONIA ES EL MEJOR SITIO PARA COMPRAR ARMAS Y ARMADURAS MERCANTIA PARA ARREGLAR BARCOS CON BARCO Y CARTÓGRAFO PUEDES HACER INSPECCIONES MARÍTIMAS RESISTENCIA HUMA CURA EN MEKONIS MERCANTIA CURA EN …"
     },
     {
@@ -30852,11 +31128,16 @@
      "f": "Apuntes Tala",
      "sec": "CHARLA GENERAL",
      "t": "Thalía le dice a Zelkov que Lirio está con la hermana de la gobernadora en Éntida Capital."
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "RANCHO LON LON",
+     "t": "Le pregunto por el caballo y me dice que el dueño es su hermano, Dampé que ha ido con Io, sobirno de Virion, a la capital a hacer una entrega de leche y no ha vuelto en dos días"
     }
    ],
-   "n_apariciones": 13,
+   "n_apariciones": 14,
    "primera": 4,
-   "ultima": 218
+   "ultima": 232
   },
   "g-piratas-del-trueno": {
    "id": "g-piratas-del-trueno",
@@ -30893,8 +31174,8 @@
     }
    ],
    "n_apariciones": 1,
-   "primera": 192,
-   "ultima": 192
+   "primera": 198,
+   "ultima": 198
   },
   "g-fierolia-fierolia-norte": {
    "id": "g-fierolia-fierolia-norte",
@@ -31008,7 +31289,7 @@
     },
     {
      "f": "Apuntes Tala",
-     "sec": "Cap 1 Dorothea",
+     "sec": "Cap 3 Zelkov",
      "t": "… ES EL MEJOR SITIO PARA COMPRAR ARMAS Y ARMADURAS MERCANTIA PARA ARREGLAR BARCOS CON BARCO Y CARTÓGRAFO PUEDES HACER INSPECCIONES MARÍTIMAS RESISTENCIA HUMA CURA EN MEKONIS MERCANTIA CURA EN LEICESTER CAPITAL GALÓPOLIS CURA CAPITAL YLISSE SE VENDEN ESPADAS Y ESCUDOS GESTRALIA EL GRAN CASINO"
     },
     {
@@ -31019,12 +31300,12 @@
     {
      "f": "Apuntes Tala",
      "sec": "WOLFORT, GLAUCOBURGO",
-     "t": "… entrenamiento, dormitorios y salón principal Voy a la zona de entrenamiento y hay un chico entrenando con un arma que me recuerda a las de Resistencia Huma. Se llama Reyn Tiene la mitad del cuerpo llena de cicatrices Erador es el padre de Reyn Hablo con él y voy a entrenar vida Después de entrenar voy al salón principal y veo a Saymon, el patriarca Benedict, la mano derecha de Saymon, le está diciendo si está …"
+     "t": "… entrenamiento, dormitorios y salón principal Voy a la zona de entrenamiento y hay un chico entrenando con un arma que me recuerda a las de Resistencia Huma. Se llama Reyn Tiene la mitad del cuerpo llena de cicatrices Erador es el padre de Reyn Hablo con él y voy a entrenar vida Después de entrenar voy al salón principal y veo a Symon, el patriarca Benedict, la mano derecha de Symon, le está diciendo si está …"
     }
    ],
    "n_apariciones": 6,
    "primera": 83,
-   "ultima": 211
+   "ultima": 217
   },
   "g-sichibukai": {
    "id": "g-sichibukai",
@@ -31091,7 +31372,7 @@
    ],
    "n_apariciones": 2,
    "primera": 83,
-   "ultima": 158
+   "ultima": 164
   },
   "g-piratas-bastralle": {
    "id": "g-piratas-bastralle",
@@ -31260,7 +31541,7 @@
    ],
    "n_apariciones": 4,
    "primera": 42,
-   "ultima": 142
+   "ultima": 148
   },
   "g-piratas-de-lindoria": {
    "id": "g-piratas-de-lindoria",
@@ -31356,6 +31637,50 @@
    "fuente": "",
    "apariciones": [],
    "n_apariciones": 0
+  },
+  "g-ylisse-regna-ferox": {
+   "id": "g-ylisse-regna-ferox",
+   "nombre": "Regna Ferox",
+   "tipo": "grupo",
+   "ruta": [
+    "Reinos",
+    "Ylisse",
+    "Regna Ferox"
+   ],
+   "categoria": "Reinos",
+   "alias": [],
+   "retrato": null,
+   "resumen": "2 personaje(s) de los apuntes en este grupo.",
+   "datos": {},
+   "miembros": [
+    "p-io",
+    "p-virion"
+   ],
+   "subgrupos": [],
+   "origen": "drive",
+   "relacionados": [],
+   "arboles": [],
+   "fuente": "",
+   "apariciones": [
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… a Talaso. Ella accede pero decide que Donel irá con ella. Se despide tragicamente tras asumir su muerte. Seguidamente se dirige a Ylisse, Regna Ferox, el Rancho Lon lon, allí encuentran a un caballo que al parecer puede ser muy bueno. Les recibe Virion, más tarde van a Regna Ferox capital. Allí encuentran a Io y les manda a Tauro y Dorothea buscar y despertar a su padre. Dorothea lo consigue y vuelven al …"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 LIRIO",
+     "t": "Van a ejecutar a Drake en Ylisse en Regna Ferox después de capturarlo por tener con una recompensa de 20k Kisara fue la que atrapó a Drake Cuando llegan Jassy y su grupo consiguen rescatarlo Cuando se fue de Garreg March, un dragón le dijo de ser su jinete pero escapó y el dragón persiguiéndolo. Conoció a …"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "ACCIONES",
+     "t": "… 1 2. Entrenamiento 2 3. Wolfort, Glaucoburgo 4. Octagonia 5. Lectura Cocina y Magia Trueno 6. Lectura Cazador 7. Charla General 8. Ylisse, Regna Ferox, Rancho Lon Lon"
+    }
+   ],
+   "n_apariciones": 3,
+   "primera": 123,
+   "ultima": 212
   },
   "g-fierolia-s-wakii": {
    "id": "g-fierolia-s-wakii",
@@ -31496,7 +31821,7 @@
    ],
    "n_apariciones": 2,
    "primera": 34,
-   "ultima": 142
+   "ultima": 148
   },
   "g-valentia-zofia": {
    "id": "g-valentia-zofia",
@@ -31626,7 +31951,7 @@
    ],
    "n_apariciones": 4,
    "primera": 84,
-   "ultima": 176
+   "ultima": 182
   },
   "g-prensa": {
    "id": "g-prensa",
@@ -31652,39 +31977,6 @@
    "fuente": "",
    "apariciones": [],
    "n_apariciones": 0
-  },
-  "g-ylisse-regna-ferox": {
-   "id": "g-ylisse-regna-ferox",
-   "nombre": "Regna Ferox",
-   "tipo": "grupo",
-   "ruta": [
-    "Reinos",
-    "Ylisse",
-    "Regna Ferox"
-   ],
-   "categoria": "Reinos",
-   "alias": [],
-   "retrato": null,
-   "resumen": "1 personaje(s) de los apuntes en este grupo.",
-   "datos": {},
-   "miembros": [
-    "p-virion"
-   ],
-   "subgrupos": [],
-   "origen": "drive",
-   "relacionados": [],
-   "arboles": [],
-   "fuente": "",
-   "apariciones": [
-    {
-     "f": "Apuntes Tala",
-     "sec": "CAP 1 LIRIO",
-     "t": "Van a ejecutar a Drake en Ylisse en Regna Ferox después de capturarlo por tener con una recompensa de 20k Kisara fue la que atrapó a Drake Cuando llegan Jassy y su grupo consiguen rescatarlo Cuando se fue de Garreg March, un dragón le dijo de ser su jinete pero escapó y el dragón persiguiéndolo. Conoció a …"
-    }
-   ],
-   "n_apariciones": 1,
-   "primera": 184,
-   "ultima": 184
   },
   "g-imperio-mor-ardain-libertos": {
    "id": "g-imperio-mor-ardain-libertos",
@@ -31930,8 +32222,16 @@
    "relacionados": [],
    "arboles": [],
    "fuente": "",
-   "apariciones": [],
-   "n_apariciones": 0
+   "apariciones": [
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… Ignatz entra tras su propia voluntad al barco. Se van de incursión maritima, allí Hikari y Poppi pescan a Juniper, les dice que se irá al Poblado Goron, tengo 2 años para ir."
+    }
+   ],
+   "n_apariciones": 1,
+   "primera": 124,
+   "ultima": 124
   },
   "g-ignea": {
    "id": "g-ignea",
@@ -31980,7 +32280,7 @@
    ],
    "n_apariciones": 4,
    "primera": 41,
-   "ultima": 142
+   "ultima": 148
   },
   "g-imperio-mor-ardain-rocadragon": {
    "id": "g-imperio-mor-ardain-rocadragon",
@@ -32059,11 +32359,11 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 6La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
+     "t": "- 7La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
     },
     {
      "f": "Apuntes Tala",
-     "sec": "Cap 1 Dorothea",
+     "sec": "Cap 3 Zelkov",
      "t": "Somos los Revolucionarios de las Sombras No ir a Faerghus, están en mi contra. Tía de la marina que dejé tirada EN CAPITAL DE GALÓPOLIS HAY UN CASINO EN PUERTO VALOR HAY UN CASINO OCTAGONIA ES EL MEJOR SITIO PARA COMPRAR ARMAS Y ARMADURAS MERCANTIA PARA ARREGLAR BARCOS CON BARCO Y CARTÓGRAFO PUEDES HACER INSPECCIONES MARÍTIMAS RESISTENCIA HUMA CURA EN MEKONIS MERCANTIA CURA EN …"
     },
     {
@@ -32095,11 +32395,16 @@
      "f": "Apuntes Tala",
      "sec": "CHARLA GENERAL",
      "t": "Thalía le dice a Zelkov que Lirio está con la hermana de la gobernadora en Éntida Capital."
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "RANCHO LON LON",
+     "t": "Le pregunto por el caballo y me dice que el dueño es su hermano, Dampé que ha ido con Io, sobirno de Virion, a la capital a hacer una entrega de leche y no ha vuelto en dos días"
     }
    ],
-   "n_apariciones": 13,
+   "n_apariciones": 14,
    "primera": 4,
-   "ultima": 218
+   "ultima": 232
   },
   "g-hoshido-capital": {
    "id": "g-hoshido-capital",
@@ -32153,11 +32458,11 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 6La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
+     "t": "- 7La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
     },
     {
      "f": "Apuntes Tala",
-     "sec": "Cap 1 Dorothea",
+     "sec": "Cap 3 Zelkov",
      "t": "Somos los Revolucionarios de las Sombras No ir a Faerghus, están en mi contra. Tía de la marina que dejé tirada EN CAPITAL DE GALÓPOLIS HAY UN CASINO EN PUERTO VALOR HAY UN CASINO OCTAGONIA ES EL MEJOR SITIO PARA COMPRAR ARMAS Y ARMADURAS MERCANTIA PARA ARREGLAR BARCOS CON BARCO Y CARTÓGRAFO PUEDES HACER INSPECCIONES MARÍTIMAS RESISTENCIA HUMA CURA EN MEKONIS MERCANTIA CURA EN …"
     },
     {
@@ -32189,11 +32494,16 @@
      "f": "Apuntes Tala",
      "sec": "CHARLA GENERAL",
      "t": "Thalía le dice a Zelkov que Lirio está con la hermana de la gobernadora en Éntida Capital."
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "RANCHO LON LON",
+     "t": "Le pregunto por el caballo y me dice que el dueño es su hermano, Dampé que ha ido con Io, sobirno de Virion, a la capital a hacer una entrega de leche y no ha vuelto en dos días"
     }
    ],
-   "n_apariciones": 13,
+   "n_apariciones": 14,
    "primera": 4,
-   "ultima": 218
+   "ultima": 232
   },
   "g-piratas-de-la-rosa-rencorosa": {
    "id": "g-piratas-de-la-rosa-rencorosa",
@@ -32230,7 +32540,7 @@
    ],
    "n_apariciones": 2,
    "primera": 105,
-   "ultima": 192
+   "ultima": 198
   },
   "g-valentia-riviera": {
    "id": "g-valentia-riviera",
@@ -32349,11 +32659,11 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 6La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
+     "t": "- 7La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
     },
     {
      "f": "Apuntes Tala",
-     "sec": "Cap 1 Dorothea",
+     "sec": "Cap 3 Zelkov",
      "t": "Somos los Revolucionarios de las Sombras No ir a Faerghus, están en mi contra. Tía de la marina que dejé tirada EN CAPITAL DE GALÓPOLIS HAY UN CASINO EN PUERTO VALOR HAY UN CASINO OCTAGONIA ES EL MEJOR SITIO PARA COMPRAR ARMAS Y ARMADURAS MERCANTIA PARA ARREGLAR BARCOS CON BARCO Y CARTÓGRAFO PUEDES HACER INSPECCIONES MARÍTIMAS RESISTENCIA HUMA CURA EN MEKONIS MERCANTIA CURA EN …"
     },
     {
@@ -32385,11 +32695,16 @@
      "f": "Apuntes Tala",
      "sec": "CHARLA GENERAL",
      "t": "Thalía le dice a Zelkov que Lirio está con la hermana de la gobernadora en Éntida Capital."
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "RANCHO LON LON",
+     "t": "Le pregunto por el caballo y me dice que el dueño es su hermano, Dampé que ha ido con Io, sobirno de Virion, a la capital a hacer una entrega de leche y no ha vuelto en dos días"
     }
    ],
-   "n_apariciones": 13,
+   "n_apariciones": 14,
    "primera": 4,
-   "ultima": 218
+   "ultima": 232
   },
   "g-faerghus-tantalia": {
    "id": "g-faerghus-tantalia",
@@ -32445,17 +32760,17 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 7Dasu se situa en Fierolia. Entrena daño con Agnea y Dasu. Tiene conversación sobre objetivos. Se deciden por ir a Gestralia, Faerindell. Habitados por gestrales, aquí se sitúa un casino, una arena, una casa misteriosa en una zona nevada y el hogar del aparente gobernador. Se tiran una rule y se van, pero ganan mucho dinero. Se dirigen a los comercios, les regalan unas botas muy …"
+     "t": "- 8Dasu se situa en Fierolia. Entrena daño con Agnea y Dasu. Tiene conversación sobre objetivos. Se deciden por ir a Gestralia, Faerindell. Habitados por gestrales, aquí se sitúa un casino, una arena, una casa misteriosa en una zona nevada y el hogar del aparente gobernador. Se tiran una rule y se van, pero ganan mucho dinero. Se dirigen a los comercios, les regalan unas botas muy …"
     },
     {
      "f": "Apuntes Tala",
-     "sec": "Cap 1 Dorothea",
+     "sec": "Cap 3 Zelkov",
      "t": "… MARÍTIMAS RESISTENCIA HUMA CURA EN MEKONIS MERCANTIA CURA EN LEICESTER CAPITAL GALÓPOLIS CURA CAPITAL YLISSE SE VENDEN ESPADAS Y ESCUDOS GESTRALIA EL GRAN CASINO"
     }
    ],
    "n_apariciones": 2,
    "primera": 124,
-   "ultima": 130
+   "ultima": 136
   },
   "g-nohr-capital": {
    "id": "g-nohr-capital",
@@ -32509,11 +32824,11 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 6La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
+     "t": "- 7La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
     },
     {
      "f": "Apuntes Tala",
-     "sec": "Cap 1 Dorothea",
+     "sec": "Cap 3 Zelkov",
      "t": "Somos los Revolucionarios de las Sombras No ir a Faerghus, están en mi contra. Tía de la marina que dejé tirada EN CAPITAL DE GALÓPOLIS HAY UN CASINO EN PUERTO VALOR HAY UN CASINO OCTAGONIA ES EL MEJOR SITIO PARA COMPRAR ARMAS Y ARMADURAS MERCANTIA PARA ARREGLAR BARCOS CON BARCO Y CARTÓGRAFO PUEDES HACER INSPECCIONES MARÍTIMAS RESISTENCIA HUMA CURA EN MEKONIS MERCANTIA CURA EN …"
     },
     {
@@ -32545,11 +32860,16 @@
      "f": "Apuntes Tala",
      "sec": "CHARLA GENERAL",
      "t": "Thalía le dice a Zelkov que Lirio está con la hermana de la gobernadora en Éntida Capital."
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "RANCHO LON LON",
+     "t": "Le pregunto por el caballo y me dice que el dueño es su hermano, Dampé que ha ido con Io, sobirno de Virion, a la capital a hacer una entrega de leche y no ha vuelto en dos días"
     }
    ],
-   "n_apariciones": 13,
+   "n_apariciones": 14,
    "primera": 4,
-   "ultima": 218
+   "ultima": 232
   },
   "g-mekhonis-huevo-blanco": {
    "id": "g-mekhonis-huevo-blanco",
@@ -32705,11 +33025,11 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 6La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
+     "t": "- 7La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
     },
     {
      "f": "Apuntes Tala",
-     "sec": "Cap 1 Dorothea",
+     "sec": "Cap 3 Zelkov",
      "t": "Somos los Revolucionarios de las Sombras No ir a Faerghus, están en mi contra. Tía de la marina que dejé tirada EN CAPITAL DE GALÓPOLIS HAY UN CASINO EN PUERTO VALOR HAY UN CASINO OCTAGONIA ES EL MEJOR SITIO PARA COMPRAR ARMAS Y ARMADURAS MERCANTIA PARA ARREGLAR BARCOS CON BARCO Y CARTÓGRAFO PUEDES HACER INSPECCIONES MARÍTIMAS RESISTENCIA HUMA CURA EN MEKONIS MERCANTIA CURA EN …"
     },
     {
@@ -32741,11 +33061,16 @@
      "f": "Apuntes Tala",
      "sec": "CHARLA GENERAL",
      "t": "Thalía le dice a Zelkov que Lirio está con la hermana de la gobernadora en Éntida Capital."
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "RANCHO LON LON",
+     "t": "Le pregunto por el caballo y me dice que el dueño es su hermano, Dampé que ha ido con Io, sobirno de Virion, a la capital a hacer una entrega de leche y no ha vuelto en dos días"
     }
    ],
-   "n_apariciones": 13,
+   "n_apariciones": 14,
    "primera": 4,
-   "ultima": 218
+   "ultima": 232
   },
   "g-ignea-awasaki": {
    "id": "g-ignea-awasaki",
@@ -32903,7 +33228,7 @@
    ],
    "n_apariciones": 20,
    "primera": 12,
-   "ultima": 161
+   "ultima": 167
   },
   "g-cuernoburgo": {
    "id": "g-cuernoburgo",
@@ -33066,7 +33391,7 @@
    ],
    "n_apariciones": 26,
    "primera": 8,
-   "ultima": 192
+   "ultima": 198
   },
   "g-profesorado-iglesia": {
    "id": "g-profesorado-iglesia",
@@ -33202,7 +33527,7 @@
    ],
    "n_apariciones": 13,
    "primera": 50,
-   "ultima": 151
+   "ultima": 157
   },
   "g-aguilas-negras": {
    "id": "g-aguilas-negras",
@@ -33417,12 +33742,12 @@
     {
      "f": "Apuntes Tala",
      "sec": "ACCIONES",
-     "t": "1. Entrenamiento 1 2. Entrenamiento 2 3. Wolfort, Glaucoburgo 4. Octagonia 5. Lectura Cocina y Magia Trueno 6. Lectura Cazador 7. Charla General"
+     "t": "1. Entrenamiento 1 2. Entrenamiento 2 3. Wolfort, Glaucoburgo 4. Octagonia 5. Lectura Cocina y Magia Trueno 6. Lectura Cazador 7. Charla General 8. Ylisse, Regna Ferox, Rancho Lon Lon"
     }
    ],
    "n_apariciones": 1,
-   "primera": 206,
-   "ultima": 206
+   "primera": 212,
+   "ultima": 212
   },
   "g-resistencia-huma-mekonis": {
    "id": "g-resistencia-huma-mekonis",
@@ -33627,7 +33952,7 @@
    ],
    "n_apariciones": 21,
    "primera": 13,
-   "ultima": 215
+   "ultima": 221
   },
   "o-rama-iris": {
    "id": "o-rama-iris",
@@ -33709,7 +34034,7 @@
    ],
    "n_apariciones": 13,
    "primera": 5,
-   "ultima": 193,
+   "ultima": 199,
    "relacionados": [
     "p-lirio",
     "p-dasu",
@@ -33901,7 +34226,7 @@
    ],
    "n_apariciones": 32,
    "primera": 2,
-   "ultima": 217,
+   "ultima": 223,
    "relacionados": [
     "p-linhart",
     "g-adrestia",
@@ -33981,7 +34306,7 @@
    ],
    "n_apariciones": 10,
    "primera": 63,
-   "ultima": 180,
+   "ultima": 186,
    "relacionados": [
     "p-zenobia",
     "p-noctis",
@@ -34067,7 +34392,7 @@
    ],
    "n_apariciones": 11,
    "primera": 13,
-   "ultima": 193,
+   "ultima": 199,
    "relacionados": [
     "p-talaso",
     "p-dago",
@@ -34123,7 +34448,7 @@
    ],
    "n_apariciones": 2,
    "primera": 125,
-   "ultima": 179,
+   "ultima": 185,
    "relacionados": [
     "g-iglesia-garreg-march",
     "g-garreg-march",
@@ -34161,7 +34486,7 @@
    ],
    "n_apariciones": 3,
    "primera": 84,
-   "ultima": 159,
+   "ultima": 165,
    "relacionados": [
     "p-partitio",
     "p-tuno",
@@ -34220,7 +34545,7 @@
    ],
    "n_apariciones": 2,
    "primera": 85,
-   "ultima": 176,
+   "ultima": 182,
    "relacionados": [
     "g-faerindell-arbolia",
     "s-tragedia-de-duscur",
@@ -34375,7 +34700,7 @@
    ],
    "n_apariciones": 2,
    "primera": 89,
-   "ultima": 180,
+   "ultima": 186,
    "relacionados": [
     "p-lirio",
     "d-arsene",
@@ -34412,7 +34737,7 @@
    ],
    "n_apariciones": 2,
    "primera": 51,
-   "ultima": 176,
+   "ultima": 182,
    "relacionados": [
     "p-tauro",
     "p-dimitri",
@@ -34570,7 +34895,7 @@
    ],
    "n_apariciones": 4,
    "primera": 113,
-   "ultima": 201,
+   "ultima": 207,
    "relacionados": [
     "p-talaso",
     "p-zenobia",
@@ -34937,6 +35262,97 @@
    "arboles": [],
    "retrato": null
   },
+  "s-despertar-de-dampe": {
+   "id": "s-despertar-de-dampe",
+   "nombre": "Despertar de Dampé",
+   "tipo": "suceso",
+   "alias": [],
+   "resumen": "Tauro y Dorothea se cuelan donde está Dampé, dormido de camino a la capital, rompen un huevo del que sale una gallina y lo despiertan.",
+   "datos": {},
+   "fecha": "",
+   "fuente": "Apuntes Tala y German",
+   "arco": "c3-despues",
+   "arco_orden": 3,
+   "apariciones": [],
+   "n_apariciones": 0,
+   "relacionados": [
+    "p-dorothea",
+    "p-tauro",
+    "p-dampe",
+    "g-altena-capital",
+    "g-plegia-capital",
+    "g-ylisse-capital",
+    "g-ignea-capital",
+    "g-hoshido-capital",
+    "g-heliodor-capital",
+    "g-nohr-capital",
+    "g-uraya-capital",
+    "l-rancho-lon-lon"
+   ],
+   "arboles": [],
+   "retrato": null
+  },
+  "s-un-ser-despierta-en-el-palacio-de-entida": {
+   "id": "s-un-ser-despierta-en-el-palacio-de-entida",
+   "nombre": "Un ser despierta en el palacio de Éntida",
+   "tipo": "suceso",
+   "alias": [],
+   "resumen": "Ha despertado un ser en el palacio y hay ataques masivos de telethias. Alibaba se cuela, escucha, roba y se va.",
+   "datos": {},
+   "fecha": "",
+   "fuente": "Apuntes German",
+   "arco": "c3-despues",
+   "arco_orden": 4,
+   "apariciones": [],
+   "n_apariciones": 0,
+   "relacionados": [
+    "p-alibaba",
+    "p-sorean",
+    "p-yumea",
+    "p-kallian",
+    "p-melia",
+    "d-azanza"
+   ],
+   "arboles": [],
+   "retrato": null
+  },
+  "d-azanza": {
+   "id": "d-azanza",
+   "nombre": "Azanza",
+   "tipo": "dios",
+   "alias": [],
+   "resumen": "Semidiós del que se habla en el palacio de la capital de Éntida.",
+   "datos": {},
+   "fecha": "",
+   "fuente": "Apuntes German",
+   "apariciones": [
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… con Yumea, Kalian y Melia. Informan que están sufriendo ataques masivos de telethias. Hablan de un tal despertado y de un semidios Azanza. Alibaba acaba robando y se va."
+    }
+   ],
+   "n_apariciones": 1,
+   "primera": 125,
+   "ultima": 125,
+   "relacionados": [
+    "g-entida",
+    "g-altena-capital",
+    "g-plegia-capital",
+    "g-ylisse-capital",
+    "g-ignea-capital",
+    "g-hoshido-capital",
+    "g-heliodor-capital",
+    "g-nohr-capital",
+    "g-uraya-capital",
+    "p-sorean",
+    "p-yumea",
+    "p-kallian",
+    "p-melia"
+   ],
+   "arboles": [],
+   "retrato": null
+  },
   "l-eliseo": {
    "id": "l-eliseo",
    "nombre": "Elíseo",
@@ -34987,7 +35403,7 @@
    ],
    "n_apariciones": 7,
    "primera": 3,
-   "ultima": 176,
+   "ultima": 182,
    "relacionados": [
     "p-talaso",
     "p-lirio",
@@ -35024,7 +35440,7 @@
    ],
    "n_apariciones": 2,
    "primera": 89,
-   "ultima": 180,
+   "ultima": 186,
    "relacionados": [
     "p-lirio",
     "d-arsene",
@@ -35057,6 +35473,52 @@
     "p-bana",
     "p-morag",
     "p-tora"
+   ],
+   "arboles": [],
+   "retrato": null
+  },
+  "l-rancho-lon-lon": {
+   "id": "l-rancho-lon-lon",
+   "nombre": "Rancho Lon Lon",
+   "tipo": "lugar",
+   "alias": [],
+   "resumen": "Rancho de Regna Ferox (Ylisse), con establo y circuito de caballos, un edificio ruidoso y otro de dormitorios. Allí está el caballo Epona.",
+   "datos": {},
+   "fecha": "",
+   "fuente": "Apuntes Tala y German",
+   "apariciones": [
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… accede pero decide que Donel irá con ella. Se despide tragicamente tras asumir su muerte. Seguidamente se dirige a Ylisse, Regna Ferox, el Rancho Lon lon, allí encuentran a un caballo que al parecer puede ser muy bueno. Les recibe Virion, más tarde van a Regna Ferox capital. Allí encuentran a Io y les manda a Tauro y Dorothea buscar y despertar a su padre. Dorothea lo consigue y vuelven al rancho."
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "ACCIONES",
+     "t": "… 2 3. Wolfort, Glaucoburgo 4. Octagonia 5. Lectura Cocina y Magia Trueno 6. Lectura Cazador 7. Charla General 8. Ylisse, Regna Ferox, Rancho Lon Lon"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "RANCHO LON LON",
+     "t": "Tauro y Dorothea van al Rancho Lon Lon"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "RANCHO LON LON",
+     "t": "Al salir nos vamos con Io y Dampé hacia el Rancho Lon Lon Io es un jinete que tiene un caballo muy fuerte el cual tira él solo el carruaje en el que estamos volviendo"
+    }
+   ],
+   "n_apariciones": 4,
+   "primera": 123,
+   "ultima": 235,
+   "relacionados": [
+    "p-regna",
+    "g-ylisse",
+    "g-ylisse-regna-ferox",
+    "p-virion",
+    "p-dampe",
+    "p-tauro",
+    "p-dorothea"
    ],
    "arboles": [],
    "retrato": null
