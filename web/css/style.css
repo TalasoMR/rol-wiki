@@ -752,6 +752,9 @@ dialog.form .botones{display:flex;gap:.5rem;justify-content:flex-end;margin-top:
 .arb-nuevo .btn{grid-column:1/-1}
 .arb-pie{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
 .arb-caduca{margin-top:.6rem;font-size:.9rem}
+.arb-msg{margin:.4rem 0 0;font-size:.85rem;font-weight:700;color:#2e6b2e}
+.arb-msg:empty{display:none}
+.arb-msg.mal{color:#a4000f}
 @media (max-width:820px){.arb-panel{top:auto;left:.5rem;right:.5rem;bottom:.5rem;width:auto;max-height:58vh}}
 .arb-panel .btn.sec,.arb-barra .btn.sec{background:#2a1d1010;color:var(--tinta);border-color:#8a7442}
 

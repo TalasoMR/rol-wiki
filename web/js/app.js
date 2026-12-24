@@ -128,18 +128,24 @@ function mmInit() {
 async function dibujar(div, codigo, opciones) {
   mmInit();
   try {
+    const turno = div._turno = (div._turno || 0) + 1;
     const {svg} = await mermaid.render('mm' + (++mmN), codigo);
+    if (turno !== div._turno) return false;                 // ya se ha pedido otro dibujo más nuevo
+    const previo = div._pz ? {...div._pz.getTransform()} : null;
+    if (div._pz) { div._pz.dispose(); div._pz = null; }
     div.innerHTML = svg;
     hacerClicables(div);
     if (opciones && opciones.zoom) {
       const s = div.querySelector('svg');
       s.removeAttribute('style');
       s.style.maxWidth = 'none';
-      const pz = panzoom(s, {maxZoom: 6, minZoom: 0.03, bounds: false, zoomDoubleClickSpeed: 1});
+      // onTouch: si el dedo toca a una persona no se anula el evento, para que el toque llegue como clic (móvil)
+      const pz = panzoom(s, {maxZoom: 6, minZoom: 0.03, bounds: false, zoomDoubleClickSpeed: 1, onTouch: ev => !(ev.target.closest && ev.target.closest('g.node'))});
       const caja = div.getBoundingClientRect(), sb = s.getBoundingClientRect();
       const fit = Math.min(1, caja.width / Math.max(sb.width, 1), caja.height / Math.max(sb.height, 1));
       div._pz = pz; div._fit = fit; div._svg = s;
-      pz.zoomAbs(0, 0, Math.max(fit, 0.5)); pz.moveTo(10, 10);
+      if (previo) { pz.zoomAbs(0, 0, previo.scale); pz.moveTo(previo.x, previo.y); }     // al repintar tras un cambio no se pierde el sitio
+      else { pz.zoomAbs(0, 0, Math.max(fit, 0.5)); pz.moveTo(10, 10); }
     }
   } catch (e) {
     div.innerHTML = '<p class="aviso">No se pudo dibujar este árbol: ' + esc(e.message || e) + '</p>';
@@ -148,7 +154,7 @@ async function dibujar(div, codigo, opciones) {
 /* dibuja un árbol con las correcciones hechas desde la web aplicadas; los editores tienen además el botón «Editar árbol» */
 async function pintarArbol(div, id, titulo, mermaid, general, opciones) {
   const pre = ArbolUI.preparar(id, titulo, mermaid, general);
-  await dibujar(div, pre.codigo, opciones);
+  if (await dibujar(div, pre.codigo, opciones) === false) return;   // el dibujo más nuevo pondrá la barra y el panel
   const sig = div.nextElementSibling;
   if (sig && sig.classList.contains('arb-caduca')) sig.remove();
   if (pre.caducadas.length) div.insertAdjacentHTML('afterend', '<div class="aviso arb-caduca"><b>Los apuntes han cambiado ' + (pre.caducadas.length === 1 ? 'algo que se había corregido' : pre.caducadas.length + ' cosas que se habían corregido') + ' en este árbol</b> y esas correcciones ya no se aplican (salen en «Por revisar»): ' +
@@ -414,6 +420,7 @@ async function vistaArboles(sel) {
         document.getElementById('lista-ira').innerHTML = [...new Set(nodos.map(x => x.t))].sort().map(t => '<option value="' + esc(t) + '">').join('');
         const cx = () => dg.clientWidth / 2, cy = () => dg.clientHeight / 2;
         document.getElementById('ira').addEventListener('change', ev => {
+          const nodos = [...dg.querySelectorAll('g.node')].map(n => ({n, t: (n.textContent || '').replace(/†/g, '').trim()})).filter(x => x.t.length > 1);
           const q = norm(ev.target.value);
           const x = nodos.find(o => norm(o.t) === q) || nodos.find(o => norm(o.t).includes(q));
           if (!x) return;

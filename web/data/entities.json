@@ -6705,8 +6705,8 @@
    ],
    "arboles": [
     {
-     "id": "f-charlotte-y-heath",
-     "titulo": "Charlotte y Heath"
+     "id": "f-dago-osvald-y-dave",
+     "titulo": "Dago, Osvald y Dave"
     }
    ],
    "apariciones": [
@@ -6789,7 +6789,12 @@
     "p-dago",
     "p-dave"
    ],
-   "arboles": [],
+   "arboles": [
+    {
+     "id": "f-dago-osvald-y-dave",
+     "titulo": "Dago, Osvald y Dave"
+    }
+   ],
    "apariciones": [
     {
      "f": "Apuntes German",

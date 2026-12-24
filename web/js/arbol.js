@@ -31,7 +31,7 @@ function parse(texto) {
     let r;
     if ((r = l.match(/^subgraph (\w+)\["(.*)"\]$/))) { gen = {id: r[1], titulo: r[2], nodos: []}; m.gens.push(gen); continue; }
     if (l === 'end') { gen = null; continue; }
-    if ((r = l.match(/^(\w+)\[" "\]$/)) && /^A\d+$/.test(r[1])) continue;                      // anclas: se regeneran
+    if (/^\w+\[" "\]$/.test(l)) continue;                                                   // anclas (sin texto): se regeneran
     if ((r = l.match(/^(\w+)\(\("(.*)"\)\)$/))) { m.nodos[r[1]] = {id: r[1], tipo: r[2] === '⚭' ? 'u' : 'j', gen: gen && gen.id}; if (gen) gen.nodos.push(r[1]); continue; }
     if ((r = l.match(/^(\w+)\["(.*)"\]$/))) { const p = partirEtiqueta(r[2]); m.nodos[r[1]] = {id: r[1], tipo: 'p', gen: gen && gen.id, ...p, clase: ''}; if (gen) gen.nodos.push(r[1]); continue; }
     if ((r = l.match(/^(\w+) ~~~ (\w+)$/))) { links.push(null); if (!/^A\d+$/.test(r[2])) m.ordenAnclas.push(r[2]); continue; }
@@ -50,7 +50,7 @@ function parse(texto) {
       for (const id of r[1].split(',')) if (m.nodos[id]) m.nodos[id].clase = r[2];
       continue;
     }
-    if ((r = l.match(/^style (B\d+) (.*)$/))) { m.estiloGen = r[2]; continue; }
+    if ((r = l.match(/^style (\w+) (.*)$/))) { m.estiloGen = r[2]; continue; }
     if ((r = l.match(/^linkStyle ([\d,]+) (.*)$/))) { for (const i of r[1].split(',')) if (links[+i]) { links[+i].rojo = true; m.estiloRojo = r[2]; } continue; }
     throw new Error('Línea no reconocida: ' + l);
   }
@@ -62,8 +62,8 @@ function parse(texto) {
 
 /* ---------- dibujar (generar el Mermaid) ---------- */
 function emitir(m) {
-  const o = ['graph TD'];
-  for (const g of m.gens) {
+  const o = ['graph TD'], gens = m.gens.filter(g => g.nodos.length);   // una franja vacía se dibujaría como si fuera una persona
+  for (const g of gens) {
     o.push('    subgraph ' + g.id + '["' + g.titulo + '"]');
     for (const id of g.nodos) {
       const n = m.nodos[id];
@@ -71,12 +71,12 @@ function emitir(m) {
     }
     o.push('    end');
   }
-  const nA = 2 * m.gens.length + 1;
+  const nA = 2 * gens.length + 1;
   for (let i = 0; i < nA; i++) o.push('    A' + i + '[" "]');
   for (let i = 0; i < nA - 1; i++) o.push('    A' + i + ' ~~~ A' + (i + 1));
-  const gi = {}; m.gens.forEach((g, i) => g.nodos.forEach(id => { gi[id] = i; }));
+  const gi = {}; gens.forEach((g, i) => g.nodos.forEach(id => { gi[id] = i; }));
   const anclados = m.ordenAnclas.filter(id => m.nodos[id] && m.nodos[id].tipo === 'p' && id in gi), vistos = new Set(anclados);
-  for (const g of m.gens) for (const id of g.nodos) if (m.nodos[id].tipo === 'p' && !vistos.has(id)) anclados.push(id);
+  for (const g of gens) for (const id of g.nodos) if (m.nodos[id].tipo === 'p' && !vistos.has(id)) anclados.push(id);
   anclados.forEach(id => o.push('    A' + 2 * gi[id] + ' ~~~ ' + id));
   const base = (nA - 1) + anclados.length, rojos = [];
   m.aristas.forEach((a, i) => {
@@ -94,7 +94,7 @@ function emitir(m) {
   m.defs.extra.forEach(d => o.push(d));
   const orden = m.gens.flatMap(g => g.nodos).filter(id => m.nodos[id].tipo === 'p');
   for (const c of m.clasesExtra) { const l = orden.filter(id => m.nodos[id].clase === c); if (l.length) o.push('    class ' + l.join(',') + ' ' + c); }
-  m.gens.forEach(g => o.push('    style ' + g.id + ' ' + m.estiloGen));
+  gens.forEach(g => o.push('    style ' + g.id + ' ' + m.estiloGen));
   rojos.forEach(i => o.push('    linkStyle ' + i + ' ' + m.estiloRojo));
   return o.join('\n');
 }
@@ -121,6 +121,8 @@ function buscar(m, ref) {
   return n && n.tipo === 'p' ? n : null;                   // el nombre ya no coincide (p. ej. se renombró): vale el identificador
 }
 const ref = n => ({id: n.id, nombre: n.nombre});
+/* nombres comodín: dos «Progenitor desconocido» de dos árboles NO son la misma persona */
+const esGenerico = s => /desconocid/.test(norm(s));
 const categoria = et => { const t = norm(et); return /^hij/.test(t) ? 'hijo' : /^adopt/.test(t) ? 'adoptado' : /^tutor/.test(t) ? 'tutor' : /^bastard/.test(t) ? 'bastardo' : /^herman/.test(t) ? 'hermanos' : /^pareja|^casad/.test(t) ? 'pareja' : t; };
 const salientes = (m, id) => m.aristas.filter(a => a.de === id), entrantes = (m, id) => m.aristas.filter(a => a.a === id);
 const uniones = (m, id) => entrantes(m, 0 || '').length && [];       // (reservado)
@@ -237,7 +239,10 @@ function quitarVinculo(m, rel, a, b) {
 const estadoDe = v => !v ? 'no' : v.dudoso ? 'si?' : 'si';
 function aplicar(m0, ops) {
   const m = JSON.parse(JSON.stringify(m0)), caducadas = [], aplicadas = [];
-  const orden = {gen: 0, nuevo: 1, nodo: 2, vinculo: 3, quitar: 4};
+  /* las bajas van ANTES que las altas: así se puede quitar a alguien y volver a añadirlo con el mismo nombre */
+  const orden = {gen: 0, quitar: 1, nuevo: 2, nodo: 3, vinculo: 4};
+  const quitados = new Set(), alias = {};           // ids quitados a mano · alta repetida -> la persona que ya está
+  const de = r => alias[r.id] ? {id: alias[r.id], nombre: ''} : r;
   for (const op of ops.slice().sort((x, y) => orden[x.t] - orden[y.t])) {
     try {
       if (op.t === 'gen') {
@@ -246,11 +251,12 @@ function aplicar(m0, ops) {
         m.gensCambiadas = true; retitular(m); aplicadas.push(op);
       } else if (op.t === 'nuevo') {
         if (m.nodos[op.id]) { aplicadas.push(op); continue; }
-        const dup = personas(m).find(x => nombreBase(x) === norm(op.nombre));
-        if (dup) { caducadas.push({op, motivo: 'ya está en el árbol'}); continue; }
+        const dup = personas(m).find(x => nombreBase(x) === norm(op.nombre) && !esGenerico(x.nombre));
+        if (dup) { alias[op.id] = dup.id; aplicadas.push(op); continue; }   // ya está: sus vínculos van a esa persona
         m.nodos[op.id] = {id: op.id, tipo: 'p', nombre: op.nombre, muerte: op.muerte || '', clase: op.clase || ''};
         poner(m, op.id, op.gen); aplicadas.push(op);
       } else if (op.t === 'nodo') {
+        if (quitados.has(op.ref.id)) { aplicadas.push(op); continue; }
         const n = buscar(m, op.ref) || buscar(m, {id: op.ref.id, nombre: op.nombre});
         if (!n) { caducadas.push({op, motivo: 'la persona ya no está en el árbol'}); continue; }
         const act = {nombre: n.nombre, muerte: n.muerte, gen: n.gen, clase: n.clase || ''}, des = {nombre: op.nombre, muerte: op.muerte, gen: op.gen, clase: op.clase || ''};
@@ -262,10 +268,13 @@ function aplicar(m0, ops) {
         aplicadas.push(op);
       } else if (op.t === 'quitar') {
         const n = buscar(m, op.ref);
-        if (!n) { aplicadas.push(op); continue; }
-        quitarNodo(m, n.id); aplicadas.push(op);
+        quitados.add(op.ref.id); aplicadas.push(op);
+        if (!n || (/^N_/.test(n.id) && n.id !== op.ref.id)) continue;       // una baja nunca se lleva a alguien añadido después a mano
+        quitarNodo(m, n.id);
       } else if (op.t === 'vinculo') {
-        const a = buscar(m, op.a), b = buscar(m, op.b);
+        if (quitados.has(op.a.id) || quitados.has(op.b.id)) { aplicadas.push(op); continue; }   // vínculo con alguien que se quitó
+        const a = buscar(m, de(op.a)), b = buscar(m, de(op.b));
+        if (a && a === b) { aplicadas.push(op); continue; }
         if (!a || !b) { caducadas.push({op, motivo: 'falta una de las dos personas'}); continue; }
         const act = estadoDe(leerVinculo(m, op.rel, a.id, b.id)), des = op.sn === 'no' ? 'no' : op.dudoso ? 'si?' : 'si';
         if (act === des) { aplicadas.push(op); continue; }
@@ -282,6 +291,6 @@ function aplicar(m0, ops) {
   return {modelo: m, caducadas, aplicadas};
 }
 
-const Arbol = {parse, emitir, aplicar, retitular, norm, categoria, buscar, ref, personas, nombreBase, leerVinculo, padresDe, unionesDe, socios, hayPareja, estadoDe, partirEtiqueta, etiquetaDe, NOMBRES_GEN};
+const Arbol = {esGenerico, parse, emitir, aplicar, retitular, norm, categoria, buscar, ref, personas, nombreBase, leerVinculo, padresDe, unionesDe, socios, hayPareja, estadoDe, partirEtiqueta, etiquetaDe, NOMBRES_GEN};
 if (typeof module !== 'undefined' && module.exports) module.exports = Arbol; else raiz.Arbol = Arbol;
 })(typeof window !== 'undefined' ? window : globalThis);
