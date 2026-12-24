@@ -300,15 +300,6 @@
   {
    "id": "cd26",
    "n": "D26",
-   "dato": "Emparejamiento del retrato del Drive «Cordelia»",
-   "yo": "",
-   "amigo": "",
-   "detalle": "El archivo del Drive se llama «Cordelia» y se ha emparejado con «Cornelia» de los apuntes (?). Confirma si es el mismo personaje.",
-   "origen": "Drive vs apuntes"
-  },
-  {
-   "id": "cd27",
-   "n": "D27",
    "dato": "Emparejamiento del retrato del Drive «Serinoa TS»",
    "yo": "",
    "amigo": "",
@@ -316,8 +307,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd28",
-   "n": "D28",
+   "id": "cd27",
+   "n": "D27",
    "dato": "Emparejamiento del retrato del Drive «Randal»",
    "yo": "",
    "amigo": "",
@@ -325,8 +316,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd29",
-   "n": "D29",
+   "id": "cd28",
+   "n": "D28",
    "dato": "Emparejamiento del retrato del Drive «Manuel»",
    "yo": "",
    "amigo": "",
@@ -334,8 +325,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd30",
-   "n": "D30",
+   "id": "cd29",
+   "n": "D29",
    "dato": "Emparejamiento del retrato del Drive «Flora»",
    "yo": "",
    "amigo": "",
@@ -343,8 +334,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd31",
-   "n": "D31",
+   "id": "cd30",
+   "n": "D30",
    "dato": "Emparejamiento del retrato del Drive «Brigitte»",
    "yo": "",
    "amigo": "",
@@ -352,8 +343,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd32",
-   "n": "D32",
+   "id": "cd31",
+   "n": "D31",
    "dato": "Emparejamiento del retrato del Drive «Olberic»",
    "yo": "",
    "amigo": "",
@@ -361,8 +352,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd33",
-   "n": "D33",
+   "id": "cd32",
+   "n": "D32",
    "dato": "Emparejamiento del retrato del Drive «Gangrel»",
    "yo": "",
    "amigo": "",
@@ -370,8 +361,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd34",
-   "n": "D34",
+   "id": "cd33",
+   "n": "D33",
    "dato": "Emparejamiento del retrato del Drive «Fernand»",
    "yo": "",
    "amigo": "",
@@ -379,8 +370,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd35",
-   "n": "D35",
+   "id": "cd34",
+   "n": "D34",
    "dato": "Emparejamiento del retrato del Drive «rodolph»",
    "yo": "",
    "amigo": "",
@@ -388,8 +379,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd36",
-   "n": "D36",
+   "id": "cd35",
+   "n": "D35",
    "dato": "Emparejamiento del retrato del Drive «Azura»",
    "yo": "",
    "amigo": "",
@@ -397,8 +388,8 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd37",
-   "n": "D37",
+   "id": "cd36",
+   "n": "D36",
    "dato": "Emparejamiento del retrato del Drive «Chrom»",
    "yo": "",
    "amigo": "",
@@ -406,12 +397,21 @@
    "origen": "Drive vs apuntes"
   },
   {
-   "id": "cd38",
-   "n": "D38",
+   "id": "cd37",
+   "n": "D37",
    "dato": "Emparejamiento del retrato del Drive «Lissa»",
    "yo": "",
    "amigo": "",
    "detalle": "El archivo del Drive se llama «Lissa» y se ha emparejado con «Lisa» de los apuntes (?). Confirma si es el mismo personaje.",
+   "origen": "Drive vs apuntes"
+  },
+  {
+   "id": "cd38",
+   "n": "D38",
+   "dato": "Emparejamiento del retrato del Drive «Cordelia»",
+   "yo": "",
+   "amigo": "",
+   "detalle": "El archivo del Drive se llama «Cordelia» y se ha emparejado con «Cornelia» de los apuntes (?). Confirma si es el mismo personaje.",
    "origen": "Drive vs apuntes"
   }
  ],

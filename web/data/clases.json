@@ -297,6 +297,10 @@
    "clase": "Erudito, Mago, Maestro",
    "duda": false
   },
+  "p-darius": {
+   "clase": "Guerrero, Ladrón",
+   "duda": false
+  },
   "p-darunia": {
    "clase": "Guerrero, Herrero, Tanque, Cocinero",
    "duda": false
@@ -449,6 +453,10 @@
    "clase": "Clérigo, Estratega",
    "duda": false
   },
+  "p-franei": {
+   "clase": "Estratega, Comandante de guerra",
+   "duda": false
+  },
   "p-frederica": {
    "clase": "Maga, Estratega, Erudita",
    "duda": false
@@ -591,6 +599,10 @@
   },
   "p-hubert": {
    "clase": "Mago, Estratega, Support negativo",
+   "duda": false
+  },
+  "p-hughette": {
+   "clase": "Arquera, Unidad aérea",
    "duda": false
   },
   "p-ignatz": {
@@ -1113,6 +1125,14 @@
    "clase": "Guerrero, Totem electricidad",
    "duda": false
   },
+  "p-saphir": {
+   "clase": "Maestra, Erudita, Guerrera",
+   "duda": false
+  },
+  "p-sarisa": {
+   "clase": "Ladrona, Estratega",
+   "duda": false
+  },
   "p-saymon": {
    "clase": "Estratega, Tanque",
    "duda": false
@@ -1285,6 +1305,10 @@
    "clase": "Guerrero, Timonel",
    "duda": false
   },
+  "p-viola": {
+   "clase": "Ladrona, Boticaria, Bailarina",
+   "duda": false
+  },
   "p-virion": {
    "clase": "Mercader, Arquero",
    "duda": false
@@ -1364,6 +1388,10 @@
   "p-zainab": {
    "clase": "Guerrera, Pícara",
    "duda": true
+  },
+  "p-zarcone": {
+   "clase": "Guerrero, Artillero",
+   "duda": false
   },
   "p-zeke": {
    "clase": "Guerrero",

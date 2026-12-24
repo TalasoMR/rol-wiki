@@ -341,6 +341,22 @@
     "Tauro",
     "Dorothea"
    ]
+  },
+  {
+   "nombre": "Rocaudaz",
+   "alias": [],
+   "fuente": "Apuntes Tala y German",
+   "resumen": "Ciudad de Plegia con una taberna grande, otra pequeña y una mansión muy grande y fortificada. También hay una chabola que fue de un boticario.",
+   "datos": {},
+   "relacionados": [
+    "Plegia",
+    "Viola",
+    "Bjor",
+    "Morffin",
+    "Zarcone",
+    "Sarisa",
+    "Dorothea"
+   ]
   }
  ],
  "objetos": [
@@ -911,6 +927,26 @@
     "Melia",
     "Azanza"
    ]
+  },
+  {
+   "nombre": "El asalto a la mansión de Rocaudaz",
+   "alias": [],
+   "fecha": "",
+   "arco": "c3-despues",
+   "arco_orden": 5,
+   "fuente": "Apuntes Tala",
+   "resumen": "Talaso, Revali y Dorothea intentan entrar en la mansión. Dorothea (?) lo consigue, Sarisa la descubre y ella recuerda que ya la robó con Darius. Sarisa le encarga recuperar las dos gemas y devolverlas.",
+   "datos": {},
+   "relacionados": [
+    "Dorothea",
+    "Talaso",
+    "Revali",
+    "Sarisa",
+    "Darius",
+    "Zarcone",
+    "Devin",
+    "Rocaudaz"
+   ]
   }
  ],
  "dioses": [
@@ -1040,7 +1076,7 @@
   {
    "id": "talaso",
    "nombre": "Talaso",
-   "resumen": "Uno de los cuatro protagonistas, capitán de los Revolucionarios de las Sombras. Portador de un fragmento heredado, lucha con dos katanas. Estudia en las Águilas Negras, se alía con Adrestia, despierta su fragmento al escapar de su ejecución en Galópolis y busca el Elíseo, como quiso su padre. En los Juegos de Zenobia atraviesa el laberinto del minotauro y suma a Zenobia a su tripulación. Después despide por un tiempo a Adenine y manda a Zenobia a matar a Judal. Más tarde va con los suyos al Rancho Lon Lon."
+   "resumen": "Uno de los cuatro protagonistas, capitán de los Revolucionarios de las Sombras. Portador de un fragmento heredado, lucha con dos katanas. Estudia en las Águilas Negras, se alía con Adrestia, despierta su fragmento al escapar de su ejecución en Galópolis y busca el Elíseo, como quiso su padre. En los Juegos de Zenobia atraviesa el laberinto del minotauro y suma a Zenobia a su tripulación. Después despide por un tiempo a Adenine y manda a Zenobia a matar a Judal. Más tarde va con los suyos al Rancho Lon Lon. En Rocaudaz apoya a Dorothea en el asalto a la mansión."
   },
   {
    "id": "dago",
@@ -1074,7 +1110,7 @@
     "Piratas de la Sonrisa Dorada"
    ],
    "fuente": "Apuntes German",
-   "resumen": "La Sonrisa Dorada, una de las cuatro tripulaciones protagonistas, fundada por Dago. Se forma con Alibaba, Servando y Tressa y crece con Ringabel y Dave; vive del mercado y los espectáculos además del combate. Tras la muerte de Dago, Alibaba toma la capitanía. En la capital de Éntida, Alibaba se cuela en el palacio."
+   "resumen": "La Sonrisa Dorada, una de las cuatro tripulaciones protagonistas, fundada por Dago. Se forma con Alibaba, Servando y Tressa y crece con Ringabel y Dave; vive del mercado y los espectáculos además del combate. Tras la muerte de Dago, Alibaba toma la capitanía. En la capital de Éntida, Alibaba se cuela en el palacio. Más tarde llegan a la capital de Glaucoburgo."
   },
   {
    "nombre": "Tripulación de Dasu",
@@ -1091,6 +1127,24 @@
    ],
    "fuente": "Apuntes German",
    "resumen": "La Tripulación del Sol, una de las cuatro tripulaciones protagonistas, capitaneada por Jassy. Con ella van Linfan, Juniper, Drake y Pandreo, y rescata a sus aliados en los momentos más difíciles. Tras los Juegos de Zenobia quedan Linfan, Juniper y Drake."
+  }
+ ],
+ "organizaciones": [
+  {
+   "nombre": "Rossé",
+   "alias": [
+    "Rosé"
+   ],
+   "fuente": "Apuntes Tala y German",
+   "resumen": "Los apuntes los describen como una raza con poderes propios, como un pacto de brujo sin haberlo hecho. Los primeros Rossé fundaron la Secta Oscura y Belladona es una Rossé primigenia. La Iglesia de Seiros los apoya y vela por ellos, y Leicester es el único país que los acoge, en secreto. Han sido perseguidos de forma injustificada y, tras la muerte de Dago, ya no se los mata, sino que se los esclaviza. Una hija del hermano de Vetustel era su diosa.",
+   "datos": {},
+   "relacionados": [
+    "Belladona",
+    "Secta Oscura",
+    "Iglesia de Seiros",
+    "Leicester",
+    "Vetustel"
+   ]
   }
  ]
 }

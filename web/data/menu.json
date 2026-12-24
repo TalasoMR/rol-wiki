@@ -1036,6 +1036,12 @@
       "tipo": "grupo",
       "hijos": [
        {
+        "id": "p-darius",
+        "nombre": "Darius",
+        "tipo": "persona",
+        "retrato": "img/p-darius.webp"
+       },
+       {
         "id": "p-tithi",
         "nombre": "Tithi",
         "tipo": "persona",
@@ -1203,10 +1209,10 @@
         "retrato": "img/p-benedict.webp"
        },
        {
-        "id": "p-cornelia",
-        "nombre": "Cornelia",
+        "id": "p-cornelia-de-glaucoburgo",
+        "nombre": "Cornelia de Glaucoburgo",
         "tipo": "persona",
-        "retrato": "img/p-cornelia.webp"
+        "retrato": "img/p-cornelia-de-glaucoburgo.webp"
        },
        {
         "id": "p-dave",
@@ -1221,10 +1227,28 @@
         "retrato": "img/p-erador.webp"
        },
        {
+        "id": "p-franei",
+        "nombre": "Franei",
+        "tipo": "persona",
+        "retrato": "img/p-franei.webp"
+       },
+       {
+        "id": "p-hughette",
+        "nombre": "Hughette",
+        "tipo": "persona",
+        "retrato": "img/p-hughette.webp"
+       },
+       {
         "id": "p-regna",
         "nombre": "Regna",
         "tipo": "persona",
         "retrato": "img/p-regna.webp"
+       },
+       {
+        "id": "p-saphir",
+        "nombre": "Saphir",
+        "tipo": "persona",
+        "retrato": "img/p-saphir.webp"
        },
        {
         "id": "p-saymon",
@@ -2064,6 +2088,12 @@
       "tipo": "grupo",
       "hijos": [
        {
+        "id": "p-bjor",
+        "nombre": "Bjor",
+        "tipo": "persona",
+        "retrato": "img/p-bjor.webp"
+       },
+       {
         "id": "p-morffin",
         "nombre": "Morffin",
         "tipo": "persona",
@@ -2074,6 +2104,24 @@
         "nombre": "Richard",
         "tipo": "persona",
         "retrato": "img/p-richard.webp"
+       },
+       {
+        "id": "p-sarisa",
+        "nombre": "Sarisa",
+        "tipo": "persona",
+        "retrato": "img/p-sarisa.webp"
+       },
+       {
+        "id": "p-viola",
+        "nombre": "Viola",
+        "tipo": "persona",
+        "retrato": "img/p-viola.webp"
+       },
+       {
+        "id": "p-zarcone",
+        "nombre": "Zarcone",
+        "tipo": "persona",
+        "retrato": "img/p-zarcone.webp"
        }
       ]
      }
@@ -2412,6 +2460,12 @@
         "retrato": "img/p-io.webp"
        },
        {
+        "id": "p-saphir",
+        "nombre": "Saphir",
+        "tipo": "persona",
+        "retrato": "img/p-saphir.webp"
+       },
+       {
         "id": "p-virion",
         "nombre": "Virion",
         "tipo": "persona",
@@ -2694,6 +2748,12 @@
       "nombre": "Richard",
       "tipo": "persona",
       "retrato": "img/p-richard.webp"
+     },
+     {
+      "id": "p-sarisa",
+      "nombre": "Sarisa",
+      "tipo": "persona",
+      "retrato": "img/p-sarisa.webp"
      },
      {
       "id": "p-sojiro",
@@ -3118,6 +3178,12 @@
       "nombre": "Pandreo",
       "tipo": "persona",
       "retrato": "img/p-pandreo.webp"
+     },
+     {
+      "id": "p-saphir",
+      "nombre": "Saphir",
+      "tipo": "persona",
+      "retrato": "img/p-saphir.webp"
      },
      {
       "id": "p-sinbad",
@@ -4395,6 +4461,12 @@
       "retrato": "img/p-leda.webp"
      }
     ]
+   },
+   {
+    "id": "g-rosse",
+    "nombre": "Rossé",
+    "tipo": "grupo",
+    "hijos": []
    },
    {
     "id": "g-secta-oscura",

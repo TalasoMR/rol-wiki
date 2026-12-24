@@ -19,7 +19,7 @@
      "subgrupo_id": null
     }
    ],
-   "resumen": "Uno de los cuatro protagonistas, capitán de los Revolucionarios de las Sombras. Portador de un fragmento heredado, lucha con dos katanas. Estudia en las Águilas Negras, se alía con Adrestia, despierta su fragmento al escapar de su ejecución en Galópolis y busca el Elíseo, como quiso su padre. En los Juegos de Zenobia atraviesa el laberinto del minotauro y suma a Zenobia a su tripulación. Después despide por un tiempo a Adenine y manda a Zenobia a matar a Judal. Más tarde va con los suyos al Rancho Lon Lon.",
+   "resumen": "Uno de los cuatro protagonistas, capitán de los Revolucionarios de las Sombras. Portador de un fragmento heredado, lucha con dos katanas. Estudia en las Águilas Negras, se alía con Adrestia, despierta su fragmento al escapar de su ejecución en Galópolis y busca el Elíseo, como quiso su padre. En los Juegos de Zenobia atraviesa el laberinto del minotauro y suma a Zenobia a su tripulación. Después despide por un tiempo a Adenine y manda a Zenobia a matar a Judal. Más tarde va con los suyos al Rancho Lon Lon. En Rocaudaz apoya a Dorothea en el asalto a la mansión.",
    "datos": {
     "Raza/clase": "Espadachín de dos katanas (Apuntes Tala); portador de fragmento (velocidad (?), Apuntes German)",
     "Rol": "Capitán de los Revolucionarios de las Sombras; protagonista",
@@ -265,7 +265,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 8Talaso se situa en Entida, entrena magia gracias a Adenine a Tala. Vuelve a entrenar y le sale mal. Deciden por irse a Glaucoburgo, Heliodor. Contiene minas potentes, es un minipais dentro de un país. Decide ir, dentro de Glaucoburgo, Territorio Wolfort. Se escuchan rumores de una boda en el castillo. Hay un puerto. …"
+     "t": "- 9Talaso se situa en Entida, entrena magia gracias a Adenine a Tala. Vuelve a entrenar y le sale mal. Deciden por irse a Glaucoburgo, Heliodor. Contiene minas potentes, es un minipais dentro de un país. Decide ir, dentro de Glaucoburgo, Territorio Wolfort. Se escuchan rumores de una boda en el castillo. Hay un puerto. …"
     },
     {
      "f": "Apuntes Tala",
@@ -273,9 +273,9 @@
      "t": "- Talaso: 500k. Fragmento Revelado - Lirio: 150k - Donnel 50k junto a mensaje de traidor de la marina - Dago: 700k - Zeke: 200k. Ha revelado que es el fragmento de la electricidad. - Kora: 100k - Newt: 60k - Jin: 8B - Mahlos: 7B - Dagas: 9B - Tytos: 1.6M - Noctis: …"
     }
    ],
-   "n_apariciones": 44,
+   "n_apariciones": 48,
    "primera": 2,
-   "ultima": 216
+   "ultima": 263
   },
   "p-zelkov": {
    "id": "p-zelkov",
@@ -767,7 +767,7 @@
     "Rol": "Tripulación",
     "Relaciones": "Madre de los mellizos Shez y Sindria; padre: Talaso o Lorenz (Apuntes German)",
     "Primera aparición": "Apuntes Tala",
-    "Datos clave": "6 vida; Baile, Trueno, Sobrecarga eléctrica (fuente antigua). Iguala a Talaso en habilidades mágicas tras la lectura (Apuntes Tala). Quiere un noble que la mantenga; teme morir pobre. Cap 1: Rocaudaz, Plegia (pasado). Con Tauro va a despertar a Dampé y lo consigue (Apuntes German)"
+    "Datos clave": "6 vida; Baile, Trueno, Sobrecarga eléctrica (fuente antigua). Iguala a Talaso en habilidades mágicas tras la lectura (Apuntes Tala). Quiere un noble que la mantenga; teme morir pobre. Cap 1: Rocaudaz, Plegia (pasado). Con Tauro va a despertar a Dampé y lo consigue (Apuntes German). Ex pareja: Darius, que la traicionó y la tiró por un acantilado (Apuntes Tala). Cap 1 (Rocaudaz): aprende un movimiento de baile que le da una habilidad nueva; Sarisa le encarga recuperar dos gemas y devolverlas a la mansión (Apuntes Tala)"
    },
    "secciones_apuntes": [
     "Tripulación de Talaso — Revolucionarios de las Sombras",
@@ -784,6 +784,8 @@
     "p-shindria",
     "p-lorenz",
     "p-dampe",
+    "p-darius",
+    "p-sarisa",
     "g-plegia",
     "g-plegia-rocaudaz"
    ],
@@ -832,7 +834,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… que al parecer puede ser muy bueno. Les recibe Virion, más tarde van a Regna Ferox capital. Allí encuentran a Io y les manda a Tauro y Dorothea buscar y despertar a su padre. Dorothea lo consigue y vuelven al rancho."
+     "t": "… que al parecer puede ser muy bueno. Les recibe Virion, más tarde van a Regna Ferox capital. Allí encuentran a Io y les manda a Tauro y Dorothea buscar y despertar a su padre, Dampé. Dorothea lo consigue y vuelven al rancho. Seguidamente se van a Rocaudaz, Plegia. Entran a una gran taberna, allí encuentran a Viola, una bailarina que baila regular, tambien a Bjor, el jefe de la taberna. Dirigen a la …"
     },
     {
      "f": "Apuntes Tala",
@@ -857,6 +859,11 @@
     {
      "f": "Apuntes Tala",
      "sec": "ACCIONES",
+     "t": "… 4. Octagonia 5. Lectura Cocina y Magia Trueno 6. Lectura Cazador 7. Charla General 8. Ylisse, Regna Ferox, Rancho Lon Lon 9. CAP 1 Dorothea"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "ACCIONES",
      "t": "… aunque se vaya a quedar y pierde mucho respeto A Adenine tampoco le gusta nada Zelkov es neutro, Tauro es team love, Donnel también, Dorothea no la conoce como para decir si le parece bien o no Hay que ganarse el respeto de Zenobia"
     },
     {
@@ -873,11 +880,46 @@
      "f": "Apuntes Tala",
      "sec": "RANCHO LON LON",
      "t": "… de la fortaleza y que seguramente se haya quedado dormido. Nos da un huevo que, al romperlo, sale una gallina que lo despertará Entro con Dorothea , consigo sortear a los guardias y llego a donde está Dampé, el cual, efectivamente, estaba dormido Rompo el huevo, sale la gallina, se despierta, entrega la lecha y salimos"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 DOROTHEA",
+     "t": "Llegamos a Rocaudaz Talaso, Dorothea y Revali"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 DOROTHEA",
+     "t": "Dorothea baila, hablamos con Bjor y al enterarse de que tiene novio, la critica y los echa de la taberna"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 DOROTHEA",
+     "t": "Dorothea se lo tanquea, Talaso va un poco perjudicado y Revali va perfecto y es el mejor cóctel que ha probado en su vida y es de las primeras veces que prueba el alcohol"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 DOROTHEA",
+     "t": "Morffin nos dice que tenemos que probar con el asalto a la mansión y cuando dice eso, Dorothea recuerda una imagen pasada en la que estaba huyendo junto a otro hombre, Darius."
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 DOROTHEA",
+     "t": "Convencí a Devin con Dorothea de entrar con el pero salió mal"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 DOROTHEA",
+     "t": "Intento también entrar con Dorothea colándome entre los mercaderes, me pillan pero empiezo a llorar y me dejan entrar"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 DOROTHEA",
+     "t": "Dorothea recuerda todo. Consiguió robar la mansión antes de estar tan fortificada con su ex pareja, Darius . Cuando consiguen escapar, Darius la traicionó y la tiró por un acantilado. Sobrevivió de milagro."
     }
    ],
-   "n_apariciones": 16,
+   "n_apariciones": 24,
    "primera": 51,
-   "ultima": 234
+   "ultima": 261
   },
   "p-donnel": {
    "id": "p-donnel",
@@ -1122,7 +1164,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 8Talaso se situa en Entida, entrena magia gracias a Adenine a Tala. Vuelve a entrenar y le sale mal. Deciden por irse a Glaucoburgo, Heliodor. Contiene minas potentes, es un minipais dentro de un país. Decide ir, dentro de Glaucoburgo, Territorio Wolfort. Se escuchan rumores de una boda en el castillo. Hay un puerto. …"
+     "t": "- 9Talaso se situa en Entida, entrena magia gracias a Adenine a Tala. Vuelve a entrenar y le sale mal. Deciden por irse a Glaucoburgo, Heliodor. Contiene minas potentes, es un minipais dentro de un país. Decide ir, dentro de Glaucoburgo, Territorio Wolfort. Se escuchan rumores de una boda en el castillo. Hay un puerto. …"
     },
     {
      "f": "Apuntes Tala",
@@ -1301,7 +1343,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… un caballo que al parecer puede ser muy bueno. Les recibe Virion, más tarde van a Regna Ferox capital. Allí encuentran a Io y les manda a Tauro y Dorothea buscar y despertar a su padre. Dorothea lo consigue y vuelven al rancho."
+     "t": "… un caballo que al parecer puede ser muy bueno. Les recibe Virion, más tarde van a Regna Ferox capital. Allí encuentran a Io y les manda a Tauro y Dorothea buscar y despertar a su padre, Dampé. Dorothea lo consigue y vuelven al rancho. Seguidamente se van a Rocaudaz, Plegia. Entran a una gran taberna, allí encuentran a Viola, una bailarina que baila regular, tambien a Bjor, el jefe de la taberna. …"
     },
     {
      "f": "Apuntes Tala",
@@ -1447,11 +1489,36 @@
      "f": "Apuntes Tala",
      "sec": "CHARLA GENERAL",
      "t": "Revali quiere matar a Zenobia y casi que todos estamos a favor."
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 DOROTHEA",
+     "t": "Llegamos a Rocaudaz Talaso, Dorothea y Revali"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 DOROTHEA",
+     "t": "Vamos a la barra a hablar con Morffin, llama pájaro a Revali y este se ofende"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 DOROTHEA",
+     "t": "Dorothea se lo tanquea, Talaso va un poco perjudicado y Revali va perfecto y es el mejor cóctel que ha probado en su vida y es de las primeras veces que prueba el alcohol"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 DOROTHEA",
+     "t": "Revali se intenta colar haciéndose pasar por mercader y no lo consigue"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 DOROTHEA",
+     "t": "Hablando con Talaso y Revali , recuerda un movimiento de baile que le da una nueva habilidad."
     }
    ],
-   "n_apariciones": 10,
+   "n_apariciones": 15,
    "primera": 115,
-   "ultima": 225
+   "ultima": 263
   },
   "p-zenobia": {
    "id": "p-zenobia",
@@ -2708,6 +2775,7 @@
     "p-cloe",
     "p-hamil",
     "p-riki",
+    "g-rosse",
     "o-fragmentos"
    ],
    "arboles": [
@@ -2755,7 +2823,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "CAP 2",
-     "t": "Los primeros Rosé crearon la Secta Oscura. Belladona es una Rosé primigenia Cloe (Madre) es hermana de Bella Donna Los Rosé es como si tuvieran un pacto de brujo pero sin haberlo hecho Belladona antes era normal"
+     "t": "Los primeros rossé ssé crearon la Secta Oscura. Belladona es una rossé ssé primigenia Cloe (Madre) es hermana de Bella Donna Los rossé sé es como si tuvieran un pacto de brujo pero sin haberlo hecho Belladona antes era normal"
     },
     {
      "f": "Apuntes Tala",
@@ -2834,7 +2902,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "CAP 2",
-     "t": "Los primeros Rosé crearon la Secta Oscura. Belladona es una Rosé primigenia Cloe (Madre) es hermana de Bella Donna Los Rosé es como si tuvieran un pacto de brujo pero sin haberlo hecho Belladona antes era normal"
+     "t": "Los primeros rossé ssé crearon la Secta Oscura. Belladona es una rossé ssé primigenia Cloe (Madre) es hermana de Bella Donna Los rossé sé es como si tuvieran un pacto de brujo pero sin haberlo hecho Belladona antes era normal"
     }
    ],
    "n_apariciones": 3,
@@ -6191,7 +6259,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 7La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio …"
+     "t": "- 8La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio …"
     }
    ],
    "n_apariciones": 46,
@@ -6625,12 +6693,12 @@
     {
      "f": "Apuntes Tala",
      "sec": "CAP 2",
-     "t": "Garreg March les manda una carta a la tripulación de Dago. La Iglesia de Seiros apoya a los Rosé. Diario del futuro de Ringabel: Después del año de formación, la catástrofe del lugar es un hito/sentencia para la historia del mundo"
+     "t": "Garreg March les manda una carta a la tripulación de Dago. La Iglesia de Seiros apoya a los rossé Diario del futuro de Ringabel: Después del año de formación, la catástrofe del lugar es un hito/sentencia para la historia del mundo"
     },
     {
      "f": "Apuntes Tala",
      "sec": "CIERVOS DORADOS",
-     "t": "… Antes su familia era noble - Lysithea. - Marianne. Le gustan los caballos - Hilda. Rose - Leonie. Guerrera - Dago - Elion - Juniper - Ringabel"
+     "t": "… Antes su familia era noble - Lysithea. - Marianne. Le gustan los caballos - Hilda. rossé - Leonie. Guerrera - Dago - Elion - Juniper - Ringabel"
     },
     {
      "f": "Apuntes Tala",
@@ -7360,7 +7428,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "CIERVOS DORADOS",
-     "t": "- Manuela (Maestra curaciones/support positivo) - Claude. - Lorenz. Hijo de la alianza de Leicester - Raphael. De familia de mercaderes. Buena gente - Ignatz. Mejor amigo de Raphael. Antes su familia era noble - Lysithea. - Marianne. Le gustan los caballos - Hilda. Rose - Leonie. Guerrera - Dago - Elion - Juniper - Ringabel"
+     "t": "- Manuela (Maestra curaciones/support positivo) - Claude. - Lorenz. Hijo de la alianza de Leicester - Raphael. De familia de mercaderes. Buena gente - Ignatz. Mejor amigo de Raphael. Antes su familia era noble - Lysithea. - Marianne. Le gustan los caballos - Hilda. rossé - Leonie. Guerrera - Dago - Elion - Juniper - Ringabel"
     }
    ],
    "n_apariciones": 8,
@@ -7506,7 +7574,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "CIERVOS DORADOS",
-     "t": "… de Leicester - Raphael. De familia de mercaderes. Buena gente - Ignatz. Mejor amigo de Raphael. Antes su familia era noble - Lysithea. - Marianne. Le gustan los caballos - Hilda. Rose - Leonie. Guerrera - Dago - Elion - Juniper - Ringabel"
+     "t": "… de Leicester - Raphael. De familia de mercaderes. Buena gente - Ignatz. Mejor amigo de Raphael. Antes su familia era noble - Lysithea. - Marianne. Le gustan los caballos - Hilda. rossé - Leonie. Guerrera - Dago - Elion - Juniper - Ringabel"
     }
    ],
    "n_apariciones": 7,
@@ -7580,7 +7648,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "CIERVOS DORADOS",
-     "t": "… de mercaderes. Buena gente - Ignatz. Mejor amigo de Raphael. Antes su familia era noble - Lysithea. - Marianne. Le gustan los caballos - Hilda. Rose - Leonie. Guerrera - Dago - Elion - Juniper - Ringabel"
+     "t": "… de mercaderes. Buena gente - Ignatz. Mejor amigo de Raphael. Antes su familia era noble - Lysithea. - Marianne. Le gustan los caballos - Hilda. rossé - Leonie. Guerrera - Dago - Elion - Juniper - Ringabel"
     }
    ],
    "n_apariciones": 4,
@@ -7670,7 +7738,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "CIERVOS DORADOS",
-     "t": "… de la alianza de Leicester - Raphael. De familia de mercaderes. Buena gente - Ignatz. Mejor amigo de Raphael. Antes su familia era noble - Lysithea. - Marianne. Le gustan los caballos - Hilda. Rose - Leonie. Guerrera - Dago - Elion - Juniper - Ringabel"
+     "t": "… de la alianza de Leicester - Raphael. De familia de mercaderes. Buena gente - Ignatz. Mejor amigo de Raphael. Antes su familia era noble - Lysithea. - Marianne. Le gustan los caballos - Hilda. rossé - Leonie. Guerrera - Dago - Elion - Juniper - Ringabel"
     },
     {
      "f": "Apuntes Tala",
@@ -8111,7 +8179,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "CIERVOS DORADOS",
-     "t": "… de Raphael. Antes su familia era noble - Lysithea. - Marianne. Le gustan los caballos - Hilda. Rose - Leonie. Guerrera - Dago - Elion - Juniper - Ringabel"
+     "t": "… de Raphael. Antes su familia era noble - Lysithea. - Marianne. Le gustan los caballos - Hilda. rossé - Leonie. Guerrera - Dago - Elion - Juniper - Ringabel"
     },
     {
      "f": "Apuntes Tala",
@@ -10573,7 +10641,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "CIERVOS DORADOS",
-     "t": "- Manuela (Maestra curaciones/support positivo) - Claude. - Lorenz. Hijo de la alianza de Leicester - Raphael. De familia de mercaderes. Buena gente - Ignatz. Mejor amigo de Raphael. Antes su familia era noble - Lysithea. - Marianne. Le gustan los caballos - Hilda. Rose - Leonie. Guerrera - Dago - Elion - Juniper …"
+     "t": "- Manuela (Maestra curaciones/support positivo) - Claude. - Lorenz. Hijo de la alianza de Leicester - Raphael. De familia de mercaderes. Buena gente - Ignatz. Mejor amigo de Raphael. Antes su familia era noble - Lysithea. - Marianne. Le gustan los caballos - Hilda. rossé - Leonie. Guerrera - Dago - Elion - Juniper …"
     }
    ],
    "n_apariciones": 7,
@@ -10648,7 +10716,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "CIERVOS DORADOS",
-     "t": "- Manuela (Maestra curaciones/support positivo) - Claude. - Lorenz. Hijo de la alianza de Leicester - Raphael. De familia de mercaderes. Buena gente - Ignatz. Mejor amigo de Raphael. Antes su familia era noble - Lysithea. - Marianne. Le gustan los caballos - Hilda. Rose - Leonie. Guerrera - Dago - Elion - Juniper - Ringabel"
+     "t": "- Manuela (Maestra curaciones/support positivo) - Claude. - Lorenz. Hijo de la alianza de Leicester - Raphael. De familia de mercaderes. Buena gente - Ignatz. Mejor amigo de Raphael. Antes su familia era noble - Lysithea. - Marianne. Le gustan los caballos - Hilda. rossé - Leonie. Guerrera - Dago - Elion - Juniper - Ringabel"
     }
    ],
    "n_apariciones": 6,
@@ -10712,7 +10780,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "CIERVOS DORADOS",
-     "t": "… curaciones/support positivo) - Claude. - Lorenz. Hijo de la alianza de Leicester - Raphael. De familia de mercaderes. Buena gente - Ignatz. Mejor amigo de Raphael. Antes su familia era noble - Lysithea. - Marianne. Le gustan los caballos - Hilda. Rose - Leonie. Guerrera - Dago - Elion - Juniper - Ringabel"
+     "t": "… curaciones/support positivo) - Claude. - Lorenz. Hijo de la alianza de Leicester - Raphael. De familia de mercaderes. Buena gente - Ignatz. Mejor amigo de Raphael. Antes su familia era noble - Lysithea. - Marianne. Le gustan los caballos - Hilda. rossé - Leonie. Guerrera - Dago - Elion - Juniper - Ringabel"
     }
    ],
    "n_apariciones": 5,
@@ -10753,7 +10821,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "CIERVOS DORADOS",
-     "t": "… Buena gente - Ignatz. Mejor amigo de Raphael. Antes su familia era noble - Lysithea. - Marianne. Le gustan los caballos - Hilda. Rose - Leonie. Guerrera - Dago - Elion - Juniper - Ringabel"
+     "t": "… Buena gente - Ignatz. Mejor amigo de Raphael. Antes su familia era noble - Lysithea. - Marianne. Le gustan los caballos - Hilda. rossé - Leonie. Guerrera - Dago - Elion - Juniper - Ringabel"
     }
    ],
    "n_apariciones": 2,
@@ -10816,7 +10884,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "CIERVOS DORADOS",
-     "t": "… amigo de Raphael. Antes su familia era noble - Lysithea. - Marianne. Le gustan los caballos - Hilda. Rose - Leonie. Guerrera - Dago - Elion - Juniper - Ringabel"
+     "t": "… amigo de Raphael. Antes su familia era noble - Lysithea. - Marianne. Le gustan los caballos - Hilda. rossé - Leonie. Guerrera - Dago - Elion - Juniper - Ringabel"
     }
    ],
    "n_apariciones": 6,
@@ -11346,13 +11414,6 @@
     },
     {
      "categoria": "Reinos",
-     "grupo": "Heliodor",
-     "subgrupo": "Glaucoburgo",
-     "grupo_id": "g-heliodor",
-     "subgrupo_id": "g-heliodor-glaucoburgo"
-    },
-    {
-     "categoria": "Reinos",
      "grupo": "Éntida",
      "subgrupo": "Alcamoth",
      "grupo_id": "g-entida",
@@ -11370,7 +11431,8 @@
    "duda_drive": "Cordelia",
    "datos_compartidos": false,
    "relacionados": [
-    "p-rufus"
+    "p-rufus",
+    "g-rosse"
    ],
    "arboles": [
     {
@@ -11393,11 +11455,16 @@
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
      "t": "… con la antigua clase de los Leones Azules. Se dirigen a la guerra. Al vencer a las tropas más bajas suyas, nos encontramos a Rufus y Cornelia finalmente. Y los vencen sin problemas. Cornelia ha desaparecido. El hijo de Rufus es Gustadolph, próximo heredero. Como recompensa me dan 20 tanques. Como siguiente destino se dirigen a Derdriu, cap al de Leicester, allí ven a Raphael, ven gente …"
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… la Sonrisa Dorada se dirige a la capital de Glaucoburgo, allí ve al rey Regna y a su hijo Franei, una vigilante Hughette, y a una chica, Cornelia. Resulta que esta chica es la princesa de Glaucoburgo, Saphir la estaba entrenando (Vida/constitucion) , acaba reconociendo a Alibaba y ayudándolo a entrenar."
     }
    ],
-   "n_apariciones": 3,
+   "n_apariciones": 4,
    "primera": 71,
-   "ultima": 94
+   "ultima": 125
   },
   "p-gustadolph": {
    "id": "p-gustadolph",
@@ -13067,7 +13134,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… capital, al parecer, un ser ha despertado en el palacio. Alibaba se cuela para ver qué hay. Sorean, está hablando con Yumea, Kalian y Melia. Informan que están sufriendo ataques masivos de telethias. Hablan de un tal despertado y de un semidios Azanza. Alibaba acaba robando y se va."
+     "t": "… capital, al parecer, un ser ha despertado en el palacio. Alibaba se cuela para ver qué hay. Sorean, está hablando con Yumea, Kalian y Melia. Informan que están sufriendo ataques masivos de telethias. Hablan de un tal despertado y de un semidios Azanza. Alibaba acaba robando y se va. Tripulación de la Sonrisa Dorada se dirige a la capital de Glaucoburgo, allí ve al rey Regna y a su hijo Franei, …"
     },
     {
      "f": "Apuntes Tala",
@@ -13176,7 +13243,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… Dago llega a Éntida capital, al parecer, un ser ha despertado en el palacio. Alibaba se cuela para ver qué hay. Sorean, está hablando con Yumea, Kalian y Melia. Informan que están sufriendo ataques masivos de telethias. Hablan de un tal despertado y de un semidios Azanza. Alibaba acaba robando y se va."
+     "t": "… Dago llega a Éntida capital, al parecer, un ser ha despertado en el palacio. Alibaba se cuela para ver qué hay. Sorean, está hablando con Yumea, Kalian y Melia. Informan que están sufriendo ataques masivos de telethias. Hablan de un tal despertado y de un semidios Azanza. Alibaba acaba robando y se va. Tripulación de la Sonrisa Dorada se dirige a la capital de Glaucoburgo, allí ve al rey Regna y a …"
     },
     {
      "f": "Apuntes Tala",
@@ -13237,7 +13304,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… abre, sale un orni bebé. Dago llega a Éntida capital, al parecer, un ser ha despertado en el palacio. Alibaba se cuela para ver qué hay. Sorean, está hablando con Yumea, Kalian y Melia. Informan que están sufriendo ataques masivos de telethias. Hablan de un tal despertado y de un semidios Azanza. Alibaba acaba robando y se va."
+     "t": "… abre, sale un orni bebé. Dago llega a Éntida capital, al parecer, un ser ha despertado en el palacio. Alibaba se cuela para ver qué hay. Sorean, está hablando con Yumea, Kalian y Melia. Informan que están sufriendo ataques masivos de telethias. Hablan de un tal despertado y de un semidios Azanza. Alibaba acaba robando y se va. Tripulación de la Sonrisa Dorada se dirige a la capital de Glaucoburgo, …"
     },
     {
      "f": "Apuntes Tala",
@@ -14014,7 +14081,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "OCTAGONIA",
-     "t": "… de las hijas del hermano era la diosa de los rossé, por lo que toda la existencia de este hermano se ha estado tapando todo este tiempo Centurio está organizando el plan de reconstrucción de la ciudad"
+     "t": "… de las hijas del hermano era la diosa de los rossé , por lo que toda la existencia de este hermano se ha estado tapando todo este tiempo Centurio está organizando el plan de reconstrucción de la ciudad"
     }
    ],
    "n_apariciones": 2,
@@ -14317,7 +14384,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "WOLFORT, GLAUCOBURGO",
-     "t": "… Van a casar al hijo adoptivo del patriarca con la hija rosé de Fraguahelada La boda es en un mes Voy hacia el castillo Llego y está Erador, el guardia, completamente dormido Me cuelo y hay varias estancias: zona de entrenamiento, dormitorios y salón principal Voy a la zona de entrenamiento y hay un chico entrenando con un arma que me recuerda a las de Resistencia Huma. Se llama Reyn Tiene la …"
+     "t": "… Van a casar al hijo adoptivo del patriarca con la hija rossé de Fraguahelada La boda es en un mes Voy hacia el castillo Llego y está Erador, el guardia, completamente dormido Me cuelo y hay varias estancias: zona de entrenamiento, dormitorios y salón principal Voy a la zona de entrenamiento y hay un chico entrenando con un arma que me recuerda a las de Resistencia Huma. Se llama Reyn Tiene la …"
     }
    ],
    "n_apariciones": 2,
@@ -15626,7 +15693,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "WOLFORT, GLAUCOBURGO",
-     "t": "… el puerto En el puerto están a Trish y Travis Veo algunas burbujas cerca del puerto Los escucho diciendo que Frederica se va a casar y que Reyna los va a matar cuando se entere de que se han equivocado de fecha En las burbujas hay un cofre y encuentro un anillo valioso Wolfort va a hacer trato con Fraguahelada con el casamiento Van a casar al hijo adoptivo del patriarca con la hija rosé de …"
+     "t": "… el puerto En el puerto están a Trish y Travis Veo algunas burbujas cerca del puerto Los escucho diciendo que Frederica se va a casar y que Reyna los va a matar cuando se entere de que se han equivocado de fecha En las burbujas hay un cofre y encuentro un anillo valioso Wolfort va a hacer trato con Fraguahelada con el casamiento Van a casar al hijo adoptivo del patriarca con la hija rossé de …"
     }
    ],
    "n_apariciones": 7,
@@ -16763,6 +16830,11 @@
    ],
    "apariciones": [
     {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… Les recibe Virion, más tarde van a Regna Ferox capital. Allí encuentran a Io y les manda a Tauro y Dorothea buscar y despertar a su padre, Dampé. Dorothea lo consigue y vuelven al rancho. Seguidamente se van a Rocaudaz, Plegia. Entran a una gran taberna, allí encuentran a Viola, una bailarina que baila regular, tambien a Bjor, el jefe de la taberna. Dirigen a la otra taberna, allí ven a Morffin y …"
+    },
+    {
      "f": "Apuntes Tala",
      "sec": "RANCHO LON LON",
      "t": "Le pregunto por el caballo y me dice que el dueño es su hermano, Dampé que ha ido con Io, sobirno de Virion, a la capital a hacer una entrega de leche y no ha vuelto en dos días"
@@ -16778,8 +16850,8 @@
      "t": "Al salir nos vamos con Io y Dampé hacia el Rancho Lon Lon Io es un jinete que tiene un caballo muy fuerte el cual tira él solo el carruaje en el que estamos volviendo"
     }
    ],
-   "n_apariciones": 3,
-   "primera": 232,
+   "n_apariciones": 4,
+   "primera": 123,
    "ultima": 235
   },
   "p-io": {
@@ -17183,6 +17255,600 @@
    "n_apariciones": 1,
    "primera": 224,
    "ultima": 224
+  },
+  "p-viola": {
+   "id": "p-viola",
+   "nombre": "Viola",
+   "tipo": "personaje",
+   "alias": [],
+   "retrato": "img/p-viola.webp",
+   "clasificacion": [
+    {
+     "categoria": "Reinos",
+     "grupo": "Plegia",
+     "subgrupo": "Rocaudaz",
+     "grupo_id": "g-plegia",
+     "subgrupo_id": "g-plegia-rocaudaz"
+    }
+   ],
+   "resumen": "",
+   "datos": {
+    "Rol / relaciones": "Bailarina de una taberna de Rocaudaz (ambos Apuntes)",
+    "Datos clave": "No baila muy bien; avisa de que la mansión es difícil para los ladrones, pero quizá no tanto para las bailarinas (Apuntes Tala)"
+   },
+   "secciones_apuntes": [
+    "Más personajes de Apuntes German (sin ficha en versiones anteriores)"
+   ],
+   "duda": false,
+   "duda_drive": "",
+   "datos_compartidos": false,
+   "relacionados": [
+    "p-talaso",
+    "g-plegia-rocaudaz"
+   ],
+   "arboles": [],
+   "apariciones": [
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… Dampé. Dorothea lo consigue y vuelven al rancho. Seguidamente se van a Rocaudaz, Plegia. Entran a una gran taberna, allí encuentran a Viola, una bailarina que baila regular, tambien a Bjor, el jefe de la taberna. Dirigen a la otra taberna, allí ven a Morffin y Zarcone. Al hablar con ellos, Dorothea, recuerda una imagen de ella huyendo con un tal Darius. Se dirigen hacia la mansión, de camino, se …"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 DOROTHEA",
+     "t": "Dentro están Viola , una bailarina que no es muy buena, Bjor el jefe de la taberna"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 DOROTHEA",
+     "t": "Hablo con Viola y me dice que la mansión es una putada para los ladrones pero a lo mejor no tanto para las bailarinas"
+    }
+   ],
+   "n_apariciones": 3,
+   "primera": 123,
+   "ultima": 242
+  },
+  "p-bjor": {
+   "id": "p-bjor",
+   "nombre": "Bjor",
+   "tipo": "personaje",
+   "alias": [],
+   "retrato": "img/p-bjor.webp",
+   "clasificacion": [
+    {
+     "categoria": "Reinos",
+     "grupo": "Plegia",
+     "subgrupo": "Rocaudaz",
+     "grupo_id": "g-plegia",
+     "subgrupo_id": "g-plegia-rocaudaz"
+    }
+   ],
+   "resumen": "",
+   "datos": {
+    "Rol / relaciones": "Jefe de la taberna grande de Rocaudaz (ambos Apuntes)",
+    "Datos clave": "Critica a Dorothea al saber que tiene novio y los echa (Apuntes Tala)"
+   },
+   "secciones_apuntes": [
+    "Más personajes de Apuntes German (sin ficha en versiones anteriores)"
+   ],
+   "duda": false,
+   "duda_drive": "",
+   "datos_compartidos": false,
+   "relacionados": [
+    "p-talaso",
+    "p-dorothea",
+    "p-saber",
+    "g-plegia-rocaudaz"
+   ],
+   "arboles": [],
+   "apariciones": [
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… Seguidamente se van a Rocaudaz, Plegia. Entran a una gran taberna, allí encuentran a Viola, una bailarina que baila regular, tambien a Bjor, el jefe de la taberna. Dirigen a la otra taberna, allí ven a Morffin y Zarcone. Al hablar con ellos, Dorothea, recuerda una imagen de ella huyendo con un tal Darius. Se dirigen hacia la mansión, de camino, se enceuntan con Devin."
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 DOROTHEA",
+     "t": "Dentro están Viola , una bailarina que no es muy buena, Bjor el jefe de la taberna"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 DOROTHEA",
+     "t": "Dorothea baila, hablamos con Bjor y al enterarse de que tiene novio, la critica y los echa de la taberna"
+    }
+   ],
+   "n_apariciones": 3,
+   "primera": 123,
+   "ultima": 243
+  },
+  "p-morffin": {
+   "id": "p-morffin",
+   "nombre": "Morffin",
+   "tipo": "personaje",
+   "alias": [],
+   "retrato": "img/p-morffin.webp",
+   "clasificacion": [
+    {
+     "categoria": "Reinos",
+     "grupo": "Plegia",
+     "subgrupo": "Rocaudaz",
+     "grupo_id": "g-plegia",
+     "subgrupo_id": "g-plegia-rocaudaz"
+    }
+   ],
+   "resumen": "",
+   "datos": {
+    "Rol / relaciones": "Camarero que hace cócteles en una taberna de Rocaudaz (ambos Apuntes)",
+    "Datos clave": "Llama pájaro a Revali; su cóctel le encanta a Revali; propone probar el asalto a la mansión (Apuntes Tala)"
+   },
+   "secciones_apuntes": [
+    "Más personajes de Apuntes German (sin ficha en versiones anteriores)"
+   ],
+   "duda": false,
+   "duda_drive": "",
+   "datos_compartidos": false,
+   "relacionados": [
+    "p-talaso",
+    "p-revali",
+    "g-plegia-rocaudaz"
+   ],
+   "arboles": [],
+   "apariciones": [
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… allí encuentran a Viola, una bailarina que baila regular, tambien a Bjor, el jefe de la taberna. Dirigen a la otra taberna, allí ven a Morffin y Zarcone. Al hablar con ellos, Dorothea, recuerda una imagen de ella huyendo con un tal Darius. Se dirigen hacia la mansión, de camino, se enceuntan con Devin."
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se dirigen hacia Rocaudaz, en una taberna marronera, se encuentra a Morffin, haciendo cocteles, también a Zalcone. Entra a una chavola que pertenecía a un antiguo boticario, alli encuentra unos papeles de mejora de boticario, tambien encuentra un diario que hablaba de un pupilo a su maestro, que decia que a su maestro se le conocia …"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 DOROTHEA",
+     "t": "Voy a la otra taberna y están Morffin, el camarero y Zarcone, un bandido."
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 DOROTHEA",
+     "t": "Vamos a la barra a hablar con Morffin, llama pájaro a Revali y este se ofende"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 DOROTHEA",
+     "t": "Morffin nos dice que tenemos que probar con el asalto a la mansión y cuando dice eso, Dorothea recuerda una imagen pasada en la que estaba huyendo junto a otro hombre, Darius."
+    }
+   ],
+   "n_apariciones": 5,
+   "primera": 123,
+   "ultima": 249
+  },
+  "p-zarcone": {
+   "id": "p-zarcone",
+   "nombre": "Zarcone",
+   "tipo": "personaje",
+   "alias": [],
+   "retrato": "img/p-zarcone.webp",
+   "clasificacion": [
+    {
+     "categoria": "Reinos",
+     "grupo": "Plegia",
+     "subgrupo": "Rocaudaz",
+     "grupo_id": "g-plegia",
+     "subgrupo_id": "g-plegia-rocaudaz"
+    }
+   ],
+   "resumen": "",
+   "datos": {
+    "Rol / relaciones": "Bandido de Rocaudaz (ambos Apuntes); también escrito Zalcone (?)",
+    "Datos clave": "Vende información sobre cómo entrar en la mansión: colarse o robar un permiso de mercader (Apuntes Tala)"
+   },
+   "secciones_apuntes": [
+    "Más personajes de Apuntes German (sin ficha en versiones anteriores)"
+   ],
+   "duda": false,
+   "duda_drive": "",
+   "datos_compartidos": false,
+   "relacionados": [
+    "p-talaso",
+    "g-plegia-rocaudaz"
+   ],
+   "arboles": [],
+   "apariciones": [
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… a Viola, una bailarina que baila regular, tambien a Bjor, el jefe de la taberna. Dirigen a la otra taberna, allí ven a Morffin y Zarcone. Al hablar con ellos, Dorothea, recuerda una imagen de ella huyendo con un tal Darius. Se dirigen hacia la mansión, de camino, se enceuntan con Devin."
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 DOROTHEA",
+     "t": "Voy a la otra taberna y están Morffin, el camarero y Zarcone, un bandido."
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 DOROTHEA",
+     "t": "Hablamos con Zarcone y le pagamos por la información sobre su atraco"
+    }
+   ],
+   "n_apariciones": 3,
+   "primera": 123,
+   "ultima": 250
+  },
+  "p-darius": {
+   "id": "p-darius",
+   "nombre": "Darius",
+   "tipo": "personaje",
+   "alias": [],
+   "retrato": "img/p-darius.webp",
+   "clasificacion": [
+    {
+     "categoria": "Reinos",
+     "grupo": "Galópolis",
+     "subgrupo": "Termalia",
+     "grupo_id": "g-galopolis",
+     "subgrupo_id": "g-galopolis-termalia"
+    }
+   ],
+   "resumen": "",
+   "datos": {
+    "Rol / relaciones": "Ex pareja de Dorothea (Apuntes Tala)",
+    "Datos clave": "Robaron juntos la mansión de Rocaudaz; al escapar la traicionó y la tiró por un acantilado"
+   },
+   "secciones_apuntes": [
+    "Más personajes de Apuntes German (sin ficha en versiones anteriores)"
+   ],
+   "duda": false,
+   "duda_drive": "",
+   "datos_compartidos": false,
+   "relacionados": [
+    "p-talaso",
+    "p-dorothea",
+    "g-plegia-rocaudaz"
+   ],
+   "arboles": [],
+   "apariciones": [
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… Dirigen a la otra taberna, allí ven a Morffin y Zarcone. Al hablar con ellos, Dorothea, recuerda una imagen de ella huyendo con un tal Darius. Se dirigen hacia la mansión, de camino, se enceuntan con Devin."
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 DOROTHEA",
+     "t": "… que probar con el asalto a la mansión y cuando dice eso, Dorothea recuerda una imagen pasada en la que estaba huyendo junto a otro hombre, Darius."
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 DOROTHEA",
+     "t": "Dorothea recuerda todo. Consiguió robar la mansión antes de estar tan fortificada con su ex pareja, Darius . Cuando consiguen escapar, Darius la traicionó y la tiró por un acantilado. Sobrevivió de milagro."
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 DOROTHEA",
+     "t": "Sarisa le dice su siguiente misión. Tiene que recuperar las dos gemas que robó junto a Darius y devolverlas a la mansión. Tiene que ir a Nobiliaria en Leicester"
+    }
+   ],
+   "n_apariciones": 4,
+   "primera": 123,
+   "ultima": 262
+  },
+  "p-sarisa": {
+   "id": "p-sarisa",
+   "nombre": "Sarisa",
+   "tipo": "personaje",
+   "alias": [],
+   "retrato": "img/p-sarisa.webp",
+   "clasificacion": [
+    {
+     "categoria": "Piratas",
+     "grupo": "Piratas Bastralle",
+     "subgrupo": null,
+     "grupo_id": "g-piratas-bastralle",
+     "subgrupo_id": null
+    },
+    {
+     "categoria": "Reinos",
+     "grupo": "Plegia",
+     "subgrupo": "Rocaudaz",
+     "grupo_id": "g-plegia",
+     "subgrupo_id": "g-plegia-rocaudaz"
+    }
+   ],
+   "resumen": "",
+   "datos": {
+    "Rol / relaciones": "Está en la sala del tesoro de la mansión de Rocaudaz (Apuntes Tala)",
+    "Datos clave": "Descubre a Dorothea y le encarga recuperar las dos gemas que robó con Darius y devolverlas (Apuntes Tala)"
+   },
+   "secciones_apuntes": [
+    "Más personajes de Apuntes German (sin ficha en versiones anteriores)"
+   ],
+   "duda": false,
+   "duda_drive": "",
+   "datos_compartidos": false,
+   "relacionados": [
+    "p-talaso",
+    "p-dorothea",
+    "p-darius",
+    "g-plegia-rocaudaz"
+   ],
+   "arboles": [],
+   "apariciones": [
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 DOROTHEA",
+     "t": "Luego voy a la sala del tesoro, donde entro sigilosamente pero, aún así, Sarisa está ahí y sabe que he entrado"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 DOROTHEA",
+     "t": "Sarisa le dice su siguiente misión. Tiene que recuperar las dos gemas que robó junto a Darius y devolverlas a la mansión. Tiene que ir a Nobiliaria en Leicester"
+    }
+   ],
+   "n_apariciones": 2,
+   "primera": 259,
+   "ultima": 262
+  },
+  "p-regna": {
+   "id": "p-regna",
+   "nombre": "Regna",
+   "tipo": "personaje",
+   "alias": [],
+   "retrato": "img/p-regna.webp",
+   "clasificacion": [
+    {
+     "categoria": "Reinos",
+     "grupo": "Heliodor",
+     "subgrupo": "Glaucoburgo",
+     "grupo_id": "g-heliodor",
+     "subgrupo_id": "g-heliodor-glaucoburgo"
+    }
+   ],
+   "resumen": "",
+   "datos": {
+    "Rol / relaciones": "Rey de Glaucoburgo (Apuntes German)",
+    "Datos clave": "La Sonrisa Dorada lo ve en la capital"
+   },
+   "secciones_apuntes": [
+    "Más personajes de Apuntes German (sin ficha en versiones anteriores)"
+   ],
+   "duda": false,
+   "duda_drive": "",
+   "datos_compartidos": false,
+   "relacionados": [
+    "g-tripulacion-de-dago-sonrisa-dorada",
+    "g-heliodor-glaucoburgo",
+    "g-altena-capital",
+    "g-plegia-capital",
+    "g-ylisse-capital",
+    "g-ignea-capital",
+    "g-hoshido-capital",
+    "g-heliodor-capital",
+    "g-nohr-capital",
+    "g-uraya-capital"
+   ],
+   "arboles": [
+    {
+     "id": "f-regna-franei-y-cornelia",
+     "titulo": "Regna, Franei y Cornelia"
+    }
+   ],
+   "apariciones": [
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… a Talaso. Ella accede pero decide que Donel irá con ella. Se despide tragicamente tras asumir su muerte. Seguidamente se dirige a Ylisse, Regna Ferox, el Rancho Lon lon, allí encuentran a un caballo que al parecer puede ser muy bueno. Les recibe Virion, más tarde van a Regna Ferox capital. Allí encuentran a Io y les manda a Tauro y Dorothea buscar y despertar a su padre, Dampé. Dorothea lo consigue …"
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… un semidios Azanza. Alibaba acaba robando y se va. Tripulación de la Sonrisa Dorada se dirige a la capital de Glaucoburgo, allí ve al rey Regna y a su hijo Franei, una vigilante Hughette, y a una chica, Cornelia. Resulta que esta chica es la princesa de Glaucoburgo, Saphir la estaba entrenando (Vida/constitucion) , acaba reconociendo a Alibaba y ayudándolo a entrenar."
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 LIRIO",
+     "t": "Van a ejecutar a Drake en Ylisse en Regna Ferox después de capturarlo por tener con una recompensa de 20k Kisara fue la que atrapó a Drake Cuando llegan Jassy y su grupo consiguen rescatarlo Cuando se fue de Garreg March, un dragón le dijo de ser su jinete pero escapó y el dragón persiguiéndolo. …"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "ACCIONES",
+     "t": "… 1 2. Entrenamiento 2 3. Wolfort, Glaucoburgo 4. Octagonia 5. Lectura Cocina y Magia Trueno 6. Lectura Cazador 7. Charla General 8. Ylisse, Regna Ferox, Rancho Lon Lon 9. CAP 1 Dorothea"
+    }
+   ],
+   "n_apariciones": 4,
+   "primera": 123,
+   "ultima": 212
+  },
+  "p-franei": {
+   "id": "p-franei",
+   "nombre": "Franei",
+   "tipo": "personaje",
+   "alias": [],
+   "retrato": "img/p-franei.webp",
+   "clasificacion": [
+    {
+     "categoria": "Reinos",
+     "grupo": "Heliodor",
+     "subgrupo": "Glaucoburgo",
+     "grupo_id": "g-heliodor",
+     "subgrupo_id": "g-heliodor-glaucoburgo"
+    }
+   ],
+   "resumen": "",
+   "datos": {
+    "Rol / relaciones": "Hijo del rey Regna (Apuntes German)"
+   },
+   "secciones_apuntes": [
+    "Más personajes de Apuntes German (sin ficha en versiones anteriores)"
+   ],
+   "duda": false,
+   "duda_drive": "",
+   "datos_compartidos": false,
+   "relacionados": [
+    "p-regna"
+   ],
+   "arboles": [
+    {
+     "id": "f-regna-franei-y-cornelia",
+     "titulo": "Regna, Franei y Cornelia"
+    }
+   ],
+   "apariciones": [
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… Alibaba acaba robando y se va. Tripulación de la Sonrisa Dorada se dirige a la capital de Glaucoburgo, allí ve al rey Regna y a su hijo Franei, una vigilante Hughette, y a una chica, Cornelia. Resulta que esta chica es la princesa de Glaucoburgo, Saphir la estaba entrenando (Vida/constitucion) , acaba reconociendo a Alibaba y ayudándolo a entrenar."
+    }
+   ],
+   "n_apariciones": 1,
+   "primera": 125,
+   "ultima": 125
+  },
+  "p-cornelia-de-glaucoburgo": {
+   "id": "p-cornelia-de-glaucoburgo",
+   "nombre": "Cornelia de Glaucoburgo",
+   "tipo": "personaje",
+   "alias": [],
+   "retrato": "img/p-cornelia-de-glaucoburgo.webp",
+   "clasificacion": [
+    {
+     "categoria": "Reinos",
+     "grupo": "Heliodor",
+     "subgrupo": "Glaucoburgo",
+     "grupo_id": "g-heliodor",
+     "subgrupo_id": "g-heliodor-glaucoburgo"
+    }
+   ],
+   "resumen": "",
+   "datos": {
+    "Rol / relaciones": "Princesa de Glaucoburgo (Apuntes German); hija de Regna (?)",
+    "Datos clave": "La entrenaba Saphir (vida/constitución); reconoce a Alibaba y le ayuda a entrenar (?)"
+   },
+   "secciones_apuntes": [
+    "Más personajes de Apuntes German (sin ficha en versiones anteriores)"
+   ],
+   "duda": false,
+   "duda_drive": "",
+   "datos_compartidos": false,
+   "relacionados": [
+    "p-alibaba",
+    "p-regna",
+    "p-saphir",
+    "g-heliodor-glaucoburgo"
+   ],
+   "arboles": [
+    {
+     "id": "f-regna-franei-y-cornelia",
+     "titulo": "Regna, Franei y Cornelia"
+    }
+   ],
+   "apariciones": [],
+   "n_apariciones": 0
+  },
+  "p-saphir": {
+   "id": "p-saphir",
+   "nombre": "Saphir",
+   "tipo": "personaje",
+   "alias": [],
+   "retrato": "img/p-saphir.webp",
+   "clasificacion": [
+    {
+     "categoria": "Piratas",
+     "grupo": "Piratas de Luz",
+     "subgrupo": null,
+     "grupo_id": "g-piratas-de-luz",
+     "subgrupo_id": null
+    },
+    {
+     "categoria": "Reinos",
+     "grupo": "Heliodor",
+     "subgrupo": "Glaucoburgo",
+     "grupo_id": "g-heliodor",
+     "subgrupo_id": "g-heliodor-glaucoburgo"
+    },
+    {
+     "categoria": "Reinos",
+     "grupo": "Ylisse",
+     "subgrupo": "Regna Ferox",
+     "grupo_id": "g-ylisse",
+     "subgrupo_id": "g-ylisse-regna-ferox"
+    }
+   ],
+   "resumen": "",
+   "datos": {
+    "Rol / relaciones": "Entrenadora de la princesa Cornelia (Apuntes German)",
+    "Datos clave": "Entrenamiento de vida/constitución"
+   },
+   "secciones_apuntes": [
+    "Más personajes de Apuntes German (sin ficha en versiones anteriores)"
+   ],
+   "duda": false,
+   "duda_drive": "",
+   "datos_compartidos": false,
+   "relacionados": [
+    "p-cornelia"
+   ],
+   "arboles": [],
+   "apariciones": [
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… ve al rey Regna y a su hijo Franei, una vigilante Hughette, y a una chica, Cornelia. Resulta que esta chica es la princesa de Glaucoburgo, Saphir la estaba entrenando (Vida/constitucion) , acaba reconociendo a Alibaba y ayudándolo a entrenar."
+    }
+   ],
+   "n_apariciones": 1,
+   "primera": 125,
+   "ultima": 125
+  },
+  "p-hughette": {
+   "id": "p-hughette",
+   "nombre": "Hughette",
+   "tipo": "personaje",
+   "alias": [],
+   "retrato": "img/p-hughette.webp",
+   "clasificacion": [
+    {
+     "categoria": "Reinos",
+     "grupo": "Heliodor",
+     "subgrupo": "Glaucoburgo",
+     "grupo_id": "g-heliodor",
+     "subgrupo_id": "g-heliodor-glaucoburgo"
+    }
+   ],
+   "resumen": "",
+   "datos": {
+    "Rol / relaciones": "Vigilante en la capital de Glaucoburgo (Apuntes German)"
+   },
+   "secciones_apuntes": [
+    "Más personajes de Apuntes German (sin ficha en versiones anteriores)"
+   ],
+   "duda": false,
+   "duda_drive": "",
+   "datos_compartidos": false,
+   "relacionados": [
+    "g-heliodor-glaucoburgo",
+    "g-altena-capital",
+    "g-plegia-capital",
+    "g-ylisse-capital",
+    "g-ignea-capital",
+    "g-hoshido-capital",
+    "g-heliodor-capital",
+    "g-nohr-capital",
+    "g-uraya-capital"
+   ],
+   "arboles": [],
+   "apariciones": [
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… y se va. Tripulación de la Sonrisa Dorada se dirige a la capital de Glaucoburgo, allí ve al rey Regna y a su hijo Franei, una vigilante Hughette, y a una chica, Cornelia. Resulta que esta chica es la princesa de Glaucoburgo, Saphir la estaba entrenando (Vida/constitucion) , acaba reconociendo a Alibaba y ayudándolo a entrenar."
+    }
+   ],
+   "n_apariciones": 1,
+   "primera": 125,
+   "ultima": 125
   },
   "p-archivald": {
    "id": "p-archivald",
@@ -19058,8 +19724,8 @@
    ],
    "resumen": "",
    "datos": {
-    "Rol / relaciones": "Mercader de Cumbrecantal",
-    "Datos clave": "Compite con Tressa, Alibaba y Servando"
+    "Rol / relaciones": "Mercader de Cumbrecantal (Apuntes German); en Rocaudaz está en la puerta de una taberna (Apuntes Tala)",
+    "Datos clave": "Compite con Tressa, Alibaba y Servando. En Rocaudaz le rondan para robarle el permiso de mercader; el intento de entrar con él a la mansión sale mal (Apuntes Tala)"
    },
    "secciones_apuntes": [
     "Más personajes de Apuntes German (sin ficha en versiones anteriores)"
@@ -19068,10 +19734,12 @@
    "duda_drive": "",
    "datos_compartidos": false,
    "relacionados": [
+    "p-talaso",
     "p-alibaba",
     "p-servando",
     "p-tressa",
-    "g-plegia-cumbrecantal"
+    "g-plegia-cumbrecantal",
+    "g-plegia-rocaudaz"
    ],
    "arboles": [],
    "apariciones": [
@@ -19079,11 +19747,26 @@
      "f": "Apuntes German",
      "sec": "13-mar",
      "t": "… Dasu lo visitó, mucho mercader, pero sigue decrépito, y al fondo una gran mansión. Alibaba, Servando y Tressa se adentran y encuentran a Devin, un mercader, y se retan a una competencia mercantil, se acercan a la casa, se encuentran al padre de Partitio, ya fallecido por su enfermedad. Y encuentran planos de información de la plata. Pasa un día y comienza la competición y la gana. Lionel se …"
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… con ellos, Dorothea, recuerda una imagen de ella huyendo con un tal Darius. Se dirigen hacia la mansión, de camino, se enceuntan con Devin."
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 DOROTHEA",
+     "t": "En la puerta de la taberna está Devin, quien parece que no se está dando cuenta de que le están rodeando para intentar robarle el permiso"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 DOROTHEA",
+     "t": "Convencí a Devin con Dorothea de entrar con el pero salió mal"
     }
    ],
-   "n_apariciones": 1,
+   "n_apariciones": 4,
    "primera": 37,
-   "ultima": 37
+   "ultima": 253
   },
   "p-wingate": {
    "id": "p-wingate",
@@ -19247,7 +19930,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… se dirige a Ylisse, Regna Ferox, el Rancho Lon lon, allí encuentran a un caballo que al parecer puede ser muy bueno. Les recibe Virion, más tarde van a Regna Ferox capital. Allí encuentran a Io y les manda a Tauro y Dorothea buscar y despertar a su padre. Dorothea lo consigue y vuelven al rancho."
+     "t": "… se dirige a Ylisse, Regna Ferox, el Rancho Lon lon, allí encuentran a un caballo que al parecer puede ser muy bueno. Les recibe Virion, más tarde van a Regna Ferox capital. Allí encuentran a Io y les manda a Tauro y Dorothea buscar y despertar a su padre, Dampé. Dorothea lo consigue y vuelven al rancho. Seguidamente se van a Rocaudaz, Plegia. Entran a una gran taberna, allí encuentran a …"
     },
     {
      "f": "Apuntes Tala",
@@ -20850,7 +21533,8 @@
    "duda_drive": "",
    "datos_compartidos": true,
    "relacionados": [
-    "g-leicester"
+    "g-leicester",
+    "g-rosse"
    ],
    "arboles": [],
    "apariciones": [
@@ -20892,7 +21576,8 @@
    "datos_compartidos": true,
    "relacionados": [
     "p-holst",
-    "g-leicester"
+    "g-leicester",
+    "g-rosse"
    ],
    "arboles": [],
    "apariciones": [
@@ -21799,7 +22484,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "CAP 2",
-     "t": "Garreg March les manda una carta a la tripulación de Dago. La Iglesia de Seiros apoya a los Rosé. Diario del futuro de Ringabel: Después del año de formación, la catástrofe del lugar es un hito/sentencia para la historia del mundo"
+     "t": "Garreg March les manda una carta a la tripulación de Dago. La Iglesia de Seiros apoya a los rossé Diario del futuro de Ringabel: Después del año de formación, la catástrofe del lugar es un hito/sentencia para la historia del mundo"
     },
     {
      "f": "Apuntes Tala",
@@ -21946,7 +22631,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "OCTAGONIA",
-     "t": "… Gilchris hacía apuestas clandestinas en la calle a muerte. Peleaban niños chicos Todos los dioses que conocemos son descendencia de Vetustel Ahora se ha descubierto que Vetustel tenía un hermano. Una de las hijas del hermano era la diosa de los rossé, por lo que toda la existencia de este hermano se ha estado tapando todo este tiempo Centurio está organizando el plan de reconstrucción de la ciudad"
+     "t": "… Gilchris hacía apuestas clandestinas en la calle a muerte. Peleaban niños chicos Todos los dioses que conocemos son descendencia de Vetustel Ahora se ha descubierto que Vetustel tenía un hermano. Una de las hijas del hermano era la diosa de los rossé , por lo que toda la existencia de este hermano se ha estado tapando todo este tiempo Centurio está organizando el plan de reconstrucción de la …"
     }
    ],
    "n_apariciones": 6,
@@ -24186,50 +24871,6 @@
    "primera": 110,
    "ultima": 110
   },
-  "p-regna": {
-   "id": "p-regna",
-   "nombre": "Regna",
-   "tipo": "personaje",
-   "alias": [],
-   "retrato": "img/p-regna.webp",
-   "clasificacion": [
-    {
-     "categoria": "Reinos",
-     "grupo": "Heliodor",
-     "subgrupo": "Glaucoburgo",
-     "grupo_id": "g-heliodor",
-     "subgrupo_id": "g-heliodor-glaucoburgo"
-    }
-   ],
-   "resumen": "Aparece en los apuntes (ver apariciones), pero personajes.md no reúne más datos.",
-   "datos": {},
-   "secciones_apuntes": [],
-   "duda": false,
-   "duda_drive": "",
-   "datos_compartidos": false,
-   "relacionados": [],
-   "arboles": [],
-   "apariciones": [
-    {
-     "f": "Apuntes German",
-     "sec": "CAPITULO 3",
-     "t": "… a Talaso. Ella accede pero decide que Donel irá con ella. Se despide tragicamente tras asumir su muerte. Seguidamente se dirige a Ylisse, Regna Ferox, el Rancho Lon lon, allí encuentran a un caballo que al parecer puede ser muy bueno. Les recibe Virion, más tarde van a Regna Ferox capital. Allí encuentran a Io y les manda a Tauro y Dorothea buscar y despertar a su padre. Dorothea lo consigue y …"
-    },
-    {
-     "f": "Apuntes Tala",
-     "sec": "CAP 1 LIRIO",
-     "t": "Van a ejecutar a Drake en Ylisse en Regna Ferox después de capturarlo por tener con una recompensa de 20k Kisara fue la que atrapó a Drake Cuando llegan Jassy y su grupo consiguen rescatarlo Cuando se fue de Garreg March, un dragón le dijo de ser su jinete pero escapó y el dragón persiguiéndolo. …"
-    },
-    {
-     "f": "Apuntes Tala",
-     "sec": "ACCIONES",
-     "t": "… 1 2. Entrenamiento 2 3. Wolfort, Glaucoburgo 4. Octagonia 5. Lectura Cocina y Magia Trueno 6. Lectura Cazador 7. Charla General 8. Ylisse, Regna Ferox, Rancho Lon Lon"
-    }
-   ],
-   "n_apariciones": 3,
-   "primera": 123,
-   "ultima": 212
-  },
   "p-silvio": {
    "id": "p-silvio",
    "nombre": "Silvio",
@@ -24848,40 +25489,6 @@
    "n_apariciones": 3,
    "primera": 30,
    "ultima": 141
-  },
-  "p-morffin": {
-   "id": "p-morffin",
-   "nombre": "Morffin",
-   "tipo": "personaje",
-   "alias": [],
-   "retrato": "img/p-morffin.webp",
-   "clasificacion": [
-    {
-     "categoria": "Reinos",
-     "grupo": "Plegia",
-     "subgrupo": "Rocaudaz",
-     "grupo_id": "g-plegia",
-     "subgrupo_id": "g-plegia-rocaudaz"
-    }
-   ],
-   "resumen": "Aparece en los apuntes (ver apariciones), pero personajes.md no reúne más datos.",
-   "datos": {},
-   "secciones_apuntes": [],
-   "duda": false,
-   "duda_drive": "",
-   "datos_compartidos": false,
-   "relacionados": [],
-   "arboles": [],
-   "apariciones": [
-    {
-     "f": "Apuntes German",
-     "sec": "CAPITULO 3",
-     "t": "… los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se dirigen hacia Rocaudaz, en una taberna marronera, se encuentra a Morffin, haciendo cocteles, también a Zalcone. Entra a una chavola que pertenecía a un antiguo boticario, alli encuentra unos papeles de mejora de boticario, tambien encuentra un diario que hablaba de un pupilo a su maestro, que decia que a su maestro se le conocia …"
-    }
-   ],
-   "n_apariciones": 1,
-   "primera": 125,
-   "ultima": 125
   },
   "p-barth": {
    "id": "p-barth",
@@ -25801,7 +26408,7 @@
    "categoria": "Piratas",
    "alias": [],
    "retrato": null,
-   "resumen": "11 personaje(s) de los apuntes en este grupo.",
+   "resumen": "12 personaje(s) de los apuntes en este grupo.",
    "datos": {},
    "miembros": [
     "p-anna",
@@ -25812,6 +26419,7 @@
     "p-linfan",
     "p-lirio",
     "p-pandreo",
+    "p-saphir",
     "p-sinbad",
     "p-tithi",
     "p-zenobia"
@@ -26254,12 +26862,12 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… decapita a Talaso. Ella accede pero decide que Donel irá con ella. Se despide tragicamente tras asumir su muerte. Seguidamente se dirige a Ylisse, Regna Ferox, el Rancho Lon lon, allí encuentran a un caballo que al parecer puede ser muy bueno. Les recibe Virion, más tarde van a Regna Ferox capital. Allí encuentran a Io y les manda a Tauro y Dorothea buscar y despertar a su padre. Dorothea lo consigue …"
+     "t": "… decapita a Talaso. Ella accede pero decide que Donel irá con ella. Se despide tragicamente tras asumir su muerte. Seguidamente se dirige a Ylisse, Regna Ferox, el Rancho Lon lon, allí encuentran a un caballo que al parecer puede ser muy bueno. Les recibe Virion, más tarde van a Regna Ferox capital. Allí encuentran a Io y les manda a Tauro y Dorothea buscar y despertar a su padre, Dampé. Dorothea lo …"
     },
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 7La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se dirigen …"
+     "t": "- 8La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se dirigen …"
     },
     {
      "f": "Apuntes Tala",
@@ -26284,7 +26892,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "ACCIONES",
-     "t": "… 1 2. Entrenamiento 2 3. Wolfort, Glaucoburgo 4. Octagonia 5. Lectura Cocina y Magia Trueno 6. Lectura Cazador 7. Charla General 8. Ylisse, Regna Ferox, Rancho Lon Lon"
+     "t": "… 1 2. Entrenamiento 2 3. Wolfort, Glaucoburgo 4. Octagonia 5. Lectura Cocina y Magia Trueno 6. Lectura Cazador 7. Charla General 8. Ylisse, Regna Ferox, Rancho Lon Lon 9. CAP 1 Dorothea"
     }
    ],
    "n_apariciones": 14,
@@ -26392,7 +27000,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "CAP 2",
-     "t": "Garreg March les manda una carta a la tripulación de Dago. La Iglesia de Seiros apoya a los Rosé. Diario del futuro de Ringabel: Después del año de formación, la catástrofe del lugar es un hito/sentencia para la historia del mundo"
+     "t": "Garreg March les manda una carta a la tripulación de Dago. La Iglesia de Seiros apoya a los rossé Diario del futuro de Ringabel: Después del año de formación, la catástrofe del lugar es un hito/sentencia para la historia del mundo"
     },
     {
      "f": "Apuntes Tala",
@@ -26535,7 +27143,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "CAP 2",
-     "t": "Garreg March les manda una carta a la tripulación de Dago. La Iglesia de Seiros apoya a los Rosé. Diario del futuro de Ringabel: Después del año de formación, la catástrofe del lugar es un hito/sentencia para la historia del mundo"
+     "t": "Garreg March les manda una carta a la tripulación de Dago. La Iglesia de Seiros apoya a los rossé Diario del futuro de Ringabel: Después del año de formación, la catástrofe del lugar es un hito/sentencia para la historia del mundo"
     },
     {
      "f": "Apuntes Tala",
@@ -26689,7 +27297,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "CAP 2",
-     "t": "Garreg March les manda una carta a la tripulación de Dago. La Iglesia de Seiros apoya a los Rosé. Diario del futuro de Ringabel: Después del año de formación, la catástrofe del lugar es un hito/sentencia para la historia del mundo"
+     "t": "Garreg March les manda una carta a la tripulación de Dago. La Iglesia de Seiros apoya a los rossé Diario del futuro de Ringabel: Después del año de formación, la catástrofe del lugar es un hito/sentencia para la historia del mundo"
     },
     {
      "f": "Apuntes Tala",
@@ -26875,7 +27483,7 @@
     "Alcamoth"
    ],
    "retrato": null,
-   "resumen": "Reino del cielo. Solo se sube con la Rama Iris, desde Fierolia. Su capital es Alcamoth. Allí reinan Sorean y Yumea, con la princesa Melia (coronada en el Cap 3). 0 personaje(s) de los apuntes en este grupo y 3 subgrupo(s).",
+   "resumen": "Reino del cielo. Solo se sube con la Rama Iris, desde Fierolia. Su capital es Alcamoth. Allí reinan Sorean y Yumea, con la princesa Melia (coronada en el Cap 3).",
    "datos": {},
    "miembros": [],
    "subgrupos": [
@@ -26921,7 +27529,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 8Talaso se situa en Entida, entrena magia gracias a Adenine a Tala. Vuelve a entrenar y le sale mal. Deciden por irse a Glaucoburgo, Heliodor. Contiene minas potentes, es un minipais dentro de un país. Decide ir, dentro de Glaucoburgo, Territorio Wolfort. Se escuchan rumores de una …"
+     "t": "- 9Talaso se situa en Entida, entrena magia gracias a Adenine a Tala. Vuelve a entrenar y le sale mal. Deciden por irse a Glaucoburgo, Heliodor. Contiene minas potentes, es un minipais dentro de un país. Decide ir, dentro de Glaucoburgo, Territorio Wolfort. Se escuchan rumores de una …"
     },
     {
      "f": "Apuntes German",
@@ -27125,7 +27733,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 7La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. …"
+     "t": "- 8La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. …"
     },
     {
      "f": "Apuntes Tala",
@@ -27655,7 +28263,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "CAP 2",
-     "t": "Los primeros Rosé crearon la Secta Oscura. Belladona es una Rosé primigenia Cloe (Madre) es hermana de Bella Donna Los Rosé es como si tuvieran un pacto de brujo pero sin haberlo hecho Belladona antes era normal"
+     "t": "Los primeros rossé ssé crearon la Secta Oscura. Belladona es una rossé ssé primigenia Cloe (Madre) es hermana de Bella Donna Los rossé sé es como si tuvieran un pacto de brujo pero sin haberlo hecho Belladona antes era normal"
     },
     {
      "f": "Apuntes Tala",
@@ -28022,17 +28630,22 @@
     {
      "f": "Apuntes Tala",
      "sec": "CIERVOS DORADOS",
-     "t": "- Manuela (Maestra curaciones/support positivo) - Claude. - Lorenz. Hijo de la alianza de Leicester - Raphael. De familia de mercaderes. Buena gente - Ignatz. Mejor amigo de Raphael. Antes su familia era noble - Lysithea. - Marianne. Le gustan los caballos - Hilda. Rose - Leonie. Guerrera - Dago - Elion - Juniper - Ringabel"
+     "t": "- Manuela (Maestra curaciones/support positivo) - Claude. - Lorenz. Hijo de la alianza de Leicester - Raphael. De familia de mercaderes. Buena gente - Ignatz. Mejor amigo de Raphael. Antes su familia era noble - Lysithea. - Marianne. Le gustan los caballos - Hilda. rossé - Leonie. Guerrera - Dago - Elion - Juniper - Ringabel"
     },
     {
      "f": "Apuntes Tala",
      "sec": "CIERVOS DORADOS",
-     "t": "Secreto nacional de Leicester Es el único país que acoge a los Rosé Un general de guerra es Rosé, hermano de Gilda"
+     "t": "Secreto nacional de Leicester Es el único país que acoge a los rossé Un general de guerra es rossé , hermano de Gilda"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 DOROTHEA",
+     "t": "… su siguiente misión. Tiene que recuperar las dos gemas que robó junto a Darius y devolverlas a la mansión. Tiene que ir a Nobiliaria en Leicester"
     }
    ],
-   "n_apariciones": 16,
+   "n_apariciones": 17,
    "primera": 2,
-   "ultima": 163
+   "ultima": 262
   },
   "g-plegia-cumbrecantal": {
    "id": "g-plegia-cumbrecantal",
@@ -28171,6 +28784,11 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
+     "t": "… manda a Tauro y Dorothea buscar y despertar a su padre, Dampé. Dorothea lo consigue y vuelven al rancho. Seguidamente se van a Rocaudaz, Plegia. Entran a una gran taberna, allí encuentran a Viola, una bailarina que baila regular, tambien a Bjor, el jefe de la taberna. Dirigen a la otra taberna, allí ven a Morffin y Zarcone. Al hablar con ellos, Dorothea, recuerda una imagen de ella huyendo con un …"
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
      "t": "… Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se dirigen hacia Rocaudaz, en una taberna marronera, se encuentra a Morffin, haciendo cocteles, también a Zalcone. Entra a una chavola que pertenecía a un antiguo boticario, alli encuentra unos papeles de mejora de boticario, tambien encuentra un diario que …"
     },
     {
@@ -28179,7 +28797,7 @@
      "t": "… Timerra es la prometida de Sultán. Timerra es menor de edad y Sultán le saca unos 35 años. Faris se va a casar con Zephia, la princesa de Plegia, hermana de Sho Faris se folló a su vasalla, Orochi Leda es la hermana de Sultán Faris encuentra mucho apoyo en su tío/tía"
     }
    ],
-   "n_apariciones": 10,
+   "n_apariciones": 11,
    "primera": 2,
    "ultima": 147
   },
@@ -28356,7 +28974,7 @@
     "Antiguo Cuernoburgo"
    ],
    "retrato": null,
-   "resumen": "«El inicio de la Tierra, donde se esconde el secreto del Elíseo» (Apuntes Tala). Podría ser el núcleo de la colonización humana (Apuntes German). De allí es Dasu; Olberic es lo único que queda del reino. La Tragedia de Duscur ocurrió por el territorio entre Cuernoburgo y Faerghus. La Puerta de Finis debería conectar con la de Arbolia y dar paso al Elíseo. 0 personaje(s) de los apuntes en este grupo y 2 subgrupo(s).",
+   "resumen": "«El inicio de la Tierra, donde se esconde el secreto del Elíseo» (Apuntes Tala). Podría ser el núcleo de la colonización humana (Apuntes German). De allí es Dasu; Olberic es lo único que queda del reino. La Tragedia de Duscur ocurrió por el territorio entre Cuernoburgo y Faerghus. La Puerta de Finis debería conectar con la de Arbolia y dar paso al Elíseo.",
    "datos": {},
    "miembros": [],
    "subgrupos": [
@@ -29461,7 +30079,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "ACCIONES",
-     "t": "1. Entrenamiento 1 2. Entrenamiento 2 3. Wolfort, Glaucoburgo 4. Octagonia 5. Lectura Cocina y Magia Trueno 6. Lectura Cazador 7. Charla General 8. Ylisse, Regna Ferox, Rancho Lon Lon"
+     "t": "1. Entrenamiento 1 2. Entrenamiento 2 3. Wolfort, Glaucoburgo 4. Octagonia 5. Lectura Cocina y Magia Trueno 6. Lectura Cazador 7. Charla General 8. Ylisse, Regna Ferox, Rancho Lon Lon 9. CAP 1 Dorothea"
     },
     {
      "f": "Apuntes Tala",
@@ -29551,7 +30169,7 @@
     "Agniratha"
    ],
    "retrato": null,
-   "resumen": "Reino de los mecon. Su capital, Agniratha, es una ciudad completamente de metal. Allí está la Resistencia Huma, nómada, que cura en Mekonis. El rey Akira creó a los Shichibukai. 0 personaje(s) de los apuntes en este grupo y 5 subgrupo(s).",
+   "resumen": "Reino de los mecon. Su capital, Agniratha, es una ciudad completamente de metal. Allí está la Resistencia Huma, nómada, que cura en Mekonis. El rey Akira creó a los Shichibukai.",
    "datos": {},
    "miembros": [],
    "subgrupos": [
@@ -29684,7 +30302,7 @@
     "Piratas de la Sonrisa Dorada"
    ],
    "retrato": null,
-   "resumen": "La Sonrisa Dorada, una de las cuatro tripulaciones protagonistas, fundada por Dago. Se forma con Alibaba, Servando y Tressa y crece con Ringabel y Dave; vive del mercado y los espectáculos además del combate. Tras la muerte de Dago, Alibaba toma la capitanía. En la capital de Éntida, Alibaba se cuela en el palacio. 19 personaje(s) de los apuntes en este grupo.",
+   "resumen": "La Sonrisa Dorada, una de las cuatro tripulaciones protagonistas, fundada por Dago. Se forma con Alibaba, Servando y Tressa y crece con Ringabel y Dave; vive del mercado y los espectáculos además del combate. Tras la muerte de Dago, Alibaba toma la capitanía. En la capital de Éntida, Alibaba se cuela en el palacio. Más tarde llegan a la capital de Glaucoburgo. 19 personaje(s) de los apuntes en este grupo.",
    "datos": {},
    "miembros": [
     "p-alibaba",
@@ -29737,11 +30355,16 @@
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
      "t": "… sobrevivir. Los rossé son perseguidos por forma injustificada. Lo prueba el libro que tanto estaba buscando Dago. Consigue el libro de la Sonrisa Dorada, un blog de notas que solo debe abrir Osvald y un anillo que al parecer podría controlar el poder del fragmento de la fuerza. Dasu decide leer el libro de la Sonrisa Dorada. Aparentemente es un libro infantil medieval y común, en el que se cuenta la historia …"
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… ataques masivos de telethias. Hablan de un tal despertado y de un semidios Azanza. Alibaba acaba robando y se va. Tripulación de la Sonrisa Dorada se dirige a la capital de Glaucoburgo, allí ve al rey Regna y a su hijo Franei, una vigilante Hughette, y a una chica, Cornelia. Resulta que esta chica es la princesa de Glaucoburgo, Saphir la estaba entrenando (Vida/constitucion) , acaba reconociendo a …"
     }
    ],
-   "n_apariciones": 5,
+   "n_apariciones": 6,
    "primera": 28,
-   "ultima": 124
+   "ultima": 125
   },
   "g-heliodor-glaucoburgo": {
    "id": "g-heliodor-glaucoburgo",
@@ -29757,15 +30380,18 @@
     "Glaucoburgo"
    ],
    "retrato": null,
-   "resumen": "Territorio de Glaucoburgo (Heliodor), un «minipaís dentro de un país» con minas potentes. Gobierna el patriarca Saymon. Se prepara una boda con Fraguahelada. 8 personaje(s) de los apuntes en este grupo.",
+   "resumen": "Territorio de Glaucoburgo (Heliodor), un «minipaís dentro de un país» con minas potentes. Gobierna el patriarca Saymon. Se prepara una boda con Fraguahelada. 11 personaje(s) de los apuntes en este grupo.",
    "datos": {},
    "miembros": [
     "p-anna",
     "p-benedict",
-    "p-cornelia",
+    "p-cornelia-de-glaucoburgo",
     "p-dave",
     "p-erador",
+    "p-franei",
+    "p-hughette",
     "p-regna",
+    "p-saphir",
     "p-saymon",
     "p-serinoa"
    ],
@@ -29788,7 +30414,12 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 8Talaso se situa en Entida, entrena magia gracias a Adenine a Tala. Vuelve a entrenar y le sale mal. Deciden por irse a Glaucoburgo, Heliodor. Contiene minas potentes, es un minipais dentro de un país. Decide ir, dentro de Glaucoburgo, Territorio Wolfort. Se escuchan rumores de una boda en el castillo. Hay un puerto. Hablando con una vieja nos dice que podría enseñar a cocinar a un …"
+     "t": "- 9Talaso se situa en Entida, entrena magia gracias a Adenine a Tala. Vuelve a entrenar y le sale mal. Deciden por irse a Glaucoburgo, Heliodor. Contiene minas potentes, es un minipais dentro de un país. Decide ir, dentro de Glaucoburgo, Territorio Wolfort. Se escuchan rumores de una boda en el castillo. Hay un puerto. Hablando con una vieja nos dice que podría enseñar a cocinar a un …"
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… de un tal despertado y de un semidios Azanza. Alibaba acaba robando y se va. Tripulación de la Sonrisa Dorada se dirige a la capital de Glaucoburgo, allí ve al rey Regna y a su hijo Franei, una vigilante Hughette, y a una chica, Cornelia. Resulta que esta chica es la princesa de Glaucoburgo, Saphir la estaba entrenando (Vida/constitucion) , acaba reconociendo a Alibaba y ayudándolo a entrenar."
     },
     {
      "f": "Apuntes Tala",
@@ -29798,7 +30429,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "ACCIONES",
-     "t": "1. Entrenamiento 1 2. Entrenamiento 2 3. Wolfort, Glaucoburgo 4. Octagonia 5. Lectura Cocina y Magia Trueno 6. Lectura Cazador 7. Charla General 8. Ylisse, Regna Ferox, Rancho Lon Lon"
+     "t": "1. Entrenamiento 1 2. Entrenamiento 2 3. Wolfort, Glaucoburgo 4. Octagonia 5. Lectura Cocina y Magia Trueno 6. Lectura Cazador 7. Charla General 8. Ylisse, Regna Ferox, Rancho Lon Lon 9. CAP 1 Dorothea"
     },
     {
      "f": "Apuntes Tala",
@@ -29806,7 +30437,7 @@
      "t": "Llegamos a Glaucoburgo He ido a Wolfort Se escuchan rumores de una boda en el castillo En Wolfort, Donnel puede aprender a hacer lentejas con una vieja La señora no me dice nada de interés y me dirijo hacia el puerto En el puerto están a Trish y Travis Veo algunas burbujas cerca …"
     }
    ],
-   "n_apariciones": 5,
+   "n_apariciones": 6,
    "primera": 32,
    "ultima": 217
   },
@@ -29873,7 +30504,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 8Talaso se situa en Entida, entrena magia gracias a Adenine a Tala. Vuelve a entrenar y le sale mal. Deciden por irse a Glaucoburgo, Heliodor. Contiene minas potentes, es un minipais dentro de un país. Decide ir, dentro de Glaucoburgo, Territorio Wolfort. Se escuchan rumores de una boda en el castillo. Hay un puerto. Hablando con una vieja nos dice que podría enseñar a cocinar a un cocinero. Allí …"
+     "t": "- 9Talaso se situa en Entida, entrena magia gracias a Adenine a Tala. Vuelve a entrenar y le sale mal. Deciden por irse a Glaucoburgo, Heliodor. Contiene minas potentes, es un minipais dentro de un país. Decide ir, dentro de Glaucoburgo, Territorio Wolfort. Se escuchan rumores de una boda en el castillo. Hay un puerto. Hablando con una vieja nos dice que podría enseñar a cocinar a un cocinero. Allí …"
     },
     {
      "f": "Apuntes German",
@@ -30014,9 +30645,10 @@
    "categoria": "Reinos",
    "alias": [],
    "retrato": null,
-   "resumen": "3 personaje(s) de los apuntes en este grupo.",
+   "resumen": "4 personaje(s) de los apuntes en este grupo.",
    "datos": {},
    "miembros": [
+    "p-darius",
     "p-tithi",
     "p-tressa",
     "p-yugo"
@@ -30175,7 +30807,7 @@
    "categoria": "Reinos",
    "alias": [],
    "retrato": null,
-   "resumen": "Resulta ser una ballena enorme. Allí está Royaume, la ciudad donde Dago y los suyos aceptan el trato de ganar el campeonato de Zenobia. Vandham y Oceana son de allí. 0 personaje(s) de los apuntes en este grupo y 3 subgrupo(s).",
+   "resumen": "Resulta ser una ballena enorme. Allí está Royaume, la ciudad donde Dago y los suyos aceptan el trato de ganar el campeonato de Zenobia. Vandham y Oceana son de allí.",
    "datos": {},
    "miembros": [],
    "subgrupos": [
@@ -30483,7 +31115,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 7La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
+     "t": "- 8La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
     },
     {
      "f": "Apuntes Tala",
@@ -30821,7 +31453,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "WOLFORT, GLAUCOBURGO",
-     "t": "… cuando se entere de que se han equivocado de fecha En las burbujas hay un cofre y encuentro un anillo valioso Wolfort va a hacer trato con Fraguahelada con el casamiento Van a casar al hijo adoptivo del patriarca con la hija rosé de Fraguahelada La boda es en un mes Voy hacia el castillo Llego y está Erador, el guardia, completamente dormido Me cuelo y hay varias estancias: zona de entrenamiento, …"
+     "t": "… cuando se entere de que se han equivocado de fecha En las burbujas hay un cofre y encuentro un anillo valioso Wolfort va a hacer trato con Fraguahelada con el casamiento Van a casar al hijo adoptivo del patriarca con la hija rossé de Fraguahelada La boda es en un mes Voy hacia el castillo Llego y está Erador, el guardia, completamente dormido Me cuelo y hay varias estancias: zona de entrenamiento, …"
     }
    ],
    "n_apariciones": 2,
@@ -30955,7 +31587,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 7La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
+     "t": "- 8La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
     },
     {
      "f": "Apuntes Tala",
@@ -31097,7 +31729,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 7La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
+     "t": "- 8La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
     },
     {
      "f": "Apuntes Tala",
@@ -31390,12 +32022,13 @@
    "categoria": "Piratas",
    "alias": [],
    "retrato": null,
-   "resumen": "5 personaje(s) de los apuntes en este grupo.",
+   "resumen": "6 personaje(s) de los apuntes en este grupo.",
    "datos": {},
    "miembros": [
     "p-leon-bastralle",
     "p-maxwell",
     "p-richard",
+    "p-sarisa",
     "p-sojiro",
     "p-tytos"
    ],
@@ -31432,27 +32065,49 @@
    "categoria": "Reinos",
    "alias": [],
    "retrato": null,
-   "resumen": "2 personaje(s) de los apuntes en este grupo.",
+   "resumen": "Ciudad de Plegia con una taberna grande, otra pequeña y una mansión muy grande y fortificada. También hay una chabola que fue de un boticario. 6 personaje(s) de los apuntes en este grupo.",
    "datos": {},
    "miembros": [
+    "p-bjor",
     "p-morffin",
-    "p-richard"
+    "p-richard",
+    "p-sarisa",
+    "p-viola",
+    "p-zarcone"
    ],
    "subgrupos": [],
    "origen": "drive",
-   "relacionados": [],
+   "relacionados": [
+    "g-plegia",
+    "p-viola",
+    "p-bjor",
+    "p-morffin",
+    "p-zarcone",
+    "p-sarisa",
+    "p-dorothea"
+   ],
    "arboles": [],
-   "fuente": "",
+   "fuente": "Apuntes Tala y German",
    "apariciones": [
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
+     "t": "… a Io y les manda a Tauro y Dorothea buscar y despertar a su padre, Dampé. Dorothea lo consigue y vuelven al rancho. Seguidamente se van a Rocaudaz, Plegia. Entran a una gran taberna, allí encuentran a Viola, una bailarina que baila regular, tambien a Bjor, el jefe de la taberna. Dirigen a la otra taberna, allí ven a Morffin y Zarcone. Al hablar con ellos, Dorothea, recuerda una imagen de ella huyendo …"
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
      "t": "… sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se dirigen hacia Rocaudaz, en una taberna marronera, se encuentra a Morffin, haciendo cocteles, también a Zalcone. Entra a una chavola que pertenecía a un antiguo boticario, alli encuentra unos papeles de mejora de boticario, tambien encuentra un diario que hablaba de un pupilo a su …"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 DOROTHEA",
+     "t": "Llegamos a Rocaudaz Talaso, Dorothea y Revali"
     }
    ],
-   "n_apariciones": 1,
-   "primera": 125,
-   "ultima": 125
+   "n_apariciones": 3,
+   "primera": 123,
+   "ultima": 238
   },
   "g-piratas-colmillo": {
    "id": "g-piratas-colmillo",
@@ -31655,10 +32310,11 @@
    "categoria": "Reinos",
    "alias": [],
    "retrato": null,
-   "resumen": "2 personaje(s) de los apuntes en este grupo.",
+   "resumen": "3 personaje(s) de los apuntes en este grupo.",
    "datos": {},
    "miembros": [
     "p-io",
+    "p-saphir",
     "p-virion"
    ],
    "subgrupos": [],
@@ -31670,7 +32326,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… a Talaso. Ella accede pero decide que Donel irá con ella. Se despide tragicamente tras asumir su muerte. Seguidamente se dirige a Ylisse, Regna Ferox, el Rancho Lon lon, allí encuentran a un caballo que al parecer puede ser muy bueno. Les recibe Virion, más tarde van a Regna Ferox capital. Allí encuentran a Io y les manda a Tauro y Dorothea buscar y despertar a su padre. Dorothea lo consigue y vuelven al …"
+     "t": "… a Talaso. Ella accede pero decide que Donel irá con ella. Se despide tragicamente tras asumir su muerte. Seguidamente se dirige a Ylisse, Regna Ferox, el Rancho Lon lon, allí encuentran a un caballo que al parecer puede ser muy bueno. Les recibe Virion, más tarde van a Regna Ferox capital. Allí encuentran a Io y les manda a Tauro y Dorothea buscar y despertar a su padre, Dampé. Dorothea lo consigue y …"
     },
     {
      "f": "Apuntes Tala",
@@ -31680,7 +32336,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "ACCIONES",
-     "t": "… 1 2. Entrenamiento 2 3. Wolfort, Glaucoburgo 4. Octagonia 5. Lectura Cocina y Magia Trueno 6. Lectura Cazador 7. Charla General 8. Ylisse, Regna Ferox, Rancho Lon Lon"
+     "t": "… 1 2. Entrenamiento 2 3. Wolfort, Glaucoburgo 4. Octagonia 5. Lectura Cocina y Magia Trueno 6. Lectura Cazador 7. Charla General 8. Ylisse, Regna Ferox, Rancho Lon Lon 9. CAP 1 Dorothea"
     }
    ],
    "n_apariciones": 3,
@@ -31822,11 +32478,16 @@
      "f": "Apuntes Tala",
      "sec": "QUÉ PASA EN EL MUNDO (ENTRE CAPS 1 Y 2)",
      "t": "Sho no fue el que atacó a Ylisse, fue un clon Tiene relaciones con la princesa de Ignea Naji pertenece al Gremio de Bana. Está en Nobiliaria, Leicester. Trode con un caballo, que es su hija. Quiere reclamar Cuernoburgo Jin y Mahlos cuelgan sus carteles de se buscar orgullosamente en su barco, de 8B y 7B respectivamente. Jin es fragmento del hielo y Mahlos de la oscuridad Suben a Éntida con una …"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 1 DOROTHEA",
+     "t": "Sarisa le dice su siguiente misión. Tiene que recuperar las dos gemas que robó junto a Darius y devolverlas a la mansión. Tiene que ir a Nobiliaria en Leicester"
     }
    ],
-   "n_apariciones": 2,
+   "n_apariciones": 3,
    "primera": 34,
-   "ultima": 148
+   "ultima": 262
   },
   "g-valentia-zofia": {
    "id": "g-valentia-zofia",
@@ -32364,7 +33025,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 7La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
+     "t": "- 8La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
     },
     {
      "f": "Apuntes Tala",
@@ -32463,7 +33124,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 7La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
+     "t": "- 8La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
     },
     {
      "f": "Apuntes Tala",
@@ -32664,7 +33325,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 7La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
+     "t": "- 8La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
     },
     {
      "f": "Apuntes Tala",
@@ -32829,7 +33490,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 7La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
+     "t": "- 8La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
     },
     {
      "f": "Apuntes Tala",
@@ -33030,7 +33691,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "- 7La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
+     "t": "- 8La tripulación de Dago se sitúa en Fierolia. Entrenamiento de vida. Se dirigen a la capital de Ylisse. Allí encuentra en una armeria, diferentes espadas, escudos, cimitarras. En el cuartel general ve a Zumia, Libra y Kellam. Hablan sobre Chrome y lo llaman majestad. En el palacio los frena Frederick. Al parecer ha habido un conflicto con Plegia. Se …"
     },
     {
      "f": "Apuntes Tala",
@@ -33218,7 +33879,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "CAP 2",
-     "t": "Garreg March les manda una carta a la tripulación de Dago. La Iglesia de Seiros apoya a los Rosé. Diario del futuro de Ringabel: Después del año de formación, la catástrofe del lugar es un hito/sentencia para la historia del mundo"
+     "t": "Garreg March les manda una carta a la tripulación de Dago. La Iglesia de Seiros apoya a los rossé Diario del futuro de Ringabel: Después del año de formación, la catástrofe del lugar es un hito/sentencia para la historia del mundo"
     },
     {
      "f": "Apuntes Tala",
@@ -33747,7 +34408,7 @@
     {
      "f": "Apuntes Tala",
      "sec": "ACCIONES",
-     "t": "1. Entrenamiento 1 2. Entrenamiento 2 3. Wolfort, Glaucoburgo 4. Octagonia 5. Lectura Cocina y Magia Trueno 6. Lectura Cazador 7. Charla General 8. Ylisse, Regna Ferox, Rancho Lon Lon"
+     "t": "1. Entrenamiento 1 2. Entrenamiento 2 3. Wolfort, Glaucoburgo 4. Octagonia 5. Lectura Cocina y Magia Trueno 6. Lectura Cazador 7. Charla General 8. Ylisse, Regna Ferox, Rancho Lon Lon 9. CAP 1 Dorothea"
     }
    ],
    "n_apariciones": 1,
@@ -33958,6 +34619,133 @@
    "n_apariciones": 21,
    "primera": 13,
    "ultima": 221
+  },
+  "g-rosse": {
+   "id": "g-rosse",
+   "nombre": "Rossé",
+   "tipo": "grupo",
+   "ruta": [
+    "Organizaciones",
+    "Rossé"
+   ],
+   "categoria": "Organizaciones",
+   "alias": [
+    "Rosé"
+   ],
+   "retrato": null,
+   "resumen": "Los apuntes los describen como una raza con poderes propios, como un pacto de brujo sin haberlo hecho. Los primeros Rossé fundaron la Secta Oscura y Belladona es una Rossé primigenia. La Iglesia de Seiros los apoya y vela por ellos, y Leicester es el único país que los acoge, en secreto. Han sido perseguidos de forma injustificada y, tras la muerte de Dago, ya no se los mata, sino que se los esclaviza. Una hija del hermano de Vetustel era su diosa.",
+   "datos": {},
+   "miembros": [],
+   "subgrupos": [],
+   "origen": "apuntes",
+   "relacionados": [
+    "p-belladona",
+    "g-secta-oscura",
+    "g-leicester",
+    "d-vetustel"
+   ],
+   "arboles": [],
+   "fuente": "Apuntes Tala y German",
+   "apariciones": [
+    {
+     "f": "Apuntes German",
+     "sec": "Localización actual: Leicester - Nueva Delsta.",
+     "t": "… Iris. Dago gana y anuncia que ha ganado Dago el superhombre, dibuja una sonrisa y acudiré a la ayuda y anuncia que ha ganado la rama un Rosse, la respuesta del público ha sido flechazos y persecución que acaba en victoria para Dago y compañía."
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "13-mar",
+     "t": "… perdido, o muerto. Comenta Eraqus, que Millard se ha unido a la Tripulación de Dagas. Dago se hace con los corazones de los Druidas, como rossé y Vence, el periodista, escribe lo sucedido. Tala habla con Simbad y le comenta el fallecimiento de su madre, Simbad le reclama su enfado y le menciona que quiere ir al Eliseo porque su padre intentó llegar con el ejército y ahí venció al fragmento de la …"
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "13-mar",
+     "t": "… mismo, la diosa de las religiones, y fundó Garreg March, que esta enemistada con Dunálgida. Se muestra la inconformidad de Témenos con los rosse. Arsene, el Dios de la Muerte, tiene un mundo propio, la gente lo machaca porque lo relacionan con la Secta Oscura. En Nohr existe otra Iglesia, la del Dios Seteth. Llegamos a la gran Iglesia, los cristales destruidos, y se ve al Abad Francisco asesinado, se …"
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 2",
+     "t": "… porque conocidos lo hayan superado en recompensa. Les llega una carta de Garreg March, diciendo que que la Iglesia de Seiros VELAN por los Rossé. Nueva página de Ringabell, pasada el año de preparación en Garreg March, y después de la catástrofe sentencia la historia del mundo. Y deciden ir para allí."
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 2",
+     "t": "… sentido que Jassy no haya explotado tras hacer pacto con el mismo elemento de su fragmento, necesita fortalecerse. Témenos dice que los Rosse tienen ponderes propios, fueron los fundadores de la Secta Oscura, Belladona es un Rosse. Tienen los poderes de los diablos. La Secta Oscura se fundó hace unos 1000 años. Se separan por grupos. Partitio, Simbad y Linfan, para recaudar dinero y la ruta de …"
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "22-mayo",
+     "t": "… que era proveniente a Pandoria anteriormente. Es la primera Iglesia creada, Seiros, la Diosa de las Religiones. Ella, fue salvada por un Rossé, por eso mismo ella no siente resentimiento por ellos, ese Rossé fue asesinado por la Iglesia del Pretorio Indolino, la Iglesia de los Cielos. Garreg March es lo que es también por los obsequios secretos detrás de puertas ocultas, se dice que en ellas hay …"
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "31-mayo",
+     "t": "… volver Lady Rhea dice que ese arma perteneció al Rey Lambert, el padre de Dimitri, pero ahora será posesión de la Iglesia. Hablan de una Rossé que está en la nobleza en Faerghus. Rufus, próximo rey Faerghus, Cornelia su reciente esposa Rossé, y hablan que esos poderes demoniacos eran ciertos, alguien en una esquina indica que no tienen nada demoniaco en su interior a su madre Cornelia. Seteth"
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "31-mayo",
+     "t": "… Tala va a por Bernadetta y la convence para casarse con Donel. Dago habla con Marianne, le menciona que le comparta información de los rossé mediante un pacto de sangre. Secreto nacional en Leicester, oculto, Leicester es el único país que acoge a los Rossé, hay un general de guerra que sirve en el combate de la Iglesia, que es hermano de Hilda. A cambio le ayudará para su matrimonio. Casarse con …"
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "31-mayo",
+     "t": "… habla con Dimitri y firman el favor mutuo para ayudarle a su reino a enfrentarse a su tío Rufus, la cual según él su mujer, Cornelia, una Rossé la ha manipulado para llegar a este encuentro. De chicos Dimitri estaba enamorado de Edelgard, ya que su madre era madrastra de Dimitri y se conocieron por ello, para su cultura, regalar una daga es un acto muy bonito, y eso hizo él para Edelgard Dago habla …"
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… Veo un cartel nuevo Reyna 100000. Hablan con Owain. Al entrar al parlamento ven a Judith y a lo lejos a Claude. Conoce a Holst, otro Rossé y que entra al parlamento. Como próximo destino se dirigen a Puerto Valor, Heliodor. Una mansión, un puerto y un casino. Se dirigen a la mansión un mayordomo los recibe, Julio. La mansión de Silvio. Entrando al jardín nos encontramos con el mismo. Sus hijos, …"
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "Tras la muerte de Dago, los Rossé se han relevado, y ya no se los mata, solo se les esclaviza."
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… que se habian equivocado de que dia venia Frederika venía a casarse. El casamiento sería un trato con Fraguelada, casarán a la hija rosé con un hijo adoptivo. La boda sería en un mes. En el castillo ven de guardia a Elador. En la zona de entrenamiento se encuentra a Reyn, lleno de cicatrices. Es hijo de Elador. Tala se cuela en el castillo y ve a Symon, el jefe de la zona, hablando con …"
+    },
+    {
+     "f": "Apuntes German",
+     "sec": "CAPITULO 3",
+     "t": "… lo hizo su alumno, Mogamett. Dave consiguió salvar a Dago de pequeño, tras un secuestro. Pero su madre Castti no pudo sobrevivir. Los rossé son perseguidos por forma injustificada. Lo prueba el libro que tanto estaba buscando Dago. Consigue el libro de la Sonrisa Dorada, un blog de notas que solo debe abrir Osvald y un anillo que al parecer podría controlar el poder del fragmento de la fuerza. …"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 2",
+     "t": "Garreg March les manda una carta a la tripulación de Dago. La Iglesia de Seiros apoya a los rossé Diario del futuro de Ringabel: Después del año de formación, la catástrofe del lugar es un hito/sentencia para la historia del mundo"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CAP 2",
+     "t": "Los primeros rossé ssé crearon la Secta Oscura. Belladona es una rossé ssé primigenia Cloe (Madre) es hermana de Bella Donna Los rossé sé es como si tuvieran un pacto de brujo pero sin haberlo hecho Belladona antes era normal"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CIERVOS DORADOS",
+     "t": "… Buena gente - Ignatz. Mejor amigo de Raphael. Antes su familia era noble - Lysithea. - Marianne. Le gustan los caballos - Hilda. rossé - Leonie. Guerrera - Dago - Elion - Juniper - Ringabel"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "CIERVOS DORADOS",
+     "t": "Secreto nacional de Leicester Es el único país que acoge a los rossé Un general de guerra es rossé , hermano de Gilda"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "WOLFORT, GLAUCOBURGO",
+     "t": "… un anillo valioso Wolfort va a hacer trato con Fraguahelada con el casamiento Van a casar al hijo adoptivo del patriarca con la hija rossé de Fraguahelada La boda es en un mes Voy hacia el castillo Llego y está Erador, el guardia, completamente dormido Me cuelo y hay varias estancias: zona de entrenamiento, dormitorios y salón principal Voy a la zona de entrenamiento y hay un chico entrenando …"
+    },
+    {
+     "f": "Apuntes Tala",
+     "sec": "OCTAGONIA",
+     "t": "… son descendencia de Vetustel Ahora se ha descubierto que Vetustel tenía un hermano. Una de las hijas del hermano era la diosa de los rossé , por lo que toda la existencia de este hermano se ha estado tapando todo este tiempo Centurio está organizando el plan de reconstrucción de la ciudad"
+    }
+   ],
+   "n_apariciones": 19,
+   "primera": 10,
+   "ultima": 218
   },
   "o-rama-iris": {
    "id": "o-rama-iris",
@@ -34977,6 +35765,7 @@
     "p-dago",
     "p-alibaba",
     "g-tripulacion-de-dago-sonrisa-dorada",
+    "g-rosse",
     "p-azurda"
    ],
    "arboles": [],
@@ -35321,6 +36110,32 @@
    "arboles": [],
    "retrato": null
   },
+  "s-el-asalto-a-la-mansion-de-rocaudaz": {
+   "id": "s-el-asalto-a-la-mansion-de-rocaudaz",
+   "nombre": "El asalto a la mansión de Rocaudaz",
+   "tipo": "suceso",
+   "alias": [],
+   "resumen": "Talaso, Revali y Dorothea intentan entrar en la mansión. Dorothea (?) lo consigue, Sarisa la descubre y ella recuerda que ya la robó con Darius. Sarisa le encarga recuperar las dos gemas y devolverlas.",
+   "datos": {},
+   "fecha": "",
+   "fuente": "Apuntes Tala",
+   "arco": "c3-despues",
+   "arco_orden": 5,
+   "apariciones": [],
+   "n_apariciones": 0,
+   "relacionados": [
+    "p-talaso",
+    "p-dorothea",
+    "p-revali",
+    "p-darius",
+    "p-sarisa",
+    "p-zarcone",
+    "p-devin",
+    "g-plegia-rocaudaz"
+   ],
+   "arboles": [],
+   "retrato": null
+  },
   "d-azanza": {
    "id": "d-azanza",
    "nombre": "Azanza",
@@ -35334,7 +36149,7 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… con Yumea, Kalian y Melia. Informan que están sufriendo ataques masivos de telethias. Hablan de un tal despertado y de un semidios Azanza. Alibaba acaba robando y se va."
+     "t": "… con Yumea, Kalian y Melia. Informan que están sufriendo ataques masivos de telethias. Hablan de un tal despertado y de un semidios Azanza. Alibaba acaba robando y se va. Tripulación de la Sonrisa Dorada se dirige a la capital de Glaucoburgo, allí ve al rey Regna y a su hijo Franei, una vigilante Hughette, y a una chica, Cornelia. Resulta que esta chica es la princesa de Glaucoburgo, Saphir la …"
     }
    ],
    "n_apariciones": 1,
@@ -35495,12 +36310,12 @@
     {
      "f": "Apuntes German",
      "sec": "CAPITULO 3",
-     "t": "… accede pero decide que Donel irá con ella. Se despide tragicamente tras asumir su muerte. Seguidamente se dirige a Ylisse, Regna Ferox, el Rancho Lon lon, allí encuentran a un caballo que al parecer puede ser muy bueno. Les recibe Virion, más tarde van a Regna Ferox capital. Allí encuentran a Io y les manda a Tauro y Dorothea buscar y despertar a su padre. Dorothea lo consigue y vuelven al rancho."
+     "t": "… accede pero decide que Donel irá con ella. Se despide tragicamente tras asumir su muerte. Seguidamente se dirige a Ylisse, Regna Ferox, el Rancho Lon lon, allí encuentran a un caballo que al parecer puede ser muy bueno. Les recibe Virion, más tarde van a Regna Ferox capital. Allí encuentran a Io y les manda a Tauro y Dorothea buscar y despertar a su padre, Dampé. Dorothea lo consigue y vuelven al rancho. …"
     },
     {
      "f": "Apuntes Tala",
      "sec": "ACCIONES",
-     "t": "… 2 3. Wolfort, Glaucoburgo 4. Octagonia 5. Lectura Cocina y Magia Trueno 6. Lectura Cazador 7. Charla General 8. Ylisse, Regna Ferox, Rancho Lon Lon"
+     "t": "… 2 3. Wolfort, Glaucoburgo 4. Octagonia 5. Lectura Cocina y Magia Trueno 6. Lectura Cazador 7. Charla General 8. Ylisse, Regna Ferox, Rancho Lon Lon 9. CAP 1 Dorothea"
     },
     {
      "f": "Apuntes Tala",
